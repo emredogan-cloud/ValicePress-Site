@@ -59,6 +59,45 @@ describe("<MobileNav> — the drawer", () => {
     expect(screen.getByRole("heading", { name: "Browse" })).toBeTruthy();
   });
 
+  /**
+   * "All books" in the drawer sometimes did nothing until a reload (2026-12-20). The drawer pushed a history entry
+   * so Back could close it, and took it off again with `history.back()` when it closed — which Next.js reads as a
+   * Back navigation and answers by discarding the navigation still loading. The drawer no longer touches history.
+   */
+  it("adds no history entry, and neither closing it nor choosing a destination goes Back", () => {
+    vi.useFakeTimers();
+    const push = vi.spyOn(window.history, "pushState");
+    const back = vi.spyOn(window.history, "back");
+    // jsdom cannot follow a link; the press itself is what is under test.
+    const stay = (e: Event) => e.preventDefault();
+    document.addEventListener("click", stay);
+    try {
+      render(<MobileNav items={ITEMS as never} />);
+      fireEvent.click(screen.getByRole("button", { name: "Menu" }));
+      act(() => void vi.advanceTimersByTime(50)); // the overlay hook pushed on a timer
+      expect(push).not.toHaveBeenCalled();
+
+      act(() => {
+        fireEvent.keyDown(document, { key: "Escape" });
+      });
+      expect(screen.queryByRole("dialog")).toBeNull();
+
+      fireEvent.click(screen.getByRole("button", { name: "Menu" }));
+      act(() => void vi.advanceTimersByTime(50));
+      fireEvent.click(screen.getByRole("link", { name: "All books" }));
+      expect(screen.queryByRole("dialog"), "closed at the tap, not when the route arrives").toBeNull();
+      act(() => void vi.advanceTimersByTime(50));
+
+      expect(push).not.toHaveBeenCalled();
+      expect(back).not.toHaveBeenCalled();
+    } finally {
+      document.removeEventListener("click", stay);
+      push.mockRestore();
+      back.mockRestore();
+      vi.useRealTimers();
+    }
+  });
+
   it("offers the press's four networks as rows a thumb can hit (48px)", () => {
     render(<MobileNav items={ITEMS as never} />);
     fireEvent.click(screen.getByRole("button", { name: "Menu" }));
