@@ -9,8 +9,9 @@
  * are HTML; the column, the covers and the light are a WebGL picture of them
  * (`library-canvas.tsx`), loaded after the page is interactive and only on a
  * device `chooseRenderMode` gives it to. Without it — no WebGL 2, a reader
- * saving data, a context that died, or a reader who chose the list — the same
- * shelves are a list of covers, with the same links and the same Quick View.
+ * saving data, a context that died on this visit, or a reader who chose the
+ * list — the same shelves are a list of covers, with the same links and the
+ * same Quick View.
  *
  * SCROLLING IS THE PAGE'S OWN. The section is a tall track with a sticky stage;
  * a passive scroll listener turns how far the track has scrolled into a shelf,
@@ -62,14 +63,51 @@ const VIEW_KEY = "vp-library-view";
 const REDUCED_MOTION = "(prefers-reduced-motion: reduce)";
 const COARSE_POINTER = "(pointer: coarse)";
 
-/** Asked once per page: a probe spends a GPU context, and browsers ration them. */
-let webgl2: boolean | null = null;
-/** Set when the scene could not go on this visit; the list stands in until the page is reloaded. */
+/**
+ * The facts about this device the choice rests on, read ONCE PER PAGE, and only
+ * after the island is on screen (an effect, never a render):
+ *  - the WebGL 2 probe spends a GPU context, which browsers ration, and on a
+ *    busy GPU creating one can take long enough to hold up the very click that
+ *    opened /books when it ran inside the render;
+ *  - a connection estimate that wavers ("3g" for a moment) must not switch the
+ *    library to the list in the middle of a visit;
+ *  - the width is the one the first visit began at: crossing 768 px on a
+ *    resize would otherwise rebuild the scene and fetch every cover again at
+ *    the other quality.
+ * Null until asked: the island renders as the server sent it ("pending").
+ */
+interface DeviceFacts {
+  webgl2: boolean;
+  saveData: boolean;
+  deviceMemoryGb: number | null;
+  logicalCores: number | null;
+  viewportWidth: number;
+}
+let device: DeviceFacts | null = null;
+/**
+ * Set when the scene could not go on during this visit — its context was lost
+ * on the page and did not come back, or it threw. The list stands in until the
+ * reader asks for the Library again or leaves /books; it is never carried into
+ * the next visit.
+ */
 let failure: string | null = null;
 const listeners = new Set<() => void>();
 
 function notifyMode() {
   for (const l of listeners) l();
+}
+
+function probeDevice() {
+  if (device) return;
+  const nav = navigator as Navigator & { deviceMemory?: number };
+  device = {
+    webgl2: canCreateWebGL2(document),
+    saveData: connectionIsExpensive(),
+    deviceMemoryGb: typeof nav.deviceMemory === "number" ? nav.deviceMemory : null,
+    logicalCores: navigator.hardwareConcurrency || null,
+    viewportWidth: window.innerWidth,
+  };
+  notifyMode();
 }
 
 function chosenList(): boolean {
@@ -80,39 +118,42 @@ function chosenList(): boolean {
   }
 }
 
-/** `renderer:quality:motion:capable:failure` — a string, so React can compare snapshots. */
+/**
+ * `renderer:quality:motion:capable:failure` — a string, so React can compare
+ * snapshots; "pending" until the device has been asked. `capable` is the
+ * device's answer alone: a scene that failed this visit leaves the Library
+ * button available, to try again.
+ */
 function readMode(): string {
-  webgl2 ??= canCreateWebGL2(document);
-  const capable = webgl2 && failure === null;
-  const nav = navigator as Navigator & { deviceMemory?: number };
+  if (device === null) return "pending";
   const mode = chooseRenderMode(
     {
-      webgl2: capable,
+      webgl2: device.webgl2 && failure === null,
       prefersReducedMotion: window.matchMedia(REDUCED_MOTION).matches,
-      saveData: connectionIsExpensive(),
-      deviceMemoryGb: typeof nav.deviceMemory === "number" ? nav.deviceMemory : null,
-      logicalCores: navigator.hardwareConcurrency || null,
+      saveData: device.saveData,
+      deviceMemoryGb: device.deviceMemoryGb,
+      logicalCores: device.logicalCores,
       coarsePointer: window.matchMedia(COARSE_POINTER).matches,
-      viewportWidth: window.innerWidth,
+      viewportWidth: device.viewportWidth,
     },
     chosenList() ? "list" : null,
   );
-  return `${mode.renderer}:${mode.quality}:${mode.motion}:${capable ? "capable" : "incapable"}:${failure ?? ""}`;
+  return `${mode.renderer}:${mode.quality}:${mode.motion}:${device.webgl2 ? "capable" : "incapable"}:${failure ?? ""}`;
 }
 
 function subscribeMode(notify: () => void): () => void {
   listeners.add(notify);
   const queries = [window.matchMedia(REDUCED_MOTION), window.matchMedia(COARSE_POINTER)];
   for (const q of queries) q.addEventListener("change", notify);
-  window.addEventListener("resize", notify);
   return () => {
     listeners.delete(notify);
     for (const q of queries) q.removeEventListener("change", notify);
-    window.removeEventListener("resize", notify);
   };
 }
 
 function chooseView(list: boolean) {
+  // Asking for the Library is also asking a scene that failed this visit to try again.
+  if (!list) failure = null;
   try {
     if (list) window.localStorage.setItem(VIEW_KEY, "list");
     else window.localStorage.removeItem(VIEW_KEY);
@@ -211,6 +252,17 @@ export function SpiralLibrary({ library }: { library: LibraryShelves }) {
       })),
     [crossShelfCategories, placed],
   );
+
+  // ---- a visit: the device asked once per page, after paint; a failure forgotten on leaving ----
+  useEffect(() => {
+    probeDevice();
+    return () => {
+      // A scene that failed on this visit says nothing about the next one. (It
+      // used to: the flag outlived the page, and one false alarm from the
+      // scene's own teardown kept every later visit on the list.)
+      failure = null;
+    };
+  }, []);
 
   // ---- the mode, reported once per renderer --------------------------------
   useEffect(() => {
