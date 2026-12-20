@@ -13,7 +13,7 @@ import {
   type SortOption,
   type ViewMode,
 } from "./catalog-toolbar";
-import { type CatalogItem } from "./catalog-item";
+import { type CatalogItem, collectionsOf } from "./catalog-item";
 import { FilterSidebar } from "./filter-sidebar";
 import { useOverlay } from "@/lib/overlay/use-overlay";
 import { Pagination } from "./pagination";
@@ -256,9 +256,11 @@ export function CatalogShell({
     const needle = state.searchQuery.trim().toLowerCase();
     const arr = books.filter((b) => {
       if (needle && !b.title.toLowerCase().includes(needle)) return false;
+      // Every collection the book is in, as the sidebar counts them — not only
+      // its first by name (see `CatalogItem.categories`).
       if (
         state.selectedCategories.size &&
-        !state.selectedCategories.has(b.category)
+        !collectionsOf(b).some((c) => state.selectedCategories.has(c))
       ) {
         return false;
       }

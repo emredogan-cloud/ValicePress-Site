@@ -188,6 +188,32 @@ describe("CatalogShell — only the sorts that order something are offered", () 
   });
 });
 
+describe("CatalogShell — the collection filter", () => {
+  // Most reprints are in two collections; the first by name is the "primary" one a card shows.
+  const books = () => [
+    book({ id: "m1", slug: "myth-reprint", title: "Myth Reprint", category: "Classics & Philosophy", categories: ["Classics & Philosophy", "Myth & Folklore"] }),
+    book({ id: "m2", slug: "myth-only", title: "Myth Only", category: "Myth & Folklore", categories: ["Myth & Folklore"] }),
+    book({ id: "c1", slug: "classic-only", title: "Classic Only", category: "Classics & Philosophy", categories: ["Classics & Philosophy"] }),
+  ];
+  const sidebar = (root: HTMLElement) => root.querySelector<HTMLElement>('[aria-label="Catalog filters"]')!;
+  const option = (root: HTMLElement, name: string) =>
+    [...sidebar(root).querySelectorAll("button[aria-pressed]")].find((b) => b.textContent?.startsWith(name)) as HTMLButtonElement;
+  const shown = (root: HTMLElement) => [...root.querySelectorAll("article a[href^='/books/']")].map((a) => a.getAttribute("href")).sort();
+
+  it("counts a book under every collection it is in, and choosing one shows all of them", () => {
+    const { container } = render(<CatalogShell books={books()} />);
+    expect(option(container, "Myth & Folklore").textContent).toBe("Myth & Folklore2");
+    expect(option(container, "Classics & Philosophy").textContent).toBe("Classics & Philosophy2");
+
+    fireEvent.click(option(container, "Myth & Folklore"));
+    expect(shown(container)).toEqual(["/books/myth-only", "/books/myth-reprint"]);
+
+    fireEvent.click(option(container, "Myth & Folklore"));
+    fireEvent.click(option(container, "Classics & Philosophy"));
+    expect(shown(container)).toEqual(["/books/classic-only", "/books/myth-reprint"]);
+  });
+});
+
 describe("CatalogShell — what the server sends", () => {
   const many = (n: number) => Array.from({ length: n }, (_, i) => book({ id: `b${i + 1}`, slug: `book-${i + 1}`, title: `Book ${i + 1}`, priceCents: 499 + i }));
 

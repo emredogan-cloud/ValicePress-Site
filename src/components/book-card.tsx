@@ -42,8 +42,9 @@ export interface BookCardData {
   coverSrc?: string | null;
   /**
    * Every collection this book belongs to, by name, alphabetical. Real rows
-   * from `book_categories` — a book in one collection has one entry. Optional:
-   * surfaces that do not show chips leave it undefined.
+   * from `book_categories` — a book in one collection has one entry. The
+   * homepage card shows them as chips and the catalogue's filter counts and
+   * matches on them. Optional: surfaces that need neither leave it undefined.
    */
   categories?: string[];
   priceCents: number;

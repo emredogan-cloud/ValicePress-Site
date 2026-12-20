@@ -162,28 +162,37 @@ async function readPublishedBooks(): Promise<BookCardData[]> {
   // that draws on the whole catalogue — /books, the homepage shelf,
   // search's opening picks, the cart and library recommendations, the
   // related-books ranking — inherits the order from here.
-  return rows.sort(byPinnedRank).map((b) => ({
-    id: b.id,
-    slug: b.slug,
-    title: b.title,
-    subtitle: b.subtitle,
-    coverKey: b.coverKey,
-    coverSrc: bookCoverSrc(b.slug),
-    priceCents: b.priceCents,
-    deliverableFree: Boolean(b.masterFileKey),
-    buyableHere: Boolean(b.providerPriceId),
-    hasEpub: Boolean(b.epubFileKey),
-    pageCount: b.pageCount,
-    currency: b.currency,
-    authors: b.bookAuthors.map((ba) => ba.author),
-    editions: toEditions(b.formats),
-    // Primary collection for the catalog card — first by name when a book
-    // belongs to several (deterministic; book_categories has no order col).
-    primaryCategory:
-      b.bookCategories
-        .map((bc) => bc.category.name)
-        .sort((a, z) => a.localeCompare(z))[0] ?? null,
-  }));
+  return rows.sort(byPinnedRank).map((b) => {
+    const collections = collectionNames(b.bookCategories);
+    return {
+      id: b.id,
+      slug: b.slug,
+      title: b.title,
+      subtitle: b.subtitle,
+      coverKey: b.coverKey,
+      coverSrc: bookCoverSrc(b.slug),
+      priceCents: b.priceCents,
+      deliverableFree: Boolean(b.masterFileKey),
+      buyableHere: Boolean(b.providerPriceId),
+      hasEpub: Boolean(b.epubFileKey),
+      pageCount: b.pageCount,
+      currency: b.currency,
+      authors: b.bookAuthors.map((ba) => ba.author),
+      editions: toEditions(b.formats),
+      // Primary collection for the catalog card — first by name when a book
+      // belongs to several (deterministic; book_categories has no order col).
+      primaryCategory: collections[0] ?? null,
+      // Every collection, for the catalogue's filter: a reader who picks
+      // "Myth & Folklore" must get every myth, not only the ones whose first
+      // collection by name happens to be that one.
+      categories: collections,
+    };
+  });
+}
+
+/** A book's collections by name, alphabetical — `book_categories` has no order column. */
+function collectionNames(bookCategories: ReadonlyArray<{ category: { name: string } }>): string[] {
+  return bookCategories.map((bc) => bc.category.name).sort((a, z) => a.localeCompare(z));
 }
 
 /**
@@ -371,6 +380,7 @@ export async function listEbooks(): Promise<BookCardData[]> {
         .filter((b) => hasObtainableEbook(b.formats))
         .map((b) => {
           const ebook = b.formats.find((f) => f.format === "ebook");
+          const collections = collectionNames(b.bookCategories);
           return {
             id: b.id,
             slug: b.slug,
@@ -388,10 +398,9 @@ export async function listEbooks(): Promise<BookCardData[]> {
             pageCount: b.pageCount,
             editions: toEditions(b.formats),
             authors: b.bookAuthors.map((ba) => ba.author),
-            primaryCategory:
-              b.bookCategories
-                .map((bc) => bc.category.name)
-                .sort((a, z) => a.localeCompare(z))[0] ?? null,
+            primaryCategory: collections[0] ?? null,
+            // /ebooks has the same filter as /books: every collection counts.
+            categories: collections,
           };
         });
     },
