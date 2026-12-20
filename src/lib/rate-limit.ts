@@ -2,8 +2,10 @@
  * Global rate-limit helper (Roadmap §11 — abuse mitigation, SUB-PR 4.2).
  *
  * Wraps `@upstash/ratelimit` + `@upstash/redis` behind a function that
- * the middleware (`src/proxy.ts`) calls once per request. The whole
- * surface is built around two non-negotiable invariants:
+ * the middleware (`src/proxy.ts`) calls once per counted request — which
+ * requests count is `rateLimitApplies` (`./rate-limit-scope.ts`): not a
+ * public page's GET/HEAD, so Next's link prefetches cannot spend a reader's
+ * budget. The whole surface is built around two non-negotiable invariants:
  *
  *   1. **Never fail-closed.** If Upstash is missing, mis-configured, or
  *      temporarily unreachable, the rate limiter MUST allow the request
