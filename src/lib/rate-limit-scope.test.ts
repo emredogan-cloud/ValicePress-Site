@@ -15,8 +15,7 @@ describe("rateLimitApplies — a reader turning pages is not counted", () => {
       "/categories/myth-and-folklore",
       "/blog/royal-game-of-ur-rules",
       "/about",
-      "/search",
-      "/cart",
+      "/unsubscribe",
       "/companion/world-games",
       "/sitemap.xml",
     ]) {
@@ -52,10 +51,15 @@ describe("rateLimitApplies — a reader turning pages is not counted", () => {
     }
   });
 
-  it("still counts the token download route and Clerk's handshake return trips", () => {
+  it("still counts the pages that hit the database on every request, and Clerk's handshake return trips", () => {
     expect(get("/download/abc123")).toBe(true);
     expect(get("/download")).toBe(true);
+    expect(get("/search", "?q=myth")).toBe(true);
+    expect(get("/search")).toBe(true);
+    expect(get("/cart")).toBe(true);
+    expect(rateLimitApplies({ method: "HEAD", pathname: "/search", search: "?q=myth" })).toBe(true);
     expect(get("/downloads-faq")).toBe(false); // a prefix matches on a path boundary only
+    expect(get("/cartography")).toBe(false);
     expect(get("/books", "?__clerk_handshake=eyJ")).toBe(true);
   });
 });

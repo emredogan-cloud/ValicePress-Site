@@ -94,8 +94,9 @@ export default async function proxy(req: NextRequest, event: NextFetchEvent) {
   // Graceful degradation lives inside `checkRateLimit`; this call site
   // never has to worry about Upstash being unconfigured.
   // A public page asked for by GET/HEAD (a reader, a client navigation, a
-  // prefetch) is not counted: APIs, sign-in areas, forms and every non-GET
-  // request are (`rateLimitApplies`).
+  // prefetch) is not counted: APIs, sign-in areas, forms, every non-GET
+  // request and the pages that query the database on every request (search,
+  // cart, downloads) are (`rateLimitApplies`).
   if (
     rateLimitApplies({
       method: req.method,

@@ -24,16 +24,23 @@
  *    /api, /trpc, /account, /admin, /order, /read), so an abusive client still
  *    cannot spend Clerk's budget or the API's;
  *  - Clerk's handshake return trips;
- *  - `/download/<token>`, a GET that reads the database and streams a book
- *    from storage on every request.
+ *  - the GETs outside /api that do real work on every request
+ *    (`COUNTED_GET_PREFIXES`).
  * A public page is otherwise served from the prerendered cache, or does the
  * work any visitor's first look at it does.
  */
 
 import { isClerkReturnTrip, routeNeedsClerkContext } from "@/lib/clerk-scope";
 
-/** GET routes outside /api whose every request does real work: counted like an API. */
-const COUNTED_GET_PREFIXES = ["/download"] as const;
+/**
+ * GET routes outside /api whose every request does real work, counted like an
+ * API: `/download/<token>` reads the database and streams a book from storage;
+ * `/search?q=` runs a full-text query and `/cart` reads the database for the
+ * cart's books, both uncached — the public pages a hostile client would hammer.
+ * Each is a single header link, so a reader's prefetches of them cost a request
+ * or two a page, not the dozens the catalogue's links do.
+ */
+const COUNTED_GET_PREFIXES = ["/download", "/search", "/cart"] as const;
 
 export interface RateLimitScopeRequest {
   /** HTTP method, e.g. `"GET"`. */
