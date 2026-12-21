@@ -49,6 +49,9 @@ export interface ShelfCategory {
  * pinned titles lead (`@/lib/pinned-books`). Classics & Philosophy is last
  * because it is the widest collection, so a reprint stands with its subject.
  * Young Explorers comes after every collection its titles also belong to.
+ * Supernatural Horror (2026-12-21, the Black Ridge books) stands next to
+ * Romance: the same author's other fiction, and it shares no book with any
+ * other collection, so its place moves nothing else.
  *
  * Reordering shelves that share no book changes nothing but the order; moving a
  * collection past one it shares books with moves those books, and the
@@ -56,6 +59,7 @@ export interface ShelfCategory {
  */
 export const SHELF_ORDER: readonly string[] = [
   "romance",
+  "supernatural-horror",
   "myth-and-folklore",
   "games-and-play",
   "puzzle-and-challenge",

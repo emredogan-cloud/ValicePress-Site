@@ -112,6 +112,18 @@ export const CATEGORIES = [
     description:
       "Contemporary romance in connected series — from lakeside small towns to mountain rescue. Every novel is complete in itself.",
   },
+  {
+    // ADDED 2026-12-21 for the Black Ridge books: four novels and Field Notes from
+    // Black Ridge. Amazon sells them as horror — the first book's own description
+    // calls it "supernatural survival horror", the Field Notes a "survival horror
+    // bestiary" — and they fit none of the shelves above. Romance would be wrong
+    // (the descriptions sell a mountain and its monsters, not a love story), and so
+    // would Myth & Folklore (the monsters are the author's own, not a tradition's).
+    slug: "supernatural-horror",
+    name: "Supernatural Horror",
+    description:
+      "Supernatural survival horror: the Black Ridge novels, set on a living mountain above a Colorado town, and the field journal that maps its monsters.",
+  },
 ];
 
 export const AUTHORS = [
@@ -2960,9 +2972,14 @@ const RAW_BOOKS = [
       },
       {
         format: "hardcover",
-        availability: "coming_soon",
+        // LIVE, READ 2026-12-21. Amazon carries the hardcover as a title of its
+        // own (B0HKJ5JJ5V), not as a format of the paperback's listing: its page
+        // shows no format switcher, and the owner's KDP Bookshelf (2026-12-20)
+        // lists it as a separate record. Its ISBN is the one KDP assigned on
+        // 2026-09-20 and this row already carried.
+        availability: "available",
         fulfillment: "amazon",
-        priceCents: 2699,
+        priceCents: usd(27.99),
         pageCount: 232,
         // ASSIGNED BY KDP, READ OFF THE CONTENT PAGE 2026-09-20 — not chosen
         // here and not invented. KDP issued a free ISBN when the hardcover
@@ -2971,17 +2988,12 @@ const RAW_BOOKS = [
         // copyright page says "ISBN to be assigned at registration"), so this
         // number lives on the cover barcode and in this row, and nowhere else.
         isbn13: "9798174550629",
-        amazonAsin: null,
-        amazonUrl: null,
-        // "uploaded" is a new state and a narrow one: both files are on KDP
-        // and the Print Previewer has been run and APPROVED, but nothing is
-        // submitted and no ASIN exists. It is deliberately NOT "publishing" —
-        // that word is reserved for a title Amazon has accepted, and the
-        // ASIN test keys off it.
-        kdp: "uploaded",
+        amazonAsin: "B0HKJ5JJ5V",
+        amazonUrl: amazon("B0HKJ5JJ5V"),
+        kdp: "live",
         masterFileKey: null,
         priceBasis:
-          "MODELED, not confirmed by KDP. 6 × 9 in case laminate, 232 pp sits inside KDP's 76–550 hardcover range. VERIFIED 2026-09-20: the cover geometry was read again from the live KDP Cover Calculator (Hardcover · Black & white · White paper · Left to Right · Inches · 6 × 9 in · 232 pp) which returned Full Cover 14.286 × 10.417 in and Spine 0.711 × 9.236 in — an exact match to the built wrap (1028.59 × 750.024 pt) and to the figures KDP's own Previewer reports for this file. $26.99 is the house hardcover step over a $16.99 paperback and is still MODELLED: Rights & Pricing has not been reached, so KDP has quoted nothing.",
+          "READ OFF THE LIVE /dp/ PAGE 2026-12-21: $27.99, Format: Hardcover, by Emre Doğan, ISBN-13 979-8174550629 (the number KDP assigned on 2026-09-20), 232 pages, 6.24 x 0.72 x 9.24 in, \"In Stock\". The page gives the publication date as 2026-09-15, the paperback's; on 2026-09-20 this edition was still uploaded and unsubmitted (see the blockers), so that date is the one KDP printed, not the day it went on sale. The page lists no other format. The $26.99 this row carried before was a modelled figure, never a KDP price. (The price was read on two plain GETs that day, at 10:43 and 11:18 UTC; the verifier's own record in data/catalog/amazon-verification.json holds no price for this ASIN because on its two fetches Amazon served a larger page whose buy box its parser does not read. Title, format and ISBN matched on every fetch.)",
       },
       {
         format: "large_print",
@@ -3019,9 +3031,10 @@ const RAW_BOOKS = [
       },
     ],
     blockers: [
+      "HARDCOVER LIVE, READ 2026-12-21: B0HKJ5JJ5V, $27.99, ISBN 979-8174550629, \"In Stock\", recorded in the hardcover row above. Amazon lists it as a title of its own: its page shows no other format, and the owner's KDP Bookshelf of 2026-12-20 holds it as a record apart from the Kindle-and-paperback record and from the large print. OWNER: KDP support can link the editions into one listing. The \"UPLOADED AND APPROVED, NOT SUBMITTED\" line below is the history of how it got there.",
       "CORRECTED 2026-09-20. The line here said \"NOT ON AMAZON. No KDP upload has been attempted for this title\" and had been false for some time: the paperback (B0HJYDQ4Q4) and the large print (B0HK7QRSKQ) are both LIVE, and both rows above have said so. What remains is the HARDCOVER, and it is no longer un-attempted either — see the next line.",
       "HARDCOVER COVER WAS REJECTED BY KDP AND IS NOW FIXED. KDP emailed \"Attention needed\" on 2026-09-16 for this exact ISBN: \"The front cover contains text/graphics that extend beyond the trim line ... all elements intended to be viewable [must] appear at least 0.716in (18.175mm) away from the outside edges.\" MEASURED 2026-09-20 on the built wrap: the \"Vâliçe Press\" imprint burned into the Founder's comp sat 0.624 in from the foot — 0.092 in inside the limit. ROOT CAUSE, in the source and not on the platform: covers_founder.py gave the SPINE an end-safety inset after an earlier rejection but never gave the PANELS one, so the comp's own foot margin was carried straight through. The builder now lifts the hardcover panels 0.117 in and repeats the panel's bottom row into the 0.591 in wrap, which folds around the board and is never seen. Rebuilt, re-stamped barcode-safe, re-uploaded and re-previewed: lowest type now 0.744 in clear, barcode zone 243/255, KDP's own previewer HasErrors:false, and its \"please preview and approve these changes\" warning cleared — which is the first positive evidence this house has that an approval actually persisted. The paperback was proved PIXEL-IDENTICAL before and after the change, so the live edition is untouched.",
-      "HARDCOVER: UPLOADED AND APPROVED, NOT SUBMITTED. KDP title J4CX65CDZWM. On 2026-09-20 the interior (232 pp) and the barcode-safe wrap were both uploaded, the Print Previewer was run and APPROVED, and KDP's own previewer reported HasErrors:false. Geometry was re-read from the live KDP Cover Calculator that day — Full Cover 14.286 × 10.417 in, Spine 0.711 — and matches the built wrap (1028.59 × 750.024 pt) exactly. Details is complete (title, subtitle, author, 7 keywords, 3 categories, rights attested). REMAINING, AND OWNER-ONLY: the AI-content re-confirmation checkbox (\"By clicking this, I confirm that my answers are accurate\", which reappears whenever a new file is uploaded), then Save and Continue, then Rights & Pricing, then Publish.",
+      "HISTORY (the hardcover is live since; see the first line). HARDCOVER: UPLOADED AND APPROVED, NOT SUBMITTED. KDP title J4CX65CDZWM. On 2026-09-20 the interior (232 pp) and the barcode-safe wrap were both uploaded, the Print Previewer was run and APPROVED, and KDP's own previewer reported HasErrors:false. Geometry was re-read from the live KDP Cover Calculator that day — Full Cover 14.286 × 10.417 in, Spine 0.711 — and matches the built wrap (1028.59 × 750.024 pt) exactly. Details is complete (title, subtitle, author, 7 keywords, 3 categories, rights attested). REMAINING, AND OWNER-ONLY: the AI-content re-confirmation checkbox (\"By clicking this, I confirm that my answers are accurate\", which reappears whenever a new file is uploaded), then Save and Continue, then Rights & Pricing, then Publish.",
       "ISBN — RESOLVED for two of three print editions, and neither number was chosen here. KDP issued a free ISBN for the hardcover (9798174550629, imprint \"Independently published\", read off the content page 2026-09-20) and one for the large print (9798174682702). The interiors still print no identifier by design — the copyright page reads \"ISBN to be assigned at registration\" — so the number lives on the cover barcode and in this catalogue.",
       "The direct checkout is provisioned but NOT transacted. No test purchase has been put through, so provider → webhook → signed R2 URL is verified by construction and by the catalogue cross-check, not by a completed order. (Corrected 2026-09-20: this line named Paddle, which was retired on 2026-09-13. The provider is Lemon Squeezy.)",
       "The publishing-rights and AI-content declarations at KDP must be made by the account holder. Publishing rights ARE attested on the Details page (\"I own the copyright and I hold necessary publishing rights\", read 2026-09-20). All thirty sources are public domain and the retellings, apparatus and figures are original work.",
@@ -3204,6 +3217,25 @@ const RAW_BOOKS = [
           "READ OFF KDP 2026-09-19 — live since 2026-09-18 at $31.99. The catalogue carried $24.99, which was the modelled figure and never the listed one; the KDP price wins because it is the price a reader is charged. Earlier reasoning: MODELLED, not confirmed by KDP. 334 pp sits inside KDP's 75-550 hardcover range at " +
           "5.5 x 8.5 in. KDP shows a Draft hardcover as of 2026-09-16; no ASIN yet.",
       },
+      {
+        format: "large_print",
+        // ADDED 2026-12-21. Amazon carries the large print run as a title of its
+        // own ("... (Large Print Edition)"), not as a format of the main listing:
+        // its page shows no format switcher, and the owner's KDP Bookshelf of
+        // 2026-12-20 holds it as a separate record. One ASIN, its own listing —
+        // the same arrangement as Codex Mythologica's large print.
+        availability: "available",
+        fulfillment: "amazon",
+        priceCents: usd(26.99),
+        pageCount: 542,
+        isbn13: "979-8174778559",
+        amazonAsin: "B0HKGNWKMG",
+        amazonUrl: amazon("B0HKGNWKMG"),
+        kdp: "live",
+        masterFileKey: null,
+        priceBasis:
+          "READ OFF THE LIVE /dp/ PAGE 2026-12-21: $26.99, Format: Paperback, title \"Words from the Gods: 145 Everyday English Words, the Gods Inside Them, and How We Know (Large Print Edition)\", by Emre Doğan, ISBN-13 979-8174778559, 542 pages, 6 x 1.36 x 9 in, published 2026-09-17, \"In Stock\". The page lists no other format.",
+      },
     ],
     blockers: [
       "DIGITAL MASTERS ARE CONNECTED. `books/words-from-the-gods/master/v1/master.pdf` (62.58 MB) and `master.epub` (6.82 MB) are both in R2 and both are now wired to the record — the EPUB key was missing until 2026-09-19, so the web reader could not open a file that had been sitting in the bucket since 2026-09-17.",
@@ -3211,6 +3243,7 @@ const RAW_BOOKS = [
       "Turkish electronic ISBN 978-625-90964-7-6 was APPROVED and is EMBEDDED — the EPUB carries `urn:isbn:9786259096476` and passes EPUBCheck 0/0/0 (verified 2026-09-19). The earlier line here said the application was still BEKLİYOR under reference 1458898; that was true when written and stopped being true on 2026-09-18.",
       "CLEARED 2026-09-19. The direct-sale checkout exists: Lemon Squeezy product 1373115, variant 2145453, \$9.99, published, test_mode false. The product was created in the dashboard — `POST /v1/products` still answers 405 — and the earlier note that \"browser automation is refused on app.lemonsqueezy.com\" was wrong when it was written or has since stopped being true: the dashboard drove fine this session. The variant id was read back off the store's own product list, not typed.",
       "Paperback B0HK4ZJWRK ($15.99) and hardcover B0HK7SV712 ($31.99) went live on KDP on 2026-09-17 and 2026-09-18 and are recorded above. The LARGE PRINT paperback is still a KDP Draft at $26.99.",
+      "UPDATED 2026-12-21: the LARGE PRINT paperback is LIVE — B0HKGNWKMG, $26.99, 542 pages, ISBN 979-8174778559, read off its /dp/ page and recorded in the large_print row above. The \"still a KDP Draft\" in the line before was true on 2026-09-19. Amazon lists it apart from the main listing (its page shows no other format); OWNER: KDP support can link it to the Kindle, paperback and hardcover.",
     ],
   },
   {
@@ -3401,91 +3434,166 @@ const RAW_BOOKS = [
         priceBasis:
           "READ OFF THE LIVE /dp/ PAGE 2026-10-07: $14.99, Format: Paperback, by Quinn Gallagher, ISBN-13 979-8178851487, 292 pages, published 2026-10-04; the page links the Kindle edition B0HLPPCVT3 as its sibling. The 292 pages are the built interior's (PUBLICATION/KDP-FINAL, 6 x 9 in).",
       },
+      {
+        // ADDED 2026-12-21: the hardcover the blocker below was waiting for.
+        format: "hardcover",
+        availability: "available",
+        fulfillment: "amazon",
+        priceCents: usd(24.99),
+        pageCount: 294,
+        isbn13: "979-8178854167",
+        amazonAsin: "B0HM84WSHY",
+        amazonUrl: amazon("B0HM84WSHY"),
+        kdp: "live",
+        masterFileKey: null,
+        priceBasis:
+          "READ OFF THE LIVE /dp/ PAGE 2026-12-21: $24.99, Format: Hardcover, by Quinn Gallagher, ISBN-13 979-8178854167, 294 pages, 6.24 x 0.93 x 9.24 in, published 2026-10-04, \"In Stock\"; the page links the Kindle edition B0HLPPCVT3 and the paperback B0HLXPRMRD as its siblings. 294 is Amazon's count for the hardcover, two more than the paperback's 292.",
+      },
     ],
     blockers: [
       "LIVE ON AMAZON, VERIFIED 2026-10-07 by reading both /dp/ pages: Kindle B0HLPPCVT3 (published 2026-10-01) and paperback B0HLXPRMRD (published 2026-10-04) each carry this title and author and list the other as their only sibling. No hardcover and no large print is listed. NEVER use B0FSDB21Q9 or B0FS6L2ZQG: they are other authors who share the name Quinn Gallagher, and a name search finds them first.",
       "KDP SELECT: the Kindle edition is in Kindle Unlimited, so the ebook row is fulfillment \"amazon\" with no master file and no provider price. The storefront preview is not an excerpt of the ebook but the book's own cover art and typeset passages from the manuscript.",
-      "A hardcover has been built (PUBLICATION/KDP-FINAL/HARDCOVER-FINAL) and was still being regenerated on 2026-10-07; it is not on Amazon, so it is not listed. When it is, add a hardcover row from the live page.",
+      "HARDCOVER LIVE, ADDED 2026-12-21 from its live /dp/ page: B0HM84WSHY, $24.99, ISBN 979-8178854167, linked to the Kindle edition and the paperback in Amazon's format switcher and listed as Live on the owner's KDP Bookshelf of 2026-12-20. (On 2026-10-07 it had been built but was not on Amazon, which is why the first line of these blockers says no hardcover is listed.)",
       "This page prints the approved back-cover copy — the text on the paperback itself. The live Amazon description was not compared with it word for word.",
     ],
   },
 
   {
-    // STAGED, NOT PUBLISHED. Ridge Runner (Bristlecone Emergency, Book 2) has a
-    // finished cover, interior and EPUB but NO listing anywhere: the project's own
-    // publication audit (publication/reports/FINAL-PUBLICATION-AUDIT.md, 2026-10-06)
-    // says nothing has been uploaded to KDP — no ISBN, no ASIN, no price, KDP Select
-    // undecided. The catalogue refuses to publish a book that cannot be obtained
-    // (valice-catalog.test.ts "publishes nothing that cannot be either bought or
-    // linked"), and an Amazon link for a book Amazon does not hold is the one thing
-    // this file exists to prevent. So the whole record is here, ready, as a `draft`.
-    //
-    // TO PUBLISH once KDP has issued live editions: for each format set amazonAsin,
-    // amazonUrl, priceCents, isbn13, kdp: "live", availability: "available"; set
-    // kdpSelect from the KDP Promotion Manager; set websiteStatus: "published" and
-    // publishedOn; run the loader; run
-    //   node scripts/catalog/verify-amazon-asins.mjs --catalog
-    // Its cover, back cover and preview art are already in the site.
+    // ADDED 2026-12-21 from
+    // MY-DİGİTAL-BOOK/BRISTCLONE-EMERGENCY-NOVELS/BOOK-02-RIDGE-RUNNER — Bristlecone
+    // Emergency, Book Two. Every edition below was read off its live /dp/ page on
+    // 2026-12-21 (scripts/catalog/verify-amazon-asins.mjs; the record is in
+    // data/catalog/amazon-verification.json) and is listed as Live on the owner's KDP
+    // Bookshelf as read on 2026-12-20. The description is the live Amazon description of
+    // that day.
+    // PROMOTED from the staged `draft` of 2026-10-07: the Kindle edition went live on
+    // 2026-10-07. The 2026-10-07 record printed the back-cover copy; the live Amazon
+    // description opens with the same four paragraphs and closes with its own line about
+    // the book, which is printed here instead of the cover footer.
+    // Ebook only: Amazon lists no paperback or hardcover, and the KDP Bookshelf shows
+    // none. A paperback interior is built in the project (KDP-FINAL/1_PAPERBACK, 298
+    // pages); it is the page count used here and the source of the preview.
     slug: "ridge-runner",
     title: "Ridge Runner",
-    // The tag printed on the front cover. The project lists the subtitle as an
-    // owner decision still open (publication/reports/FINAL-PUBLICATION-AUDIT.md).
     subtitle: "A Forbidden Fire Rescue Romance",
     language: "en",
     pageCount: 298,
     categories: ["romance"],
     authors: ["quinn-gallagher"],
     series: { name: "Bristlecone Emergency", volume: 2 },
-    websiteStatus: "draft",
-    kdpSelect: false,
+    websiteStatus: "published",
+    publishedOn: "2026-10-07",
+    kdpSelect: true,
     directSale: false,
     directSaleBlockedBy:
-      "Not on KDP yet. Whether the Kindle edition will be enrolled in KDP Select is undecided in the project (FINAL-PUBLICATION-AUDIT.md), so nothing about direct sale is assumed.",
+      "KDP Select exclusivity on the Kindle edition: the Kindle page B0HM94YHGD shows the Kindle Unlimited \"Read for Free\" buy box (read 2026-12-21). While enrolled, the digital edition may not be sold or given away outside Amazon.",
     providerPriceId: null,
     onelinePromise:
       "With an entire mountain ablaze, the most dangerous fugitive is found in a woman's eyes.",
-    // publication/build/cover-copy/back-cover.md — the owner's wording, with the two
-    // corrections that file records (a twelve-year marriage, not two; the footer
-    // rewritten to remove a misspelling).
     description:
       "With an entire mountain ablaze, the most dangerous fugitive is found in a woman's eyes.\n\n" +
       "For trauma surgeon Dr. Uma Raman, rules are life itself. When she arrived in the Colorado mountains—leaving behind a twelve-year marriage in Chicago—she had a single goal: to keep a low profile, avoid being a burden, and heal her wounds. Yet, as the town's first major wildfire reduced her home to ash, she found herself in the jump seat of Station 3, face-to-face with a woman for whom no protocol could have prepared her.\n\n" +
       "Captain Alma Delgado can read the path of the flames from the slightest shift in the wind, yet she is a fugitive when it comes to facing the lies of her own life. Though she has been unable to tear her gaze away from Uma's lips for weeks, she is burdened by a relationship in Denver she has put off officially ending and the responsibility for an entire region resting on her shoulders.\n\n" +
       "One night, the two women establish a single rule: nothing while on duty. Nothing until someone finds out. Nothing until the spell is broken.\n\n" +
-      "Bristlecone Emergency Series, Book 2 · Reads as a standalone · Happy ending (HEA) guaranteed · Adult (18+)",
+      "Ridge Runner is an open-door sapphic romance for adult readers, featuring a brooding fire captain, an exacting trauma surgeon, forced proximity in a mountain evacuation, and a guaranteed happy ending (HEA). It is Book 2 of the Bristlecone Emergency series and reads completely as a standalone.",
     idealReader:
       "Adult contemporary romance readers who like a fire-service setting, a forbidden workplace attraction and a rule that was never going to hold.",
     formats: [
       {
         format: "ebook",
-        availability: "coming_soon",
+        // Kindle Unlimited, so the only ebook a reader can get is Amazon's: no
+        // master file, no EPUB key, no provider price.
+        availability: "available",
         fulfillment: "amazon",
-        priceCents: null,
+        priceCents: usd(2.99),
         pageCount: 298,
-        amazonAsin: null,
-        amazonUrl: null,
-        kdp: "not_created",
+        amazonAsin: "B0HM94YHGD",
+        amazonUrl: amazon("B0HM94YHGD"),
+        kdp: "live",
         masterFileKey: null,
         epubFileKey: null,
-        priceBasis: "NOT PRICED. Nothing has been uploaded to KDP (publication audit, 2026-10-06).",
-      },
-      {
-        format: "paperback",
-        availability: "coming_soon",
-        fulfillment: "amazon",
-        priceCents: null,
-        pageCount: 298,
-        amazonAsin: null,
-        amazonUrl: null,
-        kdp: "not_created",
-        masterFileKey: null,
-        priceBasis: "NOT PRICED. The wrap and interior are built (KDP-FINAL, 6 x 9 in, 298 pages); nothing has been uploaded.",
+        priceBasis:
+          "READ OFF THE LIVE /dp/ PAGE 2026-12-21: the buy box reads \"or $2.99 to buy\" beside Kindle Unlimited's \"Read for Free\" (the format switcher shows $0.00 for a Kindle Unlimited title and must not be recorded). Format: Kindle Edition, by Quinn Gallagher, published 2026-10-07; Amazon's own length estimate is 320 pages; the paperback interior built in the project (not on Amazon) has 298. The page lists no other format: Amazon sells this title as an ebook only.",
       },
     ],
     blockers: [
-      "NOT ON AMAZON. As of 2026-10-07 the project records nothing uploaded to KDP: no ISBN, no ASIN, no price, KDP Select undecided, AI disclosure open. This record therefore stays `draft` — the loader refuses an ASIN on a title that is not live, and the catalogue tests refuse a published book that cannot be obtained anywhere. See the note above the record for the exact steps that publish it.",
-      "ANOTHER SESSION IS REBUILDING THESE FILES. The cover was written 2026-10-07 14:50 and the interior 15:01, with Page 297 of the interior printing literal <i> tags (a defect recorded in the audit). Treat the site's cover, back cover and preview art as a snapshot of that moment and re-ingest before publishing (scripts/covers/ingest-art.mjs records each source's SHA-256).",
-      "Owner decisions still open in the project: the subtitle, the KDP AI-content disclosure, ISBNs, price, and Select enrolment.",
+      "LIVE ON AMAZON, VERIFIED 2026-12-21 by reading the /dp/ page: Kindle B0HM94YHGD carries this title and Quinn Gallagher's name, and Amazon lists no other format for it. The owner's KDP Bookshelf as read on 2026-12-20 lists the ebook as Live and no paperback or hardcover.",
+      "KDP SELECT: the Kindle edition is in Kindle Unlimited (buy box read 2026-12-21), so the ebook row is fulfillment \"amazon\" with no master file and no provider price.",
+      "COVER: MY-DİGİTAL-BOOK/BRISTCLONE-EMERGENCY-NOVELS/BOOK-02-RIDGE-RUNNER/KDP-FINAL/3_KINDLE_EPUB/RIDGE-RUNNER-KINDLE-COVER.jpg, the Kindle cover in the project's KDP-FINAL, ingested with scripts/covers/ingest-art.mjs (source SHA-256 in src/content/book-art-provenance.json). Compared by eye with Amazon's live main image on 2026-12-21: the same art.",
+    ],
+  },
+
+  {
+    // ADDED 2026-12-21 from
+    // MY-DİGİTAL-BOOK/BRISTCLONE-EMERGENCY-NOVELS/BOOK-03-OFF-MY-CHANNEL — Bristlecone
+    // Emergency, Book Three. Every edition below was read off its live /dp/ page on
+    // 2026-12-21 (scripts/catalog/verify-amazon-asins.mjs; the record is in
+    // data/catalog/amazon-verification.json) and is listed as Live on the owner's KDP
+    // Bookshelf as read on 2026-12-20. The description is the live Amazon description of
+    // that day.
+    // KDP registered the title in capitals ("OFF MY CHANNEL"); the storefront sets it in
+    // title case, as it does every other title.
+    // Ebook only: Amazon lists no paperback or hardcover, and the KDP Bookshelf shows
+    // none. A paperback interior is built in the project (KDP-FINAL/1_PAPERBACK, 300
+    // pages); it is the page count used here and the source of the preview.
+    slug: "off-my-channel",
+    title: "Off My Channel",
+    subtitle: "A Rivals-to-Lovers Mountain Rescue Sapphic Romance",
+    language: "en",
+    pageCount: 300,
+    categories: ["romance"],
+    authors: ["quinn-gallagher"],
+    series: { name: "Bristlecone Emergency", volume: 3 },
+    websiteStatus: "published",
+    publishedOn: "2026-10-11",
+    kdpSelect: true,
+    directSale: false,
+    directSaleBlockedBy:
+      "KDP Select exclusivity on the Kindle edition: the Kindle page B0HMP338FN shows the Kindle Unlimited \"Read for Free\" buy box (read 2026-12-21). While enrolled, the digital edition may not be sold or given away outside Amazon.",
+    providerPriceId: null,
+    onelinePromise:
+      "A second chance after twenty-two years of silent marriage, professional boundaries that must never be crossed, and a deadly winter storm breaking loose over the cliffs...",
+    description:
+      "A second chance after twenty-two years of silent marriage, professional boundaries that must never be crossed, and a deadly winter storm breaking loose over the cliffs...\n\n" +
+      "A breathtaking \"Rivals-to-Lovers\" sapphic mountain search-and-rescue romance!\n\n" +
+      "BETH\n\n" +
+      "For twenty-six years, I’ve built my life around a single rule: emotions create panic; protocols save lives. For twenty-two years, I raised two daughters inside a numb, silent marriage where we never had a single argument. The day I finally divorced, after a lifetime of forgetting to ask myself what I wanted, I made a promise: I would never lose control in this town again.\n\n" +
+      "Then I met Sloane Iverson and her damn technical rescue ropes.\n\n" +
+      "That woman is tearing down every defense I’ve ever built. She smells of pine resin and cold wind, issuing commands with flawless composure inside her mountain rescue vest. Every time she stands behind me during the knot-tying exam I’ve failed twice, every time her fingers brush mine, the clinical armor I’ve spent twenty years constructing begins to crack and crumble.\n\n" +
+      "But I can’t touch her. Twenty-six years of professional credibility, the merciless gossip of a small mountain town, and my determination to protect my daughters stand between us like an insurmountable wall. I have to hide behind the hospital desk, because if I surrender to Sloane’s storm even once, there will be no life left for me to return to.\n\n" +
+      "SLOANE\n\n" +
+      "When Beth Whitaker walked into that training hangar, she challenged me with a seven-millimeter golden rope in her hands. The stubborn, arrogant head nurse who was used to saving lives in the emergency department dared to challenge me in the mountains I’ve devoted my life to. She’d failed the exam twice, but pride wouldn’t let her give up.\n\n" +
+      "I should have stayed away from her.\n\n" +
+      "Instead, I saw the wounded woman who spent her nights at the hospital after long shifts because she couldn’t bear to return to an empty home. Beth tries to control everything down to the last inch, but when she looks at me over the radio or beside the fireplace in my mountain cabin, I can see that perfect control slipping right through her fingers.\n\n" +
+      "We both understand the danger. I’ve spent twenty years living honestly about who I am, and I refuse to become someone’s dirty little secret, hidden away in a house with the curtains drawn. In twelve years among these untamed peaks, I’ve learned one undeniable truth: the mountain forgives no mistakes. And no matter how hard I try, I can’t stay away from Beth Whitaker.\n\n" +
+      "When the Storm Breaks...\n\n" +
+      "When a massive avalanche tears through the Northern Gullies and emergency medical helicopters crash to the ground, the boundaries we’ve drawn will no longer matter. As Sloane hangs suspended on a rescue stretcher over a five-hundred-foot wall of ice, Beth will have to step forward and fight to save her life in a freezing hangar at thirty degrees below zero.\n\n" +
+      "She was the one woman I was never supposed to fall in love with.\n\n" +
+      "And I never managed to close my radio frequency to her.",
+    idealReader:
+      "Adult romance readers who like rivals-to-lovers, a mountain search-and-rescue setting and a second chance after a long marriage.",
+    formats: [
+      {
+        format: "ebook",
+        // Kindle Unlimited, so the only ebook a reader can get is Amazon's: no
+        // master file, no EPUB key, no provider price.
+        availability: "available",
+        fulfillment: "amazon",
+        priceCents: usd(2.99),
+        pageCount: 300,
+        amazonAsin: "B0HMP338FN",
+        amazonUrl: amazon("B0HMP338FN"),
+        kdp: "live",
+        masterFileKey: null,
+        epubFileKey: null,
+        priceBasis:
+          "READ OFF THE LIVE /dp/ PAGE 2026-12-21: the buy box reads \"or $2.99 to buy\" beside Kindle Unlimited's \"Read for Free\" (the format switcher shows $0.00 for a Kindle Unlimited title and must not be recorded). Format: Kindle Edition, by Quinn Gallagher, published 2026-10-11; Amazon's own length estimate is 327 pages; the paperback interior built in the project (not on Amazon) has 300. The page lists no other format: Amazon sells this title as an ebook only.",
+      },
+    ],
+    blockers: [
+      "LIVE ON AMAZON, VERIFIED 2026-12-21 by reading the /dp/ page: Kindle B0HMP338FN carries this title and Quinn Gallagher's name, and Amazon lists no other format for it. The owner's KDP Bookshelf as read on 2026-12-20 lists the ebook as Live and no paperback or hardcover.",
+      "KDP SELECT: the Kindle edition is in Kindle Unlimited (buy box read 2026-12-21), so the ebook row is fulfillment \"amazon\" with no master file and no provider price.",
+      "COVER: MY-DİGİTAL-BOOK/BRISTCLONE-EMERGENCY-NOVELS/BOOK-03-OFF-MY-CHANNEL/KDP-FINAL/3_KINDLE_EPUB/OFF-MY-CHANNEL-KINDLE-COVER.jpg, the Kindle cover in the project's KDP-FINAL, ingested with scripts/covers/ingest-art.mjs (source SHA-256 in src/content/book-art-provenance.json). Compared by eye with Amazon's live main image on 2026-12-21: the same art.",
     ],
   },
 
@@ -3639,6 +3747,1567 @@ const RAW_BOOKS = [
       "LIVE ON AMAZON, VERIFIED 2026-10-07 by reading both /dp/ pages: Kindle B0HC4KYYPM and paperback B0HLXJH2R6 each carry this title and author and list the other as their only sibling. No hardcover is listed (a hardcover has been built in the project but is not on Amazon).",
       "KDP SELECT: the Kindle edition is in Kindle Unlimited (buy box read 2026-10-07), so the ebook row is fulfillment \"amazon\" with no master file and no provider price.",
       "OWNER: the cover's café sign reads \"THE LAKEVIEW CAFÉ\", while the manuscript's café is the Lake House Café (recorded in the project's finalization report). Not changed here.",
+    ],
+  },
+
+  {
+    // ADDED 2026-12-21 from MY-DİGİTAL-BOOK/LAKESPUR-LAKE-NOVELS/BOOK-4-HOME-IS-THE-HARBOR
+    // — The Larkspur Lake Novels, Book Four. Every edition below was read off its live
+    // /dp/ page on 2026-12-21 (scripts/catalog/verify-amazon-asins.mjs; the record is in
+    // data/catalog/amazon-verification.json) and is listed as Live on the owner's KDP
+    // Bookshelf as read on 2026-12-20. The description is the live Amazon description of
+    // that day.
+    // STAGED AS A DRAFT, NOT PUBLISHED. The Kindle edition is live and verified, but its
+    // Amazon listing is part-way through the series' all-sapphic revision: the cover is
+    // the new one, the description is still the October one. See the blocker that begins
+    // "NOT PUBLISHED HERE"; publishing is a matter of the owner finishing that update in
+    // KDP, then one edit here.
+    // Ebook only: Amazon lists no paperback or hardcover, and the KDP Bookshelf shows
+    // none. A paperback interior is built in the project (KDP-FINAL/1_PAPERBACK, 332
+    // pages, the 2026-12-09 all-sapphic build); it is the page count used here and the
+    // source of the staged preview.
+    // TO PUBLISH: once the KDP description is the new one, replace `description` (and the
+    // chips in src/content/book-highlights.json, whose evidence is checked against it)
+    // with the live text, set websiteStatus "published" and publishedOn "2026-10-11" (the
+    // Kindle edition's date), and run the loader.
+    slug: "home-is-the-harbor",
+    title: "Home Is the Harbor",
+    subtitle: "A Small Town Romance",
+    language: "en",
+    pageCount: 332,
+    categories: ["romance"],
+    authors: ["harper-hayes"],
+    series: { name: "The Larkspur Lake Novels", volume: 4 },
+    websiteStatus: "draft",
+    kdpSelect: true,
+    directSale: false,
+    directSaleBlockedBy:
+      "KDP Select exclusivity on the Kindle edition: the Kindle page B0HMPBT9QB shows the Kindle Unlimited \"Read for Free\" buy box (read 2026-12-21). While enrolled, the digital edition may not be sold or given away outside Amazon.",
+    providerPriceId: null,
+    onelinePromise:
+      "A family haven on the brink of ruin, professional boundaries that must not be crossed, and a brutal storm brewing over the lake...",
+    description:
+      "A family haven on the brink of ruin, professional boundaries that must not be crossed, and a brutal storm brewing over the lake...\n\n" +
+      "A gripping \"Business Enemies-to-Lovers\" small-town romance!\n\n" +
+      "WREN\n\n" +
+      "For eight years, I’ve built my life around nothing but numbers, structural calculations, and uncompromising professionalism. The day I watched my father’s Massachusetts shipyard sink before my eyes, I made a rule: emotions always lose to the paperwork.\n\n" +
+      "By the time a ruthless Boston conglomerate sent me to Larkspur Lake, my verdict was already set: document the rot in the docks, sign the eviction order, and transform the place into a luxury yacht club.\n\n" +
+      "Then I met Eli Hale.\n\n" +
+      "He’s the man who shatters my rules—smelling of engine grease, infuriatingly talented, and... impossible to look away from. His mastery—anchoring forty-year-old pilings into the living granite bedrock beneath the lake—is tearing apart the corporate dossier I’m supposed to be compiling.\n\n" +
+      "But I can’t touch him. My career, my engineering license, and the corporate blackmail I have to hide from him until the deadline stand between us. I hide behind professional distance; because if I surrender to him, I’ll destroy everything I’ve fought for with my own hands.\n\n" +
+      "ELI\n\n" +
+      "Wren Castellano stepped onto this dock armed with digital calipers and a corporate mandate sworn to extinguish my family’s livelihood. A stranger coming to take away the shipyard—a place where, for six years, I’ve suffered in silence and put on a brave face just to keep my father’s legacy alive.\n\n" +
+      "I should have hated her.\n\n" +
+      "Instead, amidst the storms—working side-by-side on engines or feeling the grain of the wood in the workshop at night—I saw the wounded woman behind that sharp gaze. Wren measures and calculates everything; yet, when she looks at me, I can see her flawless control slip away.\n\n" +
+      "We both know the danger. No contact until the report is submitted to the board. Crossing that line means exposing my secrets and ruining my family, while she risks losing her license. But in six years of working alone, I’ve learned one thing: the water doesn't forgive shoddy workmanship—and I can't seem to stay away from her.\n\n" +
+      "When the Storm Breaks...\n\n" +
+      "When the company obtains a fraudulent eviction order and tries to lock the town out, the rules will no longer matter. The secrets we’ve both been hiding are about to surface and tear everything apart.\n\n" +
+      "She was the one woman I was never supposed to fall for.\n\n" +
+      "And I refuse to leave the harbor.",
+    idealReader:
+      "Adult contemporary romance readers who like business enemies-to-lovers, a family shipyard and a storm on the lake.",
+    formats: [
+      {
+        format: "ebook",
+        // Kindle Unlimited, so the only ebook a reader can get is Amazon's: no
+        // master file, no EPUB key, no provider price.
+        availability: "available",
+        fulfillment: "amazon",
+        priceCents: usd(2.99),
+        pageCount: 332,
+        amazonAsin: "B0HMPBT9QB",
+        amazonUrl: amazon("B0HMPBT9QB"),
+        kdp: "live",
+        masterFileKey: null,
+        epubFileKey: null,
+        priceBasis:
+          "READ OFF THE LIVE /dp/ PAGE 2026-12-21: the buy box reads \"or $2.99 to buy\" beside Kindle Unlimited's \"Read for Free\" (the format switcher shows $0.00 for a Kindle Unlimited title and must not be recorded). Format: Kindle Edition, by Harper Hayes, published 2026-10-11; Amazon's own length estimate is 338 pages; the paperback interior built in the project (not on Amazon) has 332. The page lists no other format: Amazon sells this title as an ebook only.",
+      },
+    ],
+    blockers: [
+      "LIVE ON AMAZON, VERIFIED 2026-12-21 by reading the /dp/ page: Kindle B0HMPBT9QB carries this title and Harper Hayes's name, and Amazon lists no other format for it. The owner's KDP Bookshelf as read on 2026-12-20 lists the ebook as Live and no paperback or hardcover.",
+      "KDP SELECT: the Kindle edition is in Kindle Unlimited (buy box read 2026-12-21), so the ebook row is fulfillment \"amazon\" with no master file and no provider price.",
+      "COVER: MY-DİGİTAL-BOOK/LAKESPUR-LAKE-NOVELS/BOOK-4-HOME-IS-THE-HARBOR/KDP-FINAL/3_KINDLE_EPUB/HOME-IS-THE-HARBOR-KINDLE-COVER.jpg, the Kindle cover in the project's KDP-FINAL, ingested with scripts/covers/ingest-art.mjs (source SHA-256 in src/content/book-art-provenance.json). Compared by eye with Amazon's live main image on 2026-12-21: the same art.",
+      "NOT PUBLISHED HERE (2026-12-21), ON PURPOSE. Amazon's listing contradicts itself: its main image is the all-sapphic series cover in KDP-FINAL (two women on the dock, \"A Small-Town Sapphic Romance\"), but its title still reads \"A Small Town Romance\" and its description introduces Eli Hale as a man (\"He’s the man who shatters my rules\"), which is the October text. The project's KDP-FINAL build of 2026-12-09 is the all-sapphic revision, and its KDP-YUKLEME-REHBERI.md still lists the new description (KDP-FINAL/5_METADATA/amazon-description.md) as a step to do. Which text the live Kindle edition carries cannot be read from the public page, so a page here would have to guess. OWNER: finish the update in KDP (description, and the subtitle if wanted); then this record is published with one edit.",
+      "The live description separates its two narrators with \"---\" lines; those separators are left out here.",
+    ],
+  },
+
+  {
+    // ADDED 2026-12-21 from
+    // MY-DİGİTAL-BOOK/THE-TIDEMARK-SERIES/BOOK-1-THE-HOUSE-AT-LOW-TIDE — Tidemark, Book
+    // One. Every edition below was read off its live /dp/ page on 2026-12-21
+    // (scripts/catalog/verify-amazon-asins.mjs; the record is in
+    // data/catalog/amazon-verification.json) and is listed as Live on the owner's KDP
+    // Bookshelf as read on 2026-12-20. The description is the live Amazon description of
+    // that day.
+    slug: "the-house-at-low-tide",
+    title: "The House at Low Tide",
+    subtitle: "A Sapphic Small-Town Romance",
+    language: "en",
+    pageCount: 324,
+    categories: ["romance"],
+    authors: ["quinn-gallagher"],
+    series: { name: "Tidemark", volume: 1 },
+    websiteStatus: "published",
+    publishedOn: "2026-11-29",
+    kdpSelect: true,
+    directSale: false,
+    directSaleBlockedBy:
+      "KDP Select exclusivity on the Kindle edition: the Kindle page B0H9X67X6B shows the Kindle Unlimited \"Read for Free\" buy box (read 2026-12-21). While enrolled, the digital edition may not be sold or given away outside Amazon.",
+    providerPriceId: null,
+    onelinePromise:
+      "Buildings follow rules. Falling for the woman who kept the roof from caving in does not.",
+    description:
+      "Buildings follow rules. Falling for the woman who kept the roof from caving in does not.\n\n" +
+      "For twenty-two years, preservation architect Rowan Ellery has stayed far away from Hale’s Point—and from the childhood accident that left a scar through her eyebrow and a rift in her family. When her late aunt’s trust gives five women twelve months to restore and reopen the shuttered coastal inn known as the Tidemark, Rowan drives north from Boston with a simple plan: inspect the bones, draft a practical phase-one scope, and get back to the city in time to claim the associate partnership she spent twelve years earning.\n\n" +
+      "Then she catches June Calder halfway up a stepladder under a leaking attic hatch, keeping Penobscot Bay out of the plaster with a blue tarp and sheer stubbornness.\n\n" +
+      "June has kept the Tidemark standing for four winters without a vote in the will or a line on the deed. She doesn’t trust people from away who arrive with clipboards and leave when the weather turns—especially an architect whose first instinct is to wall off the heart of the house.\n\n" +
+      "As they fight side by side to save the inn’s historic Captain’s Stair, sharp friction gives way to quiet moments over chipped blue coffee mugs, Tuesday night kitchen suppers, and a coastal nor’easter that cuts the power and leaves them stranded in the dark. They agree to clear terms: keep the contract clean, go slowly, and never use the house as leverage.\n\n" +
+      "But with a twelve-month clock ticking, an associate partnership waiting four days a week in Boston, and old wounds neither woman has ever spoken aloud, Rowan and June have to decide whether they’re only repairing an old house—or building a life that can hold them both.\n\n" +
+      "THE HOUSE AT LOW TIDE is a warm, slow-burn sapphic coastal romance featuring:\n\n" +
+      "• Guarded Boston Architect × Warm Coastal Carpenter\n\n" +
+      "• Forced Proximity (stranded together in a Maine nor’easter)\n\n" +
+      "• Historic Inn Restoration & Small-Town Maine Atmosphere\n\n" +
+      "• Found Family & Tuesday Night Suppers\n\n" +
+      "• Dual POV, Steamy Open-Door Heat & a Hard-Won HEA\n\n" +
+      "Book 1 in the interconnected Tidemark Series. Each novel follows a different couple and can be read as a complete standalone.",
+    idealReader:
+      "Adult romance readers who want a slow-burn sapphic love story, a historic inn to save and open-door heat.",
+    formats: [
+      {
+        format: "ebook",
+        // Kindle Unlimited, so the only ebook a reader can get is Amazon's: no
+        // master file, no EPUB key, no provider price.
+        availability: "available",
+        fulfillment: "amazon",
+        priceCents: usd(0.99),
+        pageCount: 324,
+        amazonAsin: "B0H9X67X6B",
+        amazonUrl: amazon("B0H9X67X6B"),
+        kdp: "live",
+        masterFileKey: null,
+        epubFileKey: null,
+        priceBasis:
+          "READ OFF THE LIVE /dp/ PAGE 2026-12-21: the buy box reads \"or $0.99 to buy\" beside Kindle Unlimited's \"Read for Free\" (the format switcher shows $0.00 for a Kindle Unlimited title and must not be recorded). Format: Kindle Edition, by Quinn Gallagher, published 2026-11-29; Amazon's own length estimate is 324 pages; the paperback has 324. The page links the hardcover B0HT8P8Q4Y and the paperback B0HT8GYVFQ as its siblings.",
+      },
+      {
+        format: "paperback",
+        availability: "available",
+        fulfillment: "amazon",
+        priceCents: usd(14.99),
+        pageCount: 324,
+        isbn13: "979-8147043714",
+        amazonAsin: "B0HT8GYVFQ",
+        amazonUrl: amazon("B0HT8GYVFQ"),
+        kdp: "live",
+        masterFileKey: null,
+        priceBasis:
+          "READ OFF THE LIVE /dp/ PAGE 2026-12-21: $14.99, Format: Paperback, by Quinn Gallagher, ISBN-13 979-8147043714, 324 pages, 5.5 x 0.81 x 8.5 in, published 2026-11-29. The page links the Kindle edition B0H9X67X6B and the hardcover B0HT8P8Q4Y as its siblings.",
+      },
+      {
+        format: "hardcover",
+        availability: "available",
+        fulfillment: "amazon",
+        priceCents: usd(20.99),
+        pageCount: 324,
+        isbn13: "979-8147043776",
+        amazonAsin: "B0HT8P8Q4Y",
+        amazonUrl: amazon("B0HT8P8Q4Y"),
+        kdp: "live",
+        masterFileKey: null,
+        priceBasis:
+          "READ OFF THE LIVE /dp/ PAGE 2026-12-21: $20.99, Format: Hardcover, by Quinn Gallagher, ISBN-13 979-8147043776, 324 pages, 5.74 x 1 x 8.74 in, published 2026-11-29. The page links the Kindle edition B0H9X67X6B and the paperback B0HT8GYVFQ as its siblings.",
+      },
+    ],
+    blockers: [
+      "LIVE ON AMAZON, VERIFIED 2026-12-21 by reading all three /dp/ pages: Kindle B0H9X67X6B, paperback B0HT8GYVFQ and hardcover B0HT8P8Q4Y each carry this title and Quinn Gallagher's name and list the other two in their format switcher. The owner's KDP Bookshelf as read on 2026-12-20 lists the same three as Live.",
+      "KDP SELECT: the Kindle edition is in Kindle Unlimited (buy box read 2026-12-21), so the ebook row is fulfillment \"amazon\" with no master file and no provider price.",
+      "COVER: MY-DİGİTAL-BOOK/THE-TIDEMARK-SERIES/BOOK-1-THE-HOUSE-AT-LOW-TIDE/KDP-FINAL/3_KINDLE_EPUB/THE-HOUSE-AT-LOW-TIDE-KINDLE-COVER.jpg, the Kindle cover in the project's KDP-FINAL, ingested with scripts/covers/ingest-art.mjs (source SHA-256 in src/content/book-art-provenance.json). Compared by eye with Amazon's live main image on 2026-12-21: the same art.",
+    ],
+  },
+
+  {
+    // ADDED 2026-12-21 from MY-DİGİTAL-BOOK/THE-TIDEMARK-SERIES/BOOK-2-SALT-ON-THE-MENU —
+    // Tidemark, Book Two. Every edition below was read off its live /dp/ page on
+    // 2026-12-21 (scripts/catalog/verify-amazon-asins.mjs; the record is in
+    // data/catalog/amazon-verification.json) and is listed as Live on the owner's KDP
+    // Bookshelf as read on 2026-12-20. The description is the live Amazon description of
+    // that day.
+    slug: "salt-on-the-menu",
+    title: "Salt on the Menu",
+    subtitle: "A Sapphic Small-Town Romance",
+    language: "en",
+    pageCount: 336,
+    categories: ["romance"],
+    authors: ["quinn-gallagher"],
+    series: { name: "Tidemark", volume: 2 },
+    websiteStatus: "published",
+    publishedOn: "2026-11-29",
+    kdpSelect: true,
+    directSale: false,
+    directSaleBlockedBy:
+      "KDP Select exclusivity on the Kindle edition: the Kindle page B0GZ2ZPF13 shows the Kindle Unlimited \"Read for Free\" buy box (read 2026-12-21). While enrolled, the digital edition may not be sold or given away outside Amazon.",
+    providerPriceId: null,
+    onelinePromise:
+      "Rivals on Fridays. Whatever this is, the other six days.",
+    description:
+      "Rivals on Fridays. Whatever this is, the other six days.\n\n" +
+      "Two years ago, chef Willa Park locked the doors of her failed Portland restaurant and handed her parents a loss she still treats like an unpaid debt. Now she’s living in a tiny tin camper behind the historic Tidemark inn with one summer to prove she’s more than a cautionary tale with a roll of knives. Her plan: Friday night porch suppers overlooking Penobscot Bay—good enough to help save the inn and reclaim her name.\n\n" +
+      "There’s just one problem: Friday night in Alder Harbor already belongs to Nessa Baptiste.\n\n" +
+      "For twenty-eight summers, Nessa’s family has fed the harbor from Baptiste’s on the town landing, and for six winters Nessa has kept her father’s stove lit without ever putting her own food on the summer board. Now her parents have an offer to sell the building, and Nessa has ten pencil ticks on her walk-in door—ten Fridays left to decide whether she wants the wharf for herself or if it’s finally time to walk away.\n\n" +
+      "Then Willa’s porch-supper flyer gets pinned straight over Baptiste’s Friday card, and the competition is on—from dawn lobster bids to a cutthroat Fourth of July chowder contest.\n\n" +
+      "They agree to keep it simple: rivals on Fridays, truce the rest of the week. But when Willa’s walk-in dies in June, her crates end up on Nessa’s shelves, and a shared shift turns into late-night kisses in a rain-drumming camper, neither woman can keep the heat strictly behind the pass. With a stinging press quote, a ticking August deadline, and two proud kitchens on the line, Willa and Nessa have to decide if there’s room at the table for them both.\n\n" +
+      "SALT ON THE MENU is a playful, high-heat sapphic culinary romance featuring:\n\n" +
+      "• Fearless Porch-Supper Chef × Steady Wharf-Kitchen Cook\n\n" +
+      "• Rivals to Lovers & Opposites Attract\n\n" +
+      "• Small-Town Maine, Two Kitchens & a Fourth of July Chowder Contest\n\n" +
+      "• Found Family & Tuesday Night Suppers\n\n" +
+      "• Dual POV, Steamy Open-Door Heat & a Hard-Won HEA\n\n" +
+      "Book 2 in the interconnected Tidemark Series. Each novel follows a different couple and can be read as a complete standalone.",
+    idealReader:
+      "Adult romance readers who like rivals-to-lovers, two competing kitchens and open-door heat.",
+    formats: [
+      {
+        format: "ebook",
+        // Kindle Unlimited, so the only ebook a reader can get is Amazon's: no
+        // master file, no EPUB key, no provider price.
+        availability: "available",
+        fulfillment: "amazon",
+        priceCents: usd(2.99),
+        pageCount: 336,
+        amazonAsin: "B0GZ2ZPF13",
+        amazonUrl: amazon("B0GZ2ZPF13"),
+        kdp: "live",
+        masterFileKey: null,
+        epubFileKey: null,
+        priceBasis:
+          "READ OFF THE LIVE /dp/ PAGE 2026-12-21: the buy box reads \"or $2.99 to buy\" beside Kindle Unlimited's \"Read for Free\" (the format switcher shows $0.00 for a Kindle Unlimited title and must not be recorded). Format: Kindle Edition, by Quinn Gallagher, published 2026-11-29; Amazon's own length estimate is 355 pages; the paperback has 336. The page links the hardcover B0HT8LT5TV and the paperback B0HT8MDTYF as its siblings.",
+      },
+      {
+        format: "paperback",
+        availability: "available",
+        fulfillment: "amazon",
+        priceCents: usd(14.99),
+        pageCount: 336,
+        isbn13: "979-8147047453",
+        amazonAsin: "B0HT8MDTYF",
+        amazonUrl: amazon("B0HT8MDTYF"),
+        kdp: "live",
+        masterFileKey: null,
+        priceBasis:
+          "READ OFF THE LIVE /dp/ PAGE 2026-12-21: $14.99, Format: Paperback, by Quinn Gallagher, ISBN-13 979-8147047453, 336 pages, 5.5 x 0.84 x 8.5 in, published 2026-11-29. The page links the Kindle edition B0GZ2ZPF13 and the hardcover B0HT8LT5TV as its siblings.",
+      },
+      {
+        format: "hardcover",
+        availability: "available",
+        fulfillment: "amazon",
+        priceCents: usd(24.99),
+        pageCount: 336,
+        isbn13: "979-8147047538",
+        amazonAsin: "B0HT8LT5TV",
+        amazonUrl: amazon("B0HT8LT5TV"),
+        kdp: "live",
+        masterFileKey: null,
+        priceBasis:
+          "READ OFF THE LIVE /dp/ PAGE 2026-12-21: $24.99, Format: Hardcover, by Quinn Gallagher, ISBN-13 979-8147047538, 336 pages, 5.74 x 1.03 x 8.74 in, published 2026-11-29. The page links the Kindle edition B0GZ2ZPF13 and the paperback B0HT8MDTYF as its siblings.",
+      },
+    ],
+    blockers: [
+      "LIVE ON AMAZON, VERIFIED 2026-12-21 by reading all three /dp/ pages: Kindle B0GZ2ZPF13, paperback B0HT8MDTYF and hardcover B0HT8LT5TV each carry this title and Quinn Gallagher's name and list the other two in their format switcher. The owner's KDP Bookshelf as read on 2026-12-20 lists the same three as Live.",
+      "KDP SELECT: the Kindle edition is in Kindle Unlimited (buy box read 2026-12-21), so the ebook row is fulfillment \"amazon\" with no master file and no provider price.",
+      "COVER: MY-DİGİTAL-BOOK/THE-TIDEMARK-SERIES/BOOK-2-SALT-ON-THE-MENU/KDP-FINAL/3_KINDLE_EPUB/SALT-ON-THE-MENU-KINDLE-COVER.jpg, the Kindle cover in the project's KDP-FINAL, ingested with scripts/covers/ingest-art.mjs (source SHA-256 in src/content/book-art-provenance.json). Compared by eye with Amazon's live main image on 2026-12-21: the same art.",
+    ],
+  },
+
+  {
+    // ADDED 2026-12-21 from MY-DİGİTAL-BOOK/THE-TIDEMARK-SERIES/BOOK-3-THE-STORIES-WE-KEEP
+    // — Tidemark, Book Three. Every edition below was read off its live /dp/ page on
+    // 2026-12-21 (scripts/catalog/verify-amazon-asins.mjs; the record is in
+    // data/catalog/amazon-verification.json) and is listed as Live on the owner's KDP
+    // Bookshelf as read on 2026-12-20. The description is the live Amazon description of
+    // that day.
+    slug: "the-stories-we-keep",
+    title: "The Stories We Keep",
+    subtitle: "A Sapphic Small-Town Romance",
+    language: "en",
+    pageCount: 334,
+    categories: ["romance"],
+    authors: ["quinn-gallagher"],
+    series: { name: "Tidemark", volume: 3 },
+    websiteStatus: "published",
+    publishedOn: "2026-12-18",
+    kdpSelect: true,
+    directSale: false,
+    directSaleBlockedBy:
+      "KDP Select exclusivity on the Kindle edition: the Kindle page B0HTKFM5D7 shows the Kindle Unlimited \"Read for Free\" buy box (read 2026-12-21). While enrolled, the digital edition may not be sold or given away outside Amazon.",
+    providerPriceId: null,
+    onelinePromise:
+      "Tess Thibodeau keeps things. Town records. Evelyn Hale's papers. Her mother's silences. And twenty-one years of never mentioning the night on the breakwater when she almost kissed her best friend.",
+    description:
+      "Tess Thibodeau keeps things. Town records. Evelyn Hale's papers. Her mother's silences. And twenty-one years of never mentioning the night on the breakwater when she almost kissed her best friend.\n\n" +
+      "Harper Leclair tells things. An oral historian with two microphones and a January contract on the other side of the country, she has come home to Alder Harbor to record the women of the old Tidemark inn—starting, if Tess has any say, nowhere near Tess's mother.\n\n" +
+      "Tess's mother has other ideas.\n\n" +
+      "Between an island ferry, a shoebox of cassette tapes, and a harvest supper at the Grange, the friendship they never finished becomes something neither of them can file away. But some stories belong only to the women who lived them, and the one Tess and Harper are living may ask one of them to stop leaving and the other to finally go.\n\n" +
+      "• Trope: Friends-to-lovers\n\n" +
+      "• Subgenre: Sapphic romance\n\n" +
+      "• Tone: Slow, tender, and funny\n\n" +
+      "• Heat level: Open-door\n\n" +
+      "• Ending: Guaranteed happily ever after (HEA)",
+    idealReader:
+      "Adult romance readers who want friends-to-lovers told slowly, tenderly and with humour, with open-door heat.",
+    formats: [
+      {
+        format: "ebook",
+        // Kindle Unlimited, so the only ebook a reader can get is Amazon's: no
+        // master file, no EPUB key, no provider price.
+        availability: "available",
+        fulfillment: "amazon",
+        priceCents: usd(2.99),
+        pageCount: 334,
+        amazonAsin: "B0HTKFM5D7",
+        amazonUrl: amazon("B0HTKFM5D7"),
+        kdp: "live",
+        masterFileKey: null,
+        epubFileKey: null,
+        priceBasis:
+          "READ OFF THE LIVE /dp/ PAGE 2026-12-21: the buy box reads \"or $2.99 to buy\" beside Kindle Unlimited's \"Read for Free\" (the format switcher shows $0.00 for a Kindle Unlimited title and must not be recorded). Format: Kindle Edition, by Quinn Gallagher, published 2026-12-18; Amazon's own length estimate is 355 pages; the paperback has 334. The page links the hardcover B0HWR63YJZ and the paperback B0HWQSW9MF as its siblings.",
+      },
+      {
+        format: "paperback",
+        availability: "available",
+        fulfillment: "amazon",
+        priceCents: usd(14.99),
+        pageCount: 334,
+        isbn13: "979-8153899572",
+        amazonAsin: "B0HWQSW9MF",
+        amazonUrl: amazon("B0HWQSW9MF"),
+        kdp: "live",
+        masterFileKey: null,
+        priceBasis:
+          "READ OFF THE LIVE /dp/ PAGE 2026-12-21: $14.99, Format: Paperback, by Quinn Gallagher, ISBN-13 979-8153899572, 334 pages, 5.5 x 0.84 x 8.5 in, published 2026-12-18. The page links the Kindle edition B0HTKFM5D7 and the hardcover B0HWR63YJZ as its siblings.",
+      },
+      {
+        format: "hardcover",
+        availability: "available",
+        fulfillment: "amazon",
+        priceCents: usd(20.99),
+        pageCount: 334,
+        isbn13: "979-8153899633",
+        amazonAsin: "B0HWR63YJZ",
+        amazonUrl: amazon("B0HWR63YJZ"),
+        kdp: "live",
+        masterFileKey: null,
+        priceBasis:
+          "READ OFF THE LIVE /dp/ PAGE 2026-12-21: $20.99, Format: Hardcover, by Quinn Gallagher, ISBN-13 979-8153899633, 334 pages, 5.74 x 1.03 x 8.74 in, published 2026-12-18. The page links the Kindle edition B0HTKFM5D7 and the paperback B0HWQSW9MF as its siblings.",
+      },
+    ],
+    blockers: [
+      "LIVE ON AMAZON, VERIFIED 2026-12-21 by reading all three /dp/ pages: Kindle B0HTKFM5D7, paperback B0HWQSW9MF and hardcover B0HWR63YJZ each carry this title and Quinn Gallagher's name and list the other two in their format switcher. The owner's KDP Bookshelf as read on 2026-12-20 lists the same three as Live.",
+      "KDP SELECT: the Kindle edition is in Kindle Unlimited (buy box read 2026-12-21), so the ebook row is fulfillment \"amazon\" with no master file and no provider price.",
+      "COVER: MY-DİGİTAL-BOOK/THE-TIDEMARK-SERIES/BOOK-3-THE-STORIES-WE-KEEP/KDP-FINAL/3_KINDLE_EPUB/THE-STORIES-WE-KEEP-KINDLE-COVER.jpg, the Kindle cover in the project's KDP-FINAL, ingested with scripts/covers/ingest-art.mjs (source SHA-256 in src/content/book-art-provenance.json). Compared by eye with Amazon's live main image on 2026-12-21: the same art.",
+    ],
+  },
+
+  {
+    // ADDED 2026-12-21 from MY-DİGİTAL-BOOK/LESBIAN-ROMANCE-SERIES/BOOK-1-SECOND-OPINION —
+    // Breaking Protocol, Book One. Every edition below was read off its live /dp/ page on
+    // 2026-12-21 (scripts/catalog/verify-amazon-asins.mjs; the record is in
+    // data/catalog/amazon-verification.json) and is listed as Live on the owner's KDP
+    // Bookshelf as read on 2026-12-20. The description is the live Amazon description of
+    // that day.
+    slug: "second-opinion",
+    title: "Second Opinion",
+    subtitle: "A Sapphic Medical Workplace Romance",
+    language: "en",
+    pageCount: 324,
+    categories: ["romance"],
+    authors: ["quinn-gallagher"],
+    series: { name: "Breaking Protocol", volume: 1 },
+    websiteStatus: "published",
+    publishedOn: "2026-10-26",
+    kdpSelect: true,
+    directSale: false,
+    directSaleBlockedBy:
+      "KDP Select exclusivity on the Kindle edition: the Kindle page B0HPBSWJVF shows the Kindle Unlimited \"Read for Free\" buy box (read 2026-12-21). While enrolled, the digital edition may not be sold or given away outside Amazon.",
+    providerPriceId: null,
+    onelinePromise:
+      "Every profession has rules. Desire has its own protocol.",
+    description:
+      "Every profession has rules. Desire has its own protocol.\n\n" +
+      "Dr. Imani Beaumont has never abandoned her post.\n\n" +
+      "Dr. Lucia Navarro has never stayed long enough to be forgiven.\n\n" +
+      "Twelve years ago, in a remote field hospital in South Sudan, a pediatric trauma case went cold—and Lucia vanished into the night, leaving behind an unbearable silence and an unanswered six-word postcard.\n\n" +
+      "Now, stripped of her authority after telling the truth about hospital malpractice, Imani is fighting with everything she has to save St. Brendan’s Level One trauma accreditation. The very last person she expects the interim administration to hire as co-lead is the brilliant cardiothoracic surgeon who broke her heart.\n\n" +
+      "Imani counts every pulse, protects her residents, and refuses to look away from the truth. Lucia moves with clinical precision, sleeps with her boots by the door, and keeps her second suitcase packed. To survive the audit, they draft five non-negotiable rules to keep their hands clean and their past buried.\n\n" +
+      "Rule #1: Nothing at the hospital.\n\n" +
+      "Rule #5: If you're thinking of leaving, you say it to my face.\n\n" +
+      "When a historic blizzard paralyzes Chicago and a devastating highway pileup pushes the operating rooms to the brink, the boundaries between professional survival and undeniable passion completely collapse.\n\n" +
+      "SECOND OPINION is an angsty, high-stakes, open-door contemporary sapphic medical romance featuring dual POV, exes-to-lovers, forced proximity, and a hard-won HEA. It is Book 1 in the Breaking Protocol interconnected standalone series.",
+    idealReader:
+      "Adult romance readers who like exes-to-lovers, a high-stakes hospital setting and open-door heat.",
+    formats: [
+      {
+        format: "ebook",
+        // Kindle Unlimited, so the only ebook a reader can get is Amazon's: no
+        // master file, no EPUB key, no provider price.
+        availability: "available",
+        fulfillment: "amazon",
+        priceCents: usd(0.99),
+        pageCount: 324,
+        amazonAsin: "B0HPBSWJVF",
+        amazonUrl: amazon("B0HPBSWJVF"),
+        kdp: "live",
+        masterFileKey: null,
+        epubFileKey: null,
+        priceBasis:
+          "READ OFF THE LIVE /dp/ PAGE 2026-12-21: the buy box reads \"or $0.99 to buy\" beside Kindle Unlimited's \"Read for Free\" (the format switcher shows $0.00 for a Kindle Unlimited title and must not be recorded). Format: Kindle Edition, by Quinn Gallagher, published 2026-10-26; Amazon's own length estimate is 326 pages; the paperback has 324. The page links the hardcover B0HQFKPF77 and the paperback B0HPC1BK7M as its siblings.",
+      },
+      {
+        format: "paperback",
+        availability: "available",
+        fulfillment: "amazon",
+        priceCents: usd(14.99),
+        pageCount: 324,
+        isbn13: "979-8165539893",
+        amazonAsin: "B0HPC1BK7M",
+        amazonUrl: amazon("B0HPC1BK7M"),
+        kdp: "live",
+        masterFileKey: null,
+        priceBasis:
+          "READ OFF THE LIVE /dp/ PAGE 2026-12-21: $14.99, Format: Paperback, by Quinn Gallagher, ISBN-13 979-8165539893, 324 pages, 5.5 x 0.81 x 8.5 in, published 2026-10-26. The page links the Kindle edition B0HPBSWJVF and the hardcover B0HQFKPF77 as its siblings.",
+      },
+      {
+        format: "hardcover",
+        availability: "available",
+        fulfillment: "amazon",
+        priceCents: usd(24.99),
+        pageCount: 324,
+        isbn13: "979-8165541247",
+        amazonAsin: "B0HQFKPF77",
+        amazonUrl: amazon("B0HQFKPF77"),
+        kdp: "live",
+        masterFileKey: null,
+        priceBasis:
+          "READ OFF THE LIVE /dp/ PAGE 2026-12-21: $24.99, Format: Hardcover, by Quinn Gallagher, ISBN-13 979-8165541247, 324 pages, 5.74 x 1 x 8.74 in, published 2026-11-04. The page links the Kindle edition B0HPBSWJVF and the paperback B0HPC1BK7M as its siblings.",
+      },
+    ],
+    blockers: [
+      "LIVE ON AMAZON, VERIFIED 2026-12-21 by reading all three /dp/ pages: Kindle B0HPBSWJVF, paperback B0HPC1BK7M and hardcover B0HQFKPF77 each carry this title and Quinn Gallagher's name and list the other two in their format switcher. The owner's KDP Bookshelf as read on 2026-12-20 lists the same three as Live.",
+      "KDP SELECT: the Kindle edition is in Kindle Unlimited (buy box read 2026-12-21), so the ebook row is fulfillment \"amazon\" with no master file and no provider price.",
+      "COVER: MY-DİGİTAL-BOOK/LESBIAN-ROMANCE-SERIES/BOOK-1-SECOND-OPINION/KDP-FINAL/3_KINDLE_EPUB/SECOND-OPINION-KINDLE-COVER.jpg, the Kindle cover in the project's KDP-FINAL, ingested with scripts/covers/ingest-art.mjs (source SHA-256 in src/content/book-art-provenance.json). Compared by eye with Amazon's live main image on 2026-12-21: the same art.",
+    ],
+  },
+
+  {
+    // ADDED 2026-12-21 from MY-DİGİTAL-BOOK/LESBIAN-ROMANCE-SERIES/BOOK-2-MOTION-TO-COMPEL
+    // — Breaking Protocol, Book Two. Every edition below was read off its live /dp/ page
+    // on 2026-12-21 (scripts/catalog/verify-amazon-asins.mjs; the record is in
+    // data/catalog/amazon-verification.json) and is listed as Live on the owner's KDP
+    // Bookshelf as read on 2026-12-20. The description is the live Amazon description of
+    // that day.
+    // The live Amazon description (Kindle page, read 2026-12-21) carries ten citation
+    // markers such as "[cite: 233, 241, 247]" — leftovers from a drafting tool, not part
+    // of the text. They are left out here; the words are otherwise Amazon's.
+    slug: "motion-to-compel",
+    title: "Motion to Compel",
+    subtitle: "An Enemies-to-Lovers Lesbian Romance",
+    language: "en",
+    pageCount: 254,
+    categories: ["romance"],
+    authors: ["quinn-gallagher"],
+    series: { name: "Breaking Protocol", volume: 2 },
+    websiteStatus: "published",
+    publishedOn: "2026-10-26",
+    kdpSelect: true,
+    directSale: false,
+    directSaleBlockedBy:
+      "KDP Select exclusivity on the Kindle edition: the Kindle page B0HPBNKS6R shows the Kindle Unlimited \"Read for Free\" buy box (read 2026-12-21). While enrolled, the digital edition may not be sold or given away outside Amazon.",
+    providerPriceId: null,
+    onelinePromise:
+      "Two rival attorneys. One career-defining case. A truth that costs more than either expected.",
+    description:
+      "Two rival attorneys. One career-defining case. A truth that costs more than either expected.\n\n" +
+      "Ada Okafor never loses a discovery dispute. She believes in rules, verified records, and finding the single fact that tears the opposing counsel’s brief apart.\n\n" +
+      "Nico Marchetti never loses a jury. She believes in human empathy, reading the room, and knowing which rules are meant to be negotiated.\n\n" +
+      "For thirteen years at Chicago’s premier litigation firm, they’ve shared a sharp, competitive tension. But when the firm’s biggest hospital client is sued for wrongful death on a dangerously understaffed surgical floor, their managing partner forces them into an impossible mandate: share the defense as co-leads, with the coveted Chair position going to whoever survives with the client intact.\n\n" +
+      "Locked in Room 44C behind late-night deadlines and audit trails, their professional boundary begins to fracture. To survive each other and firm politics, they draft their own rules:\n\n" +
+      "Rule #1: No elevators.\n\n" +
+      "Rule #2: No touching at the office.\n\n" +
+      "Rule #7: Do what you would do if the other were not watching.\n\n" +
+      "When the hospital’s altered staffing data threatens to destroy an innocent family and bury medical malpractice, Ada and Nico face a devastating dilemma: protect the firm and win the partnership, or break protocol and tell the unvarnished truth.\n\n" +
+      "MOTION TO COMPEL is an angsty, open-door sapphic legal romance packed with fierce rivals-to-lovers tension, forced proximity, courtroom intrigue, and a deeply emotional HEA. It is Book 2 in the Breaking Protocol interconnected standalone series.",
+    idealReader:
+      "Adult romance readers who like rival attorneys, courtroom intrigue and open-door heat.",
+    formats: [
+      {
+        format: "ebook",
+        // Kindle Unlimited, so the only ebook a reader can get is Amazon's: no
+        // master file, no EPUB key, no provider price.
+        availability: "available",
+        fulfillment: "amazon",
+        priceCents: usd(2.99),
+        pageCount: 254,
+        amazonAsin: "B0HPBNKS6R",
+        amazonUrl: amazon("B0HPBNKS6R"),
+        kdp: "live",
+        masterFileKey: null,
+        epubFileKey: null,
+        priceBasis:
+          "READ OFF THE LIVE /dp/ PAGE 2026-12-21: the buy box reads \"or $2.99 to buy\" beside Kindle Unlimited's \"Read for Free\" (the format switcher shows $0.00 for a Kindle Unlimited title and must not be recorded). Format: Kindle Edition, by Quinn Gallagher, published 2026-10-26; Amazon's own length estimate is 256 pages; the paperback has 254. The page links the hardcover B0HPDQ95GW and the paperback B0HPBX3SBQ as its siblings.",
+      },
+      {
+        format: "paperback",
+        availability: "available",
+        fulfillment: "amazon",
+        priceCents: usd(14.99),
+        pageCount: 254,
+        isbn13: "979-8165548369",
+        amazonAsin: "B0HPBX3SBQ",
+        amazonUrl: amazon("B0HPBX3SBQ"),
+        kdp: "live",
+        masterFileKey: null,
+        priceBasis:
+          "READ OFF THE LIVE /dp/ PAGE 2026-12-21: $14.99, Format: Paperback, by Quinn Gallagher, ISBN-13 979-8165548369, 254 pages, 5.5 x 0.64 x 8.5 in, published 2026-10-26. The page links the Kindle edition B0HPBNKS6R and the hardcover B0HPDQ95GW as its siblings.",
+      },
+      {
+        format: "hardcover",
+        availability: "available",
+        fulfillment: "amazon",
+        priceCents: usd(24.99),
+        pageCount: 254,
+        isbn13: "979-8165548444",
+        amazonAsin: "B0HPDQ95GW",
+        amazonUrl: amazon("B0HPDQ95GW"),
+        kdp: "live",
+        masterFileKey: null,
+        priceBasis:
+          "READ OFF THE LIVE /dp/ PAGE 2026-12-21: $24.99, Format: Hardcover, by Quinn Gallagher, ISBN-13 979-8165548444, 254 pages, 5.74 x 0.83 x 8.74 in, published 2026-10-26. The page links the Kindle edition B0HPBNKS6R and the paperback B0HPBX3SBQ as its siblings.",
+      },
+    ],
+    blockers: [
+      "LIVE ON AMAZON, VERIFIED 2026-12-21 by reading all three /dp/ pages: Kindle B0HPBNKS6R, paperback B0HPBX3SBQ and hardcover B0HPDQ95GW each carry this title and Quinn Gallagher's name and list the other two in their format switcher. The owner's KDP Bookshelf as read on 2026-12-20 lists the same three as Live.",
+      "KDP SELECT: the Kindle edition is in Kindle Unlimited (buy box read 2026-12-21), so the ebook row is fulfillment \"amazon\" with no master file and no provider price.",
+      "COVER: MY-DİGİTAL-BOOK/LESBIAN-ROMANCE-SERIES/BOOK-2-MOTION-TO-COMPEL/KDP-FINAL/3_KINDLE_EPUB/MOTION-TO-COMPEL-KINDLE-COVER.jpg, the Kindle cover in the project's KDP-FINAL, ingested with scripts/covers/ingest-art.mjs (source SHA-256 in src/content/book-art-provenance.json). Compared by eye with Amazon's live main image on 2026-12-21: the same art.",
+      "OWNER: the description on the live Kindle page (read 2026-12-21) still prints ten citation markers such as \"[cite: 233, 241, 247]\" after its sentences. This page leaves them out; the KDP description should be re-saved without them.",
+    ],
+  },
+
+  {
+    // ADDED 2026-12-21 from MY-DİGİTAL-BOOK/LESBIAN-ROMANCE-SERIES/BOOK-3-HOLD-SHORT —
+    // Breaking Protocol, Book Three. Every edition below was read off its live /dp/ page
+    // on 2026-12-21 (scripts/catalog/verify-amazon-asins.mjs; the record is in
+    // data/catalog/amazon-verification.json) and is listed as Live on the owner's KDP
+    // Bookshelf as read on 2026-12-20. The description is the live Amazon description of
+    // that day.
+    // KDP registered the title in capitals ("HOLD SHORT"); the storefront sets it in title
+    // case, as it does every other title. The opening of the live description is a run of
+    // dialogue, so the one-line promise is its first sentence of narration.
+    slug: "hold-short",
+    title: "Hold Short",
+    subtitle: "An Enemies-to-Lovers Sapphic Aviation Romance",
+    language: "en",
+    pageCount: 280,
+    categories: ["romance"],
+    authors: ["quinn-gallagher"],
+    series: { name: "Breaking Protocol", volume: 3 },
+    websiteStatus: "published",
+    publishedOn: "2026-11-11",
+    kdpSelect: true,
+    directSale: false,
+    directSaleBlockedBy:
+      "KDP Select exclusivity on the Kindle edition: the Kindle page B0HR9X63Q6 shows the Kindle Unlimited \"Read for Free\" buy box (read 2026-12-21). While enrolled, the digital edition may not be sold or given away outside Amazon.",
+    providerPriceId: null,
+    onelinePromise:
+      "For six years, Assistant Chief Pilot Rosalind Halloran and Flight Attendants Union President Soledad Reyes have kept a polite, professional chasm between them.",
+    description:
+      "“You walked onto an active, untreated taxiway in an ice storm, Sol.”\n\n" +
+      "“They were emergency boots, Halloran. And forty-two regional crew members were freezing in a dead aircraft with no auxiliary power.”\n\n" +
+      "“The wind chill is twenty-two below.”\n\n" +
+      "“Which is why you followed me out here without a jacket. Brilliant command decision, Captain.”\n\n" +
+      "“I brought you a coat.”\n\n" +
+      "“You brought us one coat. And the heat in this decommissioned tower died in nineteen ninety-eight.”\n\n" +
+      "For six years, Assistant Chief Pilot Rosalind Halloran and Flight Attendants Union President Soledad Reyes have kept a polite, professional chasm between them. In public terminal corridors and bitter grievance hearings, they stay on opposite sides of the line. Roz protects the operation. Sol protects her people.\n\n" +
+      "But when an historic blizzard shuts down Chicago O'Hare and strands them in an abandoned ramp-control tower cab with two hours to kill and sub-zero temperatures climbing the glass, the professional distance they’ve defended begins to thaw.\n\n" +
+      "With a strike authorization vote looming and six years of unspoken history finally cornered, the rules they’ve built their lives around are about to collapse.\n\n" +
+      "HOLD SHORT is a high-heat, high-stakes sapphic workplace romance featuring rivals to lovers, forced proximity, and a hard-won happily-ever-after.",
+    idealReader:
+      "Adult romance readers who like rivals-to-lovers, forced proximity in a blizzard and high heat.",
+    formats: [
+      {
+        format: "ebook",
+        // Kindle Unlimited, so the only ebook a reader can get is Amazon's: no
+        // master file, no EPUB key, no provider price.
+        availability: "available",
+        fulfillment: "amazon",
+        priceCents: usd(2.99),
+        pageCount: 280,
+        amazonAsin: "B0HR9X63Q6",
+        amazonUrl: amazon("B0HR9X63Q6"),
+        kdp: "live",
+        masterFileKey: null,
+        epubFileKey: null,
+        priceBasis:
+          "READ OFF THE LIVE /dp/ PAGE 2026-12-21: the buy box reads \"or $2.99 to buy\" beside Kindle Unlimited's \"Read for Free\" (the format switcher shows $0.00 for a Kindle Unlimited title and must not be recorded). Format: Kindle Edition, by Quinn Gallagher, published 2026-11-11; Amazon's own length estimate is 282 pages; the paperback has 280. The page links the hardcover B0HRQ7HK2G and the paperback B0HRQ7TMRZ as its siblings.",
+      },
+      {
+        format: "paperback",
+        availability: "available",
+        fulfillment: "amazon",
+        priceCents: usd(14.99),
+        pageCount: 280,
+        isbn13: "979-8141840302",
+        amazonAsin: "B0HRQ7TMRZ",
+        amazonUrl: amazon("B0HRQ7TMRZ"),
+        kdp: "live",
+        masterFileKey: null,
+        priceBasis:
+          "READ OFF THE LIVE /dp/ PAGE 2026-12-21: $14.99, Format: Paperback, by Quinn Gallagher, ISBN-13 979-8141840302, 280 pages, 5.5 x 0.7 x 8.5 in, published 2026-11-11. The page links the Kindle edition B0HR9X63Q6 and the hardcover B0HRQ7HK2G as its siblings.",
+      },
+      {
+        format: "hardcover",
+        availability: "available",
+        fulfillment: "amazon",
+        priceCents: usd(24.99),
+        pageCount: 280,
+        isbn13: "979-8141840654",
+        amazonAsin: "B0HRQ7HK2G",
+        amazonUrl: amazon("B0HRQ7HK2G"),
+        kdp: "live",
+        masterFileKey: null,
+        priceBasis:
+          "READ OFF THE LIVE /dp/ PAGE 2026-12-21: $24.99, Format: Hardcover, by Quinn Gallagher, ISBN-13 979-8141840654, 280 pages, 5.74 x 0.89 x 8.74 in, published 2026-11-14. The page links the Kindle edition B0HR9X63Q6 and the paperback B0HRQ7TMRZ as its siblings.",
+      },
+    ],
+    blockers: [
+      "LIVE ON AMAZON, VERIFIED 2026-12-21 by reading all three /dp/ pages: Kindle B0HR9X63Q6, paperback B0HRQ7TMRZ and hardcover B0HRQ7HK2G each carry this title and Quinn Gallagher's name and list the other two in their format switcher. The owner's KDP Bookshelf as read on 2026-12-20 lists the same three as Live.",
+      "KDP SELECT: the Kindle edition is in Kindle Unlimited (buy box read 2026-12-21), so the ebook row is fulfillment \"amazon\" with no master file and no provider price.",
+      "COVER: MY-DİGİTAL-BOOK/LESBIAN-ROMANCE-SERIES/BOOK-3-HOLD-SHORT/KDP-FINAL/3_KINDLE_EPUB/HOLD-SHORT-KINDLE-COVER.jpg, the Kindle cover in the project's KDP-FINAL, ingested with scripts/covers/ingest-art.mjs (source SHA-256 in src/content/book-art-provenance.json). Compared by eye with Amazon's live main image on 2026-12-21: the same art.",
+    ],
+  },
+
+  {
+    // ADDED 2026-12-21 from
+    // MY-DİGİTAL-BOOK/LESBIAN-ROMANCE-SERIES/BOOK-4-OPPOSITION-RESEARCH — Breaking
+    // Protocol, Book Four. Every edition below was read off its live /dp/ page on
+    // 2026-12-21 (scripts/catalog/verify-amazon-asins.mjs; the record is in
+    // data/catalog/amazon-verification.json) and is listed as Live on the owner's KDP
+    // Bookshelf as read on 2026-12-20. The description is the live Amazon description of
+    // that day.
+    slug: "opposition-research",
+    title: "Opposition Research",
+    subtitle: "A Sapphic Political Romance",
+    language: "en",
+    pageCount: 334,
+    categories: ["romance"],
+    authors: ["quinn-gallagher"],
+    series: { name: "Breaking Protocol", volume: 4 },
+    websiteStatus: "published",
+    publishedOn: "2026-11-14",
+    kdpSelect: true,
+    directSale: false,
+    directSaleBlockedBy:
+      "KDP Select exclusivity on the Kindle edition: the Kindle page B0HRQ6NRXZ shows the Kindle Unlimited \"Read for Free\" buy box (read 2026-12-21). While enrolled, the digital edition may not be sold or given away outside Amazon.",
+    providerPriceId: null,
+    onelinePromise:
+      "Valeria Ibarra has spent twenty years controlling the room.",
+    description:
+      "Valeria Ibarra has spent twenty years controlling the room.\n\n" +
+      "Reese Vandermeer reads the paper behind it.\n\n" +
+      "When Chicago Mayor Valeria Ibarra finishes the first round at forty-one percent, she has only forty-one days until the runoff. She needs to find every fracture in her record before her opponent steps onto the debate stage—so she hires the city’s most uncompromising independent researcher, Reese Vandermeer.\n\n" +
+      "Reese doesn’t flatter, never softens the facts, and works by one unbreakable rule: the client tells the truth first. Yet when she uncovers an eleven-year-old zoning compromise the mayor buried in Pilsen, the professional line between investigator and candidate shatters.\n\n" +
+      "Valeria has never let anyone see past the armor of the gold bracelet on her wrist. Reese has spent eight years making sure no one in power can ruin her name again after being burned by people she trusted. But when the attraction behind closed doors is caught on camera in a hotel corridor, neither woman can manage the story anymore.\n\n" +
+      "Some records can’t be buried. Neither can some women.\n\n" +
+      "OPPOSITION RESEARCH is a contemporary sapphic political romance featuring an age gap (both heroines are adults), a consultant-and-client slow burn, open-door heat with a light power exchange and aftercare, and a hard-won happily-ever-after.",
+    idealReader:
+      "Adult romance readers who like an age-gap, consultant-and-client slow burn in a political campaign, with open-door heat.",
+    formats: [
+      {
+        format: "ebook",
+        // Kindle Unlimited, so the only ebook a reader can get is Amazon's: no
+        // master file, no EPUB key, no provider price.
+        availability: "available",
+        fulfillment: "amazon",
+        priceCents: usd(2.99),
+        pageCount: 334,
+        amazonAsin: "B0HRQ6NRXZ",
+        amazonUrl: amazon("B0HRQ6NRXZ"),
+        kdp: "live",
+        masterFileKey: null,
+        epubFileKey: null,
+        priceBasis:
+          "READ OFF THE LIVE /dp/ PAGE 2026-12-21: the buy box reads \"or $2.99 to buy\" beside Kindle Unlimited's \"Read for Free\" (the format switcher shows $0.00 for a Kindle Unlimited title and must not be recorded). Format: Kindle Edition, by Quinn Gallagher, published 2026-11-14; Amazon's own length estimate is 338 pages; the paperback has 334. The page links the hardcover B0HRQ5ZWX8 and the paperback B0HRQ61SD5 as its siblings.",
+      },
+      {
+        format: "paperback",
+        availability: "available",
+        fulfillment: "amazon",
+        priceCents: usd(14.99),
+        pageCount: 334,
+        isbn13: "979-8142518569",
+        amazonAsin: "B0HRQ61SD5",
+        amazonUrl: amazon("B0HRQ61SD5"),
+        kdp: "live",
+        masterFileKey: null,
+        priceBasis:
+          "READ OFF THE LIVE /dp/ PAGE 2026-12-21: $14.99, Format: Paperback, by Quinn Gallagher, ISBN-13 979-8142518569, 334 pages, 5.5 x 0.84 x 8.5 in, published 2026-11-14. The page links the Kindle edition B0HRQ6NRXZ and the hardcover B0HRQ5ZWX8 as its siblings.",
+      },
+      {
+        format: "hardcover",
+        availability: "available",
+        fulfillment: "amazon",
+        priceCents: usd(24.99),
+        pageCount: 334,
+        isbn13: "979-8142519269",
+        amazonAsin: "B0HRQ5ZWX8",
+        amazonUrl: amazon("B0HRQ5ZWX8"),
+        kdp: "live",
+        masterFileKey: null,
+        priceBasis:
+          "READ OFF THE LIVE /dp/ PAGE 2026-12-21: $24.99, Format: Hardcover, by Quinn Gallagher, ISBN-13 979-8142519269, 334 pages, 5.74 x 1.03 x 8.74 in, published 2026-11-14. The page links the Kindle edition B0HRQ6NRXZ and the paperback B0HRQ61SD5 as its siblings.",
+      },
+    ],
+    blockers: [
+      "LIVE ON AMAZON, VERIFIED 2026-12-21 by reading all three /dp/ pages: Kindle B0HRQ6NRXZ, paperback B0HRQ61SD5 and hardcover B0HRQ5ZWX8 each carry this title and Quinn Gallagher's name and list the other two in their format switcher. The owner's KDP Bookshelf as read on 2026-12-20 lists the same three as Live.",
+      "KDP SELECT: the Kindle edition is in Kindle Unlimited (buy box read 2026-12-21), so the ebook row is fulfillment \"amazon\" with no master file and no provider price.",
+      "COVER: MY-DİGİTAL-BOOK/LESBIAN-ROMANCE-SERIES/BOOK-4-OPPOSITION-RESEARCH/KDP-FINAL/3_KINDLE_EPUB/OPPOSITION-RESEARCH-KINDLE-COVER.jpg, the Kindle cover in the project's KDP-FINAL, ingested with scripts/covers/ingest-art.mjs (source SHA-256 in src/content/book-art-provenance.json). Compared by eye with Amazon's live main image on 2026-12-21: the same art.",
+    ],
+  },
+
+  {
+    // ADDED 2026-12-21 from MY-DİGİTAL-BOOK/LESBIAN-ROMANCE-SERIES/BOOK-5-LOAD-BEARING —
+    // Breaking Protocol, Book Five. Every edition below was read off its live /dp/ page on
+    // 2026-12-21 (scripts/catalog/verify-amazon-asins.mjs; the record is in
+    // data/catalog/amazon-verification.json) and is listed as Live on the owner's KDP
+    // Bookshelf as read on 2026-12-20. The description is the live Amazon description of
+    // that day.
+    slug: "load-bearing",
+    title: "Load-Bearing",
+    subtitle: "An Opposites-Attract Sapphic Romance",
+    language: "en",
+    pageCount: 324,
+    categories: ["romance"],
+    authors: ["quinn-gallagher"],
+    series: { name: "Breaking Protocol", volume: 5 },
+    websiteStatus: "published",
+    publishedOn: "2026-11-21",
+    kdpSelect: true,
+    directSale: false,
+    directSaleBlockedBy:
+      "KDP Select exclusivity on the Kindle edition: the Kindle page B0HSK1ZF8H shows the Kindle Unlimited \"Read for Free\" buy box (read 2026-12-21). While enrolled, the digital edition may not be sold or given away outside Amazon.",
+    providerPriceId: null,
+    onelinePromise:
+      "Two women. One landmark. Seven months to open the doors.",
+    description:
+      "Two women. One landmark. Seven months to open the doors.\n\n" +
+      "Josie: \"You’re four minutes late. And you’re wearing a bow tie to a demolition.\"\n\n" +
+      "Hana: \"It isn’t a demolition, it’s a preservation assessment. And October is the wrong date.\"\n\n" +
+      "Josie: \"October is the hotel’s hundredth birthday. Twenty people get paid on Fridays because my name is on the truck. I don’t need an architect to like me—I need her drawings to be true.\"\n\n" +
+      "Hana: \"I don’t promise a date until I know what the water reached. And I won’t let anyone seal over wet plaster just to make a gala.\"\n\n" +
+      "Josie: \"Good thing I don’t swing a sledge blindfolded. You draw the line, Okamoto. I’ll hold it.\"\n\n" +
+      "Hana: \"Strictly professional. Hands off until October.\"\n\n" +
+      "Josie: \"Sure. Tell me that again after midnight.\"\n\n" +
+      "Hana Okamoto is a careful preservation architect working under her exacting mother’s shadow at Chicago’s premier Loop firm. Josie Kowalczyk is a loud, South Side general contractor in a glitter-stickered hard hat who has quietly bet her own house to keep her twenty-person crew afloat.\n\n" +
+      "Hired to restore Chicago’s historic Larkin Hotel before its October centennial, they clash from the first morning. Then they open the north wall—uncovering corroded structural steel that threatens the entire ceiling—and stumble upon a sealed Prohibition-era room hidden behind the bar’s oak shelves.\n\n" +
+      "Forced to work shoulder to shoulder after hours, their strict rule begins to fracture. But when a jobsite crisis stalls the schedule, the bank freezes the draws, and Hana’s mother forces a choice between loyalty and the partnership Hana has waited twelve years to earn, both women must decide what—and who—is strong enough to carry the weight.\n\n" +
+      "Load-Bearing is Book 5 in the Breaking Protocol series and can be read as a complete standalone.\n\n" +
+      "What to expect:\n\n" +
+      "• Opposites-attract & workplace slow burn\n\n" +
+      "• Architect x General Contractor\n\n" +
+      "• Forced proximity & a hidden Prohibition-era room\n\n" +
+      "• Rich Chicago setting & found family crew\n\n" +
+      "• High-stakes family tension & earned redemption\n\n" +
+      "• Open-door heat and a hard-won happily-ever-after",
+    idealReader:
+      "Adult romance readers who like opposites-attract, a workplace slow burn and a historic hotel brought back to life.",
+    formats: [
+      {
+        format: "ebook",
+        // Kindle Unlimited, so the only ebook a reader can get is Amazon's: no
+        // master file, no EPUB key, no provider price.
+        availability: "available",
+        fulfillment: "amazon",
+        priceCents: usd(3.99),
+        pageCount: 324,
+        amazonAsin: "B0HSK1ZF8H",
+        amazonUrl: amazon("B0HSK1ZF8H"),
+        kdp: "live",
+        masterFileKey: null,
+        epubFileKey: null,
+        priceBasis:
+          "READ OFF THE LIVE /dp/ PAGE 2026-12-21: the buy box reads \"or $3.99 to buy\" beside Kindle Unlimited's \"Read for Free\" (the format switcher shows $0.00 for a Kindle Unlimited title and must not be recorded). Format: Kindle Edition, by Quinn Gallagher, published 2026-11-21; Amazon's own length estimate is 326 pages; the paperback has 324. The page links the hardcover B0HSJQLHTK and the paperback B0HSJQYX6B as its siblings.",
+      },
+      {
+        format: "paperback",
+        availability: "available",
+        fulfillment: "amazon",
+        priceCents: usd(14.99),
+        pageCount: 324,
+        isbn13: "979-8144504140",
+        amazonAsin: "B0HSJQYX6B",
+        amazonUrl: amazon("B0HSJQYX6B"),
+        kdp: "live",
+        masterFileKey: null,
+        priceBasis:
+          "READ OFF THE LIVE /dp/ PAGE 2026-12-21: $14.99, Format: Paperback, by Quinn Gallagher, ISBN-13 979-8144504140, 324 pages, 5.5 x 0.81 x 8.5 in, published 2026-11-21. The page links the Kindle edition B0HSK1ZF8H and the hardcover B0HSJQLHTK as its siblings.",
+      },
+      {
+        format: "hardcover",
+        availability: "available",
+        fulfillment: "amazon",
+        priceCents: usd(24.99),
+        pageCount: 324,
+        isbn13: "979-8144504409",
+        amazonAsin: "B0HSJQLHTK",
+        amazonUrl: amazon("B0HSJQLHTK"),
+        kdp: "live",
+        masterFileKey: null,
+        priceBasis:
+          "READ OFF THE LIVE /dp/ PAGE 2026-12-21: $24.99, Format: Hardcover, by Quinn Gallagher, ISBN-13 979-8144504409, 324 pages, 5.74 x 1 x 8.74 in, published 2026-11-21. The page links the Kindle edition B0HSK1ZF8H and the paperback B0HSJQYX6B as its siblings.",
+      },
+    ],
+    blockers: [
+      "LIVE ON AMAZON, VERIFIED 2026-12-21 by reading all three /dp/ pages: Kindle B0HSK1ZF8H, paperback B0HSJQYX6B and hardcover B0HSJQLHTK each carry this title and Quinn Gallagher's name and list the other two in their format switcher. The owner's KDP Bookshelf as read on 2026-12-20 lists the same three as Live.",
+      "KDP SELECT: the Kindle edition is in Kindle Unlimited (buy box read 2026-12-21), so the ebook row is fulfillment \"amazon\" with no master file and no provider price.",
+      "COVER: MY-DİGİTAL-BOOK/LESBIAN-ROMANCE-SERIES/BOOK-5-LOAD-BEARING/KDP-FINAL/3_KINDLE_EPUB/LOAD-BEARING-KINDLE-COVER.jpg, the Kindle cover in the project's KDP-FINAL, ingested with scripts/covers/ingest-art.mjs (source SHA-256 in src/content/book-art-provenance.json). Compared by eye with Amazon's live main image on 2026-12-21: the same art.",
+    ],
+  },
+
+  {
+    // ADDED 2026-12-21 from MY-DİGİTAL-BOOK/LESBIAN-ROMANCE-SERIES/BOOK-6-BACK-OF-HOUSE —
+    // Breaking Protocol, Book Six. Every edition below was read off its live /dp/ page on
+    // 2026-12-21 (scripts/catalog/verify-amazon-asins.mjs; the record is in
+    // data/catalog/amazon-verification.json) and is listed as Live on the owner's KDP
+    // Bookshelf as read on 2026-12-20. The description is the live Amazon description of
+    // that day.
+    slug: "back-of-house",
+    title: "Back of House",
+    subtitle: "A Secret-Identity Sapphic Romance",
+    language: "en",
+    pageCount: 326,
+    categories: ["romance"],
+    authors: ["quinn-gallagher"],
+    series: { name: "Breaking Protocol", volume: 6 },
+    websiteStatus: "published",
+    publishedOn: "2026-11-21",
+    kdpSelect: true,
+    directSale: false,
+    directSaleBlockedBy:
+      "KDP Select exclusivity on the Kindle edition: the Kindle page B0HSK41HZV shows the Kindle Unlimited \"Read for Free\" buy box (read 2026-12-21). While enrolled, the digital edition may not be sold or given away outside Amazon.",
+    providerPriceId: null,
+    onelinePromise:
+      "A restaurant on the brink of judgment, a fourteen-year-old secret, and an ethical line that shouldn't be crossed...",
+    description:
+      "A restaurant on the brink of judgment, a fourteen-year-old secret, and an ethical line that shouldn't be crossed...\n\n" +
+      "A breathtaking \"Secret-Identity\" Sapphic culinary romance!\n\n" +
+      "INES\n\n" +
+      "For fourteen years, I’ve built my life around anonymity, corner tables, and absolute distance. As The Lantern’s feared restaurant critic, I pay for my own dinner, sit where nobody can stand behind me, and never let a Chicago kitchen see my face. When I was assigned to review Amparo—the new restaurant at The Larkin—my rules were already set.\n\n" +
+      "Then I took a wrong door and walked straight onto a back stair with Marisela Quiroga.\n\n" +
+      "She is a fierce, brilliant chef. A woman who cooks without shortcuts, pulls me into her loud, warm family kitchen in Pilsen, wipes a smudge of mole off my thumb as if she has every right to, and… is utterly irresistible. A woman who has spent her life feeding everyone else is now breaking down the walls I’ve kept up for over a decade.\n\n" +
+      "But I can’t let her know who I really am. My career, my byline, and the cruel review I wrote fourteen years ago—the one that helped close her first restaurant—stand between us. I hide behind my mother’s surname and borrowed credit cards because if I tell her the truth, I’ll lose the only woman who has ever truly seen me.\n\n" +
+      "MARISELA\n\n" +
+      "For twelve years, I ran this hotel’s banquets so nobody could say I couldn’t hold a room. Now my mother’s name is finally on the glass doors of Amparo, and above my office desk hangs the framed, yellowed review that destroyed my first place—so I never forget what it costs to be soft.\n\n" +
+      "I should keep my guard up.\n\n" +
+      "Instead, every time Ines slips through my alley door after service, I see the guarded woman behind that quiet polish. She asks too many questions about my food and answers too few about herself, yet she is the only person in Chicago who actually tastes what I put on the plate.\n\n" +
+      "I don't know what she’s hiding behind those careful eyes. All I know is that when she’s in my kitchen—and in my bed—I’m no longer cooking afraid.\n\n" +
+      "When the Truth Comes Out...\n\n" +
+      "But when the holidays arrive and a single glance across a crowded family kitchen shatters fourteen years of anonymity, no secret will stay buried anymore. Neither of them realizes that the truth about I. Bellamy is about to come to light—and burn down everything they’ve built.\n\n" +
+      "She is the one woman I shouldn’t fall for.\n\n" +
+      "And I can’t stay away from her.",
+    idealReader:
+      "Adult romance readers who like a secret identity, a restaurant kitchen and a critic with something to hide.",
+    formats: [
+      {
+        format: "ebook",
+        // Kindle Unlimited, so the only ebook a reader can get is Amazon's: no
+        // master file, no EPUB key, no provider price.
+        availability: "available",
+        fulfillment: "amazon",
+        priceCents: usd(3.99),
+        pageCount: 326,
+        amazonAsin: "B0HSK41HZV",
+        amazonUrl: amazon("B0HSK41HZV"),
+        kdp: "live",
+        masterFileKey: null,
+        epubFileKey: null,
+        priceBasis:
+          "READ OFF THE LIVE /dp/ PAGE 2026-12-21: the buy box reads \"or $3.99 to buy\" beside Kindle Unlimited's \"Read for Free\" (the format switcher shows $0.00 for a Kindle Unlimited title and must not be recorded). Format: Kindle Edition, by Quinn Gallagher, published 2026-11-21; Amazon's own length estimate is 332 pages; the paperback has 326. The page links the hardcover B0HSJYQ1N9 and the paperback B0HSJRHBDK as its siblings.",
+      },
+      {
+        format: "paperback",
+        availability: "available",
+        fulfillment: "amazon",
+        priceCents: usd(14.99),
+        pageCount: 326,
+        isbn13: "979-8144505703",
+        amazonAsin: "B0HSJRHBDK",
+        amazonUrl: amazon("B0HSJRHBDK"),
+        kdp: "live",
+        masterFileKey: null,
+        priceBasis:
+          "READ OFF THE LIVE /dp/ PAGE 2026-12-21: $14.99, Format: Paperback, by Quinn Gallagher, ISBN-13 979-8144505703, 326 pages, 5.5 x 0.82 x 8.5 in, published 2026-11-21. The page links the Kindle edition B0HSK41HZV and the hardcover B0HSJYQ1N9 as its siblings.",
+      },
+      {
+        format: "hardcover",
+        availability: "available",
+        fulfillment: "amazon",
+        priceCents: usd(24.99),
+        pageCount: 326,
+        isbn13: "979-8144505802",
+        amazonAsin: "B0HSJYQ1N9",
+        amazonUrl: amazon("B0HSJYQ1N9"),
+        kdp: "live",
+        masterFileKey: null,
+        priceBasis:
+          "READ OFF THE LIVE /dp/ PAGE 2026-12-21: $24.99, Format: Hardcover, by Quinn Gallagher, ISBN-13 979-8144505802, 326 pages, 5.74 x 1.01 x 8.74 in, published 2026-11-21. The page links the Kindle edition B0HSK41HZV and the paperback B0HSJRHBDK as its siblings.",
+      },
+    ],
+    blockers: [
+      "LIVE ON AMAZON, VERIFIED 2026-12-21 by reading all three /dp/ pages: Kindle B0HSK41HZV, paperback B0HSJRHBDK and hardcover B0HSJYQ1N9 each carry this title and Quinn Gallagher's name and list the other two in their format switcher. The owner's KDP Bookshelf as read on 2026-12-20 lists the same three as Live.",
+      "KDP SELECT: the Kindle edition is in Kindle Unlimited (buy box read 2026-12-21), so the ebook row is fulfillment \"amazon\" with no master file and no provider price.",
+      "COVER: MY-DİGİTAL-BOOK/LESBIAN-ROMANCE-SERIES/BOOK-6-BACK-OF-HOUSE/KDP-FINAL/3_KINDLE_EPUB/BACK-OF-HOUSE-KINDLE-COVER.jpg, the Kindle cover in the project's KDP-FINAL, ingested with scripts/covers/ingest-art.mjs (source SHA-256 in src/content/book-art-provenance.json). Compared by eye with Amazon's live main image on 2026-12-21: the same art.",
+    ],
+  },
+
+  {
+    // ADDED 2026-12-21 from MY-DİGİTAL-BOOK/LESBIAN-ROMANCE-SERIES/BOOK-7-RETURN-TO-PLAY —
+    // Breaking Protocol, Book Seven. Every edition below was read off its live /dp/ page
+    // on 2026-12-21 (scripts/catalog/verify-amazon-asins.mjs; the record is in
+    // data/catalog/amazon-verification.json) and is listed as Live on the owner's KDP
+    // Bookshelf as read on 2026-12-20. The description is the live Amazon description of
+    // that day.
+    slug: "return-to-play",
+    title: "Return to Play",
+    subtitle: "A Sapphic Sports Romance",
+    language: "en",
+    pageCount: 338,
+    categories: ["romance"],
+    authors: ["quinn-gallagher"],
+    series: { name: "Breaking Protocol", volume: 7 },
+    websiteStatus: "published",
+    publishedOn: "2026-11-27",
+    kdpSelect: true,
+    directSale: false,
+    directSaleBlockedBy:
+      "KDP Select exclusivity on the Kindle edition: the Kindle page B0H2D5RWWJ shows the Kindle Unlimited \"Read for Free\" buy box (read 2026-12-21). While enrolled, the digital edition may not be sold or given away outside Amazon.",
+    providerPriceId: null,
+    onelinePromise:
+      "One captain who plays through everything. One team doctor paid to stop the game.",
+    description:
+      "One captain who plays through everything. One team doctor paid to stop the game.\n\n" +
+      "Dr. Anya Volkova is the one on the bench who says no. Fellowship-trained, guarded, and hired by Chicago Breakwater FC to clean up a locker room where clearances used to come too fast, Anya learned young what it costs when nobody in the room will stop the clock. Half the squad calls her Dr. No. She doesn’t mind.\n\n" +
+      "Dani Reyes-Cole has worn the captain’s armband for five seasons and headed everything near her box for twenty years. At thirty-six, in the final year of her contract, she wants one more trophy at home—on her own legs. She plays through bruised hips, taped knees, and a file full of old concussions with two practiced words: I’m fine.\n\n" +
+      "On Anya’s very first night on the touchline, she pulls Dani off the pitch for five stitches above her eyebrow—and catches the captain trying to bluff her way past a baseline test three days later.\n\n" +
+      "Between them stands a bright ethical line: Anya cannot be Dani’s doctor and the woman in her bed. Even after Anya formally transfers Dani’s care to another physician, old habits die hard. When a playoff run collides with a hidden head knock and a front office hunting for shortcuts, both women have to learn the hardest lesson of their lives: love isn’t a chart to manage or a pain to hide.\n\n" +
+      "RETURN TO PLAY is a high-emotion, slow-burn sapphic sports romance featuring:\n\n" +
+      "• Ice Queen Team Doctor × Charismatic Football Captain\n\n" +
+      "• Workplace Ethics & Forbidden Tension (with a formal care transfer before they cross the line)\n\n" +
+      "• Grumpy / Guarded × Stubborn Veteran Athlete\n\n" +
+      "• Found Family Locker Room & Chicago Atmosphere\n\n" +
+      "• Dual POV, Steamy Open-Door Heat & a Hard-Won HEA\n\n" +
+      "Book 7 in the interconnected Breaking Protocol series. Can be read as a complete standalone.",
+    idealReader:
+      "Adult romance readers who like a slow-burn sports romance, workplace ethics and open-door heat.",
+    formats: [
+      {
+        format: "ebook",
+        // Kindle Unlimited, so the only ebook a reader can get is Amazon's: no
+        // master file, no EPUB key, no provider price.
+        availability: "available",
+        fulfillment: "amazon",
+        priceCents: usd(2.99),
+        pageCount: 338,
+        amazonAsin: "B0H2D5RWWJ",
+        amazonUrl: amazon("B0H2D5RWWJ"),
+        kdp: "live",
+        masterFileKey: null,
+        epubFileKey: null,
+        priceBasis:
+          "READ OFF THE LIVE /dp/ PAGE 2026-12-21: the buy box reads \"or $2.99 to buy\" beside Kindle Unlimited's \"Read for Free\" (the format switcher shows $0.00 for a Kindle Unlimited title and must not be recorded). Format: Kindle Edition, by Quinn Gallagher, published 2026-11-27; Amazon's own length estimate is 368 pages; the paperback has 338. The page links the hardcover B0HT3XLLX9 and the paperback B0HT3T9KRQ as its siblings.",
+      },
+      {
+        format: "paperback",
+        availability: "available",
+        fulfillment: "amazon",
+        priceCents: usd(14.99),
+        pageCount: 338,
+        isbn13: "979-8146412214",
+        amazonAsin: "B0HT3T9KRQ",
+        amazonUrl: amazon("B0HT3T9KRQ"),
+        kdp: "live",
+        masterFileKey: null,
+        priceBasis:
+          "READ OFF THE LIVE /dp/ PAGE 2026-12-21: $14.99, Format: Paperback, by Quinn Gallagher, ISBN-13 979-8146412214, 338 pages, 5.5 x 0.85 x 8.5 in, published 2026-11-27. The page links the Kindle edition B0H2D5RWWJ and the hardcover B0HT3XLLX9 as its siblings.",
+      },
+      {
+        format: "hardcover",
+        availability: "available",
+        fulfillment: "amazon",
+        priceCents: usd(24.99),
+        pageCount: 338,
+        isbn13: "979-8146412269",
+        amazonAsin: "B0HT3XLLX9",
+        amazonUrl: amazon("B0HT3XLLX9"),
+        kdp: "live",
+        masterFileKey: null,
+        priceBasis:
+          "READ OFF THE LIVE /dp/ PAGE 2026-12-21: $24.99, Format: Hardcover, by Quinn Gallagher, ISBN-13 979-8146412269, 338 pages, 5.74 x 1.04 x 8.74 in, published 2026-11-27. The page links the Kindle edition B0H2D5RWWJ and the paperback B0HT3T9KRQ as its siblings.",
+      },
+    ],
+    blockers: [
+      "LIVE ON AMAZON, VERIFIED 2026-12-21 by reading all three /dp/ pages: Kindle B0H2D5RWWJ, paperback B0HT3T9KRQ and hardcover B0HT3XLLX9 each carry this title and Quinn Gallagher's name and list the other two in their format switcher. The owner's KDP Bookshelf as read on 2026-12-20 lists the same three as Live.",
+      "KDP SELECT: the Kindle edition is in Kindle Unlimited (buy box read 2026-12-21), so the ebook row is fulfillment \"amazon\" with no master file and no provider price.",
+      "COVER: MY-DİGİTAL-BOOK/LESBIAN-ROMANCE-SERIES/BOOK-7-RETURN-TO-PLAY/KDP-FINAL/3_KINDLE_EPUB/RETURN-TO-PLAY-KINDLE-COVER.jpg, the Kindle cover in the project's KDP-FINAL, ingested with scripts/covers/ingest-art.mjs (source SHA-256 in src/content/book-art-provenance.json). Compared by eye with Amazon's live main image on 2026-12-21: the same art.",
+    ],
+  },
+
+  {
+    // ADDED 2026-12-21 from MY-DİGİTAL-BOOK/LESBIAN-ROMANCE-SERIES/BOOK-8-CLOSED-SET —
+    // Breaking Protocol, Book Eight. Every edition below was read off its live /dp/ page
+    // on 2026-12-21 (scripts/catalog/verify-amazon-asins.mjs; the record is in
+    // data/catalog/amazon-verification.json) and is listed as Live on the owner's KDP
+    // Bookshelf as read on 2026-12-20. The description is the live Amazon description of
+    // that day.
+    slug: "closed-set",
+    title: "Closed Set",
+    subtitle: "A Sapphic Behind-the-Scenes Romance",
+    language: "en",
+    pageCount: 332,
+    categories: ["romance"],
+    authors: ["quinn-gallagher"],
+    series: { name: "Breaking Protocol", volume: 8 },
+    websiteStatus: "published",
+    publishedOn: "2026-11-27",
+    kdpSelect: true,
+    directSale: false,
+    directSaleBlockedBy:
+      "KDP Select exclusivity on the Kindle edition: the Kindle page B0H6CG15XQ shows the Kindle Unlimited \"Read for Free\" buy box (read 2026-12-21). While enrolled, the digital edition may not be sold or given away outside Amazon.",
+    providerPriceId: null,
+    onelinePromise:
+      "One director who controls every frame. One intimacy coordinator whose single word stops the room.",
+    description:
+      "One director who controls every frame. One intimacy coordinator whose single word stops the room.\n\n" +
+      "Mara Lindqvist-Okoye is the person on set whose job is to make sure nobody carries a scene home on their skin. Calm, exact, and fiercely protective of the actors in her care, she runs every closed set on a simple rule: anyone on the floor can say Hold. She is extraordinary at protecting everyone else’s boundaries—and terrible at asking for anything for herself.\n\n" +
+      "Colette Duvall has spent twenty-five years directing on one iron rule: nobody says cut but her. Guarded, brilliant, and haunted by a single take from her debut film that she can never reshoot, she returns to Chicago for four months to direct the prestige series Winter Hours, keeping her suitcase half-packed on the eleventh floor of The Larkin so she can leave the day picture wraps.\n\n" +
+      "On the very first morning of chemistry reads, Colette asks two young actors for an unscripted kiss—and Mara stops the room cold from the back wall.\n\n" +
+      "Over weeks on a freezing Chicago soundstage, friction turns into an undeniable, slow-burn pull neither woman can ignore. They wait until Mara’s contract wraps to cross the line. Then a streaming executive demands a controversial reshoot of the show’s most vulnerable scene—pulling Mara back onto Colette’s floor while they’re secretly sharing a bed, and putting their careers, their actors’ trust, and their fragile future on the line.\n\n" +
+      "CLOSED SET is a high-emotion, slow-burn sapphic behind-the-scenes romance featuring:\n\n" +
+      "• Ice Queen Film Director × Guarded Intimacy Coordinator\n\n" +
+      "• Age-Gap Slow Burn (37 & 48)\n\n" +
+      "• Workplace Ethics & Closed-Set Tension\n\n" +
+      "• Found Family Crew & Atmospheric Winter Chicago\n\n" +
+      "• Dual POV, Steamy Open-Door Heat & a Hard-Won HEA\n\n" +
+      "Book 8 in the interconnected Breaking Protocol series. Can be read as a complete standalone.",
+    idealReader:
+      "Adult romance readers who like an age-gap slow burn behind the scenes of a television production, with open-door heat.",
+    formats: [
+      {
+        format: "ebook",
+        // Kindle Unlimited, so the only ebook a reader can get is Amazon's: no
+        // master file, no EPUB key, no provider price.
+        availability: "available",
+        fulfillment: "amazon",
+        priceCents: usd(2.99),
+        pageCount: 332,
+        amazonAsin: "B0H6CG15XQ",
+        amazonUrl: amazon("B0H6CG15XQ"),
+        kdp: "live",
+        masterFileKey: null,
+        epubFileKey: null,
+        priceBasis:
+          "READ OFF THE LIVE /dp/ PAGE 2026-12-21: the buy box reads \"or $2.99 to buy\" beside Kindle Unlimited's \"Read for Free\" (the format switcher shows $0.00 for a Kindle Unlimited title and must not be recorded). Format: Kindle Edition, by Quinn Gallagher, published 2026-11-27; Amazon's own length estimate is 362 pages; the paperback has 332. The page links the hardcover B0HT428Z4Z and the paperback B0HT3QVM3K as its siblings.",
+      },
+      {
+        format: "paperback",
+        availability: "available",
+        fulfillment: "amazon",
+        priceCents: usd(14.99),
+        pageCount: 332,
+        isbn13: "979-8146413938",
+        amazonAsin: "B0HT3QVM3K",
+        amazonUrl: amazon("B0HT3QVM3K"),
+        kdp: "live",
+        masterFileKey: null,
+        priceBasis:
+          "READ OFF THE LIVE /dp/ PAGE 2026-12-21: $14.99, Format: Paperback, by Quinn Gallagher, ISBN-13 979-8146413938, 332 pages, 5.5 x 0.83 x 8.5 in, published 2026-11-27. The page links the Kindle edition B0H6CG15XQ and the hardcover B0HT428Z4Z as its siblings.",
+      },
+      {
+        format: "hardcover",
+        availability: "available",
+        fulfillment: "amazon",
+        priceCents: usd(24.99),
+        pageCount: 332,
+        isbn13: "979-8146413976",
+        amazonAsin: "B0HT428Z4Z",
+        amazonUrl: amazon("B0HT428Z4Z"),
+        kdp: "live",
+        masterFileKey: null,
+        priceBasis:
+          "READ OFF THE LIVE /dp/ PAGE 2026-12-21: $24.99, Format: Hardcover, by Quinn Gallagher, ISBN-13 979-8146413976, 332 pages, 5.74 x 1.02 x 8.74 in, published 2026-11-27. The page links the Kindle edition B0H6CG15XQ and the paperback B0HT3QVM3K as its siblings.",
+      },
+    ],
+    blockers: [
+      "LIVE ON AMAZON, VERIFIED 2026-12-21 by reading all three /dp/ pages: Kindle B0H6CG15XQ, paperback B0HT3QVM3K and hardcover B0HT428Z4Z each carry this title and Quinn Gallagher's name and list the other two in their format switcher. The owner's KDP Bookshelf as read on 2026-12-20 lists the same three as Live.",
+      "KDP SELECT: the Kindle edition is in Kindle Unlimited (buy box read 2026-12-21), so the ebook row is fulfillment \"amazon\" with no master file and no provider price.",
+      "COVER: MY-DİGİTAL-BOOK/LESBIAN-ROMANCE-SERIES/BOOK-8-CLOSED-SET/KDP-FINAL/3_KINDLE_EPUB/CLOSED-SET-KINDLE-COVER.jpg, the Kindle cover in the project's KDP-FINAL, ingested with scripts/covers/ingest-art.mjs (source SHA-256 in src/content/book-art-provenance.json). Compared by eye with Amazon's live main image on 2026-12-21: the same art.",
+    ],
+  },
+
+  {
+    // ADDED 2026-12-21 from
+    // MY-DİGİTAL-BOOK/BLACK-RIDGE-THE-LIVING-MOUNTAIN/BOOK-1-THE-LIVING-MOUNTAIN — Black
+    // Ridge Series, Book One. Every edition below was read off its live /dp/ page on
+    // 2026-12-21 (scripts/catalog/verify-amazon-asins.mjs; the record is in
+    // data/catalog/amazon-verification.json) and is listed as Live on the owner's KDP
+    // Bookshelf as read on 2026-12-20. The description is the live Amazon description of
+    // that day.
+    // The KDP title carries a trailing full stop ("Black Ridge: The Living Mountain."),
+    // which this page does not print.
+    // The live description ends with "Scroll up and click “Buy now” before the snow
+    // starts.", an instruction for the Amazon page; it is left out here.
+    slug: "black-ridge-the-living-mountain",
+    title: "Black Ridge: The Living Mountain",
+    subtitle: null,
+    language: "en",
+    pageCount: 326,
+    categories: ["supernatural-horror"],
+    authors: ["quinn-gallagher"],
+    series: { name: "Black Ridge Series", volume: 1 },
+    websiteStatus: "published",
+    publishedOn: "2026-10-16",
+    kdpSelect: true,
+    directSale: false,
+    directSaleBlockedBy:
+      "KDP Select exclusivity on the Kindle edition: the Kindle page B0HNF1GY5D shows the Kindle Unlimited \"Read for Free\" buy box (read 2026-12-21). While enrolled, the digital edition may not be sold or given away outside Amazon.",
+    providerPriceId: null,
+    onelinePromise:
+      "THE MOUNTAIN DOESN’T BURY BODIES.",
+    description:
+      "THE MOUNTAIN DOESN’T BURY BODIES.\n\n" +
+      "In the town of Mercy, nestled in a freezing Colorado valley, there are rules. Once you cross the snow line:\n\n" +
+      "Never whistle.\n\n" +
+      "Never strike the warm rocks.\n\n" +
+      "And if you hear a voice calling your name in the storm… never answer.\n\n" +
+      "Denver detective Sharon Vance comes to Mercy for one reason: a missing professor, and the list of thirty-one disappearances he left behind, every one written off as an accident. She wants answers. But the last plea for help to crackle over the radio from the mountain named only one person: Thea Morgan, a seasoned search-and-rescue leader.\n\n" +
+      "Now two women, and one very loyal dog, must climb into a mountain that does not behave like rock.\n\n" +
+      "Trails that fold back on themselves. Thousands of closed eyes twitching beneath the ice. An ancient hunter that hijacks radio frequencies and uses stolen voices, even your own, to call you out into the dark.\n\n" +
+      "As a forty-second ghostly loop on the radio grows clearer every night, Sharon and Thea realize they aren’t just climbing to the summit. The mountain is pulling them deep within itself.\n\n" +
+      "No secret left in the dark ever freezes to death.\n\n" +
+      "BLACK RIDGE: THE LIVING MOUNTAIN is the first book in the Black Ridge series: supernatural survival horror for readers who like their dread slow, cold and impossible to switch off.",
+    idealReader:
+      "Readers who like supernatural survival horror with the dread slow, cold and impossible to switch off.",
+    formats: [
+      {
+        format: "ebook",
+        // Kindle Unlimited, so the only ebook a reader can get is Amazon's: no
+        // master file, no EPUB key, no provider price.
+        availability: "available",
+        fulfillment: "amazon",
+        priceCents: usd(4.99),
+        pageCount: 326,
+        amazonAsin: "B0HNF1GY5D",
+        amazonUrl: amazon("B0HNF1GY5D"),
+        kdp: "live",
+        masterFileKey: null,
+        epubFileKey: null,
+        priceBasis:
+          "READ OFF THE LIVE /dp/ PAGE 2026-12-21: the buy box reads \"or $4.99 to buy\" beside Kindle Unlimited's \"Read for Free\" (the format switcher shows $0.00 for a Kindle Unlimited title and must not be recorded). Format: Kindle Edition, by Quinn Gallagher, published 2026-10-18; Amazon's own length estimate is 326 pages; the paperback has 326. The page links the hardcover B0HNDG3H36 and the paperback B0HNDD2QT3 as its siblings.",
+      },
+      {
+        format: "paperback",
+        availability: "available",
+        fulfillment: "amazon",
+        priceCents: usd(18.99),
+        pageCount: 326,
+        isbn13: "979-8162939375",
+        amazonAsin: "B0HNDD2QT3",
+        amazonUrl: amazon("B0HNDD2QT3"),
+        kdp: "live",
+        masterFileKey: null,
+        priceBasis:
+          "READ OFF THE LIVE /dp/ PAGE 2026-12-21: $18.99, Format: Paperback, by Quinn Gallagher, ISBN-13 979-8162939375, 326 pages, 6 x 0.82 x 9 in, published 2026-10-16. The page links the Kindle edition B0HNF1GY5D and the hardcover B0HNDG3H36 as its siblings.",
+      },
+      {
+        format: "hardcover",
+        availability: "available",
+        fulfillment: "amazon",
+        priceCents: usd(24.99),
+        pageCount: 326,
+        isbn13: "979-8162944157",
+        amazonAsin: "B0HNDG3H36",
+        amazonUrl: amazon("B0HNDG3H36"),
+        kdp: "live",
+        masterFileKey: null,
+        priceBasis:
+          "READ OFF THE LIVE /dp/ PAGE 2026-12-21: $24.99, Format: Hardcover, by Quinn Gallagher, ISBN-13 979-8162944157, 326 pages, 6.24 x 1.01 x 9.24 in, published 2026-10-16. The page links the Kindle edition B0HNF1GY5D and the paperback B0HNDD2QT3 as its siblings.",
+      },
+    ],
+    blockers: [
+      "LIVE ON AMAZON, VERIFIED 2026-12-21 by reading all three /dp/ pages: Kindle B0HNF1GY5D, paperback B0HNDD2QT3 and hardcover B0HNDG3H36 each carry this title and Quinn Gallagher's name and list the other two in their format switcher. The owner's KDP Bookshelf as read on 2026-12-20 lists the same three as Live.",
+      "KDP SELECT: the Kindle edition is in Kindle Unlimited (buy box read 2026-12-21), so the ebook row is fulfillment \"amazon\" with no master file and no provider price.",
+      "COVER: MY-DİGİTAL-BOOK/BLACK-RIDGE-THE-LIVING-MOUNTAIN/BOOK-1-THE-LIVING-MOUNTAIN/KDP-FINAL/3_KINDLE_EPUB/BLACK-RIDGE-THE-LIVING-MOUNTAIN-KINDLE-COVER.jpg, the Kindle cover in the project's KDP-FINAL, ingested with scripts/covers/ingest-art.mjs (source SHA-256 in src/content/book-art-provenance.json). Compared by eye with Amazon's live main image on 2026-12-21: the same art.",
+      "OWNER: the Amazon title of all three editions ends with a full stop (\"Black Ridge: The Living Mountain.\", read 2026-12-21), and the Kindle page's description ends with a call to action for the Amazon page that this page leaves out. Both are worth correcting in KDP.",
+    ],
+  },
+
+  {
+    // ADDED 2026-12-21 from
+    // MY-DİGİTAL-BOOK/BLACK-RIDGE-THE-LIVING-MOUNTAIN/BOOK-2-THE-FAR-SIDE — Black Ridge
+    // Series, Book Two. Every edition below was read off its live /dp/ page on 2026-12-21
+    // (scripts/catalog/verify-amazon-asins.mjs; the record is in
+    // data/catalog/amazon-verification.json) and is listed as Live on the owner's KDP
+    // Bookshelf as read on 2026-12-20. The description is the live Amazon description of
+    // that day.
+    slug: "black-ridge-the-far-side",
+    title: "Black Ridge: The Far Side",
+    subtitle: null,
+    language: "en",
+    pageCount: 282,
+    categories: ["supernatural-horror"],
+    authors: ["quinn-gallagher"],
+    series: { name: "Black Ridge Series", volume: 2 },
+    websiteStatus: "published",
+    publishedOn: "2026-12-06",
+    kdpSelect: true,
+    directSale: false,
+    directSaleBlockedBy:
+      "KDP Select exclusivity on the Kindle edition: the Kindle page B0HV3L1CKC shows the Kindle Unlimited \"Read for Free\" buy box (read 2026-12-21). While enrolled, the digital edition may not be sold or given away outside Amazon.",
+    providerPriceId: null,
+    onelinePromise:
+      "Forty seconds is all the mountain leaves open between the lost and the living.",
+    description:
+      "Forty seconds is all the mountain leaves open between the lost and the living.\n\n" +
+      "Beyond the seam, time keeps no honest measure. A person may be missing for one night and gone for fifty years. The lamps scattered across the dark slopes were lit by those who came before—but not every light marks a road home.\n\n" +
+      "Detective Sharon Vance and Search and Rescue leader Thea Morgan follow a century-old ledger, begun by Luther Pike in 1912, toward the Tower. With Fenrir and a small party of companions, they must cross the Glass Wood, the Furrow, the Black Water, and a bridge suspended over a void. Each landmark has its rule: keep your heart and feet slow among the glass trees. No fire among the glass. No voices in boxes.\n\n" +
+      "Then the Forty—a forty-second mayday loop from home—carries a message from Mercy. Hatch is calling their names. Something on the far side has heard him.\n\n" +
+      "To get home, they must reach the Tower before the Main Rift becomes a passage in both directions.\n\n" +
+      "Book Two of the Black Ridge series.",
+    idealReader:
+      "Readers who finished Black Ridge: The Living Mountain and want to follow Sharon Vance and Thea Morgan beyond the seam.",
+    formats: [
+      {
+        format: "ebook",
+        // Kindle Unlimited, so the only ebook a reader can get is Amazon's: no
+        // master file, no EPUB key, no provider price.
+        availability: "available",
+        fulfillment: "amazon",
+        priceCents: usd(4.99),
+        pageCount: 282,
+        amazonAsin: "B0HV3L1CKC",
+        amazonUrl: amazon("B0HV3L1CKC"),
+        kdp: "live",
+        masterFileKey: null,
+        epubFileKey: null,
+        priceBasis:
+          "READ OFF THE LIVE /dp/ PAGE 2026-12-21: the buy box reads \"or $4.99 to buy\" beside Kindle Unlimited's \"Read for Free\" (the format switcher shows $0.00 for a Kindle Unlimited title and must not be recorded). Format: Kindle Edition, by Quinn Gallagher, published 2026-12-07; Amazon's own length estimate is 344 pages; the paperback has 282. The page links the hardcover B0HV4T4H91 and the paperback B0HV4S9ZML as its siblings.",
+      },
+      {
+        format: "paperback",
+        availability: "available",
+        fulfillment: "amazon",
+        priceCents: usd(18.99),
+        pageCount: 282,
+        isbn13: "979-8149325368",
+        amazonAsin: "B0HV4S9ZML",
+        amazonUrl: amazon("B0HV4S9ZML"),
+        kdp: "live",
+        masterFileKey: null,
+        priceBasis:
+          "READ OFF THE LIVE /dp/ PAGE 2026-12-21: $18.99, Format: Paperback, by Quinn Gallagher, ISBN-13 979-8149325368, 282 pages, 6 x 0.71 x 9 in, published 2026-12-06. The page links the Kindle edition B0HV3L1CKC and the hardcover B0HV4T4H91 as its siblings.",
+      },
+      {
+        format: "hardcover",
+        availability: "available",
+        fulfillment: "amazon",
+        priceCents: usd(24.99),
+        pageCount: 282,
+        isbn13: "979-8149325498",
+        amazonAsin: "B0HV4T4H91",
+        amazonUrl: amazon("B0HV4T4H91"),
+        kdp: "live",
+        masterFileKey: null,
+        priceBasis:
+          "READ OFF THE LIVE /dp/ PAGE 2026-12-21: $24.99, Format: Hardcover, by Quinn Gallagher, ISBN-13 979-8149325498, 282 pages, 6.24 x 0.9 x 9.24 in, published 2026-12-06. The page links the Kindle edition B0HV3L1CKC and the paperback B0HV4S9ZML as its siblings.",
+      },
+    ],
+    blockers: [
+      "LIVE ON AMAZON, VERIFIED 2026-12-21 by reading all three /dp/ pages: Kindle B0HV3L1CKC, paperback B0HV4S9ZML and hardcover B0HV4T4H91 each carry this title and Quinn Gallagher's name and list the other two in their format switcher. The owner's KDP Bookshelf as read on 2026-12-20 lists the same three as Live.",
+      "KDP SELECT: the Kindle edition is in Kindle Unlimited (buy box read 2026-12-21), so the ebook row is fulfillment \"amazon\" with no master file and no provider price.",
+      "COVER: MY-DİGİTAL-BOOK/BLACK-RIDGE-THE-LIVING-MOUNTAIN/BOOK-2-THE-FAR-SIDE/KDP-FINAL/3_KINDLE_EPUB/BLACK-RIDGE-THE-FAR-SIDE-KINDLE-COVER.jpg, the Kindle cover in the project's KDP-FINAL, ingested with scripts/covers/ingest-art.mjs (source SHA-256 in src/content/book-art-provenance.json). Compared by eye with Amazon's live main image on 2026-12-21: the same art.",
+    ],
+  },
+
+  {
+    // ADDED 2026-12-21 from
+    // MY-DİGİTAL-BOOK/BLACK-RIDGE-THE-LIVING-MOUNTAIN/BOOK-3-WHAT-MERCY-OWES — Black Ridge
+    // Series, Book Three. Every edition below was read off its live /dp/ page on
+    // 2026-12-21 (scripts/catalog/verify-amazon-asins.mjs; the record is in
+    // data/catalog/amazon-verification.json) and is listed as Live on the owner's KDP
+    // Bookshelf as read on 2026-12-20. The description is the live Amazon description of
+    // that day.
+    slug: "black-ridge-what-mercy-owes",
+    title: "Black Ridge: What Mercy Owes",
+    subtitle: null,
+    language: "en",
+    pageCount: 280,
+    categories: ["supernatural-horror"],
+    authors: ["quinn-gallagher"],
+    series: { name: "Black Ridge Series", volume: 3 },
+    websiteStatus: "published",
+    publishedOn: "2026-12-06",
+    kdpSelect: true,
+    directSale: false,
+    directSaleBlockedBy:
+      "KDP Select exclusivity on the Kindle edition: the Kindle page B0HV27DP29 shows the Kindle Unlimited \"Read for Free\" buy box (read 2026-12-21). While enrolled, the digital edition may not be sold or given away outside Amazon.",
+    providerPriceId: null,
+    onelinePromise:
+      "Fifteen seconds on the air every twelve minutes is all that stands between a town in stone and the dark outside.",
+    description:
+      "Fifteen seconds on the air every twelve minutes is all that stands between a town in stone and the dark outside.\n\n" +
+      "Mercy has gone underground.\n\n" +
+      "The Pack moves through the streets while the survivors crowd into a stone vault beneath the town. Every twelve minutes, Lorraine Haskett sends fifteen seconds of her voice into the dark. It is the only message they have left. Above the fog, on a freezing ridge, Detective Sharon Vance and Search and Rescue leader Thea Morgan are running out of warmth, strength, and time.\n\n" +
+      "There is only one way down: the abandoned 1912 drift. Beyond it lie the Upper Workings and the Marrow Lift, a fifty-minute journey into the mountain on rails that may no longer hold. Behind them, ranks of silent figures descend from the crest. Below, a town waits behind stone and iron.\n\n" +
+      "But the danger beneath Black Ridge is older than the mine. Somewhere behind a sealed records-room door lies the ledger of the Mercy Benevolent Society: a century of names, payments, and a bargain whose true cost has never been entered in full.\n\n" +
+      "The road can be broken. The ledger can be opened. But before Mercy can face what it owes, someone must finally count the people who paid.\n\n" +
+      "Book Three of the Black Ridge series.",
+    idealReader:
+      "Readers who finished Black Ridge: The Far Side and want to see the town of Mercy face what it owes.",
+    formats: [
+      {
+        format: "ebook",
+        // Kindle Unlimited, so the only ebook a reader can get is Amazon's: no
+        // master file, no EPUB key, no provider price.
+        availability: "available",
+        fulfillment: "amazon",
+        priceCents: usd(4.99),
+        pageCount: 280,
+        amazonAsin: "B0HV27DP29",
+        amazonUrl: amazon("B0HV27DP29"),
+        kdp: "live",
+        masterFileKey: null,
+        epubFileKey: null,
+        priceBasis:
+          "READ OFF THE LIVE /dp/ PAGE 2026-12-21: the buy box reads \"or $4.99 to buy\" beside Kindle Unlimited's \"Read for Free\" (the format switcher shows $0.00 for a Kindle Unlimited title and must not be recorded). Format: Kindle Edition, by Quinn Gallagher, published 2026-12-06; Amazon's own length estimate is 282 pages; the paperback has 280. The page links the hardcover B0HV2B9MGH and the paperback B0HV2C18ZC as its siblings.",
+      },
+      {
+        format: "paperback",
+        availability: "available",
+        fulfillment: "amazon",
+        priceCents: usd(14.99),
+        pageCount: 280,
+        isbn13: "979-8149330263",
+        amazonAsin: "B0HV2C18ZC",
+        amazonUrl: amazon("B0HV2C18ZC"),
+        kdp: "live",
+        masterFileKey: null,
+        priceBasis:
+          "READ OFF THE LIVE /dp/ PAGE 2026-12-21: $14.99, Format: Paperback, by Quinn Gallagher, ISBN-13 979-8149330263, 280 pages, 6 x 0.7 x 9 in, published 2026-12-06. The page links the Kindle edition B0HV27DP29 and the hardcover B0HV2B9MGH as its siblings.",
+      },
+      {
+        format: "hardcover",
+        availability: "available",
+        fulfillment: "amazon",
+        priceCents: usd(24.99),
+        pageCount: 280,
+        isbn13: "979-8149330461",
+        amazonAsin: "B0HV2B9MGH",
+        amazonUrl: amazon("B0HV2B9MGH"),
+        kdp: "live",
+        masterFileKey: null,
+        priceBasis:
+          "READ OFF THE LIVE /dp/ PAGE 2026-12-21: $24.99, Format: Hardcover, by Quinn Gallagher, ISBN-13 979-8149330461, 280 pages, 6.24 x 0.89 x 9.24 in, published 2026-12-06. The page links the Kindle edition B0HV27DP29 and the paperback B0HV2C18ZC as its siblings.",
+      },
+    ],
+    blockers: [
+      "LIVE ON AMAZON, VERIFIED 2026-12-21 by reading all three /dp/ pages: Kindle B0HV27DP29, paperback B0HV2C18ZC and hardcover B0HV2B9MGH each carry this title and Quinn Gallagher's name and list the other two in their format switcher. The owner's KDP Bookshelf as read on 2026-12-20 lists the same three as Live.",
+      "KDP SELECT: the Kindle edition is in Kindle Unlimited (buy box read 2026-12-21), so the ebook row is fulfillment \"amazon\" with no master file and no provider price.",
+      "COVER: MY-DİGİTAL-BOOK/BLACK-RIDGE-THE-LIVING-MOUNTAIN/BOOK-3-WHAT-MERCY-OWES/KDP-FINAL/3_KINDLE_EPUB/BLACK-RIDGE-WHAT-MERCY-OWES-KINDLE-COVER.jpg, the Kindle cover in the project's KDP-FINAL, ingested with scripts/covers/ingest-art.mjs (source SHA-256 in src/content/book-art-provenance.json). Compared by eye with Amazon's live main image on 2026-12-21: the same art.",
+    ],
+  },
+
+  {
+    // ADDED 2026-12-21 from MY-DİGİTAL-BOOK/BLACK-RIDGE-THE-LIVING-MOUNTAIN/BOOK-4-FINAL —
+    // Black Ridge Series, Book Four. Every edition below was read off its live /dp/ page
+    // on 2026-12-21 (scripts/catalog/verify-amazon-asins.mjs; the record is in
+    // data/catalog/amazon-verification.json) and is listed as Live on the owner's KDP
+    // Bookshelf as read on 2026-12-20. The description is the live Amazon description of
+    // that day.
+    slug: "black-ridge-hold-the-end",
+    title: "Black Ridge: Hold the End",
+    subtitle: null,
+    language: "en",
+    pageCount: 280,
+    categories: ["supernatural-horror"],
+    authors: ["quinn-gallagher"],
+    series: { name: "Black Ridge Series", volume: 4 },
+    websiteStatus: "published",
+    publishedOn: "2026-12-17",
+    kdpSelect: true,
+    directSale: false,
+    directSaleBlockedBy:
+      "KDP Select exclusivity on the Kindle edition: the Kindle page B0HWKLK6V7 shows the Kindle Unlimited \"Read for Free\" buy box (read 2026-12-21). While enrolled, the digital edition may not be sold or given away outside Amazon.",
+    providerPriceId: null,
+    onelinePromise:
+      "The light comes every fifteen seconds. Someone has to hold the end.",
+    description:
+      "The light comes every fifteen seconds. Someone has to hold the end.\n\n" +
+      "The Lift is gone. The ledger is open. And above the ice fog, the blue light on the summit of Black Ridge has not gone out.\n\n" +
+      "Then Thea Morgan spots a second light on the north shoulder—smaller, the blue of a gas flame, pulsing every fifteen seconds from the doorway of an old ventilation raise. Someone has carried a living fragment of the column up out of the dark. And if the door at the summit is ever to be shut for good, it must be carried back down to the Hollow before the last forty-second window closes at ten past twelve.\n\n" +
+      "With the Pack asleep in the streets of Mercy and only two cans of spray left between them, Detective Sharon Vance, search-and-rescue leader Thea Morgan, Marcus “Hatch” Miller, Caleb, Danielle, Walt, and Rusty Kincaid make one final climb into the mountain. Below them in the vault, eighty-one-year-old dispatcher Lorraine Haskett and ten-year-old Eli hold the room together with a hum, a fading battery, and a list of names that stretches back more than a century.\n\n" +
+      "Inside the mountain wait the sealed leaves kept for the Seventh Chair—and the truth about what it actually costs to close the door. Nobody will be given. Not this time. But when the bell rings at twelve-ten and twenty, someone will have to sit, someone will have to hold the rope, and someone will have to step across before the count runs out.\n\n" +
+      "Book Four—the final book of the Black Ridge series.",
+    idealReader:
+      "Readers who have followed the Black Ridge series this far and want to see the door at the summit shut.",
+    formats: [
+      {
+        format: "ebook",
+        // Kindle Unlimited, so the only ebook a reader can get is Amazon's: no
+        // master file, no EPUB key, no provider price.
+        availability: "available",
+        fulfillment: "amazon",
+        priceCents: usd(4.99),
+        pageCount: 280,
+        amazonAsin: "B0HWKLK6V7",
+        amazonUrl: amazon("B0HWKLK6V7"),
+        kdp: "live",
+        masterFileKey: null,
+        epubFileKey: null,
+        priceBasis:
+          "READ OFF THE LIVE /dp/ PAGE 2026-12-21: the buy box reads \"or $4.99 to buy\" beside Kindle Unlimited's \"Read for Free\" (the format switcher shows $0.00 for a Kindle Unlimited title and must not be recorded). Format: Kindle Edition, by Quinn Gallagher, published 2026-12-17; Amazon's own length estimate is 329 pages; the paperback has 280. The page links the hardcover B0HWKMZLZ4 and the paperback B0HWLBN96X as its siblings.",
+      },
+      {
+        format: "paperback",
+        availability: "available",
+        fulfillment: "amazon",
+        priceCents: usd(18.99),
+        pageCount: 280,
+        isbn13: "979-8153604480",
+        amazonAsin: "B0HWLBN96X",
+        amazonUrl: amazon("B0HWLBN96X"),
+        kdp: "live",
+        masterFileKey: null,
+        priceBasis:
+          "READ OFF THE LIVE /dp/ PAGE 2026-12-21: $18.99, Format: Paperback, by Quinn Gallagher, ISBN-13 979-8153604480, 280 pages, 6 x 0.7 x 9 in, published 2026-12-17. The page links the Kindle edition B0HWKLK6V7 and the hardcover B0HWKMZLZ4 as its siblings.",
+      },
+      {
+        format: "hardcover",
+        availability: "available",
+        fulfillment: "amazon",
+        priceCents: usd(27.99),
+        pageCount: 280,
+        isbn13: "979-8153604572",
+        amazonAsin: "B0HWKMZLZ4",
+        amazonUrl: amazon("B0HWKMZLZ4"),
+        kdp: "live",
+        masterFileKey: null,
+        priceBasis:
+          "READ OFF THE LIVE /dp/ PAGE 2026-12-21: $27.99, Format: Hardcover, by Quinn Gallagher, ISBN-13 979-8153604572, 280 pages, 6.24 x 0.89 x 9.24 in, published 2026-12-17. The page links the Kindle edition B0HWKLK6V7 and the paperback B0HWLBN96X as its siblings.",
+      },
+    ],
+    blockers: [
+      "LIVE ON AMAZON, VERIFIED 2026-12-21 by reading all three /dp/ pages: Kindle B0HWKLK6V7, paperback B0HWLBN96X and hardcover B0HWKMZLZ4 each carry this title and Quinn Gallagher's name and list the other two in their format switcher. The owner's KDP Bookshelf as read on 2026-12-20 lists the same three as Live.",
+      "KDP SELECT: the Kindle edition is in Kindle Unlimited (buy box read 2026-12-21), so the ebook row is fulfillment \"amazon\" with no master file and no provider price.",
+      "COVER: MY-DİGİTAL-BOOK/BLACK-RIDGE-THE-LIVING-MOUNTAIN/BOOK-4-FINAL/KDP-FINAL/3_KINDLE_EPUB/BLACK-RIDGE-HOLD-THE-END-KINDLE-COVER.jpg, the Kindle cover in the project's KDP-FINAL, ingested with scripts/covers/ingest-art.mjs (source SHA-256 in src/content/book-art-provenance.json). Compared by eye with Amazon's live main image on 2026-12-21: the same art.",
+    ],
+  },
+
+  {
+    // ADDED 2026-12-21 from
+    // MY-DİGİTAL-BOOK/BLACK-RIDGE-THE-LIVING-MOUNTAIN/FIELD-NOTES-FROM-BLACK-RIDGE — a
+    // companion to the Black Ridge series, with no series volume of its own on Amazon.
+    // Every edition below was read off its live /dp/ page on 2026-12-21
+    // (scripts/catalog/verify-amazon-asins.mjs; the record is in
+    // data/catalog/amazon-verification.json) and is listed as Live on the owner's KDP
+    // Bookshelf as read on 2026-12-20. The description is the live Amazon description of
+    // that day.
+    // Not a volume of the Black Ridge Series on Amazon (its title carries no series), so
+    // `series` is null. The live description runs a heading into its first bullet
+    // ("ARCHIVES:• The Bestiary"); the break is restored here.
+    slug: "field-notes-from-black-ridge",
+    title: "Field Notes from Black Ridge",
+    subtitle: "A Survival Bestiary from the Notebooks of Ilyas Kara",
+    language: "en",
+    pageCount: 216,
+    categories: ["supernatural-horror"],
+    authors: ["quinn-gallagher"],
+    series: null,
+    websiteStatus: "published",
+    publishedOn: "2026-10-18",
+    kdpSelect: true,
+    directSale: false,
+    directSaleBlockedBy:
+      "KDP Select exclusivity on the Kindle edition: the Kindle page B0HNF5WXH5 shows the Kindle Unlimited \"Read for Free\" buy box (read 2026-12-21). While enrolled, the digital edition may not be sold or given away outside Amazon.",
+    providerPriceId: null,
+    onelinePromise:
+      "\"IF YOU HAVE FOUND THIS BOOK, YOU ARE ON THE MOUNTAIN.\"",
+    description:
+      "\"IF YOU HAVE FOUND THIS BOOK, YOU ARE ON THE MOUNTAIN.\"\n\n" +
+      "This is not a travelogue. It is an artifact of survival.\n\n" +
+      "In October 2019, U.S. Forest Service cartographer Ilyas Kara disappeared into the frozen, uncharted labyrinth of the Black Ridge massif. When search and rescue teams reached the upper ridges years later, they didn’t find a body. They found an oilcloth bundle bound with cord, hidden inside an ice fissure—containing 216 pages of frantic pencil sketches, anomalous surveyor coordinates, and the harrowing field records of a man documenting things that defy physical law.\n\n" +
+      "Field Notes from Black Ridge is the complete, high-fidelity archival reproduction of that recovered journal, compiled and annotated with grease-pencil field notes by SAR investigator Marcus \"Hatch\" Miller.\n\n" +
+      "INSIDE THE EXPEDITION ARCHIVES:\n\n" +
+      "• The Bestiary: Complete anatomical studies, behavioral notes, and encounters with apex mountain entities—including the blind, chalk-white Pale Pack; the acoustic mimicry of the Voice Weaver; the shifting plates of the Obsidian Shell; and the faceless horror of the Skin Wearer.\n\n" +
+      "• The Anomalies: First-hand documentation of localized geographic fractures—the knife-edge perimeter of The Hem, the gravity-defying Suspended Avalanche, subterranean Pulse Lakes, and the petrified glass monorails of The Choir.\n\n" +
+      "• The Forty-Second Loop: A forensic second-by-second spectrogram and transcript of the ghost radio transmission repeating endlessly across dead emergency channels since 1957.\n\n" +
+      "• Tactical Survival Protocols: 22 hard-earned mountain rules, improvised rope rigs, reverse-growing needle ice studies, and compass fissure anomalies.\n\n" +
+      "• 20 Unresolved Open Files: Redacted records, missing evidence envelopes, and coordinates that vanish upon inspection.\n\n" +
+      "\"The stones breathe. Some days the snow falls up. In the valley, the voices of other years call to each other... Whatever you hear out there, do not go outside. Whatever you see, measure it before you believe it.\"\n\n" +
+      "— Ilyas Kara, Field Note Frame 152\n\n" +
+      "A COLLECTIBLE IMMERSIVE ARTIFACT\n\n" +
+      "Designed in the tradition of tactile in-world journals (such as Gravity Falls: Journal 3 and House of Leaves), this standalone companion volume features over 150 detailed graphite illustrations, hand-lettered journal entries, authentic document reconstructions, and weathered field maps.\n\n" +
+      "Can be read as an independent standalone survival horror bestiary, or experienced alongside the primary novel, Black Ridge: The Living Mountain.",
+    idealReader:
+      "Readers who love illustrated in-world journals, and readers of Black Ridge: The Living Mountain who want the mountain's bestiary, maps and open files.",
+    formats: [
+      {
+        format: "ebook",
+        // Kindle Unlimited, so the only ebook a reader can get is Amazon's: no
+        // master file, no EPUB key, no provider price.
+        availability: "available",
+        fulfillment: "amazon",
+        priceCents: usd(9.99),
+        pageCount: 216,
+        amazonAsin: "B0HNF5WXH5",
+        amazonUrl: amazon("B0HNF5WXH5"),
+        kdp: "live",
+        masterFileKey: null,
+        epubFileKey: null,
+        priceBasis:
+          "READ OFF THE LIVE /dp/ PAGE 2026-12-21: the buy box reads \"or $9.99 to buy\" beside Kindle Unlimited's \"Read for Free\" (the format switcher shows $0.00 for a Kindle Unlimited title and must not be recorded). Format: Kindle Edition, by Quinn Gallagher, published 2026-10-18; Amazon's own length estimate is 216 pages; the paperback has 216. The page links the hardcover B0HNH6ND6Z and the paperback B0HNJMT1BD as its siblings.",
+      },
+      {
+        format: "paperback",
+        availability: "available",
+        fulfillment: "amazon",
+        priceCents: usd(14.99),
+        pageCount: 216,
+        isbn13: "979-8163164059",
+        amazonAsin: "B0HNJMT1BD",
+        amazonUrl: amazon("B0HNJMT1BD"),
+        kdp: "live",
+        masterFileKey: null,
+        priceBasis:
+          "READ OFF THE LIVE /dp/ PAGE 2026-12-21: $14.99, Format: Paperback, by Quinn Gallagher, ISBN-13 979-8163164059, 216 pages, 7 x 0.54 x 10 in, published 2026-10-18. The page links the Kindle edition B0HNF5WXH5 and the hardcover B0HNH6ND6Z as its siblings.",
+      },
+      {
+        format: "hardcover",
+        availability: "available",
+        fulfillment: "amazon",
+        priceCents: usd(24.99),
+        pageCount: 216,
+        isbn13: "979-8163176915",
+        amazonAsin: "B0HNH6ND6Z",
+        amazonUrl: amazon("B0HNH6ND6Z"),
+        kdp: "live",
+        masterFileKey: null,
+        priceBasis:
+          "READ OFF THE LIVE /dp/ PAGE 2026-12-21: $24.99, Format: Hardcover, by Quinn Gallagher, ISBN-13 979-8163176915, 216 pages, 7.24 x 0.73 x 10.24 in, published 2026-10-18. The page links the Kindle edition B0HNF5WXH5 and the paperback B0HNJMT1BD as its siblings.",
+      },
+    ],
+    blockers: [
+      "LIVE ON AMAZON, VERIFIED 2026-12-21 by reading all three /dp/ pages: Kindle B0HNF5WXH5, paperback B0HNJMT1BD and hardcover B0HNH6ND6Z each carry this title and Quinn Gallagher's name and list the other two in their format switcher. The owner's KDP Bookshelf as read on 2026-12-20 lists the same three as Live.",
+      "KDP SELECT: the Kindle edition is in Kindle Unlimited (buy box read 2026-12-21), so the ebook row is fulfillment \"amazon\" with no master file and no provider price.",
+      "COVER: MY-DİGİTAL-BOOK/BLACK-RIDGE-THE-LIVING-MOUNTAIN/FIELD-NOTES-FROM-BLACK-RIDGE/KDP-FINAL/3_KINDLE_EPUB/FIELD-NOTES-FROM-BLACK-RIDGE-KINDLE-COVER.jpg, the Kindle cover in the project's KDP-FINAL, ingested with scripts/covers/ingest-art.mjs (source SHA-256 in src/content/book-art-provenance.json). Compared by eye with Amazon's live main image on 2026-12-21: the same art.",
     ],
   },
 ];

@@ -530,6 +530,46 @@
       "entity": "words-from-the-gods"
     },
     {
+      "path": "/images/books/back-of-house.webp",
+      "width": 1000,
+      "height": 1500,
+      "bytes": 154758,
+      "slot": "book-cover",
+      "entity": "back-of-house"
+    },
+    {
+      "path": "/images/books/black-ridge-hold-the-end.webp",
+      "width": 1000,
+      "height": 1600,
+      "bytes": 124542,
+      "slot": "book-cover",
+      "entity": "black-ridge-hold-the-end"
+    },
+    {
+      "path": "/images/books/black-ridge-the-far-side.webp",
+      "width": 1000,
+      "height": 1600,
+      "bytes": 187934,
+      "slot": "book-cover",
+      "entity": "black-ridge-the-far-side"
+    },
+    {
+      "path": "/images/books/black-ridge-the-living-mountain.webp",
+      "width": 1000,
+      "height": 1600,
+      "bytes": 140130,
+      "slot": "book-cover",
+      "entity": "black-ridge-the-living-mountain"
+    },
+    {
+      "path": "/images/books/black-ridge-what-mercy-owes.webp",
+      "width": 1000,
+      "height": 1600,
+      "bytes": 121152,
+      "slot": "book-cover",
+      "entity": "black-ridge-what-mercy-owes"
+    },
+    {
       "path": "/images/books/book-of-were-wolves.webp",
       "width": 1067,
       "height": 1600,
@@ -552,6 +592,14 @@
       "bytes": 162416,
       "slot": "book-cover",
       "entity": "chess-and-playing-cards"
+    },
+    {
+      "path": "/images/books/closed-set.webp",
+      "width": 1000,
+      "height": 1500,
+      "bytes": 128372,
+      "slot": "book-cover",
+      "entity": "closed-set"
     },
     {
       "path": "/images/books/codex-bestiarium.webp",
@@ -610,6 +658,14 @@
       "entity": "fairy-mythology-vol-2"
     },
     {
+      "path": "/images/books/field-notes-from-black-ridge.webp",
+      "width": 1000,
+      "height": 1600,
+      "bytes": 402118,
+      "slot": "book-cover",
+      "entity": "field-notes-from-black-ridge"
+    },
+    {
       "path": "/images/books/games-ancient-and-oriental.webp",
       "width": 1067,
       "height": 1600,
@@ -624,6 +680,22 @@
       "bytes": 289708,
       "slot": "book-cover",
       "entity": "greek-alphabet-handwriting-workbook"
+    },
+    {
+      "path": "/images/books/hold-short.webp",
+      "width": 1000,
+      "height": 1500,
+      "bytes": 126404,
+      "slot": "book-cover",
+      "entity": "hold-short"
+    },
+    {
+      "path": "/images/books/home-is-the-harbor.webp",
+      "width": 1000,
+      "height": 1600,
+      "bytes": 227488,
+      "slot": "book-cover",
+      "entity": "home-is-the-harbor"
     },
     {
       "path": "/images/books/how-the-world-began.webp",
@@ -666,6 +738,14 @@
       "entity": "kwaidan"
     },
     {
+      "path": "/images/books/load-bearing.webp",
+      "width": 1000,
+      "height": 1500,
+      "bytes": 220642,
+      "slot": "book-cover",
+      "entity": "load-bearing"
+    },
+    {
       "path": "/images/books/mancala.webp",
       "width": 1067,
       "height": 1600,
@@ -680,6 +760,14 @@
       "bytes": 215192,
       "slot": "book-cover",
       "entity": "meditations"
+    },
+    {
+      "path": "/images/books/motion-to-compel.webp",
+      "width": 1000,
+      "height": 1500,
+      "bytes": 194322,
+      "slot": "book-cover",
+      "entity": "motion-to-compel"
     },
     {
       "path": "/images/books/mythical-monsters.webp",
@@ -698,6 +786,22 @@
       "entity": "myths-and-legends-of-china"
     },
     {
+      "path": "/images/books/off-my-channel.webp",
+      "width": 1000,
+      "height": 1500,
+      "bytes": 257392,
+      "slot": "book-cover",
+      "entity": "off-my-channel"
+    },
+    {
+      "path": "/images/books/opposition-research.webp",
+      "width": 1000,
+      "height": 1500,
+      "bytes": 138014,
+      "slot": "book-cover",
+      "entity": "opposition-research"
+    },
+    {
       "path": "/images/books/pencil-and-paper.webp",
       "width": 1000,
       "height": 1600,
@@ -714,6 +818,14 @@
       "entity": "puzzles-old-and-new"
     },
     {
+      "path": "/images/books/return-to-play.webp",
+      "width": 1000,
+      "height": 1500,
+      "bytes": 162662,
+      "slot": "book-cover",
+      "entity": "return-to-play"
+    },
+    {
       "path": "/images/books/ridge-runner.webp",
       "width": 1000,
       "height": 1500,
@@ -722,12 +834,28 @@
       "entity": "ridge-runner"
     },
     {
+      "path": "/images/books/salt-on-the-menu.webp",
+      "width": 1000,
+      "height": 1500,
+      "bytes": 264192,
+      "slot": "book-cover",
+      "entity": "salt-on-the-menu"
+    },
+    {
       "path": "/images/books/sea-monsters-unmasked.webp",
       "width": 1067,
       "height": 1600,
       "bytes": 92344,
       "slot": "book-cover",
       "entity": "sea-monsters-unmasked"
+    },
+    {
+      "path": "/images/books/second-opinion.webp",
+      "width": 1000,
+      "height": 1500,
+      "bytes": 184894,
+      "slot": "book-cover",
+      "entity": "second-opinion"
     },
     {
       "path": "/images/books/seneca-selected-dialogues.webp",
@@ -754,6 +882,14 @@
       "entity": "the-great-book-of-world-myths"
     },
     {
+      "path": "/images/books/the-house-at-low-tide.webp",
+      "width": 1000,
+      "height": 1500,
+      "bytes": 249022,
+      "slot": "book-cover",
+      "entity": "the-house-at-low-tide"
+    },
+    {
       "path": "/images/books/the-long-way-back.webp",
       "width": 1000,
       "height": 1600,
@@ -776,6 +912,14 @@
       "bytes": 180358,
       "slot": "book-cover",
       "entity": "the-puzzles-of-henry-dudeney"
+    },
+    {
+      "path": "/images/books/the-stories-we-keep.webp",
+      "width": 1000,
+      "height": 1500,
+      "bytes": 228636,
+      "slot": "book-cover",
+      "entity": "the-stories-we-keep"
     },
     {
       "path": "/images/books/the-sweetest-season.webp",
@@ -802,6 +946,46 @@
       "entity": "all-the-quiet-places"
     },
     {
+      "path": "/images/books/thumb/back-of-house.webp",
+      "width": 432,
+      "height": 648,
+      "bytes": 48042,
+      "slot": "book-thumb",
+      "entity": "back-of-house"
+    },
+    {
+      "path": "/images/books/thumb/black-ridge-hold-the-end.webp",
+      "width": 432,
+      "height": 691,
+      "bytes": 30830,
+      "slot": "book-thumb",
+      "entity": "black-ridge-hold-the-end"
+    },
+    {
+      "path": "/images/books/thumb/black-ridge-the-far-side.webp",
+      "width": 432,
+      "height": 691,
+      "bytes": 42396,
+      "slot": "book-thumb",
+      "entity": "black-ridge-the-far-side"
+    },
+    {
+      "path": "/images/books/thumb/black-ridge-the-living-mountain.webp",
+      "width": 432,
+      "height": 691,
+      "bytes": 34520,
+      "slot": "book-thumb",
+      "entity": "black-ridge-the-living-mountain"
+    },
+    {
+      "path": "/images/books/thumb/black-ridge-what-mercy-owes.webp",
+      "width": 432,
+      "height": 691,
+      "bytes": 30558,
+      "slot": "book-thumb",
+      "entity": "black-ridge-what-mercy-owes"
+    },
+    {
       "path": "/images/books/thumb/book-of-were-wolves.webp",
       "width": 432,
       "height": 648,
@@ -824,6 +1008,14 @@
       "bytes": 43626,
       "slot": "book-thumb",
       "entity": "chess-and-playing-cards"
+    },
+    {
+      "path": "/images/books/thumb/closed-set.webp",
+      "width": 432,
+      "height": 648,
+      "bytes": 39238,
+      "slot": "book-thumb",
+      "entity": "closed-set"
     },
     {
       "path": "/images/books/thumb/codex-bestiarium.webp",
@@ -882,6 +1074,14 @@
       "entity": "fairy-mythology-vol-2"
     },
     {
+      "path": "/images/books/thumb/field-notes-from-black-ridge.webp",
+      "width": 432,
+      "height": 691,
+      "bytes": 109926,
+      "slot": "book-thumb",
+      "entity": "field-notes-from-black-ridge"
+    },
+    {
       "path": "/images/books/thumb/games-ancient-and-oriental.webp",
       "width": 432,
       "height": 648,
@@ -896,6 +1096,22 @@
       "bytes": 70788,
       "slot": "book-thumb",
       "entity": "greek-alphabet-handwriting-workbook"
+    },
+    {
+      "path": "/images/books/thumb/hold-short.webp",
+      "width": 432,
+      "height": 648,
+      "bytes": 39386,
+      "slot": "book-thumb",
+      "entity": "hold-short"
+    },
+    {
+      "path": "/images/books/thumb/home-is-the-harbor.webp",
+      "width": 432,
+      "height": 691,
+      "bytes": 49022,
+      "slot": "book-thumb",
+      "entity": "home-is-the-harbor"
     },
     {
       "path": "/images/books/thumb/how-the-world-began.webp",
@@ -938,6 +1154,14 @@
       "entity": "kwaidan"
     },
     {
+      "path": "/images/books/thumb/load-bearing.webp",
+      "width": 432,
+      "height": 648,
+      "bytes": 58430,
+      "slot": "book-thumb",
+      "entity": "load-bearing"
+    },
+    {
       "path": "/images/books/thumb/mancala.webp",
       "width": 432,
       "height": 648,
@@ -952,6 +1176,14 @@
       "bytes": 20830,
       "slot": "book-thumb",
       "entity": "meditations"
+    },
+    {
+      "path": "/images/books/thumb/motion-to-compel.webp",
+      "width": 432,
+      "height": 648,
+      "bytes": 50086,
+      "slot": "book-thumb",
+      "entity": "motion-to-compel"
     },
     {
       "path": "/images/books/thumb/mythical-monsters.webp",
@@ -970,6 +1202,22 @@
       "entity": "myths-and-legends-of-china"
     },
     {
+      "path": "/images/books/thumb/off-my-channel.webp",
+      "width": 432,
+      "height": 648,
+      "bytes": 68250,
+      "slot": "book-thumb",
+      "entity": "off-my-channel"
+    },
+    {
+      "path": "/images/books/thumb/opposition-research.webp",
+      "width": 432,
+      "height": 648,
+      "bytes": 41658,
+      "slot": "book-thumb",
+      "entity": "opposition-research"
+    },
+    {
       "path": "/images/books/thumb/pencil-and-paper.webp",
       "width": 432,
       "height": 691,
@@ -986,6 +1234,14 @@
       "entity": "puzzles-old-and-new"
     },
     {
+      "path": "/images/books/thumb/return-to-play.webp",
+      "width": 432,
+      "height": 648,
+      "bytes": 49336,
+      "slot": "book-thumb",
+      "entity": "return-to-play"
+    },
+    {
       "path": "/images/books/thumb/ridge-runner.webp",
       "width": 432,
       "height": 648,
@@ -994,12 +1250,28 @@
       "entity": "ridge-runner"
     },
     {
+      "path": "/images/books/thumb/salt-on-the-menu.webp",
+      "width": 432,
+      "height": 648,
+      "bytes": 65338,
+      "slot": "book-thumb",
+      "entity": "salt-on-the-menu"
+    },
+    {
       "path": "/images/books/thumb/sea-monsters-unmasked.webp",
       "width": 432,
       "height": 648,
       "bytes": 11938,
       "slot": "book-thumb",
       "entity": "sea-monsters-unmasked"
+    },
+    {
+      "path": "/images/books/thumb/second-opinion.webp",
+      "width": 432,
+      "height": 648,
+      "bytes": 49262,
+      "slot": "book-thumb",
+      "entity": "second-opinion"
     },
     {
       "path": "/images/books/thumb/seneca-selected-dialogues.webp",
@@ -1026,6 +1298,14 @@
       "entity": "the-great-book-of-world-myths"
     },
     {
+      "path": "/images/books/thumb/the-house-at-low-tide.webp",
+      "width": 432,
+      "height": 648,
+      "bytes": 60650,
+      "slot": "book-thumb",
+      "entity": "the-house-at-low-tide"
+    },
+    {
       "path": "/images/books/thumb/the-long-way-back.webp",
       "width": 432,
       "height": 691,
@@ -1048,6 +1328,14 @@
       "bytes": 35224,
       "slot": "book-thumb",
       "entity": "the-puzzles-of-henry-dudeney"
+    },
+    {
+      "path": "/images/books/thumb/the-stories-we-keep.webp",
+      "width": 432,
+      "height": 648,
+      "bytes": 52574,
+      "slot": "book-thumb",
+      "entity": "the-stories-we-keep"
     },
     {
       "path": "/images/books/thumb/the-sweetest-season.webp",
@@ -1978,6 +2266,166 @@
       "entity": "all-the-quiet-places"
     },
     {
+      "path": "/images/previews/back-of-house/p10.webp",
+      "width": 825,
+      "height": 1275,
+      "bytes": 103194,
+      "slot": "book-preview",
+      "entity": "back-of-house"
+    },
+    {
+      "path": "/images/previews/back-of-house/p7.webp",
+      "width": 825,
+      "height": 1275,
+      "bytes": 78522,
+      "slot": "book-preview",
+      "entity": "back-of-house"
+    },
+    {
+      "path": "/images/previews/back-of-house/p8.webp",
+      "width": 825,
+      "height": 1275,
+      "bytes": 106782,
+      "slot": "book-preview",
+      "entity": "back-of-house"
+    },
+    {
+      "path": "/images/previews/back-of-house/p9.webp",
+      "width": 825,
+      "height": 1275,
+      "bytes": 90424,
+      "slot": "book-preview",
+      "entity": "back-of-house"
+    },
+    {
+      "path": "/images/previews/black-ridge-hold-the-end/p11.webp",
+      "width": 919,
+      "height": 1388,
+      "bytes": 84130,
+      "slot": "book-preview",
+      "entity": "black-ridge-hold-the-end"
+    },
+    {
+      "path": "/images/previews/black-ridge-hold-the-end/p12.webp",
+      "width": 919,
+      "height": 1388,
+      "bytes": 120058,
+      "slot": "book-preview",
+      "entity": "black-ridge-hold-the-end"
+    },
+    {
+      "path": "/images/previews/black-ridge-hold-the-end/p13.webp",
+      "width": 919,
+      "height": 1388,
+      "bytes": 123036,
+      "slot": "book-preview",
+      "entity": "black-ridge-hold-the-end"
+    },
+    {
+      "path": "/images/previews/black-ridge-hold-the-end/p14.webp",
+      "width": 919,
+      "height": 1388,
+      "bytes": 122476,
+      "slot": "book-preview",
+      "entity": "black-ridge-hold-the-end"
+    },
+    {
+      "path": "/images/previews/black-ridge-the-far-side/p11.webp",
+      "width": 919,
+      "height": 1388,
+      "bytes": 78834,
+      "slot": "book-preview",
+      "entity": "black-ridge-the-far-side"
+    },
+    {
+      "path": "/images/previews/black-ridge-the-far-side/p12.webp",
+      "width": 919,
+      "height": 1388,
+      "bytes": 121738,
+      "slot": "book-preview",
+      "entity": "black-ridge-the-far-side"
+    },
+    {
+      "path": "/images/previews/black-ridge-the-far-side/p13.webp",
+      "width": 919,
+      "height": 1388,
+      "bytes": 110234,
+      "slot": "book-preview",
+      "entity": "black-ridge-the-far-side"
+    },
+    {
+      "path": "/images/previews/black-ridge-the-far-side/p14.webp",
+      "width": 919,
+      "height": 1388,
+      "bytes": 124758,
+      "slot": "book-preview",
+      "entity": "black-ridge-the-far-side"
+    },
+    {
+      "path": "/images/previews/black-ridge-the-living-mountain/p10.webp",
+      "width": 919,
+      "height": 1388,
+      "bytes": 123372,
+      "slot": "book-preview",
+      "entity": "black-ridge-the-living-mountain"
+    },
+    {
+      "path": "/images/previews/black-ridge-the-living-mountain/p11.webp",
+      "width": 919,
+      "height": 1388,
+      "bytes": 118428,
+      "slot": "book-preview",
+      "entity": "black-ridge-the-living-mountain"
+    },
+    {
+      "path": "/images/previews/black-ridge-the-living-mountain/p12.webp",
+      "width": 919,
+      "height": 1388,
+      "bytes": 95594,
+      "slot": "book-preview",
+      "entity": "black-ridge-the-living-mountain"
+    },
+    {
+      "path": "/images/previews/black-ridge-the-living-mountain/p9.webp",
+      "width": 919,
+      "height": 1388,
+      "bytes": 90424,
+      "slot": "book-preview",
+      "entity": "black-ridge-the-living-mountain"
+    },
+    {
+      "path": "/images/previews/black-ridge-what-mercy-owes/p11.webp",
+      "width": 919,
+      "height": 1388,
+      "bytes": 91802,
+      "slot": "book-preview",
+      "entity": "black-ridge-what-mercy-owes"
+    },
+    {
+      "path": "/images/previews/black-ridge-what-mercy-owes/p12.webp",
+      "width": 919,
+      "height": 1388,
+      "bytes": 145634,
+      "slot": "book-preview",
+      "entity": "black-ridge-what-mercy-owes"
+    },
+    {
+      "path": "/images/previews/black-ridge-what-mercy-owes/p13.webp",
+      "width": 919,
+      "height": 1388,
+      "bytes": 123292,
+      "slot": "book-preview",
+      "entity": "black-ridge-what-mercy-owes"
+    },
+    {
+      "path": "/images/previews/black-ridge-what-mercy-owes/p14.webp",
+      "width": 919,
+      "height": 1388,
+      "bytes": 126918,
+      "slot": "book-preview",
+      "entity": "black-ridge-what-mercy-owes"
+    },
+    {
       "path": "/images/previews/book-of-were-wolves/p27.webp",
       "width": 900,
       "height": 1350,
@@ -2120,6 +2568,38 @@
       "bytes": 122396,
       "slot": "book-quote",
       "entity": "chess-and-playing-cards"
+    },
+    {
+      "path": "/images/previews/closed-set/p10.webp",
+      "width": 825,
+      "height": 1275,
+      "bytes": 110612,
+      "slot": "book-preview",
+      "entity": "closed-set"
+    },
+    {
+      "path": "/images/previews/closed-set/p7.webp",
+      "width": 825,
+      "height": 1275,
+      "bytes": 77714,
+      "slot": "book-preview",
+      "entity": "closed-set"
+    },
+    {
+      "path": "/images/previews/closed-set/p8.webp",
+      "width": 825,
+      "height": 1275,
+      "bytes": 103258,
+      "slot": "book-preview",
+      "entity": "closed-set"
+    },
+    {
+      "path": "/images/previews/closed-set/p9.webp",
+      "width": 825,
+      "height": 1275,
+      "bytes": 98654,
+      "slot": "book-preview",
+      "entity": "closed-set"
     },
     {
       "path": "/images/previews/codex-bestiarium/p39.webp",
@@ -2458,6 +2938,38 @@
       "entity": "fairy-mythology-vol-2"
     },
     {
+      "path": "/images/previews/field-notes-from-black-ridge/p41.webp",
+      "width": 1069,
+      "height": 1538,
+      "bytes": 422196,
+      "slot": "book-preview",
+      "entity": "field-notes-from-black-ridge"
+    },
+    {
+      "path": "/images/previews/field-notes-from-black-ridge/p42.webp",
+      "width": 1069,
+      "height": 1538,
+      "bytes": 329814,
+      "slot": "book-preview",
+      "entity": "field-notes-from-black-ridge"
+    },
+    {
+      "path": "/images/previews/field-notes-from-black-ridge/p43.webp",
+      "width": 1069,
+      "height": 1538,
+      "bytes": 344058,
+      "slot": "book-preview",
+      "entity": "field-notes-from-black-ridge"
+    },
+    {
+      "path": "/images/previews/field-notes-from-black-ridge/p44.webp",
+      "width": 1069,
+      "height": 1538,
+      "bytes": 356768,
+      "slot": "book-preview",
+      "entity": "field-notes-from-black-ridge"
+    },
+    {
       "path": "/images/previews/games-ancient-and-oriental/p21.webp",
       "width": 900,
       "height": 1350,
@@ -2528,6 +3040,70 @@
       "bytes": 105524,
       "slot": "book-quote",
       "entity": "greek-alphabet-handwriting-workbook"
+    },
+    {
+      "path": "/images/previews/hold-short/p10.webp",
+      "width": 825,
+      "height": 1275,
+      "bytes": 107006,
+      "slot": "book-preview",
+      "entity": "hold-short"
+    },
+    {
+      "path": "/images/previews/hold-short/p7.webp",
+      "width": 825,
+      "height": 1275,
+      "bytes": 85926,
+      "slot": "book-preview",
+      "entity": "hold-short"
+    },
+    {
+      "path": "/images/previews/hold-short/p8.webp",
+      "width": 825,
+      "height": 1275,
+      "bytes": 103940,
+      "slot": "book-preview",
+      "entity": "hold-short"
+    },
+    {
+      "path": "/images/previews/hold-short/p9.webp",
+      "width": 825,
+      "height": 1275,
+      "bytes": 110444,
+      "slot": "book-preview",
+      "entity": "hold-short"
+    },
+    {
+      "path": "/images/previews/home-is-the-harbor/p11.webp",
+      "width": 825,
+      "height": 1275,
+      "bytes": 77634,
+      "slot": "book-preview",
+      "entity": "home-is-the-harbor"
+    },
+    {
+      "path": "/images/previews/home-is-the-harbor/p12.webp",
+      "width": 825,
+      "height": 1275,
+      "bytes": 98294,
+      "slot": "book-preview",
+      "entity": "home-is-the-harbor"
+    },
+    {
+      "path": "/images/previews/home-is-the-harbor/p13.webp",
+      "width": 825,
+      "height": 1275,
+      "bytes": 87260,
+      "slot": "book-preview",
+      "entity": "home-is-the-harbor"
+    },
+    {
+      "path": "/images/previews/home-is-the-harbor/p14.webp",
+      "width": 825,
+      "height": 1275,
+      "bytes": 104032,
+      "slot": "book-preview",
+      "entity": "home-is-the-harbor"
     },
     {
       "path": "/images/previews/how-the-world-began/p25.webp",
@@ -2770,6 +3346,38 @@
       "entity": "kwaidan"
     },
     {
+      "path": "/images/previews/load-bearing/p10.webp",
+      "width": 825,
+      "height": 1275,
+      "bytes": 104936,
+      "slot": "book-preview",
+      "entity": "load-bearing"
+    },
+    {
+      "path": "/images/previews/load-bearing/p7.webp",
+      "width": 825,
+      "height": 1275,
+      "bytes": 69146,
+      "slot": "book-preview",
+      "entity": "load-bearing"
+    },
+    {
+      "path": "/images/previews/load-bearing/p8.webp",
+      "width": 825,
+      "height": 1275,
+      "bytes": 99596,
+      "slot": "book-preview",
+      "entity": "load-bearing"
+    },
+    {
+      "path": "/images/previews/load-bearing/p9.webp",
+      "width": 825,
+      "height": 1275,
+      "bytes": 102080,
+      "slot": "book-preview",
+      "entity": "load-bearing"
+    },
+    {
       "path": "/images/previews/mancala/p19.webp",
       "width": 900,
       "height": 1350,
@@ -2840,6 +3448,38 @@
       "bytes": 105682,
       "slot": "book-quote",
       "entity": "meditations"
+    },
+    {
+      "path": "/images/previews/motion-to-compel/p10.webp",
+      "width": 825,
+      "height": 1275,
+      "bytes": 88928,
+      "slot": "book-preview",
+      "entity": "motion-to-compel"
+    },
+    {
+      "path": "/images/previews/motion-to-compel/p7.webp",
+      "width": 825,
+      "height": 1275,
+      "bytes": 72900,
+      "slot": "book-preview",
+      "entity": "motion-to-compel"
+    },
+    {
+      "path": "/images/previews/motion-to-compel/p8.webp",
+      "width": 825,
+      "height": 1275,
+      "bytes": 107866,
+      "slot": "book-preview",
+      "entity": "motion-to-compel"
+    },
+    {
+      "path": "/images/previews/motion-to-compel/p9.webp",
+      "width": 825,
+      "height": 1275,
+      "bytes": 105252,
+      "slot": "book-preview",
+      "entity": "motion-to-compel"
     },
     {
       "path": "/images/previews/mythical-monsters/p55.webp",
@@ -2930,6 +3570,70 @@
       "entity": "myths-and-legends-of-china"
     },
     {
+      "path": "/images/previews/off-my-channel/p13.webp",
+      "width": 900,
+      "height": 1350,
+      "bytes": 106186,
+      "slot": "book-preview",
+      "entity": "off-my-channel"
+    },
+    {
+      "path": "/images/previews/off-my-channel/p14.webp",
+      "width": 900,
+      "height": 1350,
+      "bytes": 128756,
+      "slot": "book-preview",
+      "entity": "off-my-channel"
+    },
+    {
+      "path": "/images/previews/off-my-channel/p15.webp",
+      "width": 900,
+      "height": 1350,
+      "bytes": 113360,
+      "slot": "book-preview",
+      "entity": "off-my-channel"
+    },
+    {
+      "path": "/images/previews/off-my-channel/p16.webp",
+      "width": 900,
+      "height": 1350,
+      "bytes": 111078,
+      "slot": "book-preview",
+      "entity": "off-my-channel"
+    },
+    {
+      "path": "/images/previews/opposition-research/p10.webp",
+      "width": 825,
+      "height": 1275,
+      "bytes": 108392,
+      "slot": "book-preview",
+      "entity": "opposition-research"
+    },
+    {
+      "path": "/images/previews/opposition-research/p7.webp",
+      "width": 825,
+      "height": 1275,
+      "bytes": 75320,
+      "slot": "book-preview",
+      "entity": "opposition-research"
+    },
+    {
+      "path": "/images/previews/opposition-research/p8.webp",
+      "width": 825,
+      "height": 1275,
+      "bytes": 105708,
+      "slot": "book-preview",
+      "entity": "opposition-research"
+    },
+    {
+      "path": "/images/previews/opposition-research/p9.webp",
+      "width": 825,
+      "height": 1275,
+      "bytes": 110990,
+      "slot": "book-preview",
+      "entity": "opposition-research"
+    },
+    {
       "path": "/images/previews/pencil-and-paper/p40.webp",
       "width": 750,
       "height": 1200,
@@ -2994,10 +3698,42 @@
       "entity": "puzzles-old-and-new"
     },
     {
+      "path": "/images/previews/return-to-play/p10.webp",
+      "width": 825,
+      "height": 1275,
+      "bytes": 93948,
+      "slot": "book-preview",
+      "entity": "return-to-play"
+    },
+    {
+      "path": "/images/previews/return-to-play/p7.webp",
+      "width": 825,
+      "height": 1275,
+      "bytes": 70476,
+      "slot": "book-preview",
+      "entity": "return-to-play"
+    },
+    {
+      "path": "/images/previews/return-to-play/p8.webp",
+      "width": 825,
+      "height": 1275,
+      "bytes": 103610,
+      "slot": "book-preview",
+      "entity": "return-to-play"
+    },
+    {
+      "path": "/images/previews/return-to-play/p9.webp",
+      "width": 825,
+      "height": 1275,
+      "bytes": 109904,
+      "slot": "book-preview",
+      "entity": "return-to-play"
+    },
+    {
       "path": "/images/previews/ridge-runner/p10.webp",
       "width": 900,
       "height": 1350,
-      "bytes": 107682,
+      "bytes": 107600,
       "slot": "book-preview",
       "entity": "ridge-runner"
     },
@@ -3021,7 +3757,7 @@
       "path": "/images/previews/ridge-runner/p9.webp",
       "width": 900,
       "height": 1350,
-      "bytes": 91772,
+      "bytes": 90930,
       "slot": "book-preview",
       "entity": "ridge-runner"
     },
@@ -3040,6 +3776,38 @@
       "bytes": 101076,
       "slot": "book-quote",
       "entity": "ridge-runner"
+    },
+    {
+      "path": "/images/previews/salt-on-the-menu/p10.webp",
+      "width": 825,
+      "height": 1275,
+      "bytes": 101864,
+      "slot": "book-preview",
+      "entity": "salt-on-the-menu"
+    },
+    {
+      "path": "/images/previews/salt-on-the-menu/p7.webp",
+      "width": 825,
+      "height": 1275,
+      "bytes": 84384,
+      "slot": "book-preview",
+      "entity": "salt-on-the-menu"
+    },
+    {
+      "path": "/images/previews/salt-on-the-menu/p8.webp",
+      "width": 825,
+      "height": 1275,
+      "bytes": 113932,
+      "slot": "book-preview",
+      "entity": "salt-on-the-menu"
+    },
+    {
+      "path": "/images/previews/salt-on-the-menu/p9.webp",
+      "width": 825,
+      "height": 1275,
+      "bytes": 98740,
+      "slot": "book-preview",
+      "entity": "salt-on-the-menu"
     },
     {
       "path": "/images/previews/sea-monsters-unmasked/p20.webp",
@@ -3088,6 +3856,38 @@
       "bytes": 115962,
       "slot": "book-quote",
       "entity": "sea-monsters-unmasked"
+    },
+    {
+      "path": "/images/previews/second-opinion/p10.webp",
+      "width": 825,
+      "height": 1275,
+      "bytes": 106772,
+      "slot": "book-preview",
+      "entity": "second-opinion"
+    },
+    {
+      "path": "/images/previews/second-opinion/p11.webp",
+      "width": 825,
+      "height": 1275,
+      "bytes": 98950,
+      "slot": "book-preview",
+      "entity": "second-opinion"
+    },
+    {
+      "path": "/images/previews/second-opinion/p12.webp",
+      "width": 825,
+      "height": 1275,
+      "bytes": 100186,
+      "slot": "book-preview",
+      "entity": "second-opinion"
+    },
+    {
+      "path": "/images/previews/second-opinion/p9.webp",
+      "width": 825,
+      "height": 1275,
+      "bytes": 89304,
+      "slot": "book-preview",
+      "entity": "second-opinion"
     },
     {
       "path": "/images/previews/seneca-selected-dialogues/p45.webp",
@@ -3234,6 +4034,38 @@
       "entity": "the-great-book-of-world-myths"
     },
     {
+      "path": "/images/previews/the-house-at-low-tide/p10.webp",
+      "width": 825,
+      "height": 1275,
+      "bytes": 101892,
+      "slot": "book-preview",
+      "entity": "the-house-at-low-tide"
+    },
+    {
+      "path": "/images/previews/the-house-at-low-tide/p7.webp",
+      "width": 825,
+      "height": 1275,
+      "bytes": 83652,
+      "slot": "book-preview",
+      "entity": "the-house-at-low-tide"
+    },
+    {
+      "path": "/images/previews/the-house-at-low-tide/p8.webp",
+      "width": 825,
+      "height": 1275,
+      "bytes": 106106,
+      "slot": "book-preview",
+      "entity": "the-house-at-low-tide"
+    },
+    {
+      "path": "/images/previews/the-house-at-low-tide/p9.webp",
+      "width": 825,
+      "height": 1275,
+      "bytes": 108366,
+      "slot": "book-preview",
+      "entity": "the-house-at-low-tide"
+    },
+    {
       "path": "/images/previews/the-long-way-back/p10.webp",
       "width": 825,
       "height": 1275,
@@ -3360,6 +4192,38 @@
       "bytes": 109652,
       "slot": "book-quote",
       "entity": "the-puzzles-of-henry-dudeney"
+    },
+    {
+      "path": "/images/previews/the-stories-we-keep/p10.webp",
+      "width": 825,
+      "height": 1275,
+      "bytes": 98136,
+      "slot": "book-preview",
+      "entity": "the-stories-we-keep"
+    },
+    {
+      "path": "/images/previews/the-stories-we-keep/p7.webp",
+      "width": 825,
+      "height": 1275,
+      "bytes": 75062,
+      "slot": "book-preview",
+      "entity": "the-stories-we-keep"
+    },
+    {
+      "path": "/images/previews/the-stories-we-keep/p8.webp",
+      "width": 825,
+      "height": 1275,
+      "bytes": 102596,
+      "slot": "book-preview",
+      "entity": "the-stories-we-keep"
+    },
+    {
+      "path": "/images/previews/the-stories-we-keep/p9.webp",
+      "width": 825,
+      "height": 1275,
+      "bytes": 89914,
+      "slot": "book-preview",
+      "entity": "the-stories-we-keep"
     },
     {
       "path": "/images/previews/the-sweetest-season/p10.webp",

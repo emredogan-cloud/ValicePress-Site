@@ -391,12 +391,24 @@ export const PREVIEW_PAGES = [
     note: "The first four pages of Chapter One.",
   },
   {
-    // ADDED 2026-10-07 for the staged record. Chapter One starts on PDF page 9.
-    // A snapshot: another session was still rebuilding this interior on 2026-10-07
-    // (it prints literal <i> tags on page 297, far from these pages).
+    // ADDED 2026-10-07 for the staged record; RE-RENDERED 2026-12-21, when the book
+    // was published, from the final paperback interior (KDP-FINAL/1_PAPERBACK,
+    // 2026-10-19, 298 pages) — the 2026-10-07 render was a snapshot of a build still
+    // in progress. Chapter One starts on PDF page 9 (after the series page, the title
+    // page, a blank, the contents, the dedication, "The Setup" and a dispatch log).
     slug: "ridge-runner",
-    source: `${SEPHIC_ROOT}/BOOK-02-RIDGE-RUNNER/KDP-FINAL/RIDGE-RUNNER-PAPERBACK-INTERIOR-6x9-298pp.pdf`,
+    get source() { return bookPath("BRISTCLONE-EMERGENCY-NOVELS", "BOOK-02-RIDGE-RUNNER", "KDP-FINAL", "1_PAPERBACK", "RIDGE-RUNNER-PAPERBACK-INTERIOR.pdf"); },
     pages: [9, 12],
+    note: "The first four pages of Chapter One.",
+  },
+  {
+    // ADDED 2026-12-21. Bristlecone Emergency 3, ebook only on Amazon; the pages come
+    // from the paperback interior built in the project (KDP-FINAL/1_PAPERBACK, 300
+    // pages), the same treatment as Ridge Runner. A prologue fills PDF pages 9-12;
+    // Chapter One starts on PDF page 13.
+    slug: "off-my-channel",
+    get source() { return bookPath("BRISTCLONE-EMERGENCY-NOVELS", "BOOK-03-OFF-MY-CHANNEL", "KDP-FINAL", "1_PAPERBACK", "OFF-MY-CHANNEL-PAPERBACK-INTERIOR.pdf"); },
+    pages: [13, 16],
     note: "The first four pages of Chapter One.",
   },
   {
@@ -412,5 +424,150 @@ export const PREVIEW_PAGES = [
     source: `${RAPID_ROOT}/05-BOOK-PRODUCTION/BOOK-03/BOOK-03-PUBLICATION/FINAL-KDP-RELEASE/paperback/paperback-interior-final.pdf`,
     pages: [7, 10],
     note: "The first four pages of Chapter One.",
+  },
+  {
+    // ADDED 2026-12-21. Larkspur Lake 4, ebook only on Amazon and staged as a draft
+    // (see its record). The pages come from the paperback interior built in the
+    // project (KDP-FINAL/1_PAPERBACK, the 2026-12-09 build, 332 pages). A two-part
+    // prologue fills PDF pages 7-10; Chapter One starts on PDF page 11.
+    slug: "home-is-the-harbor",
+    get source() { return bookPath("LAKESPUR-LAKE-NOVELS", "BOOK-4-HOME-IS-THE-HARBOR", "KDP-FINAL", "1_PAPERBACK", "HOME-IS-THE-HARBOR-PAPERBACK-INTERIOR.pdf"); },
+    pages: [11, 14],
+    note: "The first four pages of Chapter One.",
+  },
+  {
+    // ADDED 2026-12-21. Tidemark 1. Chapter One starts on PDF page 7 of the 324-page
+    // paperback interior (KDP-FINAL/1_PAPERBACK), after the cover-copy page, the
+    // series page, the title page, a blank, "The Setup" and the contents.
+    slug: "the-house-at-low-tide",
+    get source() { return bookPath("THE-TIDEMARK-SERIES", "BOOK-1-THE-HOUSE-AT-LOW-TIDE", "KDP-FINAL", "1_PAPERBACK", "THE-HOUSE-AT-LOW-TIDE-PAPERBACK-INTERIOR.pdf"); },
+    pages: [7, 10],
+    note: "The first four pages of Chapter One.",
+  },
+  {
+    // ADDED 2026-12-21. Tidemark 2. Chapter One starts on PDF page 7 of the 336-page
+    // paperback interior, the same front matter as Book 1.
+    slug: "salt-on-the-menu",
+    get source() { return bookPath("THE-TIDEMARK-SERIES", "BOOK-2-SALT-ON-THE-MENU", "KDP-FINAL", "1_PAPERBACK", "SALT-ON-THE-MENU-PAPERBACK-INTERIOR.pdf"); },
+    pages: [7, 10],
+    note: "The first four pages of Chapter One.",
+  },
+  {
+    // ADDED 2026-12-21. Tidemark 3. Chapter One starts on PDF page 7 of the 334-page
+    // paperback interior, the same front matter as Book 1.
+    slug: "the-stories-we-keep",
+    get source() { return bookPath("THE-TIDEMARK-SERIES", "BOOK-3-THE-STORIES-WE-KEEP", "KDP-FINAL", "1_PAPERBACK", "THE-STORIES-WE-KEEP-PAPERBACK-INTERIOR.pdf"); },
+    pages: [7, 10],
+    note: "The first four pages of Chapter One.",
+  },
+  {
+    // ADDED 2026-12-21. Breaking Protocol 1. Chapter One starts on PDF page 9 of the
+    // 324-page paperback interior (KDP-FINAL/1_PAPERBACK).
+    slug: "second-opinion",
+    get source() { return bookPath("LESBIAN-ROMANCE-SERIES", "BOOK-1-SECOND-OPINION", "KDP-FINAL", "1_PAPERBACK", "SECOND-OPINION-PAPERBACK-INTERIOR.pdf"); },
+    pages: [9, 12],
+    note: "The first four pages of Chapter One.",
+  },
+  {
+    // ADDED 2026-12-21. Breaking Protocol 2. Chapter One starts on PDF page 7 of the
+    // 254-page paperback interior; Chapter Two starts on page 14, so these four
+    // pages are all Chapter One.
+    slug: "motion-to-compel",
+    get source() { return bookPath("LESBIAN-ROMANCE-SERIES", "BOOK-2-MOTION-TO-COMPEL", "KDP-FINAL", "1_PAPERBACK", "MOTION-TO-COMPEL-PAPERBACK-INTERIOR.pdf"); },
+    pages: [7, 10],
+    note: "The first four pages of Chapter One.",
+  },
+  {
+    // ADDED 2026-12-21. Breaking Protocol 3. Chapter One starts on PDF page 7 of the
+    // 280-page paperback interior.
+    slug: "hold-short",
+    get source() { return bookPath("LESBIAN-ROMANCE-SERIES", "BOOK-3-HOLD-SHORT", "KDP-FINAL", "1_PAPERBACK", "HOLD-SHORT-PAPERBACK-INTERIOR.pdf"); },
+    pages: [7, 10],
+    note: "The first four pages of Chapter One.",
+  },
+  {
+    // ADDED 2026-12-21. Breaking Protocol 4. Chapter One starts on PDF page 7 of the
+    // 334-page paperback interior.
+    slug: "opposition-research",
+    get source() { return bookPath("LESBIAN-ROMANCE-SERIES", "BOOK-4-OPPOSITION-RESEARCH", "KDP-FINAL", "1_PAPERBACK", "OPPOSITION-RESEARCH-PAPERBACK-INTERIOR.pdf"); },
+    pages: [7, 10],
+    note: "The first four pages of Chapter One.",
+  },
+  {
+    // ADDED 2026-12-21. Breaking Protocol 5. Chapter One starts on PDF page 7 of the
+    // 324-page paperback interior.
+    slug: "load-bearing",
+    get source() { return bookPath("LESBIAN-ROMANCE-SERIES", "BOOK-5-LOAD-BEARING", "KDP-FINAL", "1_PAPERBACK", "LOAD-BEARING-PAPERBACK-INTERIOR.pdf"); },
+    pages: [7, 10],
+    note: "The first four pages of Chapter One.",
+  },
+  {
+    // ADDED 2026-12-21. Breaking Protocol 6. Chapter One starts on PDF page 7 of the
+    // 326-page paperback interior.
+    slug: "back-of-house",
+    get source() { return bookPath("LESBIAN-ROMANCE-SERIES", "BOOK-6-BACK-OF-HOUSE", "KDP-FINAL", "1_PAPERBACK", "BACK-OF-HOUSE-PAPERBACK-INTERIOR.pdf"); },
+    pages: [7, 10],
+    note: "The first four pages of Chapter One.",
+  },
+  {
+    // ADDED 2026-12-21. Breaking Protocol 7. Chapter One starts on PDF page 7 of the
+    // 338-page paperback interior.
+    slug: "return-to-play",
+    get source() { return bookPath("LESBIAN-ROMANCE-SERIES", "BOOK-7-RETURN-TO-PLAY", "KDP-FINAL", "1_PAPERBACK", "RETURN-TO-PLAY-PAPERBACK-INTERIOR.pdf"); },
+    pages: [7, 10],
+    note: "The first four pages of Chapter One.",
+  },
+  {
+    // ADDED 2026-12-21. Breaking Protocol 8. Chapter One starts on PDF page 7 of the
+    // 332-page paperback interior.
+    slug: "closed-set",
+    get source() { return bookPath("LESBIAN-ROMANCE-SERIES", "BOOK-8-CLOSED-SET", "KDP-FINAL", "1_PAPERBACK", "CLOSED-SET-PAPERBACK-INTERIOR.pdf"); },
+    pages: [7, 10],
+    note: "The first four pages of Chapter One.",
+  },
+  {
+    // ADDED 2026-12-21. Black Ridge 1. Part I and Chapter One open together on PDF
+    // page 9 of the 326-page paperback interior (KDP-FINAL/1_PAPERBACK), after the
+    // radio transcript, the four rules, the dedication and the contents; Chapter Two
+    // starts on page 17.
+    slug: "black-ridge-the-living-mountain",
+    get source() { return bookPath("BLACK-RIDGE-THE-LIVING-MOUNTAIN", "BOOK-1-THE-LIVING-MOUNTAIN", "KDP-FINAL", "1_PAPERBACK", "BLACK-RIDGE-THE-LIVING-MOUNTAIN-PAPERBACK-INTERIOR.pdf"); },
+    pages: [9, 12],
+    note: "The first four pages of Chapter One.",
+  },
+  {
+    // ADDED 2026-12-21. Black Ridge 2. Chapter One starts on PDF page 11 of the
+    // 282-page paperback interior (a Part One title and a blank precede it).
+    slug: "black-ridge-the-far-side",
+    get source() { return bookPath("BLACK-RIDGE-THE-LIVING-MOUNTAIN", "BOOK-2-THE-FAR-SIDE", "KDP-FINAL", "1_PAPERBACK", "BLACK-RIDGE-THE-FAR-SIDE-PAPERBACK-INTERIOR.pdf"); },
+    pages: [11, 14],
+    note: "The first four pages of Chapter One.",
+  },
+  {
+    // ADDED 2026-12-21. Black Ridge 3. Chapter One starts on PDF page 11 of the
+    // 280-page paperback interior.
+    slug: "black-ridge-what-mercy-owes",
+    get source() { return bookPath("BLACK-RIDGE-THE-LIVING-MOUNTAIN", "BOOK-3-WHAT-MERCY-OWES", "KDP-FINAL", "1_PAPERBACK", "BLACK-RIDGE-WHAT-MERCY-OWES-PAPERBACK-INTERIOR.pdf"); },
+    pages: [11, 14],
+    note: "The first four pages of Chapter One.",
+  },
+  {
+    // ADDED 2026-12-21. Black Ridge 4. Chapter One starts on PDF page 11 of the
+    // 280-page paperback interior.
+    slug: "black-ridge-hold-the-end",
+    get source() { return bookPath("BLACK-RIDGE-THE-LIVING-MOUNTAIN", "BOOK-4-FINAL", "KDP-FINAL", "1_PAPERBACK", "BLACK-RIDGE-HOLD-THE-END-PAPERBACK-INTERIOR.pdf"); },
+    pages: [11, 14],
+    note: "The first four pages of Chapter One.",
+  },
+  {
+    // ADDED 2026-12-21. Field Notes is an illustrated field journal, not a novel, so
+    // there is no Chapter One to open on. The preview is the bestiary's first entry
+    // whole — The Pale Pack over four pages: the creature, its anatomy, how it moves
+    // and its hunting signs (PDF pages 41-44 of the 216-page paperback interior;
+    // looked at before they were chosen). Every page is a picture as much as text.
+    slug: "field-notes-from-black-ridge",
+    get source() { return bookPath("BLACK-RIDGE-THE-LIVING-MOUNTAIN", "FIELD-NOTES-FROM-BLACK-RIDGE", "KDP-FINAL", "1_PAPERBACK", "FIELD-NOTES-FROM-BLACK-RIDGE-PAPERBACK-INTERIOR.pdf"); },
+    pages: [41, 44],
+    note: "The bestiary's first entry, The Pale Pack: the creature, its anatomy, how it moves and its hunting signs.",
   },
 ];

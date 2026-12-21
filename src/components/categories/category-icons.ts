@@ -5,6 +5,7 @@ import {
   Heart,
   Landmark,
   Languages,
+  MountainSnow,
   Puzzle,
   Sparkles,
   type LucideIcon,
@@ -31,6 +32,7 @@ const LOOKS: Record<string, CategoryLook> = {
   "language-and-learning": { icon: Languages, tint: "rgba(94, 228, 216, 0.14)" },
   "classics-and-philosophy": { icon: Landmark, tint: "rgba(224, 212, 184, 0.12)" },
   romance: { icon: Heart, tint: "rgba(244, 134, 160, 0.15)" },
+  "supernatural-horror": { icon: MountainSnow, tint: "rgba(150, 176, 214, 0.14)" },
 };
 
 const DEFAULT_LOOK: CategoryLook = { icon: BookOpen, tint: "rgba(51, 240, 170, 0.12)" };

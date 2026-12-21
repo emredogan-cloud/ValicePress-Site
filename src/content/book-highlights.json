@@ -10,10 +10,11 @@
   "ridge-runner": [
     { "label": "Forbidden Romance", "evidence": "A Forbidden Fire Rescue Romance" },
     { "label": "Wildfire & Fire Rescue", "evidence": "first major wildfire" },
-    { "label": "Workplace Attraction", "evidence": "forbidden workplace attraction" },
-    { "label": "Reads as a Standalone", "evidence": "Reads as a standalone" },
-    { "label": "Happy Ending Guaranteed", "evidence": "Happy ending (HEA) guaranteed" },
-    { "label": "Adult (18+)", "evidence": "Adult (18+)" }
+    { "label": "Forced Proximity", "evidence": "forced proximity in a mountain evacuation" },
+    { "label": "Open-Door Heat", "evidence": "open-door sapphic romance" },
+    { "label": "Reads as a Standalone", "evidence": "reads completely as a standalone" },
+    { "label": "Happy Ending Guaranteed", "evidence": "a guaranteed happy ending (HEA)" },
+    { "label": "For Adult Readers", "evidence": "for adult readers" }
   ],
   "the-sweetest-season": [
     { "label": "Rivals to Partners", "evidence": "rivals who become partners" },
@@ -263,5 +264,151 @@
     { "label": "Disagreements Printed", "evidence": "Where the authorities disagree, both readings are printed" },
     { "label": "\"Unknown\" Means Unknown", "evidence": "the book says unknown" },
     { "label": "Left-Out Words Named", "evidence": "it lists the words it had to leave out, by name" }
+  ],
+  "the-house-at-low-tide": [
+    { "label": "Slow-Burn Sapphic Romance", "evidence": "slow-burn sapphic coastal romance" },
+    { "label": "Forced Proximity", "evidence": "Forced Proximity (stranded together in a Maine nor’easter)" },
+    { "label": "Historic Inn Restoration", "evidence": "Historic Inn Restoration" },
+    { "label": "Found Family", "evidence": "Found Family & Tuesday Night Suppers" },
+    { "label": "Open-Door Heat", "evidence": "Steamy Open-Door Heat" },
+    { "label": "Hard-Won HEA", "evidence": "a Hard-Won HEA" },
+    { "label": "Reads as a Standalone", "evidence": "can be read as a complete standalone" }
+  ],
+  "salt-on-the-menu": [
+    { "label": "Rivals to Lovers", "evidence": "Rivals to Lovers & Opposites Attract" },
+    { "label": "Culinary Romance", "evidence": "sapphic culinary romance" },
+    { "label": "Small-Town Maine", "evidence": "Small-Town Maine, Two Kitchens" },
+    { "label": "Found Family", "evidence": "Found Family & Tuesday Night Suppers" },
+    { "label": "Open-Door Heat", "evidence": "Steamy Open-Door Heat" },
+    { "label": "Hard-Won HEA", "evidence": "a Hard-Won HEA" },
+    { "label": "Reads as a Standalone", "evidence": "can be read as a complete standalone" }
+  ],
+  "the-stories-we-keep": [
+    { "label": "Friends to Lovers", "evidence": "Trope: Friends-to-lovers" },
+    { "label": "Sapphic Romance", "evidence": "Subgenre: Sapphic romance" },
+    { "label": "Slow, Tender & Funny", "evidence": "Tone: Slow, tender, and funny" },
+    { "label": "Open-Door Heat", "evidence": "Heat level: Open-door" },
+    { "label": "Guaranteed HEA", "evidence": "Guaranteed happily ever after (HEA)" }
+  ],
+  "black-ridge-the-living-mountain": [
+    { "label": "Supernatural Survival Horror", "evidence": "supernatural survival horror" },
+    { "label": "A Mountain That Isn't Rock", "evidence": "a mountain that does not behave like rock" },
+    { "label": "Thirty-One Disappearances", "evidence": "thirty-one disappearances" },
+    { "label": "Search and Rescue", "evidence": "a seasoned search-and-rescue leader" },
+    { "label": "A Hunter That Steals Voices", "evidence": "uses stolen voices, even your own, to call you out into the dark" },
+    { "label": "Black Ridge, Book One", "evidence": "the first book in the Black Ridge series" }
+  ],
+  "black-ridge-the-far-side": [
+    { "label": "Black Ridge, Book Two", "evidence": "Book Two of the Black Ridge series" },
+    { "label": "A Forty-Second Window", "evidence": "Forty seconds is all the mountain leaves open" },
+    { "label": "Time Keeps No Honest Measure", "evidence": "Beyond the seam, time keeps no honest measure" },
+    { "label": "A Century-Old Ledger", "evidence": "a century-old ledger" },
+    { "label": "A Rule for Every Landmark", "evidence": "Each landmark has its rule" }
+  ],
+  "black-ridge-what-mercy-owes": [
+    { "label": "Black Ridge, Book Three", "evidence": "Book Three of the Black Ridge series" },
+    { "label": "A Town in Stone", "evidence": "a town in stone" },
+    { "label": "Down the 1912 Drift", "evidence": "the abandoned 1912 drift" },
+    { "label": "Fifteen Seconds on the Air", "evidence": "Fifteen seconds on the air every twelve minutes" },
+    { "label": "A Bargain Never Paid in Full", "evidence": "a bargain whose true cost has never been entered in full" }
+  ],
+  "black-ridge-hold-the-end": [
+    { "label": "The Final Black Ridge Book", "evidence": "the final book of the Black Ridge series" },
+    { "label": "A Light Every Fifteen Seconds", "evidence": "The light comes every fifteen seconds" },
+    { "label": "One Final Climb", "evidence": "make one final climb into the mountain" },
+    { "label": "Shut the Door for Good", "evidence": "if the door at the summit is ever to be shut for good" },
+    { "label": "A Century of Names", "evidence": "a list of names that stretches back more than a century" }
+  ],
+  "field-notes-from-black-ridge": [
+    { "label": "Survival Horror Bestiary", "evidence": "standalone survival horror bestiary" },
+    { "label": "150+ Graphite Illustrations", "evidence": "over 150 detailed graphite illustrations" },
+    { "label": "An In-World Journal", "evidence": "tactile in-world journals" },
+    { "label": "Weathered Field Maps", "evidence": "weathered field maps" },
+    { "label": "20 Unresolved Open Files", "evidence": "20 Unresolved Open Files" },
+    { "label": "Reads as a Standalone", "evidence": "Can be read as an independent standalone" }
+  ],
+  "second-opinion": [
+    { "label": "Exes to Lovers", "evidence": "exes-to-lovers" },
+    { "label": "Medical Romance", "evidence": "sapphic medical romance" },
+    { "label": "Forced Proximity", "evidence": "forced proximity" },
+    { "label": "Dual POV", "evidence": "dual POV" },
+    { "label": "Open-Door Heat", "evidence": "open-door contemporary" },
+    { "label": "Hard-Won HEA", "evidence": "a hard-won HEA" },
+    { "label": "Interconnected Standalones", "evidence": "interconnected standalone series" }
+  ],
+  "motion-to-compel": [
+    { "label": "Rivals to Lovers", "evidence": "rivals-to-lovers tension" },
+    { "label": "Legal Romance", "evidence": "sapphic legal romance" },
+    { "label": "Forced Proximity", "evidence": "forced proximity" },
+    { "label": "Courtroom Intrigue", "evidence": "courtroom intrigue" },
+    { "label": "Open-Door Heat", "evidence": "open-door sapphic legal romance" },
+    { "label": "Emotional HEA", "evidence": "a deeply emotional HEA" },
+    { "label": "Interconnected Standalones", "evidence": "interconnected standalone series" }
+  ],
+  "hold-short": [
+    { "label": "Enemies to Lovers", "evidence": "Enemies-to-Lovers" },
+    { "label": "Aviation Romance", "evidence": "Sapphic Aviation Romance" },
+    { "label": "Rivals to Lovers", "evidence": "rivals to lovers" },
+    { "label": "Forced Proximity", "evidence": "forced proximity" },
+    { "label": "Stranded in a Blizzard", "evidence": "an historic blizzard shuts down Chicago O'Hare" },
+    { "label": "High Heat", "evidence": "high-heat" },
+    { "label": "Happily Ever After", "evidence": "a hard-won happily-ever-after" }
+  ],
+  "opposition-research": [
+    { "label": "Political Romance", "evidence": "sapphic political romance" },
+    { "label": "Age Gap", "evidence": "an age gap (both heroines are adults)" },
+    { "label": "Slow Burn", "evidence": "consultant-and-client slow burn" },
+    { "label": "Open-Door Heat", "evidence": "open-door heat" },
+    { "label": "Light Power Exchange", "evidence": "a light power exchange and aftercare" },
+    { "label": "Hard-Won HEA", "evidence": "a hard-won happily-ever-after" }
+  ],
+  "load-bearing": [
+    { "label": "Opposites Attract", "evidence": "Opposites-attract & workplace slow burn" },
+    { "label": "Architect × General Contractor", "evidence": "Architect x General Contractor" },
+    { "label": "Forced Proximity", "evidence": "Forced proximity & a hidden Prohibition-era room" },
+    { "label": "Found Family Crew", "evidence": "found family crew" },
+    { "label": "Open-Door Heat", "evidence": "Open-door heat" },
+    { "label": "Hard-Won HEA", "evidence": "a hard-won happily-ever-after" },
+    { "label": "Reads as a Standalone", "evidence": "can be read as a complete standalone" }
+  ],
+  "back-of-house": [
+    { "label": "Secret Identity", "evidence": "Secret-Identity" },
+    { "label": "Culinary Romance", "evidence": "Sapphic culinary romance" },
+    { "label": "A Fourteen-Year-Old Secret", "evidence": "a fourteen-year-old secret" },
+    { "label": "A Critic and a Chef", "evidence": "feared restaurant critic" },
+    { "label": "A Chicago Kitchen", "evidence": "a Chicago kitchen" }
+  ],
+  "return-to-play": [
+    { "label": "Sports Romance", "evidence": "sapphic sports romance" },
+    { "label": "Slow Burn", "evidence": "slow-burn" },
+    { "label": "Team Doctor × Football Captain", "evidence": "Ice Queen Team Doctor × Charismatic Football Captain" },
+    { "label": "Forbidden Tension", "evidence": "Workplace Ethics & Forbidden Tension" },
+    { "label": "Found Family Locker Room", "evidence": "Found Family Locker Room" },
+    { "label": "Open-Door Heat", "evidence": "Steamy Open-Door Heat" },
+    { "label": "Reads as a Standalone", "evidence": "Can be read as a complete standalone" }
+  ],
+  "closed-set": [
+    { "label": "Behind-the-Scenes Romance", "evidence": "Sapphic Behind-the-Scenes Romance" },
+    { "label": "Age-Gap Slow Burn", "evidence": "Age-Gap Slow Burn (37 & 48)" },
+    { "label": "Director × Intimacy Coordinator", "evidence": "Ice Queen Film Director × Guarded Intimacy Coordinator" },
+    { "label": "Found Family Crew", "evidence": "Found Family Crew" },
+    { "label": "Open-Door Heat", "evidence": "Steamy Open-Door Heat" },
+    { "label": "Hard-Won HEA", "evidence": "a Hard-Won HEA" },
+    { "label": "Reads as a Standalone", "evidence": "Can be read as a complete standalone" }
+  ],
+  "home-is-the-harbor": [
+    { "label": "Business Enemies to Lovers", "evidence": "Business Enemies-to-Lovers" },
+    { "label": "Small-Town Romance", "evidence": "small-town romance" },
+    { "label": "A Family Haven on the Brink", "evidence": "A family haven on the brink of ruin" },
+    { "label": "A Storm Over the Lake", "evidence": "a brutal storm brewing over the lake" },
+    { "label": "A Line Not to Be Crossed", "evidence": "professional boundaries that must not be crossed" }
+  ],
+  "off-my-channel": [
+    { "label": "Rivals to Lovers", "evidence": "Rivals-to-Lovers" },
+    { "label": "Mountain Search & Rescue", "evidence": "sapphic mountain search-and-rescue romance" },
+    { "label": "A Second Chance", "evidence": "A second chance after twenty-two years of silent marriage" },
+    { "label": "A Deadly Winter Storm", "evidence": "a deadly winter storm breaking loose over the cliffs" },
+    { "label": "A Small Mountain Town", "evidence": "small mountain town" },
+    { "label": "An Avalanche Rescue", "evidence": "a massive avalanche tears through the Northern Gullies" }
   ]
 }

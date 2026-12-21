@@ -30,10 +30,13 @@ interface Bk {
 }
 const books = BOOKS as unknown as Bk[];
 const bySlug = (slug: string) => books.find((b) => b.slug === slug)!;
+/** The catalogue's staged drafts: records that exist but must not be on the storefront. */
+const DRAFTS = books.filter((b) => b.websiteStatus !== "published").map((b) => b.slug);
 
-/** Pinned books that are published, in pin order (Ridge Runner is a staged draft). */
+/** Pinned books that are published, in pin order (Ridge Runner was a staged draft until 2026-12-21). */
 const PINNED_LIVE = [
   "weather-permitting",
+  "ridge-runner",
   "the-sweetest-season",
   "the-great-book-of-world-games",
   "codex-bestiarium",
@@ -73,9 +76,12 @@ test.describe("priority order — /books and /ebooks", () => {
       expect(slugs.slice(0, PINNED_LIVE.length), `${route}: ${slugs.slice(0, 9).join(", ")}`).toEqual(PINNED_LIVE);
     });
 
-    test(`${route} does not list the staged draft`, async ({ page }) => {
+    // Every staged draft the catalogue holds (Home Is the Harbor since 2026-12-21;
+    // Ridge Runner until then), read from the catalogue rather than named here.
+    test(`${route} does not list a staged draft`, async ({ page }) => {
       await page.goto(route);
-      expect(await slugsInOrder(page)).not.toContain("ridge-runner");
+      const listed = await slugsInOrder(page);
+      for (const slug of DRAFTS) expect(listed, slug).not.toContain(slug);
     });
   }
 
@@ -121,9 +127,11 @@ test.describe("detail pages — each book shows only itself", () => {
     });
   }
 
-  test("the staged draft has no public page", async ({ page }) => {
-    const res = await page.goto("/books/ridge-runner");
-    expect(res?.status()).toBe(404);
+  test("a staged draft has no public page", async ({ page }) => {
+    for (const slug of DRAFTS) {
+      const res = await page.goto(`/books/${slug}`);
+      expect(res?.status(), slug).toBe(404);
+    }
   });
 });
 

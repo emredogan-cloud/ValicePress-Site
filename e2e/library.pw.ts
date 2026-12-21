@@ -37,7 +37,7 @@ const published = (BOOKS as unknown as Bk[]).filter((b) => b.websiteStatus === "
 const collectionName = new Map((CATEGORIES as unknown as Array<{ slug: string; name: string }>).map((c) => [c.slug, c.name]));
 
 /** The shelves top to bottom, as the page must build them: `SHELF_ORDER` in `library-shelves.ts`. */
-const SHELF_ORDER = ["romance", "myth-and-folklore", "games-and-play", "puzzle-and-challenge", "language-and-learning", "young-explorers", "classics-and-philosophy"];
+const SHELF_ORDER = ["romance", "supernatural-horror", "myth-and-folklore", "games-and-play", "puzzle-and-challenge", "language-and-learning", "young-explorers", "classics-and-philosophy"];
 const shelfOf = (b: Bk) => [...b.categories].sort((x, y) => SHELF_ORDER.indexOf(x) - SHELF_ORDER.indexOf(y))[0];
 const SHELVES = SHELF_ORDER.filter((slug) => published.some((b) => shelfOf(b) === slug));
 
@@ -107,7 +107,9 @@ test.describe("the spiral library on /books", () => {
     const all = await page.locator('section[data-library] a[href^="/books/"]').evaluateAll((as) => as.map((a) => a.getAttribute("href")));
     expect(new Set(all).size).toBe(published.length);
     expect(all).toHaveLength(published.length);
-    expect(all).not.toContain("/books/ridge-runner"); // the staged draft
+    for (const b of BOOKS as unknown as Bk[]) {
+      if (b.websiteStatus !== "published") expect(all, b.slug).not.toContain(`/books/${b.slug}`); // a staged draft
+    }
   });
 
   test("opens every book's Quick View on its first Amazon edition — or, with none, on its own way to buy", async ({ page }) => {

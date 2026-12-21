@@ -2339,5 +2339,2589 @@
     "titleMatches": true,
     "formatMatches": true,
     "isbnMatches": true
+  },
+  {
+    "asin": "B0HKGNWKMG",
+    "slug": "words-from-the-gods",
+    "title": "Words from the Gods: 145 Everyday English Words, the Gods Inside Them, and How We Know (Large Print Edition)",
+    "format": "PAPERBACK",
+    "isbn13": "979-8174778559",
+    "pages": 542,
+    "status": 200,
+    "bytes": 1083262,
+    "state": "ok",
+    "byline": "Emre Doğan (Author) Format: Paperback",
+    "swatches": [
+      {
+        "kind": "PAPERBACK",
+        "selected": true,
+        "asin": null,
+        "price": "26.99"
+      }
+    ],
+    "selectedPrice": "26.99",
+    "siblings": {},
+    "isbn10": null,
+    "printLength": "542 pages",
+    "publicationDate": "September 17, 2026",
+    "dimensions": "6 x 1.36 x 9 inches",
+    "language": "English",
+    "metaTitle": "Amazon.com: Words from the Gods: 145 Everyday English Words, the Gods Inside Them, and How We Know (Large Print Edition): 9798174778559: Doğan, Emre: Books",
+    "kindleUnlimited": null,
+    "coverImage": "https://m.media-amazon.com/images/I/71PFG21v8ML._SL1499_.jpg",
+    "checkedAt": "2026-12-21T11:10:33.906Z",
+    "titleMatches": true,
+    "formatMatches": true,
+    "isbnMatches": true
+  },
+  {
+    "asin": "B0HM84WSHY",
+    "slug": "weather-permitting",
+    "title": "Weather Permitting: An Enemies-to-Lovers Medical Romance (Bristlecone Emergency)",
+    "format": "HARDCOVER",
+    "isbn13": "979-8178854167",
+    "pages": 294,
+    "status": 200,
+    "bytes": 1341123,
+    "state": "ok",
+    "byline": "Quinn Gallagher (Author) Format: Hardcover",
+    "swatches": [
+      {
+        "kind": "KINDLE",
+        "selected": false,
+        "asin": "B0HLPPCVT3",
+        "price": "0.00"
+      },
+      {
+        "kind": "HARDCOVER",
+        "selected": true,
+        "asin": null,
+        "price": "24.99"
+      },
+      {
+        "kind": "PAPERBACK",
+        "selected": false,
+        "asin": "B0HLXPRMRD",
+        "price": "14.99"
+      }
+    ],
+    "selectedPrice": "24.99",
+    "siblings": {
+      "KINDLE": "B0HLPPCVT3",
+      "PAPERBACK": "B0HLXPRMRD"
+    },
+    "isbn10": null,
+    "printLength": "294 pages",
+    "publicationDate": "October 4, 2026",
+    "dimensions": "6.24 x 0.93 x 9.24 inches",
+    "language": "English",
+    "metaTitle": "Amazon.com: Weather Permitting: An Enemies-to-Lovers Medical Romance (Bristlecone Emergency): 9798178854167: Gallagher, Quinn: Books",
+    "kindleUnlimited": null,
+    "coverImage": "https://m.media-amazon.com/images/I/71I4F2OohzL._SL1491_.jpg",
+    "checkedAt": "2026-12-21T11:10:41.750Z",
+    "titleMatches": true,
+    "formatMatches": true,
+    "isbnMatches": true
+  },
+  {
+    "asin": "B0HM94YHGD",
+    "slug": "ridge-runner",
+    "title": "Ridge Runner: A Forbidden Fire Rescue Romance (Bristlecone Emergency Book 2)",
+    "format": "KINDLE",
+    "isbn13": null,
+    "pages": 298,
+    "status": 200,
+    "bytes": 1441878,
+    "state": "ok",
+    "byline": "Quinn Gallagher (Author) Format: Kindle Edition",
+    "swatches": [
+      {
+        "kind": "KINDLE",
+        "selected": true,
+        "asin": null,
+        "price": "0.00"
+      }
+    ],
+    "selectedPrice": "0.00",
+    "siblings": {},
+    "isbn10": null,
+    "printLength": "320 pages",
+    "publicationDate": "October 7, 2026",
+    "dimensions": null,
+    "language": "English",
+    "metaTitle": "Ridge Runner: A Forbidden Fire Rescue Romance (Bristlecone Emergency Book 2) - Kindle edition by Gallagher, Quinn. Romance Kindle eBooks @ Amazon.com.",
+    "kindleUnlimited": true,
+    "kindleBuyPrice": "2.99",
+    "coverImage": "https://m.media-amazon.com/images/I/81hfEDYT9qL._SL1500_.jpg",
+    "checkedAt": "2026-12-21T11:10:49.424Z",
+    "titleMatches": true,
+    "formatMatches": true,
+    "isbnMatches": null
+  },
+  {
+    "asin": "B0HMP338FN",
+    "slug": "off-my-channel",
+    "title": "OFF MY CHANNEL: A Rivals-to-Lovers Mountain Rescue Sapphic Romance (Bristlecone Emergency Book 3)",
+    "format": "KINDLE",
+    "isbn13": null,
+    "pages": 300,
+    "status": 200,
+    "bytes": 1188088,
+    "state": "ok",
+    "byline": "Quinn Gallagher (Author) Format: Kindle Edition",
+    "swatches": [
+      {
+        "kind": "KINDLE",
+        "selected": true,
+        "asin": null,
+        "price": "0.00"
+      }
+    ],
+    "selectedPrice": "0.00",
+    "siblings": {},
+    "isbn10": null,
+    "printLength": "327 pages",
+    "publicationDate": "October 11, 2026",
+    "dimensions": null,
+    "language": "English",
+    "metaTitle": "OFF MY CHANNEL: A Rivals-to-Lovers Mountain Rescue Sapphic Romance (Bristlecone Emergency Book 3) - Kindle edition by Gallagher, Quinn. Romance Kindle eBooks @ Amazon.com.",
+    "kindleUnlimited": true,
+    "kindleBuyPrice": "2.99",
+    "coverImage": "https://m.media-amazon.com/images/I/91+bHKBOW9L._SL1500_.jpg",
+    "checkedAt": "2026-12-21T11:10:57.131Z",
+    "titleMatches": true,
+    "formatMatches": true,
+    "isbnMatches": null
+  },
+  {
+    "asin": "B0HMPBT9QB",
+    "slug": "home-is-the-harbor",
+    "title": "Home Is the Harbor: A Small Town Romance (The Larkspur Lake Novels Book 4)",
+    "format": "KINDLE",
+    "isbn13": null,
+    "pages": 332,
+    "status": 200,
+    "bytes": 1116875,
+    "state": "ok",
+    "byline": "Harper Hayes (Author) Format: Kindle Edition",
+    "swatches": [
+      {
+        "kind": "KINDLE",
+        "selected": true,
+        "asin": null,
+        "price": "0.00"
+      }
+    ],
+    "selectedPrice": "0.00",
+    "siblings": {},
+    "isbn10": null,
+    "printLength": "338 pages",
+    "publicationDate": "October 11, 2026",
+    "dimensions": null,
+    "language": "English",
+    "metaTitle": "Home Is the Harbor: A Small Town Romance (The Larkspur Lake Novels Book 4) - Kindle edition by Hayes, Harper. Romance Kindle eBooks @ Amazon.com.",
+    "kindleUnlimited": true,
+    "kindleBuyPrice": "2.99",
+    "coverImage": "https://m.media-amazon.com/images/I/81uvaA5DvDL._SL1500_.jpg",
+    "checkedAt": "2026-12-21T11:11:04.864Z",
+    "titleMatches": true,
+    "formatMatches": true,
+    "isbnMatches": null
+  },
+  {
+    "asin": "B0H9X67X6B",
+    "slug": "the-house-at-low-tide",
+    "title": "The House at Low Tide: A Sapphic Small-Town Romance (Tidemark Book 1)",
+    "format": "KINDLE",
+    "isbn13": null,
+    "pages": 324,
+    "status": 200,
+    "bytes": 1042222,
+    "state": "ok",
+    "byline": "Quinn Gallagher (Author) Format: Kindle Edition",
+    "swatches": [
+      {
+        "kind": "KINDLE",
+        "selected": true,
+        "asin": null,
+        "price": "0.00"
+      },
+      {
+        "kind": "HARDCOVER",
+        "selected": false,
+        "asin": "B0HT8P8Q4Y",
+        "price": "20.99"
+      },
+      {
+        "kind": "PAPERBACK",
+        "selected": false,
+        "asin": "B0HT8GYVFQ",
+        "price": "14.99"
+      }
+    ],
+    "selectedPrice": "0.00",
+    "siblings": {
+      "HARDCOVER": "B0HT8P8Q4Y",
+      "PAPERBACK": "B0HT8GYVFQ"
+    },
+    "isbn10": null,
+    "printLength": "324 pages",
+    "publicationDate": "November 29, 2026",
+    "dimensions": null,
+    "language": "English",
+    "metaTitle": "The House at Low Tide: A Sapphic Small-Town Romance (Tidemark Book 1) - Kindle edition by Gallagher, Quinn. Romance Kindle eBooks @ Amazon.com.",
+    "kindleUnlimited": true,
+    "kindleBuyPrice": "0.99",
+    "coverImage": "https://m.media-amazon.com/images/I/912j7UqrYKL._SL1500_.jpg",
+    "checkedAt": "2026-12-21T11:11:12.597Z",
+    "titleMatches": true,
+    "formatMatches": true,
+    "isbnMatches": null
+  },
+  {
+    "asin": "B0HT8GYVFQ",
+    "slug": "the-house-at-low-tide",
+    "title": "The House at Low Tide: A Sapphic Small-Town Romance (Tidemark)",
+    "format": "PAPERBACK",
+    "isbn13": "979-8147043714",
+    "pages": 324,
+    "status": 200,
+    "bytes": 1073349,
+    "state": "ok",
+    "byline": "Quinn Gallagher (Author) Format: Paperback",
+    "swatches": [
+      {
+        "kind": "KINDLE",
+        "selected": false,
+        "asin": "B0H9X67X6B",
+        "price": "0.00"
+      },
+      {
+        "kind": "HARDCOVER",
+        "selected": false,
+        "asin": "B0HT8P8Q4Y",
+        "price": "20.99"
+      },
+      {
+        "kind": "PAPERBACK",
+        "selected": true,
+        "asin": null,
+        "price": "14.99"
+      }
+    ],
+    "selectedPrice": "14.99",
+    "siblings": {
+      "KINDLE": "B0H9X67X6B",
+      "HARDCOVER": "B0HT8P8Q4Y"
+    },
+    "isbn10": null,
+    "printLength": "324 pages",
+    "publicationDate": "November 29, 2026",
+    "dimensions": "5.5 x 0.81 x 8.5 inches",
+    "language": "English",
+    "metaTitle": "Amazon.com: The House at Low Tide: A Sapphic Small-Town Romance (Tidemark): 9798147043714: Gallagher, Quinn: Books",
+    "kindleUnlimited": null,
+    "coverImage": "https://m.media-amazon.com/images/I/71fYm0+znPL._SL1500_.jpg",
+    "checkedAt": "2026-12-21T11:11:20.407Z",
+    "titleMatches": true,
+    "formatMatches": true,
+    "isbnMatches": true
+  },
+  {
+    "asin": "B0HT8P8Q4Y",
+    "slug": "the-house-at-low-tide",
+    "title": "The House at Low Tide: A Sapphic Small-Town Romance (Tidemark)",
+    "format": "HARDCOVER",
+    "isbn13": "979-8147043776",
+    "pages": 324,
+    "status": 200,
+    "bytes": 1099215,
+    "state": "ok",
+    "byline": "Quinn Gallagher (Author) Format: Hardcover",
+    "swatches": [
+      {
+        "kind": "KINDLE",
+        "selected": false,
+        "asin": "B0H9X67X6B",
+        "price": "0.00"
+      },
+      {
+        "kind": "HARDCOVER",
+        "selected": true,
+        "asin": null,
+        "price": "20.99"
+      },
+      {
+        "kind": "PAPERBACK",
+        "selected": false,
+        "asin": "B0HT8GYVFQ",
+        "price": "14.99"
+      }
+    ],
+    "selectedPrice": "20.99",
+    "siblings": {
+      "KINDLE": "B0H9X67X6B",
+      "PAPERBACK": "B0HT8GYVFQ"
+    },
+    "isbn10": null,
+    "printLength": "324 pages",
+    "publicationDate": "November 29, 2026",
+    "dimensions": "5.74 x 1 x 8.74 inches",
+    "language": "English",
+    "metaTitle": "Amazon.com: The House at Low Tide: A Sapphic Small-Town Romance (Tidemark): 9798147043776: Gallagher, Quinn: Books",
+    "kindleUnlimited": null,
+    "coverImage": "https://m.media-amazon.com/images/I/71a-94MCwcL._SL1500_.jpg",
+    "checkedAt": "2026-12-21T11:11:28.096Z",
+    "titleMatches": true,
+    "formatMatches": true,
+    "isbnMatches": true
+  },
+  {
+    "asin": "B0GZ2ZPF13",
+    "slug": "salt-on-the-menu",
+    "title": "Salt on the Menu: A Sapphic Small-Town Romance (Tidemark Book 2)",
+    "format": "KINDLE",
+    "isbn13": null,
+    "pages": 336,
+    "status": 200,
+    "bytes": 1067219,
+    "state": "ok",
+    "byline": "Quinn Gallagher (Author) Format: Kindle Edition",
+    "swatches": [
+      {
+        "kind": "KINDLE",
+        "selected": true,
+        "asin": null,
+        "price": "0.00"
+      },
+      {
+        "kind": "HARDCOVER",
+        "selected": false,
+        "asin": "B0HT8LT5TV",
+        "price": "24.99"
+      },
+      {
+        "kind": "PAPERBACK",
+        "selected": false,
+        "asin": "B0HT8MDTYF",
+        "price": "14.99"
+      }
+    ],
+    "selectedPrice": "0.00",
+    "siblings": {
+      "HARDCOVER": "B0HT8LT5TV",
+      "PAPERBACK": "B0HT8MDTYF"
+    },
+    "isbn10": null,
+    "printLength": "355 pages",
+    "publicationDate": "November 29, 2026",
+    "dimensions": null,
+    "language": "English",
+    "metaTitle": "Salt on the Menu: A Sapphic Small-Town Romance (Tidemark Book 2) - Kindle edition by Gallagher, Quinn. Romance Kindle eBooks @ Amazon.com.",
+    "kindleUnlimited": true,
+    "kindleBuyPrice": "2.99",
+    "coverImage": "https://m.media-amazon.com/images/I/91uFuCi4L3L._SL1500_.jpg",
+    "checkedAt": "2026-12-21T11:11:35.728Z",
+    "titleMatches": true,
+    "formatMatches": true,
+    "isbnMatches": null
+  },
+  {
+    "asin": "B0HT8MDTYF",
+    "slug": "salt-on-the-menu",
+    "title": "Salt on the Menu: A Sapphic Small-Town Romance (Tidemark)",
+    "format": "PAPERBACK",
+    "isbn13": "979-8147047453",
+    "pages": 336,
+    "status": 200,
+    "bytes": 1098800,
+    "state": "ok",
+    "byline": "Quinn Gallagher (Author) Format: Paperback",
+    "swatches": [
+      {
+        "kind": "KINDLE",
+        "selected": false,
+        "asin": "B0GZ2ZPF13",
+        "price": "0.00"
+      },
+      {
+        "kind": "HARDCOVER",
+        "selected": false,
+        "asin": "B0HT8LT5TV",
+        "price": "24.99"
+      },
+      {
+        "kind": "PAPERBACK",
+        "selected": true,
+        "asin": null,
+        "price": "14.99"
+      }
+    ],
+    "selectedPrice": "14.99",
+    "siblings": {
+      "KINDLE": "B0GZ2ZPF13",
+      "HARDCOVER": "B0HT8LT5TV"
+    },
+    "isbn10": null,
+    "printLength": "336 pages",
+    "publicationDate": "November 29, 2026",
+    "dimensions": "5.5 x 0.84 x 8.5 inches",
+    "language": "English",
+    "metaTitle": "Amazon.com: Salt on the Menu: A Sapphic Small-Town Romance (Tidemark): 9798147047453: Gallagher, Quinn: Books",
+    "kindleUnlimited": null,
+    "coverImage": "https://m.media-amazon.com/images/I/71Q5rYfX5RL._SL1500_.jpg",
+    "checkedAt": "2026-12-21T11:11:43.424Z",
+    "titleMatches": true,
+    "formatMatches": true,
+    "isbnMatches": true
+  },
+  {
+    "asin": "B0HT8LT5TV",
+    "slug": "salt-on-the-menu",
+    "title": "Salt on the Menu: A Sapphic Small-Town Romance (Tidemark)",
+    "format": "HARDCOVER",
+    "isbn13": "979-8147047538",
+    "pages": 336,
+    "status": 200,
+    "bytes": 1160799,
+    "state": "ok",
+    "byline": "Quinn Gallagher (Author) Format: Hardcover",
+    "swatches": [
+      {
+        "kind": "KINDLE",
+        "selected": false,
+        "asin": "B0GZ2ZPF13",
+        "price": "0.00"
+      },
+      {
+        "kind": "HARDCOVER",
+        "selected": true,
+        "asin": null,
+        "price": "24.99"
+      },
+      {
+        "kind": "PAPERBACK",
+        "selected": false,
+        "asin": "B0HT8MDTYF",
+        "price": "14.99"
+      }
+    ],
+    "selectedPrice": "24.99",
+    "siblings": {
+      "KINDLE": "B0GZ2ZPF13",
+      "PAPERBACK": "B0HT8MDTYF"
+    },
+    "isbn10": null,
+    "printLength": "336 pages",
+    "publicationDate": "November 29, 2026",
+    "dimensions": "5.74 x 1.03 x 8.74 inches",
+    "language": "English",
+    "metaTitle": "Amazon.com: Salt on the Menu: A Sapphic Small-Town Romance (Tidemark): 9798147047538: Gallagher, Quinn: Books",
+    "kindleUnlimited": null,
+    "coverImage": "https://m.media-amazon.com/images/I/71UJDxq2+LL._SL1500_.jpg",
+    "checkedAt": "2026-12-21T11:11:51.188Z",
+    "titleMatches": true,
+    "formatMatches": true,
+    "isbnMatches": true
+  },
+  {
+    "asin": "B0HTKFM5D7",
+    "slug": "the-stories-we-keep",
+    "title": "The Stories We Keep: A Sapphic Small-Town Romance (Tidemark Book 3)",
+    "format": "KINDLE",
+    "isbn13": null,
+    "pages": 334,
+    "status": 200,
+    "bytes": 1045648,
+    "state": "ok",
+    "byline": "Quinn Gallagher (Author) Format: Kindle Edition",
+    "swatches": [
+      {
+        "kind": "KINDLE",
+        "selected": true,
+        "asin": null,
+        "price": "0.00"
+      },
+      {
+        "kind": "HARDCOVER",
+        "selected": false,
+        "asin": "B0HWR63YJZ",
+        "price": "20.99"
+      },
+      {
+        "kind": "PAPERBACK",
+        "selected": false,
+        "asin": "B0HWQSW9MF",
+        "price": "14.99"
+      }
+    ],
+    "selectedPrice": "0.00",
+    "siblings": {
+      "HARDCOVER": "B0HWR63YJZ",
+      "PAPERBACK": "B0HWQSW9MF"
+    },
+    "isbn10": null,
+    "printLength": "355 pages",
+    "publicationDate": "December 18, 2026",
+    "dimensions": null,
+    "language": "English",
+    "metaTitle": "The Stories We Keep: A Sapphic Small-Town Romance (Tidemark Book 3) - Kindle edition by Gallagher, Quinn. Romance Kindle eBooks @ Amazon.com.",
+    "kindleUnlimited": true,
+    "kindleBuyPrice": "2.99",
+    "coverImage": "https://m.media-amazon.com/images/I/810QdsUvb9L._SL1500_.jpg",
+    "checkedAt": "2026-12-21T11:11:58.857Z",
+    "titleMatches": true,
+    "formatMatches": true,
+    "isbnMatches": null
+  },
+  {
+    "asin": "B0HWQSW9MF",
+    "slug": "the-stories-we-keep",
+    "title": "The Stories We Keep: A Sapphic Small-Town Romance (Tidemark)",
+    "format": "PAPERBACK",
+    "isbn13": "979-8153899572",
+    "pages": 334,
+    "status": 200,
+    "bytes": 1067488,
+    "state": "ok",
+    "byline": "Quinn Gallagher (Author) Format: Paperback",
+    "swatches": [
+      {
+        "kind": "KINDLE",
+        "selected": false,
+        "asin": "B0HTKFM5D7",
+        "price": "0.00"
+      },
+      {
+        "kind": "HARDCOVER",
+        "selected": false,
+        "asin": "B0HWR63YJZ",
+        "price": "20.99"
+      },
+      {
+        "kind": "PAPERBACK",
+        "selected": true,
+        "asin": null,
+        "price": "14.99"
+      }
+    ],
+    "selectedPrice": "14.99",
+    "siblings": {
+      "KINDLE": "B0HTKFM5D7",
+      "HARDCOVER": "B0HWR63YJZ"
+    },
+    "isbn10": null,
+    "printLength": "334 pages",
+    "publicationDate": "December 18, 2026",
+    "dimensions": "5.5 x 0.84 x 8.5 inches",
+    "language": "English",
+    "metaTitle": "Amazon.com: The Stories We Keep: A Sapphic Small-Town Romance (Tidemark): 9798153899572: Gallagher, Quinn: Books",
+    "kindleUnlimited": null,
+    "coverImage": "https://m.media-amazon.com/images/I/71-9rTIglRL._SL1500_.jpg",
+    "checkedAt": "2026-12-21T11:12:06.405Z",
+    "titleMatches": true,
+    "formatMatches": true,
+    "isbnMatches": true
+  },
+  {
+    "asin": "B0HWR63YJZ",
+    "slug": "the-stories-we-keep",
+    "title": "The Stories We Keep: A Sapphic Small-Town Romance (Tidemark)",
+    "format": "HARDCOVER",
+    "isbn13": "979-8153899633",
+    "pages": 334,
+    "status": 200,
+    "bytes": 1074531,
+    "state": "ok",
+    "byline": "Quinn Gallagher (Author) Format: Hardcover",
+    "swatches": [
+      {
+        "kind": "KINDLE",
+        "selected": false,
+        "asin": "B0HTKFM5D7",
+        "price": "0.00"
+      },
+      {
+        "kind": "HARDCOVER",
+        "selected": true,
+        "asin": null,
+        "price": "20.99"
+      },
+      {
+        "kind": "PAPERBACK",
+        "selected": false,
+        "asin": "B0HWQSW9MF",
+        "price": "14.99"
+      }
+    ],
+    "selectedPrice": "20.99",
+    "siblings": {
+      "KINDLE": "B0HTKFM5D7",
+      "PAPERBACK": "B0HWQSW9MF"
+    },
+    "isbn10": null,
+    "printLength": "334 pages",
+    "publicationDate": "December 18, 2026",
+    "dimensions": "5.74 x 1.03 x 8.74 inches",
+    "language": "English",
+    "metaTitle": "Amazon.com: The Stories We Keep: A Sapphic Small-Town Romance (Tidemark): 9798153899633: Gallagher, Quinn: Books",
+    "kindleUnlimited": null,
+    "coverImage": "https://m.media-amazon.com/images/I/71o-0BvBxsL._SL1500_.jpg",
+    "checkedAt": "2026-12-21T11:12:14.023Z",
+    "titleMatches": true,
+    "formatMatches": true,
+    "isbnMatches": true
+  },
+  {
+    "asin": "B0HPBSWJVF",
+    "slug": "second-opinion",
+    "title": "Second Opinion: A Sapphic Medical Workplace Romance (Breaking Protocol Book 1)",
+    "format": "KINDLE",
+    "isbn13": null,
+    "pages": 324,
+    "status": 200,
+    "bytes": 1618839,
+    "state": "ok",
+    "byline": "Quinn Gallagher (Author) Format: Kindle Edition",
+    "swatches": [
+      {
+        "kind": "KINDLE",
+        "selected": true,
+        "asin": null,
+        "price": "0.00"
+      },
+      {
+        "kind": "HARDCOVER",
+        "selected": false,
+        "asin": "B0HQFKPF77",
+        "price": "24.99"
+      },
+      {
+        "kind": "PAPERBACK",
+        "selected": false,
+        "asin": "B0HPC1BK7M",
+        "price": "14.99"
+      }
+    ],
+    "selectedPrice": "0.00",
+    "siblings": {
+      "HARDCOVER": "B0HQFKPF77",
+      "PAPERBACK": "B0HPC1BK7M"
+    },
+    "isbn10": null,
+    "printLength": "326 pages",
+    "publicationDate": "October 26, 2026",
+    "dimensions": null,
+    "language": "English",
+    "metaTitle": "Second Opinion: A Sapphic Medical Workplace Romance (Breaking Protocol Book 1) - Kindle edition by Gallagher, Quinn. Romance Kindle eBooks @ Amazon.com.",
+    "kindleUnlimited": true,
+    "kindleBuyPrice": "0.99",
+    "coverImage": "https://m.media-amazon.com/images/I/81DSyn7+rhL._SL1500_.jpg",
+    "checkedAt": "2026-12-21T11:12:21.992Z",
+    "titleMatches": true,
+    "formatMatches": true,
+    "isbnMatches": null
+  },
+  {
+    "asin": "B0HPC1BK7M",
+    "slug": "second-opinion",
+    "title": "Second Opinion: A Sapphic Medical Workplace Romance (Breaking Protocol)",
+    "format": "PAPERBACK",
+    "isbn13": "979-8165539893",
+    "pages": 324,
+    "status": 200,
+    "bytes": 1313813,
+    "state": "ok",
+    "byline": "Quinn Gallagher (Author) Format: Paperback",
+    "swatches": [
+      {
+        "kind": "KINDLE",
+        "selected": false,
+        "asin": "B0HPBSWJVF",
+        "price": "0.00"
+      },
+      {
+        "kind": "HARDCOVER",
+        "selected": false,
+        "asin": "B0HQFKPF77",
+        "price": "24.99"
+      },
+      {
+        "kind": "PAPERBACK",
+        "selected": true,
+        "asin": null,
+        "price": "14.99"
+      }
+    ],
+    "selectedPrice": "14.99",
+    "siblings": {
+      "KINDLE": "B0HPBSWJVF",
+      "HARDCOVER": "B0HQFKPF77"
+    },
+    "isbn10": null,
+    "printLength": "324 pages",
+    "publicationDate": "October 26, 2026",
+    "dimensions": "5.5 x 0.81 x 8.5 inches",
+    "language": "English",
+    "metaTitle": "Amazon.com: Second Opinion: A Sapphic Medical Workplace Romance (Breaking Protocol): 9798165539893: Gallagher, Quinn: Books",
+    "kindleUnlimited": null,
+    "coverImage": "https://m.media-amazon.com/images/I/71sFs4EV3tL._SL1500_.jpg",
+    "checkedAt": "2026-12-21T11:12:29.744Z",
+    "titleMatches": true,
+    "formatMatches": true,
+    "isbnMatches": true
+  },
+  {
+    "asin": "B0HQFKPF77",
+    "slug": "second-opinion",
+    "title": "Second Opinion: A Sapphic Medical Workplace Romance (Breaking Protocol)",
+    "format": "HARDCOVER",
+    "isbn13": "979-8165541247",
+    "pages": 324,
+    "status": 200,
+    "bytes": 1322171,
+    "state": "ok",
+    "byline": "Quinn Gallagher (Author) Format: Hardcover",
+    "swatches": [
+      {
+        "kind": "KINDLE",
+        "selected": false,
+        "asin": "B0HPBSWJVF",
+        "price": "0.00"
+      },
+      {
+        "kind": "HARDCOVER",
+        "selected": true,
+        "asin": null,
+        "price": "24.99"
+      },
+      {
+        "kind": "PAPERBACK",
+        "selected": false,
+        "asin": "B0HPC1BK7M",
+        "price": "14.99"
+      }
+    ],
+    "selectedPrice": "24.99",
+    "siblings": {
+      "KINDLE": "B0HPBSWJVF",
+      "PAPERBACK": "B0HPC1BK7M"
+    },
+    "isbn10": null,
+    "printLength": "324 pages",
+    "publicationDate": "November 4, 2026",
+    "dimensions": "5.74 x 1 x 8.74 inches",
+    "language": "English",
+    "metaTitle": "Amazon.com: Second Opinion: A Sapphic Medical Workplace Romance (Breaking Protocol): 9798165541247: Gallagher, Quinn: Books",
+    "kindleUnlimited": null,
+    "coverImage": "https://m.media-amazon.com/images/I/71Do3dgIeDL._SL1500_.jpg",
+    "checkedAt": "2026-12-21T11:12:37.446Z",
+    "titleMatches": true,
+    "formatMatches": true,
+    "isbnMatches": true
+  },
+  {
+    "asin": "B0HPBNKS6R",
+    "slug": "motion-to-compel",
+    "title": "Motion to Compel: An Enemies-to-Lovers Lesbian Romance (Breaking Protocol Book 2)",
+    "format": "KINDLE",
+    "isbn13": null,
+    "pages": 254,
+    "status": 200,
+    "bytes": 1176179,
+    "state": "ok",
+    "byline": "Quinn Gallagher (Author) Format: Kindle Edition",
+    "swatches": [
+      {
+        "kind": "KINDLE",
+        "selected": true,
+        "asin": null,
+        "price": "0.00"
+      },
+      {
+        "kind": "HARDCOVER",
+        "selected": false,
+        "asin": "B0HPDQ95GW",
+        "price": "24.99"
+      },
+      {
+        "kind": "PAPERBACK",
+        "selected": false,
+        "asin": "B0HPBX3SBQ",
+        "price": "14.99"
+      }
+    ],
+    "selectedPrice": "0.00",
+    "siblings": {
+      "HARDCOVER": "B0HPDQ95GW",
+      "PAPERBACK": "B0HPBX3SBQ"
+    },
+    "isbn10": null,
+    "printLength": "256 pages",
+    "publicationDate": "October 26, 2026",
+    "dimensions": null,
+    "language": "English",
+    "metaTitle": "Motion to Compel: An Enemies-to-Lovers Lesbian Romance (Breaking Protocol Book 2) - Kindle edition by Gallagher, Quinn. Romance Kindle eBooks @ Amazon.com.",
+    "kindleUnlimited": true,
+    "kindleBuyPrice": "2.99",
+    "coverImage": "https://m.media-amazon.com/images/I/811X-+HcqjL._SL1500_.jpg",
+    "checkedAt": "2026-12-21T11:12:45.410Z",
+    "titleMatches": true,
+    "formatMatches": true,
+    "isbnMatches": null
+  },
+  {
+    "asin": "B0HPBX3SBQ",
+    "slug": "motion-to-compel",
+    "title": "Motion to Compel: An Enemies-to-Lovers Lesbian Romance (Breaking Protocol)",
+    "format": "PAPERBACK",
+    "isbn13": "979-8165548369",
+    "pages": 254,
+    "status": 200,
+    "bytes": 1173545,
+    "state": "ok",
+    "byline": "Quinn Gallagher (Author) Format: Paperback",
+    "swatches": [
+      {
+        "kind": "KINDLE",
+        "selected": false,
+        "asin": "B0HPBNKS6R",
+        "price": "0.00"
+      },
+      {
+        "kind": "HARDCOVER",
+        "selected": false,
+        "asin": "B0HPDQ95GW",
+        "price": "24.99"
+      },
+      {
+        "kind": "PAPERBACK",
+        "selected": true,
+        "asin": null,
+        "price": "14.99"
+      }
+    ],
+    "selectedPrice": "14.99",
+    "siblings": {
+      "KINDLE": "B0HPBNKS6R",
+      "HARDCOVER": "B0HPDQ95GW"
+    },
+    "isbn10": null,
+    "printLength": "254 pages",
+    "publicationDate": "October 26, 2026",
+    "dimensions": "5.5 x 0.64 x 8.5 inches",
+    "language": "English",
+    "metaTitle": "Amazon.com: Motion to Compel: An Enemies-to-Lovers Lesbian Romance (Breaking Protocol): 9798165548369: Gallagher, Quinn: Books",
+    "kindleUnlimited": null,
+    "coverImage": "https://m.media-amazon.com/images/I/71zzK26hyuL._SL1500_.jpg",
+    "checkedAt": "2026-12-21T11:12:53.240Z",
+    "titleMatches": true,
+    "formatMatches": true,
+    "isbnMatches": true
+  },
+  {
+    "asin": "B0HPDQ95GW",
+    "slug": "motion-to-compel",
+    "title": "Motion to Compel: An Enemies-to-Lovers Lesbian Romance (Breaking Protocol)",
+    "format": "HARDCOVER",
+    "isbn13": "979-8165548444",
+    "pages": 254,
+    "status": 200,
+    "bytes": 1074602,
+    "state": "ok",
+    "byline": "Quinn Gallagher (Author) Format: Hardcover",
+    "swatches": [
+      {
+        "kind": "KINDLE",
+        "selected": false,
+        "asin": "B0HPBNKS6R",
+        "price": "0.00"
+      },
+      {
+        "kind": "HARDCOVER",
+        "selected": true,
+        "asin": null,
+        "price": "24.99"
+      },
+      {
+        "kind": "PAPERBACK",
+        "selected": false,
+        "asin": "B0HPBX3SBQ",
+        "price": "14.99"
+      }
+    ],
+    "selectedPrice": "24.99",
+    "siblings": {
+      "KINDLE": "B0HPBNKS6R",
+      "PAPERBACK": "B0HPBX3SBQ"
+    },
+    "isbn10": null,
+    "printLength": "254 pages",
+    "publicationDate": "October 26, 2026",
+    "dimensions": "5.74 x 0.83 x 8.74 inches",
+    "language": "English",
+    "metaTitle": "Amazon.com: Motion to Compel: An Enemies-to-Lovers Lesbian Romance (Breaking Protocol): 9798165548444: Gallagher, Quinn: Books",
+    "kindleUnlimited": null,
+    "coverImage": "https://m.media-amazon.com/images/I/71aiFSa-ioL._SL1500_.jpg",
+    "checkedAt": "2026-12-21T11:13:01.026Z",
+    "titleMatches": true,
+    "formatMatches": true,
+    "isbnMatches": true
+  },
+  {
+    "asin": "B0HR9X63Q6",
+    "slug": "hold-short",
+    "title": "HOLD SHORT: An Enemies-to-Lovers Sapphic Aviation Romance (Breaking Protocol Book 3)",
+    "format": "KINDLE",
+    "isbn13": null,
+    "pages": 280,
+    "status": 200,
+    "bytes": 1163820,
+    "state": "ok",
+    "byline": "Quinn Gallagher (Author) Format: Kindle Edition",
+    "swatches": [
+      {
+        "kind": "KINDLE",
+        "selected": true,
+        "asin": null,
+        "price": "0.00"
+      },
+      {
+        "kind": "HARDCOVER",
+        "selected": false,
+        "asin": "B0HRQ7HK2G",
+        "price": "24.99"
+      },
+      {
+        "kind": "PAPERBACK",
+        "selected": false,
+        "asin": "B0HRQ7TMRZ",
+        "price": "14.99"
+      }
+    ],
+    "selectedPrice": "0.00",
+    "siblings": {
+      "HARDCOVER": "B0HRQ7HK2G",
+      "PAPERBACK": "B0HRQ7TMRZ"
+    },
+    "isbn10": null,
+    "printLength": "282 pages",
+    "publicationDate": "November 11, 2026",
+    "dimensions": null,
+    "language": "English",
+    "metaTitle": "HOLD SHORT: An Enemies-to-Lovers Sapphic Aviation Romance (Breaking Protocol Book 3) - Kindle edition by Gallagher, Quinn. Romance Kindle eBooks @ Amazon.com.",
+    "kindleUnlimited": true,
+    "kindleBuyPrice": "2.99",
+    "coverImage": "https://m.media-amazon.com/images/I/81blzUKGBBL._SL1500_.jpg",
+    "checkedAt": "2026-12-21T11:13:08.695Z",
+    "titleMatches": true,
+    "formatMatches": true,
+    "isbnMatches": null
+  },
+  {
+    "asin": "B0HRQ7TMRZ",
+    "slug": "hold-short",
+    "title": "HOLD SHORT: An Enemies-to-Lovers Sapphic Aviation Romance (Breaking Protocol)",
+    "format": "PAPERBACK",
+    "isbn13": "979-8141840302",
+    "pages": 280,
+    "status": 200,
+    "bytes": 1321653,
+    "state": "ok",
+    "byline": "Quinn Gallagher (Author) Format: Paperback",
+    "swatches": [
+      {
+        "kind": "KINDLE",
+        "selected": false,
+        "asin": "B0HR9X63Q6",
+        "price": "0.00"
+      },
+      {
+        "kind": "HARDCOVER",
+        "selected": false,
+        "asin": "B0HRQ7HK2G",
+        "price": "24.99"
+      },
+      {
+        "kind": "PAPERBACK",
+        "selected": true,
+        "asin": null,
+        "price": "14.99"
+      }
+    ],
+    "selectedPrice": "14.99",
+    "siblings": {
+      "KINDLE": "B0HR9X63Q6",
+      "HARDCOVER": "B0HRQ7HK2G"
+    },
+    "isbn10": null,
+    "printLength": "280 pages",
+    "publicationDate": "November 11, 2026",
+    "dimensions": "5.5 x 0.7 x 8.5 inches",
+    "language": "English",
+    "metaTitle": "Amazon.com: HOLD SHORT: An Enemies-to-Lovers Sapphic Aviation Romance (Breaking Protocol): 9798141840302: Gallagher, Quinn: Books",
+    "kindleUnlimited": null,
+    "coverImage": "https://m.media-amazon.com/images/I/71px50hT0QL._SL1500_.jpg",
+    "checkedAt": "2026-12-21T11:13:16.468Z",
+    "titleMatches": true,
+    "formatMatches": true,
+    "isbnMatches": true
+  },
+  {
+    "asin": "B0HRQ7HK2G",
+    "slug": "hold-short",
+    "title": "HOLD SHORT: An Enemies-to-Lovers Sapphic Aviation Romance (Breaking Protocol)",
+    "format": "HARDCOVER",
+    "isbn13": "979-8141840654",
+    "pages": 280,
+    "status": 200,
+    "bytes": 1201923,
+    "state": "ok",
+    "byline": "Quinn Gallagher (Author) Format: Hardcover",
+    "swatches": [
+      {
+        "kind": "KINDLE",
+        "selected": false,
+        "asin": "B0HR9X63Q6",
+        "price": "0.00"
+      },
+      {
+        "kind": "HARDCOVER",
+        "selected": true,
+        "asin": null,
+        "price": "24.99"
+      },
+      {
+        "kind": "PAPERBACK",
+        "selected": false,
+        "asin": "B0HRQ7TMRZ",
+        "price": "14.99"
+      }
+    ],
+    "selectedPrice": "24.99",
+    "siblings": {
+      "KINDLE": "B0HR9X63Q6",
+      "PAPERBACK": "B0HRQ7TMRZ"
+    },
+    "isbn10": null,
+    "printLength": "280 pages",
+    "publicationDate": "November 14, 2026",
+    "dimensions": "5.74 x 0.89 x 8.74 inches",
+    "language": "English",
+    "metaTitle": "Amazon.com: HOLD SHORT: An Enemies-to-Lovers Sapphic Aviation Romance (Breaking Protocol): 9798141840654: Gallagher, Quinn: Books",
+    "kindleUnlimited": null,
+    "coverImage": "https://m.media-amazon.com/images/I/710WnQFc0aL._SL1500_.jpg",
+    "checkedAt": "2026-12-21T11:13:24.013Z",
+    "titleMatches": true,
+    "formatMatches": true,
+    "isbnMatches": true
+  },
+  {
+    "asin": "B0HRQ6NRXZ",
+    "slug": "opposition-research",
+    "title": "Opposition Research: A Sapphic Political Romance (Breaking Protocol Book 4)",
+    "format": "KINDLE",
+    "isbn13": null,
+    "pages": 334,
+    "status": 200,
+    "bytes": 1178224,
+    "state": "ok",
+    "byline": "Quinn Gallagher (Author) Format: Kindle Edition",
+    "swatches": [
+      {
+        "kind": "KINDLE",
+        "selected": true,
+        "asin": null,
+        "price": "0.00"
+      },
+      {
+        "kind": "HARDCOVER",
+        "selected": false,
+        "asin": "B0HRQ5ZWX8",
+        "price": "24.99"
+      },
+      {
+        "kind": "PAPERBACK",
+        "selected": false,
+        "asin": "B0HRQ61SD5",
+        "price": "14.99"
+      }
+    ],
+    "selectedPrice": "0.00",
+    "siblings": {
+      "HARDCOVER": "B0HRQ5ZWX8",
+      "PAPERBACK": "B0HRQ61SD5"
+    },
+    "isbn10": null,
+    "printLength": "338 pages",
+    "publicationDate": "November 14, 2026",
+    "dimensions": null,
+    "language": "English",
+    "metaTitle": "Opposition Research: A Sapphic Political Romance (Breaking Protocol Book 4) - Kindle edition by Gallagher, Quinn. Romance Kindle eBooks @ Amazon.com.",
+    "kindleUnlimited": true,
+    "kindleBuyPrice": "2.99",
+    "coverImage": "https://m.media-amazon.com/images/I/81qV8PgplrL._SL1500_.jpg",
+    "checkedAt": "2026-12-21T11:13:31.702Z",
+    "titleMatches": true,
+    "formatMatches": true,
+    "isbnMatches": null
+  },
+  {
+    "asin": "B0HRQ61SD5",
+    "slug": "opposition-research",
+    "title": "Opposition Research: A Sapphic Political Romance (Breaking Protocol)",
+    "format": "PAPERBACK",
+    "isbn13": "979-8142518569",
+    "pages": 334,
+    "status": 200,
+    "bytes": 1161005,
+    "state": "ok",
+    "byline": "Quinn Gallagher (Author) Format: Paperback",
+    "swatches": [
+      {
+        "kind": "KINDLE",
+        "selected": false,
+        "asin": "B0HRQ6NRXZ",
+        "price": "0.00"
+      },
+      {
+        "kind": "HARDCOVER",
+        "selected": false,
+        "asin": "B0HRQ5ZWX8",
+        "price": "24.99"
+      },
+      {
+        "kind": "PAPERBACK",
+        "selected": true,
+        "asin": null,
+        "price": "14.99"
+      }
+    ],
+    "selectedPrice": "14.99",
+    "siblings": {
+      "KINDLE": "B0HRQ6NRXZ",
+      "HARDCOVER": "B0HRQ5ZWX8"
+    },
+    "isbn10": null,
+    "printLength": "334 pages",
+    "publicationDate": "November 14, 2026",
+    "dimensions": "5.5 x 0.84 x 8.5 inches",
+    "language": "English",
+    "metaTitle": "Amazon.com: Opposition Research: A Sapphic Political Romance (Breaking Protocol): 9798142518569: Gallagher, Quinn: Books",
+    "kindleUnlimited": null,
+    "coverImage": "https://m.media-amazon.com/images/I/71efR1kdyxL._SL1500_.jpg",
+    "checkedAt": "2026-12-21T11:13:39.395Z",
+    "titleMatches": true,
+    "formatMatches": true,
+    "isbnMatches": true
+  },
+  {
+    "asin": "B0HRQ5ZWX8",
+    "slug": "opposition-research",
+    "title": "Opposition Research: A Sapphic Political Romance (Breaking Protocol)",
+    "format": "HARDCOVER",
+    "isbn13": "979-8142519269",
+    "pages": 334,
+    "status": 200,
+    "bytes": 1071254,
+    "state": "ok",
+    "byline": "Quinn Gallagher (Author) Format: Hardcover",
+    "swatches": [
+      {
+        "kind": "KINDLE",
+        "selected": false,
+        "asin": "B0HRQ6NRXZ",
+        "price": "0.00"
+      },
+      {
+        "kind": "HARDCOVER",
+        "selected": true,
+        "asin": null,
+        "price": "24.99"
+      },
+      {
+        "kind": "PAPERBACK",
+        "selected": false,
+        "asin": "B0HRQ61SD5",
+        "price": "14.99"
+      }
+    ],
+    "selectedPrice": "24.99",
+    "siblings": {
+      "KINDLE": "B0HRQ6NRXZ",
+      "PAPERBACK": "B0HRQ61SD5"
+    },
+    "isbn10": null,
+    "printLength": "334 pages",
+    "publicationDate": "November 14, 2026",
+    "dimensions": "5.74 x 1.03 x 8.74 inches",
+    "language": "English",
+    "metaTitle": "Amazon.com: Opposition Research: A Sapphic Political Romance (Breaking Protocol): 9798142519269: Gallagher, Quinn: Books",
+    "kindleUnlimited": null,
+    "coverImage": "https://m.media-amazon.com/images/I/71jEDhy-AYL._SL1500_.jpg",
+    "checkedAt": "2026-12-21T11:13:46.966Z",
+    "titleMatches": true,
+    "formatMatches": true,
+    "isbnMatches": true
+  },
+  {
+    "asin": "B0HSK1ZF8H",
+    "slug": "load-bearing",
+    "title": "Load-Bearing: An Opposites-Attract Sapphic Romance (Breaking Protocol Book 5)",
+    "format": "KINDLE",
+    "isbn13": null,
+    "pages": 324,
+    "status": 200,
+    "bytes": 1158071,
+    "state": "ok",
+    "byline": "Quinn Gallagher (Author) Format: Kindle Edition",
+    "swatches": [
+      {
+        "kind": "KINDLE",
+        "selected": true,
+        "asin": null,
+        "price": "0.00"
+      },
+      {
+        "kind": "HARDCOVER",
+        "selected": false,
+        "asin": "B0HSJQLHTK",
+        "price": "24.99"
+      },
+      {
+        "kind": "PAPERBACK",
+        "selected": false,
+        "asin": "B0HSJQYX6B",
+        "price": "14.99"
+      }
+    ],
+    "selectedPrice": "0.00",
+    "siblings": {
+      "HARDCOVER": "B0HSJQLHTK",
+      "PAPERBACK": "B0HSJQYX6B"
+    },
+    "isbn10": null,
+    "printLength": "326 pages",
+    "publicationDate": "November 21, 2026",
+    "dimensions": null,
+    "language": "English",
+    "metaTitle": "Load-Bearing: An Opposites-Attract Sapphic Romance (Breaking Protocol Book 5) - Kindle edition by Gallagher, Quinn. Romance Kindle eBooks @ Amazon.com.",
+    "kindleUnlimited": true,
+    "kindleBuyPrice": "3.99",
+    "coverImage": "https://m.media-amazon.com/images/I/91Il10CKJOL._SL1500_.jpg",
+    "checkedAt": "2026-12-21T11:13:54.707Z",
+    "titleMatches": true,
+    "formatMatches": true,
+    "isbnMatches": null
+  },
+  {
+    "asin": "B0HSJQYX6B",
+    "slug": "load-bearing",
+    "title": "Load-Bearing: An Opposites-Attract Sapphic Romance (Breaking Protocol)",
+    "format": "PAPERBACK",
+    "isbn13": "979-8144504140",
+    "pages": 324,
+    "status": 200,
+    "bytes": 1080279,
+    "state": "ok",
+    "byline": "Quinn Gallagher (Author) Format: Paperback",
+    "swatches": [
+      {
+        "kind": "KINDLE",
+        "selected": false,
+        "asin": "B0HSK1ZF8H",
+        "price": "0.00"
+      },
+      {
+        "kind": "HARDCOVER",
+        "selected": false,
+        "asin": "B0HSJQLHTK",
+        "price": "24.99"
+      },
+      {
+        "kind": "PAPERBACK",
+        "selected": true,
+        "asin": null,
+        "price": "14.99"
+      }
+    ],
+    "selectedPrice": "14.99",
+    "siblings": {
+      "KINDLE": "B0HSK1ZF8H",
+      "HARDCOVER": "B0HSJQLHTK"
+    },
+    "isbn10": null,
+    "printLength": "324 pages",
+    "publicationDate": "November 21, 2026",
+    "dimensions": "5.5 x 0.81 x 8.5 inches",
+    "language": "English",
+    "metaTitle": "Amazon.com: Load-Bearing: An Opposites-Attract Sapphic Romance (Breaking Protocol): 9798144504140: Gallagher, Quinn: Books",
+    "kindleUnlimited": null,
+    "coverImage": "https://m.media-amazon.com/images/I/71TPF5z6fUL._SL1500_.jpg",
+    "checkedAt": "2026-12-21T11:14:02.259Z",
+    "titleMatches": true,
+    "formatMatches": true,
+    "isbnMatches": true
+  },
+  {
+    "asin": "B0HSJQLHTK",
+    "slug": "load-bearing",
+    "title": "Load-Bearing: An Opposites-Attract Sapphic Romance (Breaking Protocol)",
+    "format": "HARDCOVER",
+    "isbn13": "979-8144504409",
+    "pages": 324,
+    "status": 200,
+    "bytes": 1080814,
+    "state": "ok",
+    "byline": "Quinn Gallagher (Author) Format: Hardcover",
+    "swatches": [
+      {
+        "kind": "KINDLE",
+        "selected": false,
+        "asin": "B0HSK1ZF8H",
+        "price": "0.00"
+      },
+      {
+        "kind": "HARDCOVER",
+        "selected": true,
+        "asin": null,
+        "price": "24.99"
+      },
+      {
+        "kind": "PAPERBACK",
+        "selected": false,
+        "asin": "B0HSJQYX6B",
+        "price": "14.99"
+      }
+    ],
+    "selectedPrice": "24.99",
+    "siblings": {
+      "KINDLE": "B0HSK1ZF8H",
+      "PAPERBACK": "B0HSJQYX6B"
+    },
+    "isbn10": null,
+    "printLength": "324 pages",
+    "publicationDate": "November 21, 2026",
+    "dimensions": "5.74 x 1 x 8.74 inches",
+    "language": "English",
+    "metaTitle": "Amazon.com: Load-Bearing: An Opposites-Attract Sapphic Romance (Breaking Protocol): 9798144504409: Gallagher, Quinn: Books",
+    "kindleUnlimited": null,
+    "coverImage": "https://m.media-amazon.com/images/I/71OwxY2t98L._SL1500_.jpg",
+    "checkedAt": "2026-12-21T11:14:09.833Z",
+    "titleMatches": true,
+    "formatMatches": true,
+    "isbnMatches": true
+  },
+  {
+    "asin": "B0HSK41HZV",
+    "slug": "back-of-house",
+    "title": "Back of House: A Secret-Identity Sapphic Romance (Breaking Protocol Book 6)",
+    "format": "KINDLE",
+    "isbn13": null,
+    "pages": 326,
+    "status": 200,
+    "bytes": 1159527,
+    "state": "ok",
+    "byline": "Quinn Gallagher (Author) Format: Kindle Edition",
+    "swatches": [
+      {
+        "kind": "KINDLE",
+        "selected": true,
+        "asin": null,
+        "price": "0.00"
+      },
+      {
+        "kind": "HARDCOVER",
+        "selected": false,
+        "asin": "B0HSJYQ1N9",
+        "price": "24.99"
+      },
+      {
+        "kind": "PAPERBACK",
+        "selected": false,
+        "asin": "B0HSJRHBDK",
+        "price": "14.99"
+      }
+    ],
+    "selectedPrice": "0.00",
+    "siblings": {
+      "HARDCOVER": "B0HSJYQ1N9",
+      "PAPERBACK": "B0HSJRHBDK"
+    },
+    "isbn10": null,
+    "printLength": "332 pages",
+    "publicationDate": "November 21, 2026",
+    "dimensions": null,
+    "language": "English",
+    "metaTitle": "Back of House: A Secret-Identity Sapphic Romance (Breaking Protocol Book 6) - Kindle edition by Gallagher, Quinn. Romance Kindle eBooks @ Amazon.com.",
+    "kindleUnlimited": true,
+    "kindleBuyPrice": "3.99",
+    "coverImage": "https://m.media-amazon.com/images/I/81cO26K506L._SL1500_.jpg",
+    "checkedAt": "2026-12-21T11:14:17.568Z",
+    "titleMatches": true,
+    "formatMatches": true,
+    "isbnMatches": null
+  },
+  {
+    "asin": "B0HSJRHBDK",
+    "slug": "back-of-house",
+    "title": "Back of House: A Secret-Identity Sapphic Romance (Breaking Protocol)",
+    "format": "PAPERBACK",
+    "isbn13": "979-8144505703",
+    "pages": 326,
+    "status": 200,
+    "bytes": 1072743,
+    "state": "ok",
+    "byline": "Quinn Gallagher (Author) Format: Paperback",
+    "swatches": [
+      {
+        "kind": "KINDLE",
+        "selected": false,
+        "asin": "B0HSK41HZV",
+        "price": "0.00"
+      },
+      {
+        "kind": "HARDCOVER",
+        "selected": false,
+        "asin": "B0HSJYQ1N9",
+        "price": "24.99"
+      },
+      {
+        "kind": "PAPERBACK",
+        "selected": true,
+        "asin": null,
+        "price": "14.99"
+      }
+    ],
+    "selectedPrice": "14.99",
+    "siblings": {
+      "KINDLE": "B0HSK41HZV",
+      "HARDCOVER": "B0HSJYQ1N9"
+    },
+    "isbn10": null,
+    "printLength": "326 pages",
+    "publicationDate": "November 21, 2026",
+    "dimensions": "5.5 x 0.82 x 8.5 inches",
+    "language": "English",
+    "metaTitle": "Amazon.com: Back of House: A Secret-Identity Sapphic Romance (Breaking Protocol): 9798144505703: Gallagher, Quinn: Books",
+    "kindleUnlimited": null,
+    "coverImage": "https://m.media-amazon.com/images/I/716irmYYKFL._SL1500_.jpg",
+    "checkedAt": "2026-12-21T11:14:25.117Z",
+    "titleMatches": true,
+    "formatMatches": true,
+    "isbnMatches": true
+  },
+  {
+    "asin": "B0HSJYQ1N9",
+    "slug": "back-of-house",
+    "title": "Back of House: A Secret-Identity Sapphic Romance (Breaking Protocol)",
+    "format": "HARDCOVER",
+    "isbn13": "979-8144505802",
+    "pages": 326,
+    "status": 200,
+    "bytes": 1109544,
+    "state": "ok",
+    "byline": "Quinn Gallagher (Author) Format: Hardcover",
+    "swatches": [
+      {
+        "kind": "KINDLE",
+        "selected": false,
+        "asin": "B0HSK41HZV",
+        "price": "0.00"
+      },
+      {
+        "kind": "HARDCOVER",
+        "selected": true,
+        "asin": null,
+        "price": "24.99"
+      },
+      {
+        "kind": "PAPERBACK",
+        "selected": false,
+        "asin": "B0HSJRHBDK",
+        "price": "14.99"
+      }
+    ],
+    "selectedPrice": "24.99",
+    "siblings": {
+      "KINDLE": "B0HSK41HZV",
+      "PAPERBACK": "B0HSJRHBDK"
+    },
+    "isbn10": null,
+    "printLength": "326 pages",
+    "publicationDate": "November 21, 2026",
+    "dimensions": "5.74 x 1.01 x 8.74 inches",
+    "language": "English",
+    "metaTitle": "Amazon.com: Back of House: A Secret-Identity Sapphic Romance (Breaking Protocol): 9798144505802: Gallagher, Quinn: Books",
+    "kindleUnlimited": null,
+    "coverImage": "https://m.media-amazon.com/images/I/71dqOFDwceL._SL1500_.jpg",
+    "checkedAt": "2026-12-21T11:14:32.689Z",
+    "titleMatches": true,
+    "formatMatches": true,
+    "isbnMatches": true
+  },
+  {
+    "asin": "B0HT3T9KRQ",
+    "slug": "return-to-play",
+    "title": "Return to Play: A Sapphic Sports Romance (Breaking Protocol)",
+    "format": "PAPERBACK",
+    "isbn13": "979-8146412214",
+    "pages": 338,
+    "status": 200,
+    "bytes": 1098781,
+    "state": "ok",
+    "byline": "Quinn Gallagher (Author) Format: Paperback",
+    "swatches": [
+      {
+        "kind": "KINDLE",
+        "selected": false,
+        "asin": "B0H2D5RWWJ",
+        "price": "0.00"
+      },
+      {
+        "kind": "HARDCOVER",
+        "selected": false,
+        "asin": "B0HT3XLLX9",
+        "price": "24.99"
+      },
+      {
+        "kind": "PAPERBACK",
+        "selected": true,
+        "asin": null,
+        "price": "14.99"
+      }
+    ],
+    "selectedPrice": "14.99",
+    "siblings": {
+      "KINDLE": "B0H2D5RWWJ",
+      "HARDCOVER": "B0HT3XLLX9"
+    },
+    "isbn10": null,
+    "printLength": "338 pages",
+    "publicationDate": "November 27, 2026",
+    "dimensions": "5.5 x 0.85 x 8.5 inches",
+    "language": "English",
+    "metaTitle": "Amazon.com: Return to Play: A Sapphic Sports Romance (Breaking Protocol): 9798146412214: Gallagher, Quinn: Books",
+    "kindleUnlimited": null,
+    "coverImage": "https://m.media-amazon.com/images/I/71HUPIEuLQL._SL1500_.jpg",
+    "checkedAt": "2026-12-21T11:14:48.045Z",
+    "titleMatches": true,
+    "formatMatches": true,
+    "isbnMatches": true
+  },
+  {
+    "asin": "B0HT3XLLX9",
+    "slug": "return-to-play",
+    "title": "Return to Play: A Sapphic Sports Romance (Breaking Protocol)",
+    "format": "HARDCOVER",
+    "isbn13": "979-8146412269",
+    "pages": 338,
+    "status": 200,
+    "bytes": 1080112,
+    "state": "ok",
+    "byline": "Quinn Gallagher (Author) Format: Hardcover",
+    "swatches": [
+      {
+        "kind": "KINDLE",
+        "selected": false,
+        "asin": "B0H2D5RWWJ",
+        "price": "0.00"
+      },
+      {
+        "kind": "HARDCOVER",
+        "selected": true,
+        "asin": null,
+        "price": "24.99"
+      },
+      {
+        "kind": "PAPERBACK",
+        "selected": false,
+        "asin": "B0HT3T9KRQ",
+        "price": "14.99"
+      }
+    ],
+    "selectedPrice": "24.99",
+    "siblings": {
+      "KINDLE": "B0H2D5RWWJ",
+      "PAPERBACK": "B0HT3T9KRQ"
+    },
+    "isbn10": null,
+    "printLength": "338 pages",
+    "publicationDate": "November 27, 2026",
+    "dimensions": "5.74 x 1.04 x 8.74 inches",
+    "language": "English",
+    "metaTitle": "Amazon.com: Return to Play: A Sapphic Sports Romance (Breaking Protocol): 9798146412269: Gallagher, Quinn: Books",
+    "kindleUnlimited": null,
+    "coverImage": "https://m.media-amazon.com/images/I/71rdZ7uAAiL._SL1500_.jpg",
+    "checkedAt": "2026-12-21T11:14:55.667Z",
+    "titleMatches": true,
+    "formatMatches": true,
+    "isbnMatches": true
+  },
+  {
+    "asin": "B0H6CG15XQ",
+    "slug": "closed-set",
+    "title": "Closed Set: A Sapphic Behind-the-Scenes Romance (Breaking Protocol Book 8)",
+    "format": "KINDLE",
+    "isbn13": null,
+    "pages": 332,
+    "status": 200,
+    "bytes": 1118835,
+    "state": "ok",
+    "byline": "Quinn Gallagher (Author) Format: Kindle Edition",
+    "swatches": [
+      {
+        "kind": "KINDLE",
+        "selected": true,
+        "asin": null,
+        "price": "0.00"
+      },
+      {
+        "kind": "HARDCOVER",
+        "selected": false,
+        "asin": "B0HT428Z4Z",
+        "price": "24.99"
+      },
+      {
+        "kind": "PAPERBACK",
+        "selected": false,
+        "asin": "B0HT3QVM3K",
+        "price": "14.99"
+      }
+    ],
+    "selectedPrice": "0.00",
+    "siblings": {
+      "HARDCOVER": "B0HT428Z4Z",
+      "PAPERBACK": "B0HT3QVM3K"
+    },
+    "isbn10": null,
+    "printLength": "362 pages",
+    "publicationDate": "November 27, 2026",
+    "dimensions": null,
+    "language": "English",
+    "metaTitle": "Closed Set: A Sapphic Behind-the-Scenes Romance (Breaking Protocol Book 8) - Kindle edition by Gallagher, Quinn. Romance Kindle eBooks @ Amazon.com.",
+    "kindleUnlimited": true,
+    "kindleBuyPrice": "2.99",
+    "coverImage": "https://m.media-amazon.com/images/I/81xgAz3eueL._SL1500_.jpg",
+    "checkedAt": "2026-12-21T11:15:03.413Z",
+    "titleMatches": true,
+    "formatMatches": true,
+    "isbnMatches": null
+  },
+  {
+    "asin": "B0HT3QVM3K",
+    "slug": "closed-set",
+    "title": "Closed Set: A Sapphic Behind-the-Scenes Romance (Breaking Protocol)",
+    "format": "PAPERBACK",
+    "isbn13": "979-8146413938",
+    "pages": 332,
+    "status": 200,
+    "bytes": 1192086,
+    "state": "ok",
+    "byline": "Quinn Gallagher (Author) Format: Paperback",
+    "swatches": [
+      {
+        "kind": "KINDLE",
+        "selected": false,
+        "asin": "B0H6CG15XQ",
+        "price": "0.00"
+      },
+      {
+        "kind": "HARDCOVER",
+        "selected": false,
+        "asin": "B0HT428Z4Z",
+        "price": "24.99"
+      },
+      {
+        "kind": "PAPERBACK",
+        "selected": true,
+        "asin": null,
+        "price": "14.99"
+      }
+    ],
+    "selectedPrice": "14.99",
+    "siblings": {
+      "KINDLE": "B0H6CG15XQ",
+      "HARDCOVER": "B0HT428Z4Z"
+    },
+    "isbn10": null,
+    "printLength": "332 pages",
+    "publicationDate": "November 27, 2026",
+    "dimensions": "5.5 x 0.83 x 8.5 inches",
+    "language": "English",
+    "metaTitle": "Amazon.com: Closed Set: A Sapphic Behind-the-Scenes Romance (Breaking Protocol): 9798146413938: Gallagher, Quinn: Books",
+    "kindleUnlimited": null,
+    "coverImage": "https://m.media-amazon.com/images/I/717EQNrtGML._SL1500_.jpg",
+    "checkedAt": "2026-12-21T11:15:11.140Z",
+    "titleMatches": true,
+    "formatMatches": true,
+    "isbnMatches": true
+  },
+  {
+    "asin": "B0HNDD2QT3",
+    "slug": "black-ridge-the-living-mountain",
+    "title": "Black Ridge: The Living Mountain. (Black Ridge Series)",
+    "format": "PAPERBACK",
+    "isbn13": "979-8162939375",
+    "pages": 326,
+    "status": 200,
+    "bytes": 1347549,
+    "state": "ok",
+    "byline": "Quinn Gallagher (Author) Format: Paperback",
+    "swatches": [
+      {
+        "kind": "KINDLE",
+        "selected": false,
+        "asin": "B0HNF1GY5D",
+        "price": "0.00"
+      },
+      {
+        "kind": "HARDCOVER",
+        "selected": false,
+        "asin": "B0HNDG3H36",
+        "price": "24.99"
+      },
+      {
+        "kind": "PAPERBACK",
+        "selected": true,
+        "asin": null,
+        "price": "18.99"
+      }
+    ],
+    "selectedPrice": "18.99",
+    "siblings": {
+      "KINDLE": "B0HNF1GY5D",
+      "HARDCOVER": "B0HNDG3H36"
+    },
+    "isbn10": null,
+    "printLength": "326 pages",
+    "publicationDate": "October 16, 2026",
+    "dimensions": "6 x 0.82 x 9 inches",
+    "language": "English",
+    "metaTitle": "Black Ridge: The Living Mountain. (Black Ridge Series): Gallagher, Quinn: 9798162939375: Amazon.com: Books",
+    "kindleUnlimited": null,
+    "coverImage": "https://m.media-amazon.com/images/I/71nuFRVFPhL._SL1499_.jpg",
+    "checkedAt": "2026-12-21T11:15:34.631Z",
+    "titleMatches": true,
+    "formatMatches": true,
+    "isbnMatches": true
+  },
+  {
+    "asin": "B0HNDG3H36",
+    "slug": "black-ridge-the-living-mountain",
+    "title": "Black Ridge: The Living Mountain. (Black Ridge Series)",
+    "format": "HARDCOVER",
+    "isbn13": "979-8162944157",
+    "pages": 326,
+    "status": 200,
+    "bytes": 1361042,
+    "state": "ok",
+    "byline": "Quinn Gallagher (Author) Format: Hardcover",
+    "swatches": [
+      {
+        "kind": "KINDLE",
+        "selected": false,
+        "asin": "B0HNF1GY5D",
+        "price": "0.00"
+      },
+      {
+        "kind": "HARDCOVER",
+        "selected": true,
+        "asin": null,
+        "price": "24.99"
+      },
+      {
+        "kind": "PAPERBACK",
+        "selected": false,
+        "asin": "B0HNDD2QT3",
+        "price": "18.99"
+      }
+    ],
+    "selectedPrice": "24.99",
+    "siblings": {
+      "KINDLE": "B0HNF1GY5D",
+      "PAPERBACK": "B0HNDD2QT3"
+    },
+    "isbn10": null,
+    "printLength": "326 pages",
+    "publicationDate": "October 16, 2026",
+    "dimensions": "6.24 x 1.01 x 9.24 inches",
+    "language": "English",
+    "metaTitle": "Black Ridge: The Living Mountain. (Black Ridge Series): Gallagher, Quinn: 9798162944157: Amazon.com: Books",
+    "kindleUnlimited": null,
+    "coverImage": "https://m.media-amazon.com/images/I/61U5ijVNdZL._SL1491_.jpg",
+    "checkedAt": "2026-12-21T11:15:42.287Z",
+    "titleMatches": true,
+    "formatMatches": true,
+    "isbnMatches": true
+  },
+  {
+    "asin": "B0HV3L1CKC",
+    "slug": "black-ridge-the-far-side",
+    "title": "Black Ridge: The Far Side (Black Ridge Series Book 2)",
+    "format": "KINDLE",
+    "isbn13": null,
+    "pages": 282,
+    "status": 200,
+    "bytes": 1146611,
+    "state": "ok",
+    "byline": "Quinn Gallagher (Author) Format: Kindle Edition",
+    "swatches": [
+      {
+        "kind": "KINDLE",
+        "selected": true,
+        "asin": null,
+        "price": "0.00"
+      },
+      {
+        "kind": "HARDCOVER",
+        "selected": false,
+        "asin": "B0HV4T4H91",
+        "price": "24.99"
+      },
+      {
+        "kind": "PAPERBACK",
+        "selected": false,
+        "asin": "B0HV4S9ZML",
+        "price": "18.99"
+      }
+    ],
+    "selectedPrice": "0.00",
+    "siblings": {
+      "HARDCOVER": "B0HV4T4H91",
+      "PAPERBACK": "B0HV4S9ZML"
+    },
+    "isbn10": null,
+    "printLength": "344 pages",
+    "publicationDate": "December 7, 2026",
+    "dimensions": null,
+    "language": "English",
+    "metaTitle": "Amazon.com: Black Ridge: The Far Side (Black Ridge Series Book 2) eBook : Gallagher, Quinn: Books",
+    "kindleUnlimited": true,
+    "kindleBuyPrice": "4.99",
+    "coverImage": "https://m.media-amazon.com/images/I/81pmDrVU+hL._SL1500_.jpg",
+    "checkedAt": "2026-12-21T11:15:50.180Z",
+    "titleMatches": true,
+    "formatMatches": true,
+    "isbnMatches": null
+  },
+  {
+    "asin": "B0HV4S9ZML",
+    "slug": "black-ridge-the-far-side",
+    "title": "Black Ridge: The Far Side (Black Ridge Series)",
+    "format": "PAPERBACK",
+    "isbn13": "979-8149325368",
+    "pages": 282,
+    "status": 200,
+    "bytes": 1079137,
+    "state": "ok",
+    "byline": "Quinn Gallagher (Author) Format: Paperback",
+    "swatches": [
+      {
+        "kind": "KINDLE",
+        "selected": false,
+        "asin": "B0HV3L1CKC",
+        "price": "0.00"
+      },
+      {
+        "kind": "HARDCOVER",
+        "selected": false,
+        "asin": "B0HV4T4H91",
+        "price": "24.99"
+      },
+      {
+        "kind": "PAPERBACK",
+        "selected": true,
+        "asin": null,
+        "price": "18.99"
+      }
+    ],
+    "selectedPrice": "18.99",
+    "siblings": {
+      "KINDLE": "B0HV3L1CKC",
+      "HARDCOVER": "B0HV4T4H91"
+    },
+    "isbn10": null,
+    "printLength": "282 pages",
+    "publicationDate": "December 6, 2026",
+    "dimensions": "6 x 0.71 x 9 inches",
+    "language": "English",
+    "metaTitle": "Amazon.com: Black Ridge: The Far Side (Black Ridge Series): 9798149325368: Gallagher, Quinn: Books",
+    "kindleUnlimited": null,
+    "coverImage": "https://m.media-amazon.com/images/I/71YM48KPlUL._SL1360_.jpg",
+    "checkedAt": "2026-12-21T11:15:57.859Z",
+    "titleMatches": true,
+    "formatMatches": true,
+    "isbnMatches": true
+  },
+  {
+    "asin": "B0HV4T4H91",
+    "slug": "black-ridge-the-far-side",
+    "title": "Black Ridge: The Far Side (Black Ridge Series)",
+    "format": "HARDCOVER",
+    "isbn13": "979-8149325498",
+    "pages": 282,
+    "status": 200,
+    "bytes": 1166855,
+    "state": "ok",
+    "byline": "Quinn Gallagher (Author) Format: Hardcover",
+    "swatches": [
+      {
+        "kind": "KINDLE",
+        "selected": false,
+        "asin": "B0HV3L1CKC",
+        "price": "0.00"
+      },
+      {
+        "kind": "HARDCOVER",
+        "selected": true,
+        "asin": null,
+        "price": "24.99"
+      },
+      {
+        "kind": "PAPERBACK",
+        "selected": false,
+        "asin": "B0HV4S9ZML",
+        "price": "18.99"
+      }
+    ],
+    "selectedPrice": "24.99",
+    "siblings": {
+      "KINDLE": "B0HV3L1CKC",
+      "PAPERBACK": "B0HV4S9ZML"
+    },
+    "isbn10": null,
+    "printLength": "282 pages",
+    "publicationDate": "December 6, 2026",
+    "dimensions": "6.24 x 0.9 x 9.24 inches",
+    "language": "English",
+    "metaTitle": "Amazon.com: Black Ridge: The Far Side (Black Ridge Series): 9798149325498: Gallagher, Quinn: Books",
+    "kindleUnlimited": null,
+    "coverImage": "https://m.media-amazon.com/images/I/71gSonXhRAL._SL1491_.jpg",
+    "checkedAt": "2026-12-21T11:16:05.619Z",
+    "titleMatches": true,
+    "formatMatches": true,
+    "isbnMatches": true
+  },
+  {
+    "asin": "B0HV27DP29",
+    "slug": "black-ridge-what-mercy-owes",
+    "title": "Black Ridge: What Mercy Owes (Black Ridge Series Book 3)",
+    "format": "KINDLE",
+    "isbn13": null,
+    "pages": 280,
+    "status": 200,
+    "bytes": 1145591,
+    "state": "ok",
+    "byline": "Quinn Gallagher (Author) Format: Kindle Edition",
+    "swatches": [
+      {
+        "kind": "KINDLE",
+        "selected": true,
+        "asin": null,
+        "price": "0.00"
+      },
+      {
+        "kind": "HARDCOVER",
+        "selected": false,
+        "asin": "B0HV2B9MGH",
+        "price": "24.99"
+      },
+      {
+        "kind": "PAPERBACK",
+        "selected": false,
+        "asin": "B0HV2C18ZC",
+        "price": "14.99"
+      }
+    ],
+    "selectedPrice": "0.00",
+    "siblings": {
+      "HARDCOVER": "B0HV2B9MGH",
+      "PAPERBACK": "B0HV2C18ZC"
+    },
+    "isbn10": null,
+    "printLength": "282 pages",
+    "publicationDate": "December 6, 2026",
+    "dimensions": null,
+    "language": "English",
+    "metaTitle": "Black Ridge: What Mercy Owes (Black Ridge Series Book 3) - Kindle edition by Gallagher, Quinn. Literature & Fiction Kindle eBooks @ Amazon.com.",
+    "kindleUnlimited": true,
+    "kindleBuyPrice": "4.99",
+    "coverImage": "https://m.media-amazon.com/images/I/81EBf1CW47L._SL1500_.jpg",
+    "checkedAt": "2026-12-21T11:16:13.250Z",
+    "titleMatches": true,
+    "formatMatches": true,
+    "isbnMatches": null
+  },
+  {
+    "asin": "B0HV2C18ZC",
+    "slug": "black-ridge-what-mercy-owes",
+    "title": "Black Ridge: What Mercy Owes (Black Ridge Series)",
+    "format": "PAPERBACK",
+    "isbn13": "979-8149330263",
+    "pages": 280,
+    "status": 200,
+    "bytes": 1071080,
+    "state": "ok",
+    "byline": "Quinn Gallagher (Author) Format: Paperback",
+    "swatches": [
+      {
+        "kind": "KINDLE",
+        "selected": false,
+        "asin": "B0HV27DP29",
+        "price": "0.00"
+      },
+      {
+        "kind": "HARDCOVER",
+        "selected": false,
+        "asin": "B0HV2B9MGH",
+        "price": "24.99"
+      },
+      {
+        "kind": "PAPERBACK",
+        "selected": true,
+        "asin": null,
+        "price": "14.99"
+      }
+    ],
+    "selectedPrice": "14.99",
+    "siblings": {
+      "KINDLE": "B0HV27DP29",
+      "HARDCOVER": "B0HV2B9MGH"
+    },
+    "isbn10": null,
+    "printLength": "280 pages",
+    "publicationDate": "December 6, 2026",
+    "dimensions": "6 x 0.7 x 9 inches",
+    "language": "English",
+    "metaTitle": "Amazon.com: Black Ridge: What Mercy Owes (Black Ridge Series): 9798149330263: Gallagher, Quinn: Books",
+    "kindleUnlimited": null,
+    "coverImage": "https://m.media-amazon.com/images/I/61amrVLqnAL._SL1499_.jpg",
+    "checkedAt": "2026-12-21T11:16:20.768Z",
+    "titleMatches": true,
+    "formatMatches": true,
+    "isbnMatches": true
+  },
+  {
+    "asin": "B0HV2B9MGH",
+    "slug": "black-ridge-what-mercy-owes",
+    "title": "Black Ridge: What Mercy Owes (Black Ridge Series)",
+    "format": "HARDCOVER",
+    "isbn13": "979-8149330461",
+    "pages": 280,
+    "status": 200,
+    "bytes": 1071831,
+    "state": "ok",
+    "byline": "Quinn Gallagher (Author) Format: Hardcover",
+    "swatches": [
+      {
+        "kind": "KINDLE",
+        "selected": false,
+        "asin": "B0HV27DP29",
+        "price": "0.00"
+      },
+      {
+        "kind": "HARDCOVER",
+        "selected": true,
+        "asin": null,
+        "price": "24.99"
+      },
+      {
+        "kind": "PAPERBACK",
+        "selected": false,
+        "asin": "B0HV2C18ZC",
+        "price": "14.99"
+      }
+    ],
+    "selectedPrice": "24.99",
+    "siblings": {
+      "KINDLE": "B0HV27DP29",
+      "PAPERBACK": "B0HV2C18ZC"
+    },
+    "isbn10": null,
+    "printLength": "280 pages",
+    "publicationDate": "December 6, 2026",
+    "dimensions": "6.24 x 0.89 x 9.24 inches",
+    "language": "English",
+    "metaTitle": "Amazon.com: Black Ridge: What Mercy Owes (Black Ridge Series): 9798149330461: Gallagher, Quinn: Books",
+    "kindleUnlimited": null,
+    "coverImage": "https://m.media-amazon.com/images/I/61eanXvqoHL._SL1491_.jpg",
+    "checkedAt": "2026-12-21T11:16:28.409Z",
+    "titleMatches": true,
+    "formatMatches": true,
+    "isbnMatches": true
+  },
+  {
+    "asin": "B0HWKLK6V7",
+    "slug": "black-ridge-hold-the-end",
+    "title": "Black Ridge: Hold the End (Black Ridge Series Book 4)",
+    "format": "KINDLE",
+    "isbn13": null,
+    "pages": 280,
+    "status": 200,
+    "bytes": 1076115,
+    "state": "ok",
+    "byline": "Quinn Gallagher (Author) Format: Kindle Edition",
+    "swatches": [
+      {
+        "kind": "KINDLE",
+        "selected": true,
+        "asin": null,
+        "price": "0.00"
+      },
+      {
+        "kind": "HARDCOVER",
+        "selected": false,
+        "asin": "B0HWKMZLZ4",
+        "price": "27.99"
+      },
+      {
+        "kind": "PAPERBACK",
+        "selected": false,
+        "asin": "B0HWLBN96X",
+        "price": "18.99"
+      }
+    ],
+    "selectedPrice": "0.00",
+    "siblings": {
+      "HARDCOVER": "B0HWKMZLZ4",
+      "PAPERBACK": "B0HWLBN96X"
+    },
+    "isbn10": null,
+    "printLength": "329 pages",
+    "publicationDate": "December 17, 2026",
+    "dimensions": null,
+    "language": "English",
+    "metaTitle": "Black Ridge: Hold the End (Black Ridge Series Book 4) - Kindle edition by Gallagher, Quinn. Literature & Fiction Kindle eBooks @ Amazon.com.",
+    "kindleUnlimited": true,
+    "kindleBuyPrice": "4.99",
+    "coverImage": "https://m.media-amazon.com/images/I/81pcoQwluVL._SL1500_.jpg",
+    "checkedAt": "2026-12-21T11:16:36.026Z",
+    "titleMatches": true,
+    "formatMatches": true,
+    "isbnMatches": null
+  },
+  {
+    "asin": "B0HWLBN96X",
+    "slug": "black-ridge-hold-the-end",
+    "title": "Black Ridge: Hold the End (Black Ridge Series)",
+    "format": "PAPERBACK",
+    "isbn13": "979-8153604480",
+    "pages": 280,
+    "status": 200,
+    "bytes": 1088214,
+    "state": "ok",
+    "byline": "Quinn Gallagher (Author) Format: Paperback",
+    "swatches": [
+      {
+        "kind": "KINDLE",
+        "selected": false,
+        "asin": "B0HWKLK6V7",
+        "price": "0.00"
+      },
+      {
+        "kind": "HARDCOVER",
+        "selected": false,
+        "asin": "B0HWKMZLZ4",
+        "price": "27.99"
+      },
+      {
+        "kind": "PAPERBACK",
+        "selected": true,
+        "asin": null,
+        "price": "18.99"
+      }
+    ],
+    "selectedPrice": "18.99",
+    "siblings": {
+      "KINDLE": "B0HWKLK6V7",
+      "HARDCOVER": "B0HWKMZLZ4"
+    },
+    "isbn10": null,
+    "printLength": "280 pages",
+    "publicationDate": "December 17, 2026",
+    "dimensions": "6 x 0.7 x 9 inches",
+    "language": "English",
+    "metaTitle": "Amazon.com: Black Ridge: Hold the End (Black Ridge Series): 9798153604480: Gallagher, Quinn: Books",
+    "kindleUnlimited": null,
+    "coverImage": "https://m.media-amazon.com/images/I/61D2yVqazBL._SL1499_.jpg",
+    "checkedAt": "2026-12-21T11:16:43.599Z",
+    "titleMatches": true,
+    "formatMatches": true,
+    "isbnMatches": true
+  },
+  {
+    "asin": "B0HWKMZLZ4",
+    "slug": "black-ridge-hold-the-end",
+    "title": "Black Ridge: Hold the End (Black Ridge Series)",
+    "format": "HARDCOVER",
+    "isbn13": "979-8153604572",
+    "pages": 280,
+    "status": 200,
+    "bytes": 1075791,
+    "state": "ok",
+    "byline": "Quinn Gallagher (Author) Format: Hardcover",
+    "swatches": [
+      {
+        "kind": "KINDLE",
+        "selected": false,
+        "asin": "B0HWKLK6V7",
+        "price": "0.00"
+      },
+      {
+        "kind": "HARDCOVER",
+        "selected": true,
+        "asin": null,
+        "price": "27.99"
+      },
+      {
+        "kind": "PAPERBACK",
+        "selected": false,
+        "asin": "B0HWLBN96X",
+        "price": "18.99"
+      }
+    ],
+    "selectedPrice": "27.99",
+    "siblings": {
+      "KINDLE": "B0HWKLK6V7",
+      "PAPERBACK": "B0HWLBN96X"
+    },
+    "isbn10": null,
+    "printLength": "280 pages",
+    "publicationDate": "December 17, 2026",
+    "dimensions": "6.24 x 0.89 x 9.24 inches",
+    "language": "English",
+    "metaTitle": "Amazon.com: Black Ridge: Hold the End (Black Ridge Series): 9798153604572: Gallagher, Quinn: Books",
+    "kindleUnlimited": null,
+    "coverImage": "https://m.media-amazon.com/images/I/61lhsUUgtNL._SL1491_.jpg",
+    "checkedAt": "2026-12-21T11:16:51.191Z",
+    "titleMatches": true,
+    "formatMatches": true,
+    "isbnMatches": true
+  },
+  {
+    "asin": "B0HNJMT1BD",
+    "slug": "field-notes-from-black-ridge",
+    "title": "Field Notes from Black Ridge: A Survival Bestiary from the Notebooks of Ilyas Kara",
+    "format": "PAPERBACK",
+    "isbn13": "979-8163164059",
+    "pages": 216,
+    "status": 200,
+    "bytes": 1091630,
+    "state": "ok",
+    "byline": "Quinn Gallagher (Author) Format: Paperback",
+    "swatches": [
+      {
+        "kind": "KINDLE",
+        "selected": false,
+        "asin": "B0HNF5WXH5",
+        "price": "0.00"
+      },
+      {
+        "kind": "HARDCOVER",
+        "selected": false,
+        "asin": "B0HNH6ND6Z",
+        "price": "24.99"
+      },
+      {
+        "kind": "PAPERBACK",
+        "selected": true,
+        "asin": null,
+        "price": "14.99"
+      }
+    ],
+    "selectedPrice": "14.99",
+    "siblings": {
+      "KINDLE": "B0HNF5WXH5",
+      "HARDCOVER": "B0HNH6ND6Z"
+    },
+    "isbn10": null,
+    "printLength": "216 pages",
+    "publicationDate": "October 18, 2026",
+    "dimensions": "7 x 0.54 x 10 inches",
+    "language": "English",
+    "metaTitle": "Amazon.com: Field Notes from Black Ridge: A Survival Bestiary from the Notebooks of Ilyas Kara: 9798163164059: Gallagher, Quinn: Books",
+    "kindleUnlimited": null,
+    "coverImage": "https://m.media-amazon.com/images/I/81emmiV3vNL._SL1430_.jpg",
+    "checkedAt": "2026-12-21T11:17:06.473Z",
+    "titleMatches": true,
+    "formatMatches": true,
+    "isbnMatches": true
+  },
+  {
+    "asin": "B0HKJ5JJ5V",
+    "slug": "how-the-world-began",
+    "title": "How the World Began: Thirty Creation Myths from Every Corner of the Earth, Told Whole",
+    "format": "HARDCOVER",
+    "isbn13": "979-8174550629",
+    "pages": 232,
+    "status": 200,
+    "bytes": 1323408,
+    "state": "ok",
+    "byline": "Emre Doğan (Author) Format: Hardcover",
+    "swatches": [],
+    "formatFrom": "byline",
+    "selectedPrice": null,
+    "siblings": {},
+    "isbn10": null,
+    "printLength": "232 pages",
+    "publicationDate": "September 15, 2026",
+    "dimensions": "6.24 x 0.72 x 9.24 inches",
+    "language": "English",
+    "metaTitle": "How the World Began: Thirty Creation Myths from Every Corner of the Earth, Told Whole: Doğan, Emre: 9798174550629: Amazon.com: Books",
+    "kindleUnlimited": null,
+    "coverImage": "https://m.media-amazon.com/images/I/71TFP2i2FdL._SL1491_.jpg",
+    "checkedAt": "2026-12-21T11:17:56.701Z",
+    "titleMatches": true,
+    "formatMatches": true,
+    "isbnMatches": true
+  },
+  {
+    "asin": "B0H2D5RWWJ",
+    "slug": "return-to-play",
+    "title": "Return to Play: A Sapphic Sports Romance (Breaking Protocol Book 7)",
+    "format": "KINDLE",
+    "isbn13": null,
+    "pages": 338,
+    "status": 200,
+    "bytes": 1087568,
+    "state": "ok",
+    "byline": "Quinn Gallagher (Author) Format: Kindle Edition",
+    "swatches": [
+      {
+        "kind": "KINDLE",
+        "selected": true,
+        "asin": null,
+        "price": "0.00"
+      },
+      {
+        "kind": "HARDCOVER",
+        "selected": false,
+        "asin": "B0HT3XLLX9",
+        "price": "24.99"
+      },
+      {
+        "kind": "PAPERBACK",
+        "selected": false,
+        "asin": "B0HT3T9KRQ",
+        "price": "14.99"
+      }
+    ],
+    "selectedPrice": "0.00",
+    "siblings": {
+      "HARDCOVER": "B0HT3XLLX9",
+      "PAPERBACK": "B0HT3T9KRQ"
+    },
+    "isbn10": null,
+    "printLength": "368 pages",
+    "publicationDate": "November 27, 2026",
+    "dimensions": null,
+    "language": "English",
+    "metaTitle": "Return to Play: A Sapphic Sports Romance (Breaking Protocol Book 7) - Kindle edition by Gallagher, Quinn. Romance Kindle eBooks @ Amazon.com.",
+    "kindleUnlimited": true,
+    "kindleBuyPrice": "2.99",
+    "coverImage": "https://m.media-amazon.com/images/I/81gM2abKXpL._SL1500_.jpg",
+    "checkedAt": "2026-12-21T11:18:04.410Z",
+    "titleMatches": true,
+    "formatMatches": true,
+    "isbnMatches": null
+  },
+  {
+    "asin": "B0HT428Z4Z",
+    "slug": "closed-set",
+    "title": "Closed Set: A Sapphic Behind-the-Scenes Romance (Breaking Protocol)",
+    "format": "HARDCOVER",
+    "isbn13": "979-8146413976",
+    "pages": 332,
+    "status": 200,
+    "bytes": 1072839,
+    "state": "ok",
+    "byline": "Quinn Gallagher (Author) Format: Hardcover",
+    "swatches": [
+      {
+        "kind": "KINDLE",
+        "selected": false,
+        "asin": "B0H6CG15XQ",
+        "price": "0.00"
+      },
+      {
+        "kind": "HARDCOVER",
+        "selected": true,
+        "asin": null,
+        "price": "24.99"
+      },
+      {
+        "kind": "PAPERBACK",
+        "selected": false,
+        "asin": "B0HT3QVM3K",
+        "price": "14.99"
+      }
+    ],
+    "selectedPrice": "24.99",
+    "siblings": {
+      "KINDLE": "B0H6CG15XQ",
+      "PAPERBACK": "B0HT3QVM3K"
+    },
+    "isbn10": null,
+    "printLength": "332 pages",
+    "publicationDate": "November 27, 2026",
+    "dimensions": "5.74 x 1.02 x 8.74 inches",
+    "language": "English",
+    "metaTitle": "Amazon.com: Closed Set: A Sapphic Behind-the-Scenes Romance (Breaking Protocol): 9798146413976: Gallagher, Quinn: Books",
+    "kindleUnlimited": null,
+    "coverImage": "https://m.media-amazon.com/images/I/7121K7L0SOL._SL1500_.jpg",
+    "checkedAt": "2026-12-21T11:18:12.153Z",
+    "titleMatches": true,
+    "formatMatches": true,
+    "isbnMatches": true
+  },
+  {
+    "asin": "B0HNF1GY5D",
+    "slug": "black-ridge-the-living-mountain",
+    "title": "Black Ridge: The Living Mountain. (Black Ridge Series Book 1)",
+    "format": "KINDLE",
+    "isbn13": null,
+    "pages": 326,
+    "status": 200,
+    "bytes": 1535690,
+    "state": "ok",
+    "byline": "Quinn Gallagher (Author) Format: Kindle Edition",
+    "swatches": [
+      {
+        "kind": "KINDLE",
+        "selected": true,
+        "asin": null,
+        "price": "0.00"
+      },
+      {
+        "kind": "HARDCOVER",
+        "selected": false,
+        "asin": "B0HNDG3H36",
+        "price": "24.99"
+      },
+      {
+        "kind": "PAPERBACK",
+        "selected": false,
+        "asin": "B0HNDD2QT3",
+        "price": "18.99"
+      }
+    ],
+    "selectedPrice": "0.00",
+    "siblings": {
+      "HARDCOVER": "B0HNDG3H36",
+      "PAPERBACK": "B0HNDD2QT3"
+    },
+    "isbn10": null,
+    "printLength": "326 pages",
+    "publicationDate": "October 18, 2026",
+    "dimensions": null,
+    "language": "English",
+    "metaTitle": "Black Ridge: The Living Mountain. (Black Ridge Series Book 1) - Kindle edition by Gallagher, Quinn. Literature & Fiction Kindle eBooks @ Amazon.com.",
+    "kindleUnlimited": true,
+    "kindleBuyPrice": "4.99",
+    "coverImage": "https://m.media-amazon.com/images/I/81Kjb42KwML._SL1500_.jpg",
+    "checkedAt": "2026-12-21T11:18:19.974Z",
+    "titleMatches": true,
+    "formatMatches": true,
+    "isbnMatches": null
+  },
+  {
+    "asin": "B0HNF5WXH5",
+    "slug": "field-notes-from-black-ridge",
+    "title": "Field Notes from Black Ridge: A Survival Bestiary from the Notebooks of Ilyas Kara",
+    "format": "KINDLE",
+    "isbn13": null,
+    "pages": 216,
+    "status": 200,
+    "bytes": 1010357,
+    "state": "ok",
+    "byline": "Quinn Gallagher (Author) Format: Kindle Edition",
+    "swatches": [
+      {
+        "kind": "KINDLE",
+        "selected": true,
+        "asin": null,
+        "price": "0.00"
+      },
+      {
+        "kind": "HARDCOVER",
+        "selected": false,
+        "asin": "B0HNH6ND6Z",
+        "price": "24.99"
+      },
+      {
+        "kind": "PAPERBACK",
+        "selected": false,
+        "asin": "B0HNJMT1BD",
+        "price": "14.99"
+      }
+    ],
+    "selectedPrice": "0.00",
+    "siblings": {
+      "HARDCOVER": "B0HNH6ND6Z",
+      "PAPERBACK": "B0HNJMT1BD"
+    },
+    "isbn10": null,
+    "printLength": "216 pages",
+    "publicationDate": "October 18, 2026",
+    "dimensions": null,
+    "language": "English",
+    "metaTitle": "Amazon.com: Field Notes from Black Ridge: A Survival Bestiary from the Notebooks of Ilyas Kara eBook : Gallagher, Quinn: Kindle Store",
+    "kindleUnlimited": true,
+    "kindleBuyPrice": "9.99",
+    "coverImage": "https://m.media-amazon.com/images/I/91xaZwmzqBL._SL1500_.jpg",
+    "checkedAt": "2026-12-21T11:18:27.642Z",
+    "titleMatches": true,
+    "formatMatches": true,
+    "isbnMatches": null
+  },
+  {
+    "asin": "B0HNH6ND6Z",
+    "slug": "field-notes-from-black-ridge",
+    "title": "Field Notes from Black Ridge: A Survival Bestiary from the Notebooks of Ilyas Kara",
+    "format": "HARDCOVER",
+    "isbn13": "979-8163176915",
+    "pages": 216,
+    "status": 200,
+    "bytes": 1083701,
+    "state": "ok",
+    "byline": "Quinn Gallagher (Author) Format: Hardcover",
+    "swatches": [
+      {
+        "kind": "KINDLE",
+        "selected": false,
+        "asin": "B0HNF5WXH5",
+        "price": "0.00"
+      },
+      {
+        "kind": "HARDCOVER",
+        "selected": true,
+        "asin": null,
+        "price": "24.99"
+      },
+      {
+        "kind": "PAPERBACK",
+        "selected": false,
+        "asin": "B0HNJMT1BD",
+        "price": "14.99"
+      }
+    ],
+    "selectedPrice": "24.99",
+    "siblings": {
+      "KINDLE": "B0HNF5WXH5",
+      "PAPERBACK": "B0HNJMT1BD"
+    },
+    "isbn10": null,
+    "printLength": "216 pages",
+    "publicationDate": "October 18, 2026",
+    "dimensions": "7.24 x 0.73 x 10.24 inches",
+    "language": "English",
+    "metaTitle": "Amazon.com: Field Notes from Black Ridge: A Survival Bestiary from the Notebooks of Ilyas Kara: 9798163176915: Gallagher, Quinn: Books",
+    "kindleUnlimited": null,
+    "coverImage": "https://m.media-amazon.com/images/I/81VF8fDPDHL._SL1422_.jpg",
+    "checkedAt": "2026-12-21T11:18:35.176Z",
+    "titleMatches": true,
+    "formatMatches": true,
+    "isbnMatches": true
   }
 ]
