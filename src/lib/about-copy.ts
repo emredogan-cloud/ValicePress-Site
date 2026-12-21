@@ -32,8 +32,14 @@ export const SHELF_COPY: Record<string, ShelfCopy> = {
   },
   romance: {
     blurb:
-      "Small-town and medical romance: The Larkspur Lake Novels by Harper Hayes and the Bristlecone Emergency series by Quinn Gallagher, with free bonus scenes for readers.",
-    books: ["the-sweetest-season", "weather-permitting"], // Larkspur Lake and Bristlecone Emergency are series names; each is checked in the test too
+      "Small-town, medical and workplace romance: The Larkspur Lake Novels by Harper Hayes, and Quinn Gallagher's Bristlecone Emergency, Tidemark and Breaking Protocol series, with free bonus scenes for readers.",
+    // Larkspur Lake, Bristlecone Emergency, Tidemark and Breaking Protocol are series names; each is checked in the test too
+    books: ["the-sweetest-season", "weather-permitting", "the-house-at-low-tide", "second-opinion"],
+  },
+  "supernatural-horror": {
+    blurb:
+      "Supernatural survival horror from Quinn Gallagher: the four Black Ridge novels, set on a living mountain above a Colorado town, and Field Notes from Black Ridge, an illustrated survival bestiary written as the journal of a missing cartographer.",
+    books: ["black-ridge-the-living-mountain", "field-notes-from-black-ridge"],
   },
   "classics-and-philosophy": {
     blurb:

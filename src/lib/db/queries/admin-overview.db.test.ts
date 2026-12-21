@@ -67,8 +67,14 @@ describe.skipIf(!RUN)("admin overview reads (sandbox database)", () => {
   it("lists the featured books in pin order — a pin with no published book is shown as what it is", async () => {
     const f = await q.getFeaturedBooks();
     expect(f.map((x) => x.slug)).toEqual([...pins.PINNED_BOOK_SLUGS]);
-    const ridge = f.find((x) => x.slug === "ridge-runner");
-    expect(ridge?.status === "draft" || ridge?.status === null).toBe(true);
+    // A pin on a catalogue draft is shown as a draft (or as absent), never as published.
+    // Ridge Runner was that pin until 2026-12-21; today every pin is published.
+    const { BOOKS } = await import("../../../../scripts/catalog/valice-catalog.mjs");
+    for (const b of BOOKS as unknown as Array<{ slug: string; websiteStatus: string }>) {
+      if (b.websiteStatus === "published") continue;
+      const pin = f.find((x) => x.slug === b.slug);
+      if (pin) expect(pin.status === "draft" || pin.status === null, b.slug).toBe(true);
+    }
     expect(f.find((x) => x.slug === "weather-permitting")).toMatchObject({ status: "published" });
   });
 

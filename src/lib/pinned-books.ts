@@ -9,18 +9,18 @@
  * `pinned-books.test.ts` fails if a slug here is not in the catalogue.
  *
  *   1  weather-permitting          Bristlecone Emergency 1  (new)
- *   2  ridge-runner                Bristlecone Emergency 2  (STAGED — see below)
+ *   2  ridge-runner                Bristlecone Emergency 2  (published 2026-12-21)
  *   3  the-sweetest-season         Larkspur Lake 1
  *   4  the-great-book-of-world-games
  *   5  codex-bestiarium
  *   6  the-long-way-back           Larkspur Lake 2         (new, after the five named)
  *   7  all-the-quiet-places        Larkspur Lake 3         (new, after the five named)
  *
- * RIDGE RUNNER IS PINNED BEFORE IT IS PUBLISHED, ON PURPOSE. It has no Amazon
- * listing yet, so its catalogue record is a `draft` and no shelf lists it (a pin
- * never adds a book to a shelf). When KDP issues live editions and the record
- * becomes `published`, it appears at position two with no code change. Pinning it
- * now is what makes "publish Ridge Runner" a catalogue edit and nothing else.
+ * RIDGE RUNNER WAS PINNED BEFORE IT WAS PUBLISHED, ON PURPOSE. With no Amazon
+ * listing, its catalogue record was a `draft` and no shelf listed it (a pin never
+ * adds a book to a shelf). On 2026-12-21 its live Kindle edition was recorded and
+ * the record became `published`, and it took position two with no code change —
+ * which is what pinning it early was for.
  *
  * WHAT A PIN IS NOT: A PASS INTO A SHELF IT DOES NOT BELONG ON. The pin only
  * ever ORDERS the books a listing already chose. A category page still holds

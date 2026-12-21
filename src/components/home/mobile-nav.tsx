@@ -40,7 +40,8 @@ import { useOverlay } from "@/lib/overlay/use-overlay";
  *   - panel is role="dialog" aria-modal, labelled by its own heading
  *   - focus moves into the panel on open and returns to the trigger on close
  *   - Tab and Shift+Tab are trapped inside the panel
- *   - Escape closes; so does a backdrop tap; so does navigating
+ *   - Escape closes; so does a backdrop tap; so does choosing a destination
+ *     (closed at the tap, the route follows), and so does any other navigation
  *   - the page behind cannot scroll while the panel is open
  *   - aria-current="page" marks the active destination
  *   - honours prefers-reduced-motion (no slide, no fade)
@@ -88,9 +89,20 @@ export function MobileNav({
     if (open) setOpen(false);
   }
 
-  // Scroll lock, focus in / trap / return, Escape (top overlay only) and
-  // Android Back all come from the shared overlay hook — the same one the
-  // `Dialog` uses — instead of a private copy of each.
+  // Scroll lock, focus in / trap / return and Escape (top overlay only) come
+  // from the shared overlay hook — the same one the `Dialog` uses — instead of
+  // a private copy of each.
+  //
+  // `history: false` — THE DRAWER ADDS NO HISTORY ENTRY. Every link in it
+  // leaves the page, and the entry it used to push (so that Back would close
+  // it) broke exactly that: closing the drawer while the chosen page was still
+  // loading took the entry off with `history.back()`, and Next.js treats the
+  // popstate that follows as a Back navigation, which discards the navigation
+  // still in flight — the reader tapped "All books" and stayed where they were
+  // (2026-12-20). An entry left behind by a navigation that did complete was a
+  // copy of the page underneath, so the next Back press appeared to do nothing.
+  // Back now does what Back does on any page; the drawer closes as the route
+  // changes.
   //
   // What this component learned first and the hook now encodes for everyone:
   // `overflow: hidden` on <body> alone is not enough, because `html` carries
@@ -102,7 +114,7 @@ export function MobileNav({
   // `returnFocusRef`: a tap often does not focus the hamburger, so
   // `document.activeElement` at open time is <body> and "return to where you
   // were" would return nowhere.
-  useOverlay({ open, onClose: close, panelRef, returnFocusRef: triggerRef });
+  useOverlay({ open, onClose: close, panelRef, returnFocusRef: triggerRef, history: false });
 
   return (
     <div className="xl:hidden">
@@ -186,12 +198,18 @@ export function MobileNav({
                         href={item.href}
                         prefetch={item.prefetch}
                         aria-current={isActive ? "page" : undefined}
-                        /* Deliberately NO onClick={close} here. Next's <Link>
-                           runs the caller's onClick first and navigates after;
-                           closing mid-handler unmounts the anchor and the
-                           navigation was measured to be lost (tap landed, panel
-                           closed, route never changed). The pathname-change
-                           check above closes the drawer on arrival instead. */
+                        /* Closed at the tap. Next's <Link> runs this first and
+                           dispatches the navigation in the same handler; the
+                           close is a state update React applies afterwards, so
+                           the navigation is already under way when the anchor
+                           unmounts. (A close here used to lose the navigation —
+                           tap landed, panel closed, route never changed. That
+                           was the history entry's `history.back()` cancelling
+                           it, not the unmount; see `history: false` above.)
+                           Waiting for the pathname instead left the drawer open
+                           over a page that had not changed yet — and for good
+                           when the link was the page already open. */
+                        onClick={close}
                         className={`relative flex min-h-12 items-center rounded-xl px-4 text-[15px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-bright/60 ${
                           isActive
                             ? "bg-white/[0.05] text-fg-hi"

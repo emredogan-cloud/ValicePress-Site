@@ -7,7 +7,7 @@ import { SHELF_COPY } from "@/lib/about-copy";
 import type { CategorySummary } from "@/lib/db/queries/catalog";
 
 /** The order the shelves are introduced in: what the press is best known for first. */
-const ORDER = ["myth-and-folklore", "games-and-play", "puzzle-and-challenge", "romance", "classics-and-philosophy", "language-and-learning", "young-explorers"] as const;
+const ORDER = ["myth-and-folklore", "games-and-play", "puzzle-and-challenge", "romance", "supernatural-horror", "classics-and-philosophy", "language-and-learning", "young-explorers"] as const;
 
 /**
  * How wide a cover in the fan is, as a fraction of its frame: 68% of the frame's height at a cover's 2:3, in the
@@ -22,6 +22,7 @@ const NAME: Record<string, string> = {
   "games-and-play": "Games & Play",
   "puzzle-and-challenge": "Puzzle & Challenge",
   romance: "Romance",
+  "supernatural-horror": "Supernatural Horror",
   "classics-and-philosophy": "Classics & Philosophy",
   "language-and-learning": "Language & Learning",
   "young-explorers": "Young Explorers",

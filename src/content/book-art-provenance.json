@@ -125,6 +125,81 @@
     "note": "typeset quotation card 2: the passage is read from book-media.json (verified against the book); type set locally in EB Garamond and Cinzel; background is a soft-focus crop of the book's own cover (public/images/books/all-the-quiet-places.webp) — no lettering is kept",
     "ingestedAt": "2026-10-07T14:31:16.700Z"
   },
+  "back-of-house:front": {
+    "source": "/home/emre/Downloads/MY-DİGİTAL-BOOK/LESBIAN-ROMANCE-SERIES/BOOK-6-BACK-OF-HOUSE/KDP-FINAL/3_KINDLE_EPUB/BACK-OF-HOUSE-KINDLE-COVER.jpg",
+    "sourceSha256": "5c197f9396643a7c533eea7600b01943c6aba144aa7730caeac2779e17309005",
+    "sourceBytes": 1289099,
+    "sourceMtime": "2026-11-25T15:22:35.041Z",
+    "via": "image",
+    "output": "/images/books/back-of-house.webp",
+    "outputSha256": "aba523dd2228d4e11bfae6d0b293dd641e0ff54281669b9c162f3d762631e9fe",
+    "width": 1000,
+    "height": 1500,
+    "bytes": 154758,
+    "quality": 82,
+    "note": "Kindle cover from the project's KDP-FINAL/3_KINDLE_EPUB; the same art as Amazon's live main image, compared 2026-12-21",
+    "ingestedAt": "2026-12-21T11:06:55.490Z"
+  },
+  "black-ridge-hold-the-end:front": {
+    "source": "/home/emre/Downloads/MY-DİGİTAL-BOOK/BLACK-RIDGE-THE-LIVING-MOUNTAIN/BOOK-4-FINAL/KDP-FINAL/3_KINDLE_EPUB/BLACK-RIDGE-HOLD-THE-END-KINDLE-COVER.jpg",
+    "sourceSha256": "f9e2aae5763879bcd70c479ac37f8c3aa567af52b04c317abd6d20e8f28e0884",
+    "sourceBytes": 1043470,
+    "sourceMtime": "2026-12-15T10:55:39.046Z",
+    "via": "image",
+    "output": "/images/books/black-ridge-hold-the-end.webp",
+    "outputSha256": "f001a4bc9582f90641536f1741a6c3d494b2286ed824de238127ce51fcf6f144",
+    "width": 1000,
+    "height": 1600,
+    "bytes": 124542,
+    "quality": 82,
+    "note": "Kindle cover from the project's KDP-FINAL/3_KINDLE_EPUB; the same art as Amazon's live main image, compared 2026-12-21",
+    "ingestedAt": "2026-12-21T11:06:52.040Z"
+  },
+  "black-ridge-the-far-side:front": {
+    "source": "/home/emre/Downloads/MY-DİGİTAL-BOOK/BLACK-RIDGE-THE-LIVING-MOUNTAIN/BOOK-2-THE-FAR-SIDE/KDP-FINAL/3_KINDLE_EPUB/BLACK-RIDGE-THE-FAR-SIDE-KINDLE-COVER.jpg",
+    "sourceSha256": "fba842cc71447965145e2906d9856217e36d55b0c57f7b0946e980b55649fe2b",
+    "sourceBytes": 1306594,
+    "sourceMtime": "2026-12-06T12:31:32.477Z",
+    "via": "image",
+    "output": "/images/books/black-ridge-the-far-side.webp",
+    "outputSha256": "0f92a7b89bdd6d9b1e5c7b86b145e78852b2567550b7384a1b352380040037cc",
+    "width": 1000,
+    "height": 1600,
+    "bytes": 187934,
+    "quality": 82,
+    "note": "Kindle cover from the project's KDP-FINAL/3_KINDLE_EPUB; the same art as Amazon's live main image, compared 2026-12-21",
+    "ingestedAt": "2026-12-21T11:06:51.303Z"
+  },
+  "black-ridge-the-living-mountain:front": {
+    "source": "/home/emre/Downloads/MY-DİGİTAL-BOOK/BLACK-RIDGE-THE-LIVING-MOUNTAIN/BOOK-1-THE-LIVING-MOUNTAIN/KDP-FINAL/3_KINDLE_EPUB/BLACK-RIDGE-THE-LIVING-MOUNTAIN-KINDLE-COVER.jpg",
+    "sourceSha256": "58a77107ffc15d5a5a739bcd86bf60020cbb7360f9ebd3831ee61271879c574f",
+    "sourceBytes": 1082740,
+    "sourceMtime": "2026-12-06T12:31:25.084Z",
+    "via": "image",
+    "output": "/images/books/black-ridge-the-living-mountain.webp",
+    "outputSha256": "3ac4d1db46a4f5eadb519a4a02e4c0c3d9c5e14ecb29ecfbc91012ed7400367a",
+    "width": 1000,
+    "height": 1600,
+    "bytes": 140130,
+    "quality": 82,
+    "note": "Kindle cover from the project's KDP-FINAL/3_KINDLE_EPUB; the same art as Amazon's live main image, compared 2026-12-21",
+    "ingestedAt": "2026-12-21T11:06:50.916Z"
+  },
+  "black-ridge-what-mercy-owes:front": {
+    "source": "/home/emre/Downloads/MY-DİGİTAL-BOOK/BLACK-RIDGE-THE-LIVING-MOUNTAIN/BOOK-3-WHAT-MERCY-OWES/KDP-FINAL/3_KINDLE_EPUB/BLACK-RIDGE-WHAT-MERCY-OWES-KINDLE-COVER.jpg",
+    "sourceSha256": "6ee47ea61ab78d14e8fb56a8a75b2df968e04d817a4142d52154fc5ac663a44a",
+    "sourceBytes": 995293,
+    "sourceMtime": "2026-12-06T12:31:39.456Z",
+    "via": "image",
+    "output": "/images/books/black-ridge-what-mercy-owes.webp",
+    "outputSha256": "f8d7d241aab130795128f776bef12f4918c42c2a387a9d1e29cf755f27ff1ecd",
+    "width": 1000,
+    "height": 1600,
+    "bytes": 121152,
+    "quality": 82,
+    "note": "Kindle cover from the project's KDP-FINAL/3_KINDLE_EPUB; the same art as Amazon's live main image, compared 2026-12-21",
+    "ingestedAt": "2026-12-21T11:06:51.667Z"
+  },
   "book-of-were-wolves:quote-1": {
     "source": "/home/emre/Downloads/valice-siteupdate/scripts/tmp/cards/book-of-were-wolves-1.png",
     "sourceSha256": "a6b467f5aa45ff50771e8d4bea0688d88223718c0e58c48b2ac5476a8c86f613",
@@ -214,6 +289,21 @@
     "quality": 88,
     "note": "typeset quotation card 2: the passage is read from book-media.json (verified against the book); type set locally in EB Garamond and Cinzel; background is a soft-focus crop of the book's own cover (public/images/books/chess-and-playing-cards.webp) — no lettering is kept",
     "ingestedAt": "2026-10-07T14:32:33.147Z"
+  },
+  "closed-set:front": {
+    "source": "/home/emre/Downloads/MY-DİGİTAL-BOOK/LESBIAN-ROMANCE-SERIES/BOOK-8-CLOSED-SET/KDP-FINAL/3_KINDLE_EPUB/CLOSED-SET-KINDLE-COVER.jpg",
+    "sourceSha256": "e39b5f13a33d2938137d7101a653b4d9b46e887fcec53466c2328dc0a54127e8",
+    "sourceBytes": 1111731,
+    "sourceMtime": "2026-11-25T15:30:38.604Z",
+    "via": "image",
+    "output": "/images/books/closed-set.webp",
+    "outputSha256": "45813b09a6c7eb2b688b4fd0ed0ca0e106894b574e5e848271a6a42d7f150550",
+    "width": 1000,
+    "height": 1500,
+    "bytes": 128372,
+    "quality": 82,
+    "note": "Kindle cover from the project's KDP-FINAL/3_KINDLE_EPUB; the same art as Amazon's live main image, compared 2026-12-21",
+    "ingestedAt": "2026-12-21T11:06:56.289Z"
   },
   "codex-bestiarium:back": {
     "source": "/home/emre/Downloads/MY-DİGİTAL-BOOK/ROADMAP-BOOKS/CODEX-BESTIARIUM/03_COVER/PAPERBACK/exports/CODEX_BESTIARIUM_COVER_PAPERBACK_cream_KDP.pdf",
@@ -590,6 +680,21 @@
     "note": "typeset quotation card 2: the passage is read from book-media.json (verified against the book); type set locally in EB Garamond and Cinzel; background is a soft-focus crop of the book's own cover (public/images/books/fairy-mythology-vol-2.webp) — no lettering is kept",
     "ingestedAt": "2026-10-07T14:33:07.108Z"
   },
+  "field-notes-from-black-ridge:front": {
+    "source": "/home/emre/Downloads/MY-DİGİTAL-BOOK/BLACK-RIDGE-THE-LIVING-MOUNTAIN/FIELD-NOTES-FROM-BLACK-RIDGE/KDP-FINAL/3_KINDLE_EPUB/FIELD-NOTES-FROM-BLACK-RIDGE-KINDLE-COVER.jpg",
+    "sourceSha256": "1ce46703f63795819bc1782ed3f310032c33e5cc170a7b578f5de577ca65efb9",
+    "sourceBytes": 2223420,
+    "sourceMtime": "2026-10-17T20:07:48.426Z",
+    "via": "image",
+    "output": "/images/books/field-notes-from-black-ridge.webp",
+    "outputSha256": "3416333aef1b85f3e79be7951d9553a33057cb067377abb7ce97c88185ed1dec",
+    "width": 1000,
+    "height": 1600,
+    "bytes": 402118,
+    "quality": 70,
+    "note": "Kindle cover from the project's KDP-FINAL/3_KINDLE_EPUB; the same art as Amazon's live main image, compared 2026-12-21",
+    "ingestedAt": "2026-12-21T11:06:53.217Z"
+  },
   "games-ancient-and-oriental:back": {
     "source": "/home/emre/Downloads/MY-DİGİTAL-BOOK/PUBLIC-BOOKS/PUBLİC-PHASE-2-BOOK/01-GAMES-ANCIENT-AND-ORIENTAL/ASSETS/cover/paperback-wrap-v2.pdf",
     "sourceSha256": "2dbef8bd712e076aa312178ee1a868ff846bfed13cc142b5affcd565327a4f3b",
@@ -691,6 +796,36 @@
     "quality": 88,
     "note": "typeset quotation card 2: the passage is read from book-media.json (verified against the book); type set locally in EB Garamond and Cinzel; background is a soft-focus crop of the book's own cover (public/images/books/greek-alphabet-handwriting-workbook.webp) — no lettering is kept",
     "ingestedAt": "2026-10-07T14:31:46.411Z"
+  },
+  "hold-short:front": {
+    "source": "/home/emre/Downloads/MY-DİGİTAL-BOOK/LESBIAN-ROMANCE-SERIES/BOOK-3-HOLD-SHORT/KDP-FINAL/3_KINDLE_EPUB/HOLD-SHORT-KINDLE-COVER.jpg",
+    "sourceSha256": "9fc5b87ba9fe2c3ca9ba2feebf980c487b92614d9a7e513c145c7540af0d4925",
+    "sourceBytes": 1132840,
+    "sourceMtime": "2026-11-24T16:04:46.356Z",
+    "via": "image",
+    "output": "/images/books/hold-short.webp",
+    "outputSha256": "621237de2f7b9b3e08b1cd58be14df3586814132c9bed0a1d99e79ef86d01a6b",
+    "width": 1000,
+    "height": 1500,
+    "bytes": 126404,
+    "quality": 82,
+    "note": "Kindle cover from the project's KDP-FINAL/3_KINDLE_EPUB; the same art as Amazon's live main image, compared 2026-12-21",
+    "ingestedAt": "2026-12-21T11:06:54.308Z"
+  },
+  "home-is-the-harbor:front": {
+    "source": "/home/emre/Downloads/MY-DİGİTAL-BOOK/LAKESPUR-LAKE-NOVELS/BOOK-4-HOME-IS-THE-HARBOR/KDP-FINAL/3_KINDLE_EPUB/HOME-IS-THE-HARBOR-KINDLE-COVER.jpg",
+    "sourceSha256": "9ea6d6d227a5aa9173017e22017cfe483f3fc8808af23bd909a62b089629cfc1",
+    "sourceBytes": 1022395,
+    "sourceMtime": "2026-12-08T15:37:03.254Z",
+    "via": "image",
+    "output": "/images/books/home-is-the-harbor.webp",
+    "outputSha256": "f441d4ff58f4b0ea954b73c0d7a51f8e4fc5a75ee715d7d898d74ec5fc186f4c",
+    "width": 1000,
+    "height": 1600,
+    "bytes": 227488,
+    "quality": 82,
+    "note": "Kindle cover from the project's KDP-FINAL/3_KINDLE_EPUB; the same art as Amazon's live main image, compared 2026-12-21",
+    "ingestedAt": "2026-12-21T11:06:56.650Z"
   },
   "how-the-world-began:back": {
     "source": "/home/emre/Downloads/MY-DİGİTAL-BOOK/BOOK-SERIES/AJAN-A-BOOK/PHASE-1-SERIES/UES-01/08_OUTPUT/KDP-PACKAGE/PAPERBACK/cover.barcode-safe.pdf",
@@ -926,6 +1061,21 @@
     "note": "typeset quotation card 2: the passage is read from book-media.json (verified against the book); type set locally in EB Garamond and Cinzel; background is a soft-focus crop of the book's own cover (public/images/books/kwaidan.webp) — no lettering is kept",
     "ingestedAt": "2026-10-07T14:32:46.161Z"
   },
+  "load-bearing:front": {
+    "source": "/home/emre/Downloads/MY-DİGİTAL-BOOK/LESBIAN-ROMANCE-SERIES/BOOK-5-LOAD-BEARING/KDP-FINAL/3_KINDLE_EPUB/LOAD-BEARING-KINDLE-COVER.jpg",
+    "sourceSha256": "736c03c47c3fe3f1c02bb631d0414c409c0707a123b749d1fc735d2204d2e6ee",
+    "sourceBytes": 1681913,
+    "sourceMtime": "2026-11-25T10:26:34.671Z",
+    "via": "image",
+    "output": "/images/books/load-bearing.webp",
+    "outputSha256": "8826d01c576b88885aaddc3e2a7ae0c1318e59a34ba1abca124aac2de9768da3",
+    "width": 1000,
+    "height": 1500,
+    "bytes": 220642,
+    "quality": 82,
+    "note": "Kindle cover from the project's KDP-FINAL/3_KINDLE_EPUB; the same art as Amazon's live main image, compared 2026-12-21",
+    "ingestedAt": "2026-12-21T11:06:55.093Z"
+  },
   "mancala:quote-1": {
     "source": "/home/emre/Downloads/valice-siteupdate/scripts/tmp/cards/mancala-1.png",
     "sourceSha256": "13c0fc8d81512b1bba61e7bd1bc325fc7631f450dbc7f106a6fe89f958691ffd",
@@ -985,6 +1135,21 @@
     "quality": 88,
     "note": "typeset quotation card 2: the passage is read from book-media.json (verified against the book); type set locally in EB Garamond and Cinzel; background is a soft-focus crop of the book's own cover (public/images/books/meditations.webp) — no lettering is kept",
     "ingestedAt": "2026-10-07T14:31:29.428Z"
+  },
+  "motion-to-compel:front": {
+    "source": "/home/emre/Downloads/MY-DİGİTAL-BOOK/LESBIAN-ROMANCE-SERIES/BOOK-2-MOTION-TO-COMPEL/KDP-FINAL/3_KINDLE_EPUB/MOTION-TO-COMPEL-KINDLE-COVER.jpg",
+    "sourceSha256": "ac2f48e9dd1c80a149e1bd167ea366fa9a4327e914f477379b4ae51d7847f38a",
+    "sourceBytes": 1638984,
+    "sourceMtime": "2026-11-25T15:10:08.555Z",
+    "via": "image",
+    "output": "/images/books/motion-to-compel.webp",
+    "outputSha256": "ab1a77dbf1d8e98d995e0e124a2153530bcd02e763a9270166548460b5181015",
+    "width": 1000,
+    "height": 1500,
+    "bytes": 194322,
+    "quality": 82,
+    "note": "Kindle cover from the project's KDP-FINAL/3_KINDLE_EPUB; the same art as Amazon's live main image, compared 2026-12-21",
+    "ingestedAt": "2026-12-21T11:06:53.931Z"
   },
   "mythical-monsters:back": {
     "source": "/home/emre/Downloads/MY-DİGİTAL-BOOK/PUBLIC-BOOKS/PUBLİC-PHASE-1-BOOK/05-MYTHICAL-MONSTERS/ASSETS/cover/paperback-wrap-v4.pdf",
@@ -1088,6 +1253,36 @@
     "note": "typeset quotation card 2: the passage is read from book-media.json (verified against the book); type set locally in EB Garamond and Cinzel; background is a soft-focus crop of the book's own cover (public/images/books/myths-and-legends-of-china.webp) — no lettering is kept",
     "ingestedAt": "2026-10-07T14:32:11.723Z"
   },
+  "off-my-channel:front": {
+    "source": "/home/emre/Downloads/MY-DİGİTAL-BOOK/BRISTCLONE-EMERGENCY-NOVELS/BOOK-03-OFF-MY-CHANNEL/KDP-FINAL/3_KINDLE_EPUB/OFF-MY-CHANNEL-KINDLE-COVER.jpg",
+    "sourceSha256": "8ccb4d81027e0f229a0e0f83605190c909589db3a75d7f0a7afc685a06454a13",
+    "sourceBytes": 1848825,
+    "sourceMtime": "2026-12-05T13:52:53.167Z",
+    "via": "image",
+    "output": "/images/books/off-my-channel.webp",
+    "outputSha256": "b1d90b60d02da8f5d433ce3643ecdc760278526eb687c6c78f6ffac577803257",
+    "width": 1000,
+    "height": 1500,
+    "bytes": 257392,
+    "quality": 82,
+    "note": "Kindle cover from the project's KDP-FINAL/3_KINDLE_EPUB; the same art as Amazon's live main image, compared 2026-12-21",
+    "ingestedAt": "2026-12-21T11:06:57.059Z"
+  },
+  "opposition-research:front": {
+    "source": "/home/emre/Downloads/MY-DİGİTAL-BOOK/LESBIAN-ROMANCE-SERIES/BOOK-4-OPPOSITION-RESEARCH/KDP-FINAL/3_KINDLE_EPUB/OPPOSITION-RESEARCH-KINDLE-COVER.jpg",
+    "sourceSha256": "a08277dac8b01e68730719ffa63f3b9e5555c008afdbb7b7780f7a0362724053",
+    "sourceBytes": 1281754,
+    "sourceMtime": "2026-11-25T10:29:39.058Z",
+    "via": "image",
+    "output": "/images/books/opposition-research.webp",
+    "outputSha256": "a4f52a8f103d719cdae1b8539133df0aec78f5a91b15fcabcf0fadc1adab00bc",
+    "width": 1000,
+    "height": 1500,
+    "bytes": 138014,
+    "quality": 82,
+    "note": "Kindle cover from the project's KDP-FINAL/3_KINDLE_EPUB; the same art as Amazon's live main image, compared 2026-12-21",
+    "ingestedAt": "2026-12-21T11:06:54.684Z"
+  },
   "pencil-and-paper:back": {
     "source": "/home/emre/Downloads/MY-DİGİTAL-BOOK/BOOK-SERIES/AJAN-A-BOOK/PHASE-3-SERIES/PLA-01/08_OUTPUT/PAPERBACK/PencilAndPaper_cover_paperback.barcode-safe.pdf",
     "sourceSha256": "23e44c46bfdc5cd898c76a58116fc0bf930fe833fb2c54b163e688a571c2d010",
@@ -1190,6 +1385,21 @@
     "note": "typeset quotation card 2: the passage is read from book-media.json (verified against the book); type set locally in EB Garamond and Cinzel; background is bare parchment (the book's cover is itself only type)",
     "ingestedAt": "2026-10-07T14:33:10.285Z"
   },
+  "return-to-play:front": {
+    "source": "/home/emre/Downloads/MY-DİGİTAL-BOOK/LESBIAN-ROMANCE-SERIES/BOOK-7-RETURN-TO-PLAY/KDP-FINAL/3_KINDLE_EPUB/RETURN-TO-PLAY-KINDLE-COVER.jpg",
+    "sourceSha256": "121f254179a3e4da8efb799259ce2947333affdf93a770e042cfe9843e37f278",
+    "sourceBytes": 1321676,
+    "sourceMtime": "2026-11-25T15:27:54.439Z",
+    "via": "image",
+    "output": "/images/books/return-to-play.webp",
+    "outputSha256": "e70d2f908b7dac08fddc7501def890692ad845db0d58c9616d66c97fc0a37d43",
+    "width": 1000,
+    "height": 1500,
+    "bytes": 162662,
+    "quality": 82,
+    "note": "Kindle cover from the project's KDP-FINAL/3_KINDLE_EPUB; the same art as Amazon's live main image, compared 2026-12-21",
+    "ingestedAt": "2026-12-21T11:06:55.897Z"
+  },
   "ridge-runner:back": {
     "source": "/home/emre/Downloads/SEPPHIC-LESBIAN-ROMANCES/BOOK-02-RIDGE-RUNNER/KDP-FINAL/RIDGE-RUNNER-PAPERBACK-COVER-6x9-298pp.pdf",
     "sourceSha256": "62a1630f02a643f2447966ab967b9a3edac5def07f378b152cebc7b093378b3e",
@@ -1212,7 +1422,7 @@
     "ingestedAt": "2026-10-07T13:09:16.575Z"
   },
   "ridge-runner:front": {
-    "source": "/home/emre/Downloads/SEPPHIC-LESBIAN-ROMANCES/BOOK-02-RIDGE-RUNNER/KDP-FINAL/RIDGE-RUNNER-KINDLE-COVER.jpg",
+    "source": "/home/emre/Downloads/MY-DİGİTAL-BOOK/BRISTCLONE-EMERGENCY-NOVELS/BOOK-02-RIDGE-RUNNER/KDP-FINAL/3_KINDLE_EPUB/RIDGE-RUNNER-KINDLE-COVER.jpg",
     "sourceSha256": "313c4ef9ca4f8efc3045de0f771b644af66cae87612745c46d39b87f917bb59a",
     "sourceBytes": 1686380,
     "sourceMtime": "2026-10-07T11:50:44.959Z",
@@ -1223,8 +1433,8 @@
     "height": 1500,
     "bytes": 203898,
     "quality": 82,
-    "note": "ebook front cover, 2026-10-07 14:50; project still being rebuilt",
-    "ingestedAt": "2026-10-07T13:09:06.507Z"
+    "note": "Kindle cover from the project's KDP-FINAL/3_KINDLE_EPUB; the same art as Amazon's live main image, compared 2026-12-21",
+    "ingestedAt": "2026-12-21T11:06:57.468Z"
   },
   "ridge-runner:lookinside:aplus-1": {
     "source": "/home/emre/Downloads/SEPPHIC-LESBIAN-ROMANCES/BOOK-02-RIDGE-RUNNER/publication/A-CONTENT/final/01-aplus-master-1958x803.jpg",
@@ -1316,6 +1526,21 @@
     "note": "typeset quotation card 2: the passage is read from book-media.json (verified against the book); type set locally in EB Garamond and Cinzel; background is a soft-focus crop of the book's own cover (public/images/books/ridge-runner.webp) — no lettering is kept",
     "ingestedAt": "2026-10-07T14:31:04.454Z"
   },
+  "salt-on-the-menu:front": {
+    "source": "/home/emre/Downloads/MY-DİGİTAL-BOOK/THE-TIDEMARK-SERIES/BOOK-2-SALT-ON-THE-MENU/KDP-FINAL/3_KINDLE_EPUB/SALT-ON-THE-MENU-KINDLE-COVER.jpg",
+    "sourceSha256": "37c0da1a4dd61085a744155b461a6ffeb7628ccc49544f3bfa6ae6bbadf07dcb",
+    "sourceBytes": 1647801,
+    "sourceMtime": "2026-11-27T01:26:08.220Z",
+    "via": "image",
+    "output": "/images/books/salt-on-the-menu.webp",
+    "outputSha256": "13a35dd1276dd438f919ee689e1bbe8dcd3dc200c6e9571ddf6f172ee279e503",
+    "width": 1000,
+    "height": 1500,
+    "bytes": 264192,
+    "quality": 82,
+    "note": "Kindle cover from the project's KDP-FINAL/3_KINDLE_EPUB; the same art as Amazon's live main image, compared 2026-12-21",
+    "ingestedAt": "2026-12-21T11:06:50.112Z"
+  },
   "sea-monsters-unmasked:quote-1": {
     "source": "/home/emre/Downloads/valice-siteupdate/scripts/tmp/cards/sea-monsters-unmasked-1.png",
     "sourceSha256": "370e69e5c140967b87ef1e3a89917ce10b82ab74677dfb71224deea2ef4e28b5",
@@ -1345,6 +1570,21 @@
     "quality": 88,
     "note": "typeset quotation card 2: the passage is read from book-media.json (verified against the book); type set locally in EB Garamond and Cinzel; background is a soft-focus crop of the book's own cover (public/images/books/sea-monsters-unmasked.webp) — no lettering is kept",
     "ingestedAt": "2026-10-07T14:32:50.397Z"
+  },
+  "second-opinion:front": {
+    "source": "/home/emre/Downloads/MY-DİGİTAL-BOOK/LESBIAN-ROMANCE-SERIES/BOOK-1-SECOND-OPINION/KDP-FINAL/3_KINDLE_EPUB/SECOND-OPINION-KINDLE-COVER.jpg",
+    "sourceSha256": "7dfad33aaf9082f93a84b47a360f89adbfcc349be7f6ddd2e67930dcd1c9addd",
+    "sourceBytes": 1312787,
+    "sourceMtime": "2026-11-25T15:08:56.077Z",
+    "via": "image",
+    "output": "/images/books/second-opinion.webp",
+    "outputSha256": "197023ba80c7138c0e52e012d965235964ca40a4f49966786dcbec38e576f01a",
+    "width": 1000,
+    "height": 1500,
+    "bytes": 184894,
+    "quality": 82,
+    "note": "Kindle cover from the project's KDP-FINAL/3_KINDLE_EPUB; the same art as Amazon's live main image, compared 2026-12-21",
+    "ingestedAt": "2026-12-21T11:06:53.542Z"
   },
   "seneca-selected-dialogues:back": {
     "source": "/home/emre/Downloads/MY-DİGİTAL-BOOK/PUBLIC-BOOKS/PUBLİC-PHASE-1-BOOK/02-SENECA-SELECTED-DIALOGUES/ASSETS/cover/paperback-wrap-v4.pdf",
@@ -1543,6 +1783,21 @@
     "quality": 88,
     "note": "typeset quotation card 2: the passage is read from book-media.json (verified against the book); type set locally in EB Garamond and Cinzel; background is a soft-focus crop of the book's own cover (public/images/books/the-great-book-of-world-myths.webp) — no lettering is kept",
     "ingestedAt": "2026-10-07T14:31:37.987Z"
+  },
+  "the-house-at-low-tide:front": {
+    "source": "/home/emre/Downloads/MY-DİGİTAL-BOOK/THE-TIDEMARK-SERIES/BOOK-1-THE-HOUSE-AT-LOW-TIDE/KDP-FINAL/3_KINDLE_EPUB/THE-HOUSE-AT-LOW-TIDE-KINDLE-COVER.jpg",
+    "sourceSha256": "5b05b562634b342f6cf313f5cea97dd1b0e16897ef69879e3765ba819b83b197",
+    "sourceBytes": 1565699,
+    "sourceMtime": "2026-11-27T01:24:58.291Z",
+    "via": "image",
+    "output": "/images/books/the-house-at-low-tide.webp",
+    "outputSha256": "a71435453adfe9bd158584d2638e6f6fd115aab7c338a568a3a526db0c7b8242",
+    "width": 1000,
+    "height": 1500,
+    "bytes": 249022,
+    "quality": 82,
+    "note": "Kindle cover from the project's KDP-FINAL/3_KINDLE_EPUB; the same art as Amazon's live main image, compared 2026-12-21",
+    "ingestedAt": "2026-12-21T11:06:49.697Z"
   },
   "the-long-way-back:back": {
     "source": "/home/emre/Downloads/VALICE-PRESS-RAPID-PUBLISHING/05-BOOK-PRODUCTION/BOOK-02/BOOK-02-PUBLICATION/cover/final-paperback-cover.pdf",
@@ -1786,6 +2041,21 @@
     "quality": 88,
     "note": "typeset quotation card 2: the passage is read from book-media.json (verified against the book); type set locally in EB Garamond and Cinzel; background is a soft-focus crop of the book's own cover (public/images/books/the-puzzles-of-henry-dudeney.webp) — no lettering is kept",
     "ingestedAt": "2026-10-07T14:31:58.880Z"
+  },
+  "the-stories-we-keep:front": {
+    "source": "/home/emre/Downloads/MY-DİGİTAL-BOOK/THE-TIDEMARK-SERIES/BOOK-3-THE-STORIES-WE-KEEP/KDP-FINAL/3_KINDLE_EPUB/THE-STORIES-WE-KEEP-KINDLE-COVER.jpg",
+    "sourceSha256": "c275cc8f77b552646caf9628b404b531cace3bf53b974c6db0cfa706df9391c8",
+    "sourceBytes": 1501490,
+    "sourceMtime": "2026-11-27T01:27:19.916Z",
+    "via": "image",
+    "output": "/images/books/the-stories-we-keep.webp",
+    "outputSha256": "f077e0cae8827f299e93dade02d730d71bd1c48156f1dc7810353b7277185cf4",
+    "width": 1000,
+    "height": 1500,
+    "bytes": 228636,
+    "quality": 82,
+    "note": "Kindle cover from the project's KDP-FINAL/3_KINDLE_EPUB; the same art as Amazon's live main image, compared 2026-12-21",
+    "ingestedAt": "2026-12-21T11:06:50.527Z"
   },
   "the-sweetest-season:back": {
     "source": "/home/emre/Downloads/VALICE-PRESS-RAPID-PUBLISHING/05-BOOK-PRODUCTION/BOOK-01-PUBLICATION/cover/final-paperback-cover.pdf",

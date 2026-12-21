@@ -85,8 +85,15 @@ export function parseDpPage(asin, body) {
     const cls = (tag.match(/class="([^"]*)"/) ?? [])[1] ?? "";
     const href = chunk.match(/\/dp\/(B0[A-Z0-9]{8})/);
     const price = chunk.match(/\$\s?(\d+(?:\.\d{2})?)/);
+    // A KINDLE-ONLY LISTING HAS NOTHING TO SWITCH BETWEEN, and Amazon draws its one
+    // edition as a lone swatch with the id `tmm-grid-swatch-OTHER` whose slot title
+    // reads "Kindle" (`<span aria-label="Kindle Format:">Kindle</span>`) — first met on
+    // Ridge Runner and Off My Channel, 2026-12-21, which have no print edition. The
+    // swatch says what it is, so it is read as KINDLE; an OTHER swatch whose title is
+    // anything else stays OTHER, and the format check still flags it.
+    const slotTitle = (chunk.match(/class="slot-title">\s*<span aria-label="([^"]*?)\s*Format:"/) ?? [])[1];
     swatches.push({
-      kind: mark[1],
+      kind: mark[1] === "OTHER" && slotTitle?.trim() === "Kindle" ? "KINDLE" : mark[1],
       selected: /\bselected\b/.test(cls) && !/\bunselected\b/.test(cls),
       asin: href ? href[1] : null,
       price: price ? price[1] : null,
@@ -95,6 +102,20 @@ export function parseDpPage(asin, body) {
   out.swatches = swatches;
   const sel = swatches.find((s) => s.selected);
   out.format = sel ? sel.kind : null;
+  // NO FORMAT SWITCHER AT ALL. Amazon sometimes serves a full product page without the
+  // `tmm-grid` block — six of 54 pages on 2026-12-21, each of which carried it again when
+  // read a minute later — and the format then came back null, which reads as "Amazon
+  // lists a different format". The byline under the title names the edition too
+  // ("Quinn Gallagher (Author) Format: Kindle Edition"), so it is the fallback, and only
+  // when there is no switcher to read. Recorded as `formatFrom` so the evidence says
+  // which part of the page it came from.
+  if (!swatches.length) {
+    const named = (out.byline ?? "").match(/Format:\s*(Kindle Edition|Paperback|Hardcover)\b/);
+    if (named) {
+      out.format = { "Kindle Edition": "KINDLE", Paperback: "PAPERBACK", Hardcover: "HARDCOVER" }[named[1]];
+      out.formatFrom = "byline";
+    }
+  }
   out.selectedPrice = sel ? sel.price : null;
   out.siblings = Object.fromEntries(swatches.filter((s) => !s.selected && s.asin).map((s) => [s.kind, s.asin]));
 

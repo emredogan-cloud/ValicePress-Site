@@ -3,7 +3,15 @@ import { createHmac, createHash } from "node:crypto";
 import { neon } from "@neondatabase/serverless";
 import { expect, test, type Page } from "@playwright/test";
 
+import { BOOKS } from "../scripts/catalog/valice-catalog.mjs";
+import { PINNED_BOOK_SLUGS } from "../src/lib/pinned-books";
+
 import { horizontalOverflow, isMobileProject } from "./helpers";
+
+/** The catalogue's staged drafts (Ridge Runner until 2026-12-21, Home Is the Harbor since). */
+const DRAFT_SLUGS = (BOOKS as unknown as Array<{ slug: string; websiteStatus: string }>)
+  .filter((b) => b.websiteStatus !== "published")
+  .map((b) => b.slug);
 
 /**
  * PHASE 10 — the admin area, as an ADMINISTRATOR uses it.
@@ -148,11 +156,16 @@ test.describe("admin (stub-auth build)", () => {
     const published = await card("Published titles").locator("p.font-serif").innerText();
     expect(Number(published.replace(/,/g, ""))).toBe(publicBooks);
 
-    // Featured books: in the pinned order, the draft one marked as not on any shelf.
+    // Featured books: in the pinned order, a pinned draft marked as not on any shelf.
     const featured = card("Featured books");
     await expect(featured.locator("li").first()).toContainText("Weather Permitting");
     await expect(featured).toContainText(/Ridge Runner|ridge-runner/);
-    await expect(featured).toContainText(/draft — not on any shelf|not in the database/);
+    if (PINNED_BOOK_SLUGS.some((s) => DRAFT_SLUGS.includes(s))) {
+      await expect(featured).toContainText(/draft — not on any shelf|not in the database/);
+    } else {
+      // Every pin is published (Ridge Runner since 2026-12-21): none may be shown as a draft.
+      await expect(featured).not.toContainText("draft — not on any shelf");
+    }
   });
 
   test("books: read-only — no form, no edit link, no create, and '$0.00' never appears", async ({ page }) => {
@@ -168,10 +181,12 @@ test.describe("admin (stub-auth build)", () => {
     // a book this site does not sell reads "Not sold here" and "No"
     const amazonOnly = page.locator('tr[data-book="weather-permitting"]');
     await expect(amazonOnly).toContainText("Not sold here");
-    // the draft is listed, and not linked to a public page that does not exist
-    const draft = page.locator('tr[data-book="ridge-runner"]');
-    await expect(draft).toContainText("draft");
-    await expect(draft.locator("a")).toHaveCount(0);
+    // a staged draft is listed, and not linked to a public page that does not exist
+    for (const slug of DRAFT_SLUGS) {
+      const draft = page.locator(`tr[data-book="${slug}"]`);
+      await expect(draft, slug).toContainText("draft");
+      await expect(draft.locator("a"), slug).toHaveCount(0);
+    }
     // the old edit address leads back to this page rather than to a form
     await page.goto("/admin/books/weather-permitting/edit");
     await expect(page).toHaveURL(/\/admin\/books$/);

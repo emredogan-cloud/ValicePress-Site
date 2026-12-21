@@ -25,6 +25,7 @@ import {
 import type { LibraryShelf } from "./library-shelves";
 import { LIBRARY_PALETTE } from "./palette";
 import { CameraRig } from "./scene/camera-rig";
+import { watchContextLoss } from "./scene/context-loss";
 import { FrameMonitor } from "./scene/frame-monitor";
 import { type CoverHandle, SceneContext, type SceneShared, useScene } from "./scene/scene-context";
 import { CoverShading, HoverBox, type Pointer, ShelfBooks, type StageRect } from "./scene/shelf-books";
@@ -53,7 +54,11 @@ export interface LibraryCanvasProps {
   onHoverRect: (rect: StageRect | null) => void;
   /** The first frame is on screen. */
   onReady: () => void;
-  /** The canvas cannot go on (lost its GPU context and did not get it back). The page shows the list. */
+  /**
+   * The canvas cannot go on (lost its GPU context while on the page and did not
+   * get it back). The page shows the list. Never called for the context fiber
+   * itself releases when the scene unmounts — see `scene/context-loss.ts`.
+   */
   onFailure: (reason: string) => void;
   /** How the page asks for a frame after it moved something the scene reads. */
   onInvalidate: (invalidate: () => void) => void;
@@ -177,11 +182,25 @@ function FirstFrame({ onReady }: { onReady: () => void }) {
 }
 
 function Scene(props: LibraryCanvasProps) {
-  const { shelves, quality, motion } = props;
+  const { shelves, quality, motion, onFailure } = props;
   const size = useThree((s) => s.size);
   const gl = useThree((s) => s.gl);
   const invalidate = useThree((s) => s.invalidate);
   const frame = useMemo(() => frameFor(size.width, size.height), [size.width, size.height]);
+
+  // A context lost on the page that does not come back hands the page to the
+  // list. Watched from inside the scene, so the watch ends when the scene
+  // unmounts — before fiber's teardown calls `forceContextLoss()`, whose event
+  // is not a failure.
+  useEffect(
+    () =>
+      watchContextLoss(gl.domElement, {
+        onLost: () => onFailure("context-lost"),
+        onRestored: invalidate,
+      }),
+    [gl, invalidate, onFailure],
+  );
+
   const anisotropy = quality === "high" ? Math.min(4, gl.capabilities.getMaxAnisotropy()) : 1;
 
   const progress = useRef(0);
@@ -291,7 +310,7 @@ function Scene(props: LibraryCanvasProps) {
  * only when a shelf is turned or what is lit changes.
  */
 export default memo(function LibraryCanvas(props: LibraryCanvasProps) {
-  const { quality, onFailure, onInvalidate } = props;
+  const { quality, onInvalidate } = props;
   return (
     <Canvas
       className="!absolute inset-0"
@@ -307,16 +326,6 @@ export default memo(function LibraryCanvas(props: LibraryCanvasProps) {
       onCreated={(state) => {
         state.gl.setClearColor(0x000000, 0);
         onInvalidate(() => state.invalidate());
-        const canvas = state.gl.domElement;
-        let lost: ReturnType<typeof setTimeout> | undefined;
-        canvas.addEventListener("webglcontextlost", (e) => {
-          e.preventDefault();
-          lost = setTimeout(() => onFailure("context-lost"), 2500);
-        });
-        canvas.addEventListener("webglcontextrestored", () => {
-          clearTimeout(lost);
-          state.invalidate();
-        });
       }}
     >
       <Scene {...props} />

@@ -6,6 +6,7 @@ import { canonicalRedirectTarget } from "@/lib/canonical-host";
 import { shouldBypassClerk } from "@/lib/clerk-scope";
 import { printedAddressRedirect } from "@/lib/printed-address";
 import { checkRateLimit } from "@/lib/rate-limit";
+import { rateLimitApplies } from "@/lib/rate-limit-scope";
 
 /*
  * Clerk auth middleware + global rate limiter (Roadmap §11 / ADR-8 +
@@ -23,7 +24,10 @@ import { checkRateLimit } from "@/lib/rate-limit";
  * Pipeline order (per request):
  *   0. Canonical-host + printed-address redirects.
  *   1. Rate limit check (perimeter defense — runs before any auth work
- *      so an abusive client cannot exhaust Clerk's API budget).
+ *      so an abusive client cannot exhaust Clerk's API budget). Not for a
+ *      GET/HEAD of a public page — documents, client navigations and Next's
+ *      link prefetches, which used to spend a reader's whole budget on a
+ *      link-heavy page; see `src/lib/rate-limit-scope.ts`.
  *   2. Crawler-safe bypass: a cookieless GET/HEAD on a public route is
  *      served WITHOUT `clerkMiddleware` (see `src/lib/clerk-scope.ts`).
  *      On a Clerk development instance the middleware otherwise answers
@@ -89,8 +93,20 @@ export default async function proxy(req: NextRequest, event: NextFetchEvent) {
   //   - Response(429)   → rejected; return immediately and skip auth work
   // Graceful degradation lives inside `checkRateLimit`; this call site
   // never has to worry about Upstash being unconfigured.
-  const rateLimitResponse = await checkRateLimit(req);
-  if (rateLimitResponse) return rateLimitResponse;
+  // A public page asked for by GET/HEAD (a reader, a client navigation, a
+  // prefetch) is not counted: APIs, sign-in areas, forms, every non-GET
+  // request and the pages that query the database on every request (search,
+  // cart, downloads) are (`rateLimitApplies`).
+  if (
+    rateLimitApplies({
+      method: req.method,
+      pathname: req.nextUrl.pathname,
+      search: req.nextUrl.search,
+    })
+  ) {
+    const rateLimitResponse = await checkRateLimit(req);
+    if (rateLimitResponse) return rateLimitResponse;
+  }
 
   // ---- 2. Crawler-safe bypass --------------------------------------------
   // No public page calls `auth()`/`currentUser()` on the server, so a

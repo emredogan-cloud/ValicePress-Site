@@ -45,8 +45,18 @@ export interface CatalogItem {
   deliverableFree?: boolean;
   /** 0 when the title has no reviews yet. Never invent a rating. */
   rating: number;
-  /** Primary category name, as stored on the book. */
+  /** Primary category name, as stored on the book (first by name) — the one a card or a list row shows. */
   category: string;
+  /**
+   * EVERY collection the book is in, by name (`book_categories`). The filter
+   * counts and matches on these, not on `category`: most Valice Classics
+   * reprints are in two collections, and filtering on the alphabetically
+   * first one put every myth reprint under "Classics & Philosophy" and none
+   * under "Myth & Folklore" (the filter said 5 myths while the library's
+   * shelf held 14). Read it through `collectionsOf`, which falls back to
+   * `category` for a row that does not carry the list.
+   */
+  categories?: readonly string[];
   /**
    * The editions this book exists in, from `book_formats`. The card's badges
    * and Quick View's format buttons both read this; neither may assume.
@@ -103,12 +113,25 @@ export const FORMATS = [
 ] as const;
 
 /**
+ * The collections a book is filed in, by name: its full list when the row
+ * carried one, else its primary category, else none.
+ */
+export function collectionsOf(book: Pick<CatalogItem, "category" | "categories">): readonly string[] {
+  if (book.categories && book.categories.length > 0) return book.categories;
+  return book.category ? [book.category] : [];
+}
+
+/**
  * Facet counts for the filter sidebar.
  *
  * Categories are derived from the books actually present rather than from a
  * fixed vocabulary. A hard-coded list produces "Science Fiction (0)" rows
  * for genres the press does not publish — filters that promise a shelf and
  * deliver an empty one.
+ *
+ * A book counts once in EVERY collection it is in — the number beside a
+ * collection is how many books choosing it shows (`catalog-shell.tsx` matches
+ * the same way), which is also what the collection's own page lists.
  */
 export function getCategoryCounts(books: CatalogItem[]): Array<{
   name: string;
@@ -116,8 +139,9 @@ export function getCategoryCounts(books: CatalogItem[]): Array<{
 }> {
   const counts = new Map<string, number>();
   for (const book of books) {
-    if (!book.category) continue;
-    counts.set(book.category, (counts.get(book.category) ?? 0) + 1);
+    for (const name of new Set(collectionsOf(book))) {
+      counts.set(name, (counts.get(name) ?? 0) + 1);
+    }
   }
   return [...counts.entries()]
     .map(([name, count]) => ({ name, count }))
@@ -187,6 +211,8 @@ export interface CatalogRow {
   currency: string;
   authors: ReadonlyArray<{ name: string }>;
   primaryCategory?: string | null;
+  /** Every collection the book is in, by name. Rows that leave it out fall back to `primaryCategory`. */
+  categories?: readonly string[] | null;
   coverSrc?: string | null;
 }
 
@@ -212,6 +238,7 @@ export function toCatalogItems(rows: readonly CatalogRow[]): CatalogItem[] {
     buyableHere: Boolean(row.buyableHere),
     rating: 0,
     category: row.primaryCategory ?? "",
+    categories: row.categories?.length ? [...row.categories] : row.primaryCategory ? [row.primaryCategory] : [],
     editions,
     hasEpub,
     pageCount: row.pageCount ?? null,
