@@ -34,7 +34,8 @@ interface ListProps {
   shelves: readonly LibraryShelf[];
   /** Kept for the call sites' clarity: the index beside the scene is the only presentation. */
   presentation: "index";
-  onOpen: (slug: string, via: OpenVia) => void;
+  /** A book was chosen — by its copy's `key` (`LibraryBook.key`), not its slug: the New shelf's copies are their own. */
+  onOpen: (key: string, via: OpenVia) => void;
   /** Index presentation: a book's link took or lost keyboard focus. */
   onFocusBook?: (shelf: number, book: number, slug: string, visible: boolean) => void;
   onBlurBook?: () => void;
@@ -69,15 +70,15 @@ export function LibraryList({ shelves, onOpen, onFocusBook, onBlurBook }: ListPr
             </h2>
             <ul aria-labelledby={heading}>
               {shelf.books.map((b, j) => (
-                <li key={b.item.slug}>
+                <li key={b.key}>
                   <a
-                    id={`library-book-${b.item.slug}`}
+                    id={`library-book-${b.key}`}
                     href={`/books/${b.item.slug}`}
                     data-opens-in-place=""
-                    onClick={(e) => intercept(e, b.item.slug, onOpen)}
+                    onClick={(e) => intercept(e, b.key, onOpen)}
                     onKeyDown={arrows}
                     onFocus={(e: FocusEvent<HTMLAnchorElement>) =>
-                      onFocusBook?.(i, j, b.item.slug, e.currentTarget.matches(":focus-visible"))
+                      onFocusBook?.(i, j, b.key, e.currentTarget.matches(":focus-visible"))
                     }
                     onBlur={() => onBlurBook?.()}
                     className="absolute bottom-[5.5rem] left-1/2 z-30 flex max-w-[min(30rem,calc(100%-2rem))] -translate-x-1/2 flex-col items-center gap-0.5 rounded-2xl border border-[rgba(201,162,92,0.5)] bg-[rgba(16,15,13,0.94)] px-5 py-2.5 text-center [clip-path:inset(50%)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--lib-gold)] focus-visible:[clip-path:none]"

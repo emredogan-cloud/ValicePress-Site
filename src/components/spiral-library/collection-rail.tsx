@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef } from "react";
 
-import type { ShelfCategory } from "./library-shelves";
+import type { ShelfCategory, ShelfKind } from "./library-shelves";
 
 /**
  * The shelves, by name — the readable, operable copy of the gold lettering on
@@ -11,7 +11,9 @@ import type { ShelfCategory } from "./library-shelves";
  * under the header on a phone.
  *
  * A shelf is an in-page link (`#shelf-<slug>`), so a reader can share where they
- * are; the island turns the jump into a scroll to that shelf's stop. A
+ * are; the island turns the jump into a scroll to that shelf's stop. In the
+ * column the shelves are grouped as the tower stacks them — New, then the
+ * series, then the genres — under small headings. A
  * cross-shelf collection (Young Explorers: every one of its books stands on
  * another shelf) is not a shelf, so it is a toggle that picks its books out
  * wherever they stand, with a link to its own page.
@@ -19,7 +21,12 @@ import type { ShelfCategory } from "./library-shelves";
 export interface RailShelf {
   category: ShelfCategory;
   count: number;
+  /** Which group the shelf heads in the column: a series, or a genre. */
+  kind?: ShelfKind;
 }
+
+/** The column's group headings, by the kind of shelf that starts a group. The New shelf names itself. */
+const GROUP_LABEL: Partial<Record<ShelfKind, string>> = { series: "Series", collection: "Genres" };
 
 export interface RailCollection {
   category: ShelfCategory;
@@ -50,12 +57,18 @@ export function CollectionRail({
   const column = layout === "column";
   const nav = useRef<HTMLElement>(null);
 
-  // A row of chips wider than the phone keeps the shelf in front in view.
+  // A row of chips wider than the phone — or a column taller than a short window — keeps the shelf in front in view.
   useEffect(() => {
     const row = nav.current;
-    if (column || !row || active === null) return;
+    if (!row || active === null) return;
     const chip = row.querySelector<HTMLElement>("[aria-current]");
     if (!chip) return;
+    if (column) {
+      if (row.scrollHeight <= row.clientHeight) return;
+      const top = chip.offsetTop - (row.clientHeight - chip.offsetHeight) / 2;
+      row.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+      return;
+    }
     const left = chip.offsetLeft - (row.clientWidth - chip.offsetWidth) / 2;
     row.scrollTo({ left: Math.max(0, left), behavior: "smooth" });
   }, [active, column]);
@@ -66,16 +79,27 @@ export function CollectionRail({
       aria-label="Shelves"
       className={
         column
-          ? "pointer-events-auto w-[15.5rem]"
+          ? // Scrolls within itself if a short window cannot hold every shelf; `relative` clips its hidden text.
+            "pointer-events-auto relative max-h-[calc(100svh-15rem)] w-[15.5rem] overflow-y-auto overscroll-contain [scrollbar-width:thin]"
           : // `relative`: the row clips its chips' visually hidden text (absolute), which could otherwise widen the page.
             "pointer-events-auto relative w-full min-w-0 overflow-x-auto overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       }
     >
       <ul className={column ? "flex flex-col gap-0.5" : "flex w-max gap-2 px-4 pb-1"}>
-        {shelves.map(({ category, count }, i) => {
+        {shelves.map(({ category, count, kind }, i) => {
           const current = active === i;
+          const label = column && kind && kind !== shelves[i - 1]?.kind ? GROUP_LABEL[kind] : undefined;
           return (
             <li key={category.slug}>
+              {label ? (
+                // A visual grouping: the shelves' own names say what they are to a screen reader.
+                <span
+                  aria-hidden
+                  className={`block px-2 pb-1 text-[10.5px] font-semibold uppercase tracking-[0.22em] text-[var(--lib-brass)] ${i > 0 ? "mt-3" : ""}`}
+                >
+                  {label}
+                </span>
+              ) : null}
               <a
                 href={`#shelf-${category.slug}`}
                 aria-current={current ? "location" : undefined}

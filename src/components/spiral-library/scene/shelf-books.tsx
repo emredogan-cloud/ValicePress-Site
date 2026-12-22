@@ -12,7 +12,7 @@
  */
 import { type ThreeEvent, useFrame, useThree } from "@react-three/fiber";
 import { useEffect, useLayoutEffect, useRef } from "react";
-import { Color, type Group, type InstancedMesh, Matrix4, type Mesh, type MeshBasicMaterial, type Texture, Vector3 } from "three";
+import { Color, type Group, type InstancedMesh, Matrix4, type Mesh, type MeshBasicMaterial, Vector3 } from "three";
 
 import {
   BOOK_DEPTH,
@@ -26,7 +26,7 @@ import {
 } from "../library-geometry";
 import type { LibraryBook } from "../library-shelves";
 import { useScene } from "./scene-context";
-import { type Quality, coverTextureSrc, loadCover } from "./textures";
+import { type Quality, acquireCover, coverTextureSrc } from "./textures";
 
 /** The panel a cover is drawn as before its pixels arrive: dark board, never a picture. */
 const PLACEHOLDER = new Color("#3d3024");
@@ -65,7 +65,8 @@ function Cover({ book, shelf, index, anisotropy, quality, onHover, onOpen }: Cov
   const gl = useThree((s) => s.gl);
   const mesh = useRef<Mesh>(null);
   const material = useRef<MeshBasicMaterial>(null);
-  const slug = book.item.slug;
+  // This copy's key, not the book's slug: a book on the New shelf stands twice, and each copy is its own cover.
+  const slug = book.key;
   const width = 1 / book.aspect;
 
   useLayoutEffect(() => {
@@ -90,16 +91,17 @@ function Cover({ book, shelf, index, anisotropy, quality, onHover, onOpen }: Cov
   useEffect(() => {
     const src = coverTextureSrc(book, quality, window.devicePixelRatio);
     if (!src) return;
-    const abort = new AbortController();
-    let texture: Texture | null = null;
+    let live = true;
     const settle = () => {
       const handle = coversRef.current.get(slug);
       if (handle) handle.settled = true;
       invalidate();
     };
-    loadCover(src, Math.abs(shelf - Math.round(targetRef.current)), abort.signal)
+    // Shared: a book on the New shelf and on its home shelf hold one texture.
+    const cover = acquireCover(src, Math.abs(shelf - Math.round(targetRef.current)));
+    cover.value
       .then((t) => {
-        texture = t;
+        if (!live) return;
         t.anisotropy = anisotropy;
         const mat = material.current;
         if (!mat || !coversRef.current.has(slug)) return;
@@ -113,11 +115,11 @@ function Cover({ book, shelf, index, anisotropy, quality, onHover, onOpen }: Cov
       })
       .catch(() => {
         // A cover that cannot be fetched stays a plain panel; the HTML list and Quick View still show the book.
-        if (!abort.signal.aborted) settle();
+        if (live) settle();
       });
     return () => {
-      abort.abort();
-      texture?.dispose();
+      live = false;
+      cover.release();
     };
   }, [book, quality, shelf, targetRef, coversRef, slug, anisotropy, gl, invalidate]);
 
@@ -212,7 +214,7 @@ export function ShelfBooks({ index, books, centre, motion, anisotropy, quality, 
       <instancedMesh ref={blocks} args={[block, pages, books.length]} />
       {books.map((b, j) => (
         <Cover
-          key={b.item.slug}
+          key={b.key}
           book={b}
           shelf={index}
           index={j}

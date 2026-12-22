@@ -47,6 +47,13 @@ export interface BookCardData {
    * matches on them. Optional: surfaces that need neither leave it undefined.
    */
   categories?: string[];
+  /**
+   * When the book was published (`books.published_at`, ISO 8601), or null when
+   * the database has no date. The library's New shelf reads it. Optional:
+   * surfaces that build cards from elsewhere leave it undefined. (Not
+   * `publishedAt`: `BookDetail` extends this type and holds that as a Date.)
+   */
+  publishedAtIso?: string | null;
   priceCents: number;
   /**
    * Does this store hold a file it can give away for this book?
