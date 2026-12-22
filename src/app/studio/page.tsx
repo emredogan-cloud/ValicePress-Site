@@ -162,8 +162,8 @@ export default function StudioPage() {
                 <>
                   <p>
                     Shirts drawn on both sides. The fronts keep almost silent; the backs carry the drawing. Thin ribs, taken
-                    from a Gothic vault, run along the shoulders and grow out of each subject: a cat&rsquo;s whiskers, a
-                    rose&rsquo;s halo, the capital of a pencil. Turn a shirt to see its other side.
+                    from a Gothic vault, run along the shoulders and grow out of each subject: a cat&rsquo;s whiskers, the
+                    antennae of a moth, the pages of a book. Turn a shirt to see its other side.
                   </p>
                   <p className="text-[14px] text-fg-soft">
                     {capsule.made} The shirts are digital mockups, not photographs, and the designs are not on Amazon yet.
@@ -171,10 +171,12 @@ export default function StudioPage() {
                 </>
               }
             >
-              <ul className="space-y-6">
-                {capsule.designs.map((d, i) => (
-                  <li key={d.slug}>
-                    <StudioCapsulePanel design={d} flipped={i % 2 === 1} />
+              {/* A row to swipe on a phone, a grid from 768 px on. `relative` keeps the visually hidden radios inside the row:
+                  without it they would hang on the page and widen it. */}
+              <ul className="relative -mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-4 md:mx-0 md:grid md:grid-cols-2 md:gap-6 md:overflow-visible md:px-0 md:pb-0 xl:grid-cols-3">
+                {capsule.designs.map((d) => (
+                  <li key={d.slug} className="w-[86%] shrink-0 snap-center md:w-auto">
+                    <StudioCapsulePanel design={d} />
                   </li>
                 ))}
               </ul>
