@@ -127,8 +127,10 @@ test.describe("detail pages — each book shows only itself", () => {
     });
   }
 
-  test("a staged draft has no public page", async ({ page }) => {
-    for (const slug of DRAFTS) {
+  // A real 404, not a 200 that reads "Book not found": a `loading.js` over the book pages makes them stream,
+  // and a streamed page cannot change its status (it did, 2026-12-20 to 12-22; see app/books/(index)/loading.tsx).
+  test("a staged draft, and a slug no book has, have no public page", async ({ page }) => {
+    for (const slug of [...DRAFTS, "no-such-book-anywhere"]) {
       const res = await page.goto(`/books/${slug}`);
       expect(res?.status(), slug).toBe(404);
     }

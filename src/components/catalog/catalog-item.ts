@@ -29,7 +29,7 @@ import { type FormatKey, formatKeys } from "@/lib/format-badges";
  * Richer than the raw `BookCardData` DB row because the catalog UI needs
  * presentation dimensions (facet category, formats, cover treatment) that
  * the query layer does not expose. `mapRealBooksToShell()` in
- * `app/books/page.tsx` performs the DB row → this shape mapping.
+ * `app/books/(index)/page.tsx` performs the DB row → this shape mapping.
  */
 export interface CatalogItem {
   id: string;

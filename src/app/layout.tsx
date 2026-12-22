@@ -8,6 +8,7 @@ import { AnalyticsGate } from "@/components/analytics/analytics-gate";
 import { AssistantLauncher } from "@/components/assistant/assistant-launcher";
 import { CampaignRibbon } from "@/components/campaign/campaign-ribbon";
 import { WelcomePromoCard } from "@/components/campaign/welcome-promo-card";
+import { NavigationPending } from "@/components/navigation/navigation-pending";
 import { NewsletterPopup } from "@/components/newsletter/newsletter-popup";
 import { getSiteUrl } from "@/lib/site-url";
 
@@ -157,6 +158,10 @@ export default function RootLayout({
           <style>{`[data-reveal],[data-reveal-stagger]>*{opacity:1!important;transform:none!important}`}</style>
         </noscript>
         {children}
+        {/* A thin line while a page the visitor asked for is on its way. Book pages have no
+            loading screen (that would make a missing book answer 200, not 404), so this is
+            their "your tap was heard". See <NavigationPending>. */}
+        <NavigationPending />
         {/* The small campaign indicator. Mounted once; it decides which
             routes it belongs on and removes itself when the promotion is
             over. See <CampaignRibbon>. */}

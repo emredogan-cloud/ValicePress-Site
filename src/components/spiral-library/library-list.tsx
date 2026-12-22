@@ -75,6 +75,7 @@ export function LibraryList({ shelves, presentation, onOpen, onFocusBook, onBlur
                     <a
                       id={`library-book-${b.item.slug}`}
                       href={`/books/${b.item.slug}`}
+                      data-opens-in-place=""
                       onClick={(e) => intercept(e, b.item.slug, onOpen)}
                       onKeyDown={arrows}
                       onFocus={(e: FocusEvent<HTMLAnchorElement>) =>
@@ -124,6 +125,7 @@ export function LibraryList({ shelves, presentation, onOpen, onFocusBook, onBlur
                 <li key={b.item.slug} className="min-w-0">
                   <a
                     href={`/books/${b.item.slug}`}
+                    data-opens-in-place=""
                     onClick={(e) => intercept(e, b.item.slug, onOpen)}
                     className="group block rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--lib-gold)]"
                   >
