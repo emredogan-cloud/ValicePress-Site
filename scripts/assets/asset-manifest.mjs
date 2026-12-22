@@ -32,13 +32,21 @@ export const IMAGES_DIR = join(PUBLIC_DIR, "images");
 export const MANIFEST_PATH = join(REPO_ROOT, "src", "lib", "asset-manifest.json");
 const IMAGE_RE = /\.(webp|png|jpe?g|svg|avif)$/i;
 
+// The 128 and 256 px copies of every front cover (scripts/assets/build-cover-thumbs.mjs). The static image
+// loader picks them by width from the cover's own path (src/lib/cover-copies.ts), so nothing looks them up
+// here — and as entries they would be 110 more rows in every client bundle that reads this manifest, and
+// "covers" for invented slugs like "w128/<slug>". `static-image-loader.test.ts` checks they all exist.
+// (The 432 px thumb stays listed: the library reads its measured size.)
+const UNLISTED_DIRS = new Set([join(IMAGES_DIR, "books", "w128"), join(IMAGES_DIR, "books", "w256")]);
+
 function walk(dir) {
   const out = [];
   for (const name of readdirSync(dir).sort()) {
     const full = join(dir, name);
     const st = statSync(full);
-    if (st.isDirectory()) out.push(...walk(full));
-    else if (IMAGE_RE.test(name)) out.push(full);
+    if (st.isDirectory()) {
+      if (!UNLISTED_DIRS.has(full)) out.push(...walk(full));
+    } else if (IMAGE_RE.test(name)) out.push(full);
   }
   return out;
 }

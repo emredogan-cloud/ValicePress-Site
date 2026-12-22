@@ -7,11 +7,12 @@ import { getCoverImageUrl } from "@/lib/seo";
  *
  * Two render paths, chosen at request time based on environment + data:
  *
- *   1. **Next/Image** — when `coverKey` is set AND `R2_PUBLIC_BASE_URL` is
- *      provisioned, render the real cover via `next/image`. The image
- *      flows through Next's optimization route (`/_next/image`), so the
- *      browser only ever sees a same-origin request — the remote-pattern
- *      allowlist in `next.config.ts` guards the server-side fetch.
+ *   1. **Next/Image** — when `coverSrc` is set, or `coverKey` is set AND
+ *      `R2_PUBLIC_BASE_URL` is provisioned, render the real cover via
+ *      `next/image`. The site's static loader (`static-image-loader.ts`)
+ *      draws a public cover from its pre-built copies and hands an R2 URL
+ *      to the browser as it is (the CSP's `img-src https:` admits it); no
+ *      request goes through Next's optimization route any more.
  *
  *   2. **Typographic placeholder** — fallback when either piece of state
  *      is missing. Same calm 2:3 paper-toned tile from SUB-PR 1.1.
