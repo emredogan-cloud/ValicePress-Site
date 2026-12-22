@@ -120,7 +120,9 @@ function Strip({
       <ul
         ref={list}
         aria-labelledby={headingId}
-        className="mt-4 flex snap-x snap-mandatory gap-3 overflow-x-auto overscroll-x-contain scroll-px-4 px-4 pb-3 [scrollbar-width:none] sm:gap-4 sm:scroll-px-6 sm:px-6 [&::-webkit-scrollbar]:hidden"
+        // `relative`: the strip is the containing block of its links' visually hidden text (`sr-only` is absolute), so
+        // the strip clips it. Without it that text, at the far end of a long strip, widened the whole page on a phone.
+        className="relative mt-4 flex snap-x snap-mandatory gap-3 overflow-x-auto overscroll-x-contain scroll-px-4 px-4 pb-3 [scrollbar-width:none] sm:gap-4 sm:scroll-px-6 sm:px-6 [&::-webkit-scrollbar]:hidden"
       >
         {shelf.books.map((b) => (
           <li key={b.item.slug} className={`${ITEM} shrink-0 snap-start`}>

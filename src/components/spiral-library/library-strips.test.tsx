@@ -72,6 +72,8 @@ describe("LibraryStrips — the library in 2D", () => {
     const { container } = render(<LibraryStrips shelves={library.shelves} onOpen={() => {}} />);
     const list = container.querySelector("#shelf-romance ul") as HTMLElement;
     expect(list.className).toContain("overflow-x-auto");
+    // The strip is the containing block of the links' visually hidden text, so it clips it (a phone's page stays its width).
+    expect(list.className.split(" ")).toContain("relative");
     expect(list.className).toContain("snap-x");
     expect(list.className).toContain("snap-mandatory");
     expect([...list.querySelectorAll("li")].every((li) => li.className.includes("snap-start"))).toBe(true);
