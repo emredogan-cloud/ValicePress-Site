@@ -65,8 +65,10 @@ export type AnalyticsEvent =
    * `via` covers | timeout), whether a reader pressed "Retry 3D" after the
    * scene failed (`library_retry`: `reason`, `outcome` scene | no-webgl),
    * which shelves they reached (`shelf`, `position`, once per shelf per visit),
-   * and which books they opened from it (`slug`, `shelf`, `input`). Quick
-   * View's own events opened from the library carry `source: "library"`.
+   * and which books they opened from it (`slug`, `shelf`, `input`, `view`
+   * 3d | 2d). Quick View's own events opened from the library carry
+   * `source: "library"`. `/api/events` also records these five, typed, in
+   * `library_events` (src/lib/library-events.ts).
    */
   | "library_mode"
   | "library_ready"

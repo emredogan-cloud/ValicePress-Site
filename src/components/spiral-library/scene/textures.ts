@@ -24,6 +24,8 @@ import { coverCopySrc } from "@/lib/cover-copies";
 
 import { LIBRARY_PALETTE } from "../palette";
 
+import { shareByKey } from "./share";
+
 export type Quality = "high" | "low";
 
 /** A deterministic pseudo-random sequence, so every visit paints the same grain. */
@@ -322,7 +324,7 @@ async function decode(src: string, signal: AbortSignal): Promise<ImageBitmap | H
  * its neighbours, then the rest. Covers are static WebP under `/images`, which
  * skip the proxy and are cached for a day.
  */
-export function loadCover(src: string, priority: number, signal: AbortSignal): Promise<Texture> {
+function loadCover(src: string, priority: number, signal: AbortSignal): Promise<Texture> {
   return new Promise<ImageBitmap | HTMLImageElement>((resolve, reject) => {
     queue.push({ src, priority, resolve, reject, signal });
     pump();
@@ -336,3 +338,13 @@ export function loadCover(src: string, priority: number, signal: AbortSignal): P
     return t;
   });
 }
+
+/**
+ * A cover's texture, shared by every copy of the book on the tower — the New
+ * shelf's and its home shelf's draw one fetch, one decode, one upload
+ * (`share.ts`). Hold it while the cover is drawn; `release` when it is not.
+ */
+export const acquireCover = shareByKey<Texture>(
+  (src, signal, priority) => loadCover(src, priority, signal),
+  (texture) => texture.dispose(),
+);

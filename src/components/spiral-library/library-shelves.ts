@@ -24,6 +24,22 @@
  * book whose first collection would land it on another shelf is a decision for
  * a person, not a default.
  *
+ * A SERIES HAS A SHELF OF ITS OWN (2026-12-22). A reader who finished one
+ * Breaking Protocol novel looks for the next, not for "Romance". The fiction
+ * series in `SERIES_SHELVES` each get a shelf, volume by volume, and their books
+ * stand there instead of on their collection's shelf. Which series a book is in
+ * comes from the catalogue (`series: { name, volume }` — the database has no
+ * series column; the page reads it through `@/lib/catalog-series`), never from a
+ * title. A collection all of whose books went to series shelves (Romance) keeps
+ * its place in the navigation as a cross-shelf collection.
+ *
+ * THE NEW SHELF IS THE ONE EXCEPTION TO "ONE SHELF PER BOOK". It stands on top
+ * and shows the `NEW_SHELF_SIZE` most recently published books — by their real
+ * `published_at`, newest first — as second copies: each still stands on its
+ * home shelf too, as a bookshop's new-arrivals table does not take a book off
+ * its section. A copy has its own `key` (`new--<slug>`), so the scene, the
+ * links and the focus can tell the two apart; both open the same book.
+ *
  * NO EMPTY SHELF, NO LOST BOOK. A shelf exists only because a book stands on
  * it. A collection whose every book stands on another shelf (today: Young
  * Explorers) is returned in `crossShelfCategories`, so the navigation can still
@@ -68,6 +84,47 @@ export const SHELF_ORDER: readonly string[] = [
   "classics-and-philosophy",
 ];
 
+/**
+ * The series that stand on shelves of their own, by their names in the
+ * catalogue — the fiction series, whose readers read on from one volume to the
+ * next. The non-fiction lines (Valice Classics, Codex, The Great Book of…, Under
+ * Every Sky) stay on their subjects' shelves: a reader of myths browses myths,
+ * not an imprint. `library-shelves.test.ts` holds this list to the catalogue —
+ * every name a real series with published books, and every fiction series with
+ * two or more published books listed — so a new series is a decision for a
+ * person, not a default.
+ */
+export const SERIES_SHELVES: readonly string[] = [
+  "Breaking Protocol",
+  "Tidemark",
+  "Bristlecone Emergency",
+  "The Larkspur Lake Novels",
+  "Black Ridge Series",
+];
+
+/** The shelf of the newest books, on top of the tower. */
+export const NEW_SHELF: ShelfCategory = { slug: "new", name: "New" };
+/** How many of the most recently published books the New shelf shows: a frontful, and a turn more. */
+export const NEW_SHELF_SIZE = 8;
+
+/** A series shelf's slug: `series-` and the series' name in lower case, words joined by hyphens. */
+export function seriesShelfSlug(name: string): string {
+  const words = name
+    .toLowerCase()
+    .normalize("NFKD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+  return `series-${words}`;
+}
+
+/** A book's place in a series, from the catalogue (`series: { name, volume }`). */
+export interface BookSeries {
+  name: string;
+  /** Its number in the series; null when the catalogue gives none. */
+  volume: number | null;
+}
+
 /** One Amazon edition a reader can be sent to. */
 export interface AmazonEdition {
   format: BookEdition["format"];
@@ -79,6 +136,12 @@ export interface AmazonEdition {
 
 /** A book as the library places it. */
 export interface LibraryBook {
+  /**
+   * This copy's own name on the tower: the book's slug on its home shelf,
+   * `new--<slug>` for its copy on the New shelf. The scene, the links' ids and
+   * the keyboard focus go by it; the book itself is `item`.
+   */
+  key: string;
   /** Exactly what the catalogue grid and Quick View render — passed through, never copied. */
   item: CatalogItem;
   /** Every collection the book belongs to (`book_categories`), for the collection filter. */
@@ -102,11 +165,24 @@ export interface LibraryBook {
    * page instead — a missing link is never filled in.
    */
   amazonEditions: readonly AmazonEdition[];
+  /** The series the catalogue files the book in, or null. */
+  series: BookSeries | null;
+  /** When it was published (ISO 8601), or null when the database has no date. */
+  publishedAt: string | null;
 }
 
+/** "new": the newest books, as second copies; "series": one series, by volume; "collection": a collection's books. */
+export type ShelfKind = "new" | "series" | "collection";
+
 export interface LibraryShelf {
+  /** The shelf's name and slug — a collection's own, a series' name, or `NEW_SHELF`. */
   category: ShelfCategory;
-  /** In the order the books were given: the catalogue's own (pinned books first, then newest). */
+  kind: ShelfKind;
+  /**
+   * A collection's books in the order they were given (the catalogue's own:
+   * pinned books first, then newest); a series' by volume; the New shelf's
+   * newest first.
+   */
   books: readonly LibraryBook[];
 }
 
@@ -119,10 +195,14 @@ export interface LibraryShelves {
   unshelved: readonly LibraryBook[];
 }
 
-/** What the page hands this module: a catalogue item and the collections it belongs to. */
+/** What the page hands this module: a catalogue item and the collections it belongs to — and, where known, its series and date. */
 export interface LibraryInput {
   item: CatalogItem;
   categorySlugs: readonly string[];
+  /** The series the catalogue files the book in; null or absent for a book on its own. */
+  series?: BookSeries | null;
+  /** `books.published_at`, ISO 8601; null or absent when the database has no date. */
+  publishedAt?: string | null;
 }
 
 /** A collection and the published books filed in it, as `listPublishedCollections()` reads them. */
@@ -232,7 +312,7 @@ export function shelfFor(
   return [...categorySlugs].sort(byRankThenSlug(order))[0] ?? null;
 }
 
-function toLibraryBook({ item, categorySlugs }: LibraryInput): LibraryBook {
+function toLibraryBook({ item, categorySlugs, series, publishedAt }: LibraryInput): LibraryBook {
   // The same derivation the homepage shelf uses (`book-marquee.tsx`): a thumb
   // only ever stands in for a cover that exists.
   const cover = item.coverSrc ?? null;
@@ -242,49 +322,140 @@ function toLibraryBook({ item, categorySlugs }: LibraryInput): LibraryBook {
   const textureSrc = thumb ?? cover;
   const size = textureSrc ? assetSize(textureSrc) : null;
   return {
+    key: item.slug,
     item,
     categorySlugs,
     textureSrc,
     aspect: size ? size.height / size.width : PLACEHOLDER_ASPECT,
     amazonEditions: amazonEditions(item),
+    series: series ?? null,
+    publishedAt: publishedAt ?? null,
   };
+}
+
+/** A date's place in time, for sorting; an undated book sorts after every dated one. */
+function when(book: LibraryBook): number {
+  const t = book.publishedAt ? Date.parse(book.publishedAt) : NaN;
+  return Number.isNaN(t) ? -Infinity : t;
+}
+
+const bySlug = (a: LibraryBook, b: LibraryBook) => (a.item.slug < b.item.slug ? -1 : a.item.slug > b.item.slug ? 1 : 0);
+
+/** A series in reading order: by volume (a book with no number after the numbered ones), then by slug. */
+function byVolume(a: LibraryBook, b: LibraryBook): number {
+  const va = a.series?.volume ?? Infinity;
+  const vb = b.series?.volume ?? Infinity;
+  return va - vb || bySlug(a, b);
+}
+
+/**
+ * Newest first. Books published the same day stand together in series order,
+ * so a series' two new volumes read left to right.
+ */
+function byNewest(a: LibraryBook, b: LibraryBook): number {
+  return (
+    when(b) - when(a) ||
+    (a.series?.name ?? "").localeCompare(b.series?.name ?? "") ||
+    (a.series?.volume ?? Infinity) - (b.series?.volume ?? Infinity) ||
+    bySlug(a, b)
+  );
+}
+
+/**
+ * The shelf an address names (`#shelf-<slug>`): the shelf with that slug; or,
+ * for a collection whose books all stand on other shelves — Romance, since its
+ * novels went to their series' shelves — the first shelf below New holding one
+ * of its books, so a link shared before still arrives among them. -1 when
+ * nothing matches.
+ */
+export function shelfIndexFor(shelves: readonly LibraryShelf[], slug: string): number {
+  const own = shelves.findIndex((s) => s.category.slug === slug);
+  if (own >= 0 || !slug) return own;
+  return shelves.findIndex((s) => s.kind !== "new" && s.books.some((b) => b.categorySlugs.includes(slug)));
 }
 
 /**
  * Sort the catalogue onto shelves. `categories` is the `categories` table (or
  * the catalogue's `CATEGORIES`); a collection slug a book carries that is not
  * in it is ignored.
+ *
+ * Top to bottom: the New shelf (when any book has a date), the series shelves
+ * — the most recently added-to first, so a series with a new volume comes up —
+ * then the collections in `order`.
  */
 export function buildLibraryShelves(
   books: readonly LibraryInput[],
   categories: readonly ShelfCategory[],
   order: readonly string[] = SHELF_ORDER,
+  {
+    series: seriesShelves = SERIES_SHELVES,
+    newShelfSize = NEW_SHELF_SIZE,
+  }: { series?: readonly string[]; newShelfSize?: number } = {},
 ): LibraryShelves {
   const known = new Map(categories.map((c) => [c.slug, c]));
   const onShelf = new Map<string, LibraryBook[]>();
+  const inSeries = new Map<string, LibraryBook[]>();
   const unshelved: LibraryBook[] = [];
   const members = new Set<string>();
+  const all: LibraryBook[] = [];
+
+  const add = (map: Map<string, LibraryBook[]>, key: string, book: LibraryBook) => {
+    const list = map.get(key);
+    if (list) list.push(book);
+    else map.set(key, [book]);
+  };
 
   for (const input of books) {
     const book = toLibraryBook(input);
+    all.push(book);
     const slugs = input.categorySlugs.filter((s) => known.has(s));
     for (const s of slugs) members.add(s);
+    if (book.series && seriesShelves.includes(book.series.name)) {
+      add(inSeries, book.series.name, book);
+      continue;
+    }
     const shelf = shelfFor(slugs, order);
     if (shelf === null) {
       unshelved.push(book);
       continue;
     }
-    const list = onShelf.get(shelf);
-    if (list) list.push(book);
-    else onShelf.set(shelf, [book]);
+    add(onShelf, shelf, book);
   }
+
+  const newest = all
+    .filter((b) => when(b) !== -Infinity)
+    .sort(byNewest)
+    .slice(0, Math.max(0, newShelfSize));
+  const latestIn = (list: readonly LibraryBook[]) => Math.max(...list.map(when));
 
   const sorted = byRankThenSlug(order);
   return {
-    shelves: [...onShelf.keys()].sort(sorted).map((slug) => ({
-      category: known.get(slug) as ShelfCategory,
-      books: onShelf.get(slug) as LibraryBook[],
-    })),
+    shelves: [
+      ...(newest.length > 0
+        ? [
+            {
+              category: NEW_SHELF,
+              kind: "new" as const,
+              books: newest.map((b) => ({ ...b, key: `${NEW_SHELF.slug}--${b.item.slug}` })),
+            },
+          ]
+        : []),
+      ...[...inSeries.entries()]
+        .sort(
+          ([a, la], [b, lb]) =>
+            latestIn(lb) - latestIn(la) || seriesShelves.indexOf(a) - seriesShelves.indexOf(b),
+        )
+        .map(([name, list]) => ({
+          category: { slug: seriesShelfSlug(name), name },
+          kind: "series" as const,
+          books: [...list].sort(byVolume),
+        })),
+      ...[...onShelf.keys()].sort(sorted).map((slug) => ({
+        category: known.get(slug) as ShelfCategory,
+        kind: "collection" as const,
+        books: onShelf.get(slug) as LibraryBook[],
+      })),
+    ],
     crossShelfCategories: [...members]
       .filter((slug) => !onShelf.has(slug))
       .sort(sorted)

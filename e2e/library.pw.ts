@@ -32,14 +32,59 @@ interface Bk {
   websiteStatus: string;
   categories: string[];
   formats: Fmt[];
+  series?: { name: string; volume?: number | null } | null;
+  publishedOn?: string | null;
 }
 const published = (BOOKS as unknown as Bk[]).filter((b) => b.websiteStatus === "published");
 const collectionName = new Map((CATEGORIES as unknown as Array<{ slug: string; name: string }>).map((c) => [c.slug, c.name]));
 
-/** The shelves top to bottom, as the page must build them: `SHELF_ORDER` in `library-shelves.ts`. */
+/*
+ * The shelves top to bottom, as the page must build them (`library-shelves.ts`):
+ * New — the eight most recently published books, as second copies; then a shelf
+ * per series in `SERIES_SHELVES`, the one with the most recent volume first, by
+ * volume; then the collections in `SHELF_ORDER`, holding the books in no such
+ * series. Against a database the catalogue has been loaded into: the dates are
+ * its `published_at`.
+ */
 const SHELF_ORDER = ["romance", "supernatural-horror", "myth-and-folklore", "games-and-play", "puzzle-and-challenge", "language-and-learning", "young-explorers", "classics-and-philosophy"];
+const SERIES_SHELVES = ["Breaking Protocol", "Tidemark", "Bristlecone Emergency", "The Larkspur Lake Novels", "Black Ridge Series"];
+const NEW_SHELF_SIZE = 8;
+interface Shelf {
+  slug: string;
+  name: string;
+  /** The slugs of the books on it. */
+  books: string[];
+}
+const when = (b: Bk) => (b.publishedOn ? Date.parse(b.publishedOn) : -Infinity);
+const inSeriesShelf = (b: Bk) => SERIES_SHELVES.includes(b.series?.name ?? "");
 const shelfOf = (b: Bk) => [...b.categories].sort((x, y) => SHELF_ORDER.indexOf(x) - SHELF_ORDER.indexOf(y))[0];
-const SHELVES = SHELF_ORDER.filter((slug) => published.some((b) => shelfOf(b) === slug));
+const newest = published
+  .filter((b) => b.publishedOn)
+  .sort(
+    (a, z) =>
+      when(z) - when(a) ||
+      (a.series?.name ?? "").localeCompare(z.series?.name ?? "") ||
+      (a.series?.volume ?? Infinity) - (z.series?.volume ?? Infinity) ||
+      (a.slug < z.slug ? -1 : 1),
+  )
+  .slice(0, NEW_SHELF_SIZE);
+const latest = (name: string) => Math.max(...published.filter((b) => b.series?.name === name).map(when));
+const SHELVES: Shelf[] = [
+  ...(newest.length ? [{ slug: "new", name: "New", books: newest.map((b) => b.slug) }] : []),
+  ...SERIES_SHELVES.filter((name) => published.some((b) => b.series?.name === name))
+    .sort((a, z) => latest(z) - latest(a) || SERIES_SHELVES.indexOf(a) - SERIES_SHELVES.indexOf(z))
+    .map((name) => ({
+      slug: `series-${name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "")}`,
+      name,
+      books: published.filter((b) => b.series?.name === name).map((b) => b.slug),
+    })),
+  ...SHELF_ORDER.filter((slug) => published.some((b) => !inSeriesShelf(b) && shelfOf(b) === slug)).map((slug) => ({
+    slug,
+    name: collectionName.get(slug)!,
+    books: published.filter((b) => !inSeriesShelf(b) && shelfOf(b) === slug).map((b) => b.slug),
+  })),
+];
+const shelfIndex = (slug: string) => SHELVES.findIndex((s) => s.slug === slug);
 
 /**
  * The Amazon link Quick View must open on from the library: the book's first
@@ -108,20 +153,20 @@ test.describe("the spiral library on /library", () => {
     await expect(page.locator("h1")).toHaveText("The library");
 
     const headings = await page.locator("section[data-library] .library-index h2").allTextContents();
-    expect(headings.map((h) => h.split(",")[0])).toEqual(SHELVES.map((s) => collectionName.get(s)));
+    expect(headings.map((h) => h.split(",")[0])).toEqual(SHELVES.map((s) => s.name));
 
     for (const [i, shelf] of SHELVES.entries()) {
-      const expected = published.filter((b) => shelfOf(b) === shelf).map((b) => b.slug).sort();
       const onShelf = await page
         .locator("section[data-library] .library-index > div")
         .nth(i)
         .locator('a[href^="/books/"]')
         .evaluateAll((as) => as.map((a) => a.getAttribute("href")!.replace("/books/", "")));
-      expect([...onShelf].sort(), shelf).toEqual(expected);
+      expect([...onShelf].sort(), shelf.slug).toEqual([...shelf.books].sort());
     }
+    // Each book once on its home shelf — and the newest a second time, on New.
     const all = await page.locator('section[data-library] a[href^="/books/"]').evaluateAll((as) => as.map((a) => a.getAttribute("href")));
     expect(new Set(all).size).toBe(published.length);
-    expect(all).toHaveLength(published.length);
+    expect(all).toHaveLength(published.length + newest.length);
     for (const b of BOOKS as unknown as Bk[]) {
       if (b.websiteStatus !== "published") expect(all, b.slug).not.toContain(`/books/${b.slug}`); // a staged draft
     }
@@ -159,7 +204,7 @@ test.describe("the spiral library on /library", () => {
     const mode = await openLibrary(page);
     test.skip(mode !== "ready", "no WebGL in this browser: the list is the library (tested below)");
     const box = (await page.locator("section[data-library] canvas").boundingBox())!;
-    const romance = published.filter((b) => shelfOf(b) === "romance").map((b) => b.title);
+    const inFront = published.filter((b) => SHELVES[0].books.includes(b.slug)).map((b) => b.title);
     // The shelf in front stands 40–46 % down the stage; the stage's centre column is its front books.
     await page.waitForTimeout(500);
     const x = box.x + box.width / 2 + box.width * 0.03;
@@ -168,7 +213,7 @@ test.describe("the spiral library on /library", () => {
     else await page.mouse.click(x, y);
     const dialog = page.getByRole("dialog");
     await expect(dialog).toBeVisible();
-    expect(romance).toContain(await dialog.getByRole("heading", { level: 2 }).first().textContent());
+    expect(inFront).toContain(await dialog.getByRole("heading", { level: 2 }).first().textContent());
     expect(await lockState(page)).toMatchObject({ html: "hidden", inert: true });
     await page.goBack();
     await expect(dialog).toBeHidden();
@@ -181,7 +226,7 @@ test.describe("the spiral library on /library", () => {
     test.skip(mode !== "ready", "the list scrolls like any page");
     for (const [i, shelf] of SHELVES.entries()) {
       await scrollToShelf(page, i);
-      await expect(railCurrent(page), shelf).toContainText(collectionName.get(shelf)!);
+      await expect(railCurrent(page), shelf.slug).toContainText(shelf.name);
     }
     // A wheel over the scene scrolls the page: nothing cancels it.
     await scrollToShelf(page, 0);
@@ -229,8 +274,8 @@ test.describe("the spiral library on /library", () => {
   test("a long shelf turns a frontful at a time, to both ends, and says which books are in front", async ({ page }, testInfo) => {
     const mode = await openLibrary(page);
     test.skip(mode !== "ready", "nothing turns in the list");
-    const myth = SHELVES.indexOf("myth-and-folklore");
-    const count = published.filter((b) => shelfOf(b) === "myth-and-folklore").length;
+    const myth = shelfIndex("myth-and-folklore");
+    const count = SHELVES[myth].books.length;
     await scrollToShelf(page, myth);
     const later = page.getByRole("button", { name: /Turn Myth & Folklore to later books/ });
     const earlier = page.getByRole("button", { name: /Turn Myth & Folklore to earlier books/ });
@@ -289,9 +334,9 @@ test.describe("without WebGL", () => {
     expect(await openLibrary(page)).toBe("list");
     await expect(page.locator("section[data-library] canvas")).toHaveCount(0);
     for (const shelf of SHELVES) {
-      await expect(page.locator(`#shelf-${shelf} h2`)).toBeVisible();
+      await expect(page.locator(`#shelf-${shelf.slug} h2`)).toBeVisible();
     }
-    await expect(page.locator('section[data-library] a[href^="/books/"]:visible')).toHaveCount(published.length);
+    await expect(page.locator('section[data-library] a[href^="/books/"]:visible')).toHaveCount(published.length + newest.length);
     await expect(page.getByRole("button", { name: "3D view", exact: true }), "no 3D view to switch to without WebGL").toBeDisabled();
     if (!isMobileProject(testInfo)) {
       // Said, not hidden (a phone opens on these shelves anyway): why there is no 3D, and a way to try again.
@@ -340,10 +385,10 @@ test.describe("choosing the view", () => {
     expect(await openLibrary(page, "/library", "default")).toBe("list");
     await expect(section(page)).toHaveAttribute("data-library-because", "phone");
     await expect(page.locator("section[data-library] canvas")).toHaveCount(0);
-    for (const shelf of SHELVES) await expect(page.locator(`#shelf-${shelf} ul`)).toBeVisible();
+    for (const shelf of SHELVES) await expect(page.locator(`#shelf-${shelf.slug} ul`)).toBeVisible();
     expect(await horizontalOverflow(page), "the strips scroll inside themselves, not the page").toBe(0);
     // A strip scrolls sideways, and its covers snap to its start edge.
-    const strip = page.locator(`#shelf-${SHELVES[0]} ul`);
+    const strip = page.locator(`#shelf-${SHELVES[0].slug} ul`);
     expect(await strip.evaluate((ul) => getComputedStyle(ul).scrollSnapType)).toContain("x");
     await press(page.getByRole("button", { name: "3D view", exact: true }), testInfo);
     await expect(section(page)).toHaveAttribute("data-library", /^(loading|ready)$/);
@@ -395,7 +440,7 @@ test.describe("with full motion", () => {
     const frames = () => page.evaluate(() => window.__libraryStats!.frames.length);
     const drawn = await frames();
     await scrollToShelf(page, 3);
-    await expect(railCurrent(page)).toContainText(collectionName.get(SHELVES[3])!);
+    await expect(railCurrent(page)).toContainText(SHELVES[3].name);
     // It travels — several frames, not one cut…
     await expect.poll(frames).toBeGreaterThan(drawn + 5);
     // …and comes to rest: once the count stops rising, a still second draws nothing.

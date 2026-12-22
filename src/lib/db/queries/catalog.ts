@@ -138,6 +138,7 @@ async function readPublishedBooks(): Promise<BookCardData[]> {
       pageCount: true,
       providerPriceId: true,
       currency: true,
+      publishedAt: true,
     },
     with: {
       bookAuthors: {
@@ -186,6 +187,8 @@ async function readPublishedBooks(): Promise<BookCardData[]> {
       // "Myth & Folklore" must get every myth, not only the ones whose first
       // collection by name happens to be that one.
       categories: collections,
+      // A string, not a Date: this list is cached (`unstable_cache`) and handed to client components.
+      publishedAtIso: b.publishedAt ? b.publishedAt.toISOString() : null,
     };
   });
 }

@@ -7,6 +7,7 @@ import { HomeFooter } from "@/components/home/home-footer";
 import { buildLibraryShelves, withCollections } from "@/components/spiral-library/library-shelves";
 import { LIBRARY_PALETTE } from "@/components/spiral-library/palette";
 import { SpiralLibrary } from "@/components/spiral-library/spiral-library";
+import { seriesOf } from "@/lib/catalog-series";
 import { listPublishedBooks, listPublishedCollections } from "@/lib/db/queries/catalog";
 import { buildPageMetadata } from "@/lib/metadata";
 
@@ -32,14 +33,24 @@ export const metadata: Metadata = buildPageMetadata({
  *
  * The shelves are built exactly as `/books` builds its catalogue — the same
  * query, the same items — so the library cannot show a title, a cover or a link
- * the grid would not. When no book could be shelved (the collections read
+ * the grid would not. Two facts are added to each book: its series, from the
+ * catalogue (`seriesOf`: the database has none), for the series shelves; and
+ * its `published_at`, for the New shelf. When no book could be shelved (the collections read
  * failed, say) the page says so and points at the grid; it never shows an empty
  * tower.
  */
 export default async function LibraryPage() {
   const [rows, collections] = await Promise.all([listPublishedBooks(), listPublishedCollections()]);
   const placed = withCollections(toCatalogItems(rows), collections);
-  const library = buildLibraryShelves(placed.books, placed.categories);
+  const publishedAt = new Map(rows.map((r) => [r.slug, r.publishedAtIso ?? null]));
+  const library = buildLibraryShelves(
+    placed.books.map((b) => ({
+      ...b,
+      series: seriesOf(b.item.slug),
+      publishedAt: publishedAt.get(b.item.slug) ?? null,
+    })),
+    placed.categories,
+  );
 
   return (
     <div className="cinematic-root">

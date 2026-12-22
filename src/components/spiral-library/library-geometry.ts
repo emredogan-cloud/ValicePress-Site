@@ -238,14 +238,19 @@ export function stopFor(index: number, segment: number): number {
  * the scroll is for walking past them.
  *
  * So little scroll per shelf means a scroll rarely stops exactly on one — so
- * once it rests (`SETTLE_MS`), the camera settles on the nearest.
+ * once it rests (`SETTLE_MS`), the camera settles on the nearest, and the page
+ * is put exactly on that shelf's stop. The stage is pinned there, so nothing
+ * on screen moves; what it buys is that the next turn of a mouse wheel starts
+ * from a shelf. Without it, with a dozen shelves — about 76px each on a laptop —
+ * 100px notches rest at 1.3, 2.6, 3.9 shelves: the camera settles on 1, 3, 4,
+ * and shelf 2 can't be reached with the wheel at all.
  */
 
 /** The scroll a reader spends per shelf, as CSS, and its bounds. */
 export const SHELF_SCROLL_CSS = "clamp(6rem, 14svh, 10rem)";
 /** The stage: the viewport less the site header. */
 export const STAGE_HEIGHT_CSS = "100svh - 4rem";
-/** After the last scroll event, how long before the camera settles on the nearest shelf. */
+/** After the last scroll event, how long before the camera — and the page — settle on the nearest shelf. */
 export const SETTLE_MS = 160;
 
 /** The track's height, as CSS: the stage, plus the descent — a share of a screen per shelf, at most one more stage. */

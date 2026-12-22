@@ -6,7 +6,7 @@ import { type KeyboardEvent, type MouseEvent, useCallback, useEffect, useRef, us
 import { COVER_COPIES } from "@/lib/cover-copies";
 import staticImageLoader from "@/lib/static-image-loader";
 
-import { type OpenVia, offerLine } from "./library-list";
+import { type OpenVia, clickVia, offerLine } from "./library-list";
 import type { LibraryShelf } from "./library-shelves";
 
 /**
@@ -49,10 +49,10 @@ export function stripCoverLoader({ src, width, quality }: ImageLoaderProps): str
   return staticImageLoader({ src, width: Math.min(width, WIDEST_COPY), quality });
 }
 
-function intercept(e: MouseEvent<HTMLAnchorElement>, slug: string, onOpen: (slug: string, via: OpenVia) => void) {
+function intercept(e: MouseEvent<HTMLAnchorElement>, key: string, onOpen: (key: string, via: OpenVia) => void) {
   if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
   e.preventDefault();
-  onOpen(slug, e.detail === 0 ? "keyboard" : "pointer");
+  onOpen(key, clickVia(e));
 }
 
 /** ← and → move along the strip, to the previous or next cover's link. */
@@ -73,7 +73,8 @@ function Strip({
 }: {
   shelf: LibraryShelf;
   headingId: string;
-  onOpen: (slug: string, via: OpenVia) => void;
+  /** A book was chosen, by its copy's `key` (`LibraryBook.key`). */
+  onOpen: (key: string, via: OpenVia) => void;
 }) {
   const list = useRef<HTMLUListElement>(null);
   const [ends, setEnds] = useState({ start: true, end: false });
@@ -144,11 +145,11 @@ function Strip({
         className="relative mt-4 flex snap-x snap-mandatory gap-3 overflow-x-auto overscroll-x-contain scroll-px-4 px-4 pb-3 [scrollbar-width:none] sm:gap-4 sm:scroll-px-6 sm:px-6 [&::-webkit-scrollbar]:hidden"
       >
         {shelf.books.map((b) => (
-          <li key={b.item.slug} className={`${ITEM} shrink-0 snap-start`}>
+          <li key={b.key} className={`${ITEM} shrink-0 snap-start`}>
             <a
               href={`/books/${b.item.slug}`}
               data-opens-in-place=""
-              onClick={(e) => intercept(e, b.item.slug, onOpen)}
+              onClick={(e) => intercept(e, b.key, onOpen)}
               onKeyDown={arrows}
               className="group block rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--lib-gold)]"
             >
@@ -185,7 +186,8 @@ export function LibraryStrips({
   onOpen,
 }: {
   shelves: readonly LibraryShelf[];
-  onOpen: (slug: string, via: OpenVia) => void;
+  /** A book was chosen, by its copy's `key` (`LibraryBook.key`). */
+  onOpen: (key: string, via: OpenVia) => void;
 }) {
   return (
     <div className="mx-auto max-w-[1440px] pb-6" data-library-strips="">

@@ -29,6 +29,7 @@ interface SceneProps {
   onFailure: (reason: string) => void;
   onReady: () => void;
   onCoversReady: () => void;
+  progress: { current: number };
 }
 const scene = vi.hoisted(() => ({ props: null as null | SceneProps }));
 
@@ -235,5 +236,78 @@ describe("SpiralLibrary — the poster, then the scene", () => {
     fireEvent.click(button("3D view"));
     expect(mode()).toBe("loading");
     expect(poster()?.className).toContain("opacity-100");
+  });
+});
+
+describe("SpiralLibrary — a scroll that comes to rest between two shelves", () => {
+  // A laid-out page, which jsdom does not have: a 2000px track whose 800px
+  // stage is pinned at the top, so the descent from one shelf to the next (of
+  // two) is 1200px; and a window that can be scrolled.
+  let y = 0;
+  const scrollTo = vi.fn((options: ScrollToOptions) => {
+    y = options.top ?? y;
+  });
+  const measured = (el: HTMLElement) => (el.classList.contains("sticky") ? 800 : el.style.height ? 2000 : 0);
+
+  beforeAll(() => {
+    vi.spyOn(HTMLElement.prototype, "offsetHeight", "get").mockImplementation(function (this: HTMLElement) {
+      return measured(this);
+    });
+    Object.defineProperty(window, "scrollY", { configurable: true, get: () => y });
+    window.scrollTo = scrollTo as unknown as typeof window.scrollTo;
+  });
+  afterAll(() => {
+    Reflect.deleteProperty(window, "scrollY");
+  });
+
+  const visit = () => {
+    vi.useFakeTimers();
+    // This page's observer reports at once: the island measures the track as soon as it watches it.
+    globalThis.ResizeObserver = class {
+      constructor(private readonly report: ResizeObserverCallback) {}
+      observe() {
+        this.report([], this as unknown as ResizeObserver);
+      }
+      unobserve() {}
+      disconnect() {}
+    } as unknown as typeof ResizeObserver;
+    y = 0;
+    scrollTo.mockClear();
+    render(<SpiralLibrary library={library} />);
+    act(() => scene.props?.onReady());
+  };
+  const scrollBy = (to: number) =>
+    act(() => {
+      y = to;
+      window.dispatchEvent(new Event("scroll"));
+    });
+  const rest = () => act(() => vi.advanceTimersByTime(200));
+
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
+  it("settles the camera on the nearer shelf, and puts the page on that shelf's stop", () => {
+    visit();
+    scrollBy(700);
+    expect(scene.props?.progress.current).toBeCloseTo(700 / 1200);
+    expect(scrollTo).not.toHaveBeenCalled(); // not while the scroll is moving
+    rest();
+    expect(scene.props?.progress.current).toBe(1);
+    expect(scrollTo).toHaveBeenCalledWith({ top: 1200, behavior: "instant" });
+  });
+
+  it("leaves the page where a finger holds it — the camera still settles", () => {
+    visit();
+    act(() => window.dispatchEvent(new Event("touchstart")));
+    scrollBy(400);
+    rest();
+    expect(scene.props?.progress.current).toBe(0);
+    expect(scrollTo).not.toHaveBeenCalled();
+    // Lifted, a scroll that comes to rest is put on its stop again.
+    act(() => window.dispatchEvent(Object.assign(new Event("touchend"), { touches: [] })));
+    scrollBy(500);
+    rest();
+    expect(scrollTo).toHaveBeenCalledWith({ top: 0, behavior: "instant" });
   });
 });

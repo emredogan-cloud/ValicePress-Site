@@ -8,11 +8,15 @@ import { assetExists, assetSize, bookCoverSrc } from "@/lib/asset-map";
 import { withKindleEditions } from "@/lib/kindle-editions";
 
 import {
+  NEW_SHELF_SIZE,
+  SERIES_SHELVES,
   SHELF_ORDER,
   amazonEditions,
   buildLibraryShelves,
   isAmazonProductUrl,
+  seriesShelfSlug,
   shelfFor,
+  shelfIndexFor,
   withCollections,
   type LibraryInput,
 } from "./library-shelves";
@@ -37,6 +41,9 @@ interface CatalogueBook {
   kdpSelect: boolean;
   categories: string[];
   formats: CatalogueFormat[];
+  series?: { name: string; volume?: number | null } | null;
+  /** The publication date the loader writes to `books.published_at`. */
+  publishedOn?: string | null;
 }
 
 const catalogue = BOOKS as unknown as CatalogueBook[];
@@ -44,6 +51,14 @@ const published = catalogue.filter((b) => b.websiteStatus === "published");
 const categories = (CATEGORIES as unknown as Array<{ slug: string; name: string }>).map(
   ({ slug, name }) => ({ slug, name }),
 );
+
+/** What `@/lib/catalog-series` and `books.published_at` add to a book on `/library`: its series and its date. */
+function seriesAndDate(b: CatalogueBook): Pick<LibraryInput, "series" | "publishedAt"> {
+  return {
+    series: b.series?.name ? { name: b.series.name, volume: b.series.volume ?? null } : null,
+    publishedAt: b.publishedOn ?? null,
+  };
+}
 
 /**
  * A catalogue record as `/books` receives it. `load-catalog.mjs` writes one
@@ -79,7 +94,7 @@ function asInput(b: CatalogueBook): LibraryInput {
       coverSrc: bookCoverSrc(b.slug),
     },
   ]);
-  return { item, categorySlugs: b.categories };
+  return { item, categorySlugs: b.categories, ...seriesAndDate(b) };
 }
 
 /** A test-only book. Its slug is not a catalogue title and has no assets. */
@@ -121,18 +136,26 @@ describe("SHELF_ORDER", () => {
 });
 
 describe("buildLibraryShelves, over the real catalogue", () => {
-  it("stands every published book on exactly one shelf, and drops none", () => {
-    const placed = library.shelves.flatMap((s) => s.books.map((b) => b.item.slug));
+  it("stands every published book on exactly one home shelf — the New shelf only shows copies — and drops none", () => {
+    const placed = library.shelves.filter((s) => s.kind !== "new").flatMap((s) => s.books.map((b) => b.item.slug));
     expect(library.unshelved).toEqual([]);
     expect([...placed].sort()).toEqual(published.map((b) => b.slug).sort());
   });
 
-  it("builds no empty shelf, and stacks the shelves in SHELF_ORDER", () => {
+  it("builds no empty shelf, and stacks New, then the series, then the collections in SHELF_ORDER", () => {
     for (const s of library.shelves) {
       expect(s.books.length, s.category.slug).toBeGreaterThan(0);
     }
-    const ranks = library.shelves.map((s) => SHELF_ORDER.indexOf(s.category.slug));
+    const kinds = library.shelves.map((s) => s.kind);
+    expect(kinds[0]).toBe("new");
+    expect(kinds.slice(1)).toEqual([...kinds.slice(1)].sort((a, b) => (a === b ? 0 : a === "series" ? -1 : 1)));
+    const ranks = library.shelves.filter((s) => s.kind === "collection").map((s) => SHELF_ORDER.indexOf(s.category.slug));
     expect(ranks).toEqual([...ranks].sort((a, b) => a - b));
+  });
+
+  it("gives every copy on the tower its own key", () => {
+    const keys = library.shelves.flatMap((s) => s.books.map((b) => b.key));
+    expect(new Set(keys).size).toBe(keys.length);
   });
 
   it("reaches every collection that holds a published book — by its shelf, or as a cross-shelf collection", () => {
@@ -143,10 +166,10 @@ describe("buildLibraryShelves, over the real catalogue", () => {
     }
   });
 
-  it("keeps the order it was given within a shelf", () => {
+  it("keeps the order it was given within a collection's shelf", () => {
     const given = [...inputs].reverse();
     const position = new Map(given.map((b, i) => [b.item.slug, i]));
-    for (const s of buildLibraryShelves(given, categories).shelves) {
+    for (const s of buildLibraryShelves(given, categories).shelves.filter((x) => x.kind === "collection")) {
       const order = s.books.map((b) => position.get(b.item.slug) as number);
       expect(order, s.category.slug).toEqual([...order].sort((a, b) => a - b));
     }
@@ -159,6 +182,133 @@ describe("buildLibraryShelves, over the real catalogue", () => {
         if (b.item.coverSrc && assetExists(thumb)) expect(b.textureSrc, b.item.slug).toBe(thumb);
         const size = b.textureSrc ? assetSize(b.textureSrc) : null;
         expect(b.aspect, b.item.slug).toBe(size ? size.height / size.width : 1.5);
+      }
+    }
+  });
+});
+
+/*
+ * The series shelves and the New shelf (2026-12-22): the series and their
+ * members come from the catalogue's own `series` field, the New shelf from the
+ * real publication dates — never from a title, never invented.
+ */
+const inSeries = (name: string) => published.filter((b) => b.series?.name === name);
+const FICTION = new Set(["romance", "supernatural-horror"]);
+
+describe("SERIES_SHELVES", () => {
+  it("names only real series of the catalogue, each with two or more published books", () => {
+    for (const name of SERIES_SHELVES) {
+      expect(inSeries(name).length, name).toBeGreaterThanOrEqual(2);
+    }
+  });
+
+  // A new fiction series is a decision for a person: this fails until it is listed (or deliberately not).
+  it("lists every fiction series with two or more published books", () => {
+    const fiction = new Set(
+      published.filter((b) => b.series?.name && FICTION.has(b.categories[0])).map((b) => b.series!.name),
+    );
+    for (const name of fiction) {
+      if (inSeries(name).length >= 2) expect(SERIES_SHELVES, name).toContain(name);
+    }
+  });
+});
+
+describe("the series shelves, over the real catalogue", () => {
+  const seriesShelves = library.shelves.filter((s) => s.kind === "series");
+
+  it("gives each listed series a shelf holding exactly its published books, in volume order", () => {
+    expect(seriesShelves.map((s) => s.category.name).sort()).toEqual([...SERIES_SHELVES].sort());
+    for (const shelf of seriesShelves) {
+      const expected = [...inSeries(shelf.category.name)].sort(
+        (a, b) => (a.series?.volume ?? Infinity) - (b.series?.volume ?? Infinity) || a.slug.localeCompare(b.slug),
+      );
+      expect(shelf.books.map((b) => b.item.slug), shelf.category.name).toEqual(expected.map((b) => b.slug));
+      expect(shelf.category.slug).toBe(seriesShelfSlug(shelf.category.name));
+    }
+  });
+
+  it("stands no series book on a collection's shelf, and leaves a book outside every listed series where it was", () => {
+    const listed = new Set(SERIES_SHELVES);
+    for (const shelf of library.shelves.filter((s) => s.kind === "collection")) {
+      for (const b of shelf.books) expect(listed.has(b.series?.name ?? ""), `${b.item.slug} on ${shelf.category.slug}`).toBe(false);
+    }
+    // Field Notes from Black Ridge is set there, but the catalogue files it in no series: it stays with its genre.
+    const notes = published.find((b) => b.slug === "field-notes-from-black-ridge");
+    if (notes && !notes.series?.name) {
+      const home = library.shelves.find((s) => s.kind !== "new" && s.books.some((b) => b.item.slug === notes.slug));
+      expect(home?.kind).toBe("collection");
+    }
+  });
+
+  it("puts the series with the most recent volume first", () => {
+    const latest = (name: string) => Math.max(...inSeries(name).map((b) => (b.publishedOn ? Date.parse(b.publishedOn) : -Infinity)));
+    const order = seriesShelves.map((s) => latest(s.category.name));
+    expect(order).toEqual([...order].sort((a, b) => b - a));
+  });
+
+  it("keeps a collection whose every book went to a series shelf in the navigation, as a cross-shelf collection", () => {
+    const romance = published.filter((b) => b.categories.includes("romance"));
+    if (romance.length > 0 && romance.every((b) => SERIES_SHELVES.includes(b.series?.name ?? ""))) {
+      expect(library.crossShelfCategories.map((c) => c.slug)).toContain("romance");
+      expect(library.shelves.map((s) => s.category.slug)).not.toContain("romance");
+    }
+  });
+
+  it("takes an address naming a collection with no shelf of its own to the first shelf holding its books", () => {
+    const shelves = library.shelves;
+    expect(shelfIndexFor(shelves, "myth-and-folklore")).toBe(shelves.findIndex((s) => s.category.slug === "myth-and-folklore"));
+    for (const c of library.crossShelfCategories) {
+      const i = shelfIndexFor(shelves, c.slug);
+      expect(i, c.slug).toBeGreaterThan(0); // never New: it is not where the collection lives
+      expect(shelves[i].books.some((b) => b.categorySlugs.includes(c.slug)), c.slug).toBe(true);
+      expect(shelves.slice(1, i).some((s) => s.books.some((b) => b.categorySlugs.includes(c.slug))), c.slug).toBe(false);
+    }
+    expect(shelfIndexFor(shelves, "no-such-shelf")).toBe(-1);
+    expect(shelfIndexFor(shelves, "")).toBe(-1);
+  });
+
+  it("names its shelf slugs plainly", () => {
+    expect(seriesShelfSlug("The Larkspur Lake Novels")).toBe("series-the-larkspur-lake-novels");
+    expect(seriesShelfSlug("Black Ridge Series")).toBe("series-black-ridge-series");
+  });
+});
+
+describe("the New shelf, over the real catalogue", () => {
+  const shelf = library.shelves[0];
+  const dated = published.filter((b) => b.publishedOn);
+
+  it("stands on top and shows the most recently published books, newest first, by their real dates", () => {
+    expect(shelf.kind).toBe("new");
+    expect(shelf.category).toEqual({ slug: "new", name: "New" });
+    expect(shelf.books).toHaveLength(Math.min(NEW_SHELF_SIZE, dated.length));
+    const dates = shelf.books.map((b) => Date.parse(b.publishedAt as string));
+    expect(dates).toEqual([...dates].sort((a, b) => b - a));
+    // Nothing older on the shelf than anything left off it.
+    const shown = new Set(shelf.books.map((b) => b.item.slug));
+    const oldestShown = Math.min(...dates);
+    for (const b of dated) if (!shown.has(b.slug)) expect(Date.parse(b.publishedOn!), b.slug).toBeLessThanOrEqual(oldestShown);
+  });
+
+  it("shows copies: each book is still on its home shelf, the same item, under a key of its own", () => {
+    for (const copy of shelf.books) {
+      expect(copy.key).toBe(`new--${copy.item.slug}`);
+      const home = library.shelves.slice(1).flatMap((s) => s.books).find((b) => b.item.slug === copy.item.slug);
+      expect(home?.item, copy.item.slug).toBe(copy.item);
+      expect(home?.key).toBe(copy.item.slug);
+    }
+  });
+
+  it("is left out when no book has a date — no empty shelf", () => {
+    const undated = inputs.map((x) => ({ ...x, publishedAt: null }));
+    expect(buildLibraryShelves(undated, categories).shelves.some((s) => s.kind === "new")).toBe(false);
+  });
+
+  it("puts books of one day in series order", () => {
+    const sameDay = shelf.books.filter((b, i, all) => all.some((o, j) => j !== i && o.publishedAt === b.publishedAt && o.series?.name === b.series?.name && b.series));
+    for (let i = 1; i < sameDay.length; i++) {
+      const [a, b] = [sameDay[i - 1], sameDay[i]];
+      if (a.publishedAt === b.publishedAt && a.series?.name === b.series?.name) {
+        expect((a.series?.volume ?? 0) < (b.series?.volume ?? 0), `${a.item.slug} before ${b.item.slug}`).toBe(true);
       }
     }
   });
@@ -180,7 +330,10 @@ describe("withCollections — the page's two reads, joined", () => {
       expect([...joined.books[i].categorySlugs].sort(), b.slug).toEqual([...b.categories].sort());
     }
     const shuffled = withCollections(items, [...memberships].reverse());
-    const viaDb = buildLibraryShelves(shuffled.books, shuffled.categories);
+    const viaDb = buildLibraryShelves(
+      shuffled.books.map((x, i) => ({ ...x, ...seriesAndDate(published[i]) })),
+      shuffled.categories,
+    );
     expect(viaDb.shelves.map((s) => [s.category.slug, s.books.map((x) => x.item.slug)])).toEqual(
       library.shelves.map((s) => [s.category.slug, s.books.map((x) => x.item.slug)]),
     );

@@ -32,6 +32,8 @@ interface Rec {
   websiteStatus: string;
   categories: string[];
   formats: Array<BookEdition & { amazonAsin: string | null }>;
+  series?: { name: string; volume?: number | null } | null;
+  publishedOn?: string | null;
 }
 const published = (BOOKS as unknown as Rec[]).filter((b) => b.websiteStatus === "published");
 const items = toCatalogItems(
@@ -54,7 +56,16 @@ const collections = (CATEGORIES as unknown as Array<{ slug: string; name: string
   bookSlugs: published.filter((b) => b.categories.includes(c.slug)).map((b) => b.slug),
 }));
 const joined = withCollections(items, collections);
-const library = buildLibraryShelves(joined.books, joined.categories);
+// As the page adds them: each book's series (from the catalogue) and its publication date.
+const library = buildLibraryShelves(
+  joined.books.map((b, i) => ({
+    ...b,
+    series: published[i].series?.name ? { name: published[i].series!.name, volume: published[i].series!.volume ?? null } : null,
+    publishedAt: published[i].publishedOn ?? null,
+  })),
+  joined.categories,
+);
+const newShelf = library.shelves.find((s) => s.kind === "new");
 
 describe("SpiralLibrary — the server's HTML (what a crawler and a reader without JavaScript get)", () => {
   const html = renderToString(<SpiralLibrary library={library} />);
@@ -87,12 +98,17 @@ describe("SpiralLibrary — the server's HTML (what a crawler and a reader witho
     }
   });
 
-  it("links every published book once, by its own page, shelf by shelf", () => {
+  it("links every published book by its own page, shelf by shelf — once on its home shelf, and again on New if it is new", () => {
     const links = [...doc.querySelectorAll<HTMLAnchorElement>('.library-index a[href^="/books/"]')].map((a) => a.getAttribute("href"));
-    expect(links).toHaveLength(published.length);
+    expect(newShelf?.books.length ?? 0).toBeGreaterThan(0);
+    expect(links).toHaveLength(published.length + (newShelf?.books.length ?? 0));
     expect(new Set(links).size).toBe(published.length);
     const headings = [...doc.querySelectorAll(".library-index h2")].map((h) => h.textContent?.split(",")[0]);
     expect(headings).toEqual(library.shelves.map((s) => s.category.name));
+    expect(headings[0]).toBe("New");
+    // Every copy's link has an id of its own.
+    const ids = [...doc.querySelectorAll(".library-index a")].map((a) => a.id);
+    expect(new Set(ids).size).toBe(ids.length);
   });
 
   it("names the shelves in a rail, and offers the cross-shelf collection as a toggle, not a shelf", () => {

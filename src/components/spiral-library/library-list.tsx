@@ -28,13 +28,27 @@ export function offerLine(book: LibraryBook): string {
   return book.item.buyableHere ? "Sold here as a DRM-free digital edition" : "See the book’s page for where to buy it";
 }
 
-export type OpenVia = "pointer" | "keyboard";
+/**
+ * How a book was opened, in one vocabulary for both views: the 3D scene knows
+ * the pointer's type from its events; a link's click says it too (a click is a
+ * PointerEvent in current browsers), and a click with no pointer (`detail` 0)
+ * came from the keyboard. "pointer" only where the browser does not say.
+ */
+export type OpenVia = "keyboard" | "mouse" | "touch" | "pen" | "pointer";
+
+/** How a plain click on a book's link was made. */
+export function clickVia(e: MouseEvent<HTMLAnchorElement>): OpenVia {
+  if (e.detail === 0) return "keyboard";
+  const type = (e.nativeEvent as Partial<PointerEvent>).pointerType;
+  return type === "mouse" || type === "touch" || type === "pen" ? type : "pointer";
+}
 
 interface ListProps {
   shelves: readonly LibraryShelf[];
   /** Kept for the call sites' clarity: the index beside the scene is the only presentation. */
   presentation: "index";
-  onOpen: (slug: string, via: OpenVia) => void;
+  /** A book was chosen — by its copy's `key` (`LibraryBook.key`), not its slug: the New shelf's copies are their own. */
+  onOpen: (key: string, via: OpenVia) => void;
   /** Index presentation: a book's link took or lost keyboard focus. */
   onFocusBook?: (shelf: number, book: number, slug: string, visible: boolean) => void;
   onBlurBook?: () => void;
@@ -43,7 +57,7 @@ interface ListProps {
 function intercept(e: MouseEvent<HTMLAnchorElement>, slug: string, onOpen: ListProps["onOpen"]) {
   if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
   e.preventDefault();
-  onOpen(slug, e.detail === 0 ? "keyboard" : "pointer");
+  onOpen(slug, clickVia(e));
 }
 
 /** ← and → move along the shelf, as they would across a row of books. */
@@ -69,15 +83,15 @@ export function LibraryList({ shelves, onOpen, onFocusBook, onBlurBook }: ListPr
             </h2>
             <ul aria-labelledby={heading}>
               {shelf.books.map((b, j) => (
-                <li key={b.item.slug}>
+                <li key={b.key}>
                   <a
-                    id={`library-book-${b.item.slug}`}
+                    id={`library-book-${b.key}`}
                     href={`/books/${b.item.slug}`}
                     data-opens-in-place=""
-                    onClick={(e) => intercept(e, b.item.slug, onOpen)}
+                    onClick={(e) => intercept(e, b.key, onOpen)}
                     onKeyDown={arrows}
                     onFocus={(e: FocusEvent<HTMLAnchorElement>) =>
-                      onFocusBook?.(i, j, b.item.slug, e.currentTarget.matches(":focus-visible"))
+                      onFocusBook?.(i, j, b.key, e.currentTarget.matches(":focus-visible"))
                     }
                     onBlur={() => onBlurBook?.()}
                     className="absolute bottom-[5.5rem] left-1/2 z-30 flex max-w-[min(30rem,calc(100%-2rem))] -translate-x-1/2 flex-col items-center gap-0.5 rounded-2xl border border-[rgba(201,162,92,0.5)] bg-[rgba(16,15,13,0.94)] px-5 py-2.5 text-center [clip-path:inset(50%)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--lib-gold)] focus-visible:[clip-path:none]"

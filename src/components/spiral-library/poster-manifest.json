@@ -1,59 +1,38 @@
 {
-  "capturedAt": "2026-12-22T03:10:53.986Z",
-  "source": "https://valicepress.com/books",
+  "capturedAt": "2026-12-22T06:34:02.506Z",
+  "source": "/library on a local build of this branch, its shelves read from scripts/catalog/valice-catalog.mjs (the books the database is loaded from); GPU",
   "shelves": [
     {
-      "slug": "romance",
-      "name": "Romance",
+      "slug": "new",
+      "name": "New",
       "books": [
-        "weather-permitting",
-        "ridge-runner",
-        "the-sweetest-season",
-        "the-long-way-back",
-        "all-the-quiet-places",
         "the-stories-we-keep",
-        "salt-on-the-menu",
-        "the-house-at-low-tide",
-        "closed-set",
-        "return-to-play",
-        "back-of-house",
-        "load-bearing",
-        "opposition-research",
-        "hold-short",
-        "motion-to-compel",
-        "second-opinion",
-        "off-my-channel"
-      ]
-    },
-    {
-      "slug": "supernatural-horror",
-      "name": "Supernatural Horror",
-      "books": [
         "black-ridge-hold-the-end",
         "black-ridge-the-far-side",
         "black-ridge-what-mercy-owes",
-        "field-notes-from-black-ridge",
-        "black-ridge-the-living-mountain"
+        "the-house-at-low-tide",
+        "salt-on-the-menu",
+        "return-to-play",
+        "closed-set"
       ]
     },
     {
-      "slug": "myth-and-folklore",
-      "name": "Myth & Folklore",
+      "slug": "series-tidemark",
+      "name": "Tidemark",
       "books": [
-        "codex-bestiarium",
-        "how-the-world-began",
-        "the-tricksters-table",
-        "indian-myth-and-legend",
-        "mythical-monsters",
-        "myths-and-legends-of-china",
-        "the-great-book-of-world-myths",
-        "codex-mythologica",
-        "book-of-were-wolves",
-        "british-goblins",
-        "fairy-mythology-vol-1",
-        "fairy-mythology-vol-2",
-        "kwaidan",
-        "sea-monsters-unmasked"
+        "the-house-at-low-tide",
+        "salt-on-the-menu",
+        "the-stories-we-keep"
+      ]
+    },
+    {
+      "slug": "series-black-ridge-series",
+      "name": "Black Ridge Series",
+      "books": [
+        "black-ridge-the-living-mountain",
+        "black-ridge-the-far-side",
+        "black-ridge-what-mercy-owes",
+        "black-ridge-hold-the-end"
       ]
     }
   ]

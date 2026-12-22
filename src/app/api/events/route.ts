@@ -1,9 +1,10 @@
 import { NextResponse, type NextRequest } from "next/server";
 
 import { db } from "@/lib/db";
-import { analyticsEvents } from "@/lib/db/schema";
+import { analyticsEvents, libraryEvents } from "@/lib/db/schema";
 import { validateEventPayload } from "@/lib/event-payload";
 import { isInternalRequest } from "@/lib/internal-traffic";
+import { isLibraryEvent, toLibraryEventRow } from "@/lib/library-events";
 
 /**
  * POST /api/events — first-party funnel event sink.
@@ -24,6 +25,12 @@ import { isInternalRequest } from "@/lib/internal-traffic";
  *
  * The response is always 204 unless the payload is oversize; a database
  * failure is logged and swallowed for the same reason.
+ *
+ * A library event (`library_*`) is also written, typed, to `library_events`
+ * (2026-12-22; see the table in the schema). The two writes are independent:
+ * the `analytics_events` row is written as before — the admin's per-event
+ * counts read it — and a `library_events` row that cannot be written (before
+ * that table's migration is applied, say) is logged and loses nothing.
  */
 
 const MAX_BODY_BYTES = 2048;
@@ -56,20 +63,30 @@ export async function POST(req: NextRequest) {
   const v = validateEventPayload(raw);
   if (!v.ok) return new NextResponse(null, { status: 204 });
 
-  try {
-    await db.insert(analyticsEvents).values({
-      event: v.event,
-      props: v.props,
-      path: v.path,
-      referrerHost: referrerHost(req),
-      bookSlug: v.bookSlug,
-      source: "client",
-    });
-  } catch (err) {
-    console.error(
-      "[api/events] insert failed:",
-      err instanceof Error ? err.message : err,
-    );
+  const writes: Array<[string, Promise<unknown>]> = [
+    [
+      "analytics_events",
+      db.insert(analyticsEvents).values({
+        event: v.event,
+        props: v.props,
+        path: v.path,
+        referrerHost: referrerHost(req),
+        bookSlug: v.bookSlug,
+        source: "client",
+      }),
+    ],
+  ];
+  if (isLibraryEvent(v.event)) {
+    writes.push(["library_events", db.insert(libraryEvents).values(toLibraryEventRow(v.event, v.props, v.path, v.bookSlug))]);
   }
+  const results = await Promise.allSettled(writes.map(([, write]) => write));
+  results.forEach((r, i) => {
+    if (r.status === "rejected") {
+      console.error(
+        `[api/events] ${writes[i][0]} insert failed:`,
+        r.reason instanceof Error ? r.reason.message : r.reason,
+      );
+    }
+  });
   return new NextResponse(null, { status: 204 });
 }

@@ -84,7 +84,10 @@ describe("LibraryStrips — the library in 2D", () => {
     render(<LibraryStrips shelves={library.shelves} onOpen={onOpen} />);
     const link = screen.getAllByRole("link")[0];
     fireEvent.click(link, { button: 0, detail: 1 });
-    expect(onOpen).toHaveBeenLastCalledWith("book-one", "pointer");
+    expect(onOpen).toHaveBeenLastCalledWith("book-one", "pointer"); // jsdom's click names no pointer
+    const touch = Object.assign(new MouseEvent("click", { bubbles: true, cancelable: true, button: 0, detail: 1 }), { pointerType: "touch" });
+    fireEvent(link, touch);
+    expect(onOpen).toHaveBeenLastCalledWith("book-one", "touch"); // as the 3D scene names a finger
     fireEvent.click(link, { button: 0, detail: 0 });
     expect(onOpen).toHaveBeenLastCalledWith("book-one", "keyboard");
     onOpen.mockClear();

@@ -57,7 +57,7 @@ import { LibraryList, type OpenVia } from "./library-list";
 import { PENDING, chooseView, failScene, probeDevice, readMode, retryScene, subscribeMode } from "./library-mode";
 import { LibraryPoster } from "./library-poster";
 import { LibraryStrips } from "./library-strips";
-import type { LibraryBook, LibraryShelves } from "./library-shelves";
+import { type LibraryBook, type LibraryShelves, shelfIndexFor } from "./library-shelves";
 import { paletteStyle } from "./palette";
 
 const LibraryCanvas = dynamic(() => import("./library-canvas"), { ssr: false, loading: () => null });
@@ -171,21 +171,32 @@ export function SpiralLibrary({ library }: { library: LibraryShelves }) {
     [shelves, capacity, turns],
   );
 
-  /** Every book by slug, with the shelf it stands on and its place there. */
+  /**
+   * Every copy on the tower by its key (`LibraryBook.key`), with the shelf it
+   * stands on and its place there. A book on the New shelf has two copies — two
+   * entries, one book.
+   */
   const placed = useMemo(() => {
     const map = new Map<string, { book: LibraryBook; shelf: number; index: number }>();
-    shelves.forEach((s, shelf) => s.books.forEach((book, index) => map.set(book.item.slug, { book, shelf, index })));
+    shelves.forEach((s, shelf) => s.books.forEach((book, index) => map.set(book.key, { book, shelf, index })));
     return map;
   }, [shelves]);
 
-  const total = placed.size + unshelved.length;
+  /** The books themselves, each once: by slug. */
+  const titles = useMemo(() => {
+    const map = new Map<string, LibraryBook>();
+    for (const { book } of placed.values()) if (!map.has(book.item.slug)) map.set(book.item.slug, book);
+    return map;
+  }, [placed]);
+
+  const total = titles.size + unshelved.length;
   const collections = useMemo(
     () =>
       crossShelfCategories.map((category) => ({
         category,
-        count: [...placed.values()].filter((p) => p.book.categorySlugs.includes(category.slug)).length,
+        count: [...titles.values()].filter((b) => b.categorySlugs.includes(category.slug)).length,
       })),
-    [crossShelfCategories, placed],
+    [crossShelfCategories, titles],
   );
 
   // ---- a visit: the device asked once per page, after paint --------------------
@@ -247,6 +258,7 @@ export function SpiralLibrary({ library }: { library: LibraryShelves }) {
     let segment = 1;
     let stickyTop = 0;
     let settle: ReturnType<typeof setTimeout> | undefined;
+    let touching = false;
 
     const update = () => {
       const p = progressAt(window.scrollY + stickyTop - trackTop, segment, count);
@@ -254,14 +266,28 @@ export function SpiralLibrary({ library }: { library: LibraryShelves }) {
       invalidateRef.current?.();
       setActive(Math.round(p));
       // A shelf is a short scroll: a scroll that comes to rest between two
-      // leaves the camera on the nearer, not halfway down the column.
+      // leaves the camera on the nearer, not halfway down the column — and the
+      // page on that shelf's stop, so the next wheel notch starts from a shelf
+      // (`library-geometry.ts`). Only inside the track, where the stage is
+      // pinned and the correction cannot be seen; never under a finger.
       clearTimeout(settle);
       if (p !== Math.round(p)) {
         settle = setTimeout(() => {
-          progressRef.current = Math.round(progressRef.current);
+          const nearest = Math.round(progressRef.current);
+          progressRef.current = nearest;
           invalidateRef.current?.();
+          const into = window.scrollY + stickyTop - trackTop;
+          const travel = segment * (count - 1);
+          if (touching || into <= 0 || into >= travel) return;
+          window.scrollTo({ top: trackTop - stickyTop + stopFor(nearest, segment), behavior: "instant" });
         }, SETTLE_MS);
       }
+    };
+    const touchDown = () => {
+      touching = true;
+    };
+    const touchUp = (e: TouchEvent) => {
+      touching = e.touches.length > 0;
     };
     // Measured by the observer — which also fires once as soon as it starts.
     const observer = new ResizeObserver(() => {
@@ -284,10 +310,16 @@ export function SpiralLibrary({ library }: { library: LibraryShelves }) {
     observer.observe(track);
     observer.observe(stageEl);
     window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("touchstart", touchDown, { passive: true });
+    window.addEventListener("touchend", touchUp, { passive: true });
+    window.addEventListener("touchcancel", touchUp, { passive: true });
     return () => {
       clearTimeout(settle);
       observer.disconnect();
       window.removeEventListener("scroll", update);
+      window.removeEventListener("touchstart", touchDown);
+      window.removeEventListener("touchend", touchUp);
+      window.removeEventListener("touchcancel", touchUp);
     };
   }, [webgl, shelves.length]);
 
@@ -325,7 +357,7 @@ export function SpiralLibrary({ library }: { library: LibraryShelves }) {
     if (pending) return;
     const onHash = () => {
       const slug = decodeURIComponent(window.location.hash.replace(/^#shelf-/, ""));
-      const i = shelves.findIndex((s) => s.category.slug === slug);
+      const i = shelfIndexFor(shelves, slug);
       if (i >= 0) goToShelf(i, true);
     };
     window.addEventListener("hashchange", onHash);
@@ -337,7 +369,7 @@ export function SpiralLibrary({ library }: { library: LibraryShelves }) {
     if (pending || hashHandled.current) return;
     hashHandled.current = true;
     const slug = decodeURIComponent(window.location.hash.replace(/^#shelf-/, ""));
-    const i = shelves.findIndex((s) => s.category.slug === slug);
+    const i = shelfIndexFor(shelves, slug);
     if (i <= 0) return;
     if (listMode) goToShelf(i, false);
     else arrivalRef.current = i; // the track's observer takes it from here
@@ -363,18 +395,23 @@ export function SpiralLibrary({ library }: { library: LibraryShelves }) {
 
   // ---- choosing a book -------------------------------------------------------
   const open = useCallback(
-    (slug: string, via: Pointer | OpenVia) => {
-      const entry = placed.get(slug);
+    (key: string, via: Pointer | OpenVia) => {
+      const entry = placed.get(key);
       if (!entry) return;
       clearTimeout(hoverTimer.current);
       setHovered(null);
-      // Chosen on the canvas: focus the book's own link first, so Quick View
+      // Chosen on the canvas: focus the copy's own link first, so Quick View
       // hands focus back to it when it closes.
-      if (via !== "keyboard") document.getElementById(`library-book-${slug}`)?.focus({ preventScroll: true });
+      if (via !== "keyboard") document.getElementById(`library-book-${key}`)?.focus({ preventScroll: true });
       setSelected(entry.book.item);
-      trackEvent("library_book_open", { slug, shelf: shelves[entry.shelf].category.slug, input: via });
+      trackEvent("library_book_open", {
+        slug: entry.book.item.slug,
+        shelf: shelves[entry.shelf].category.slug,
+        input: via,
+        view: webgl ? "3d" : "2d",
+      });
     },
-    [placed, shelves, setSelected],
+    [placed, shelves, setSelected, webgl],
   );
 
   const onHover = useCallback((slug: string | null, pointer: Pointer) => {
@@ -453,7 +490,10 @@ export function SpiralLibrary({ library }: { library: LibraryShelves }) {
     invalidateRef.current = invalidate;
   }, []);
 
-  const railShelves = useMemo(() => shelves.map((s) => ({ category: s.category, count: s.books.length })), [shelves]);
+  const railShelves = useMemo(
+    () => shelves.map((s) => ({ category: s.category, count: s.books.length, kind: s.kind })),
+    [shelves],
+  );
   const activeShelf = shelves[active];
   const front = activeShelf ? frontWindow(activeShelf.books.length, capacity, centres[active]) : null;
   const turnable = webgl && revealed && activeShelf !== undefined && activeShelf.books.length > capacity;
