@@ -72,6 +72,37 @@ export function chooseRenderMode(
   };
 }
 
+/* -------------------------------------------------------------------------- */
+/* Which view the page opens on                                               */
+/* -------------------------------------------------------------------------- */
+
+/** The tower in 3D, or the shelves in 2D: rows of covers that scroll sideways (`library-strips.tsx`). */
+export type LibraryView = "3d" | "2d";
+
+/** Why a page opened on the view it did — reported with `library_mode`, so the choice can be checked against use. */
+export type ViewReason = "default" | "phone" | "chosen" | "no-webgl" | "save-data" | "low-memory";
+
+/**
+ * The view the page opens on. A phone opens on the 2D shelves: on a phone the
+ * tower is a long wait for a small picture, and a row of covers under the thumb
+ * is the faster way to a book — the 3D view is one tap away, and is remembered
+ * once chosen. A reader's own earlier choice (`stored`) comes first, except that
+ * the 3D view still needs WebGL 2; after that, everything that sends a visitor
+ * to the 2D view in `chooseRenderMode` does here, for the same reasons.
+ */
+export function openingView(
+  env: RenderEnvironment & { phone: boolean },
+  stored: LibraryView | null,
+): { view: LibraryView; because: ViewReason } {
+  if (stored === "2d") return { view: "2d", because: "chosen" };
+  if (!env.webgl2) return { view: "2d", because: "no-webgl" };
+  if (stored === "3d") return { view: "3d", because: "chosen" };
+  if (env.phone) return { view: "2d", because: "phone" };
+  if (env.saveData) return { view: "2d", because: "save-data" };
+  if (env.deviceMemoryGb !== null && env.deviceMemoryGb < 2) return { view: "2d", because: "low-memory" };
+  return { view: "3d", because: "default" };
+}
+
 /**
  * Can this browser give us a WebGL 2 context? Asked once per page, of a
  * one-pixel canvas that is then simply dropped.

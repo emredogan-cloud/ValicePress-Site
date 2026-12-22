@@ -9,7 +9,7 @@
  * software renderer's frame times say nothing about anyone's browser. `--enable-gpu --use-angle=vulkan` puts it on the
  * machine's own GPU; the renderer string is printed, so a run that fell back to software is visible as one.
  *
- * WHAT IS MEASURED. `/books?library-stats` makes the scene keep the interval between consecutive frames
+ * WHAT IS MEASURED. `/library?library-stats` makes the scene keep the interval between consecutive frames
  * (`scene/frame-monitor.tsx`); a frame after a rest is not counted. The scroll is real wheel input (`mouse.wheel`), in
  * steps a mouse would take. Reported per viewport: median, p95, p99, max, the share over 16.7 / 33.3 ms, the pixel ratio and
  * any step down the scene took, and the frames drawn in two still seconds (must be 0). Lab numbers on one machine.
@@ -37,7 +37,7 @@ const results = [];
 for (const [width, height] of SIZES) {
   const ctx = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: 1, reducedMotion: "no-preference" });
   const page = await ctx.newPage();
-  await page.goto(`${BASE}/books?library-stats`, { waitUntil: "load" });
+  await page.goto(`${BASE}/library?library-stats`, { waitUntil: "load" });
   await page.waitForFunction(
     () => document.querySelector("section[data-library]")?.getAttribute("data-library") === "ready" &&
       (window.__libraryStats?.coversLoaded ?? 0) === document.querySelectorAll(".library-index a").length,

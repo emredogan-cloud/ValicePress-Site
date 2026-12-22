@@ -149,8 +149,10 @@ test.describe("quick view — the popup that used to freeze phones", () => {
   test("a wheel/touch scroll over the open dialog does not move the page behind it", async ({ page }, testInfo) => {
     test.skip(!isMobileProject(testInfo), "mobile project only");
     await page.goto("/books");
-    // The grid starts below the spiral library: bring the card into view BEFORE noting where the page is, so the
-    // press itself has nothing to scroll and every movement measured below is the dialog's doing.
+    // The grid opens the page (the 3D library moved to /library on 2026-12-22): scroll a little first, so the page has
+    // a position to lose, then bring the card into view BEFORE noting where the page is, so the press itself has nothing
+    // to scroll and every movement measured below is the dialog's doing.
+    await page.evaluate(() => window.scrollTo({ top: 240, behavior: "instant" }));
     await firstBookCard(page).scrollIntoViewIfNeeded();
     const before = await page.evaluate(() => window.scrollY);
     expect(before).toBeGreaterThan(0);

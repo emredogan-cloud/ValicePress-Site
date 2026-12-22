@@ -98,6 +98,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "daily",
       priority: 0.9,
     },
+    // The 3D library: the same catalogue, on shelves. Its own page since 2026-12-22.
+    {
+      url: `${baseUrl}/library`,
+      lastModified: catalogLastMod,
+      changeFrequency: "weekly",
+      priority: 0.7,
+    },
     // The only shelf a reader can buy from — it was missing from the sitemap
     // entirely until 2026-09-02.
     {

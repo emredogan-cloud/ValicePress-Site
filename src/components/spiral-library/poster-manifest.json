@@ -1,0 +1,60 @@
+{
+  "capturedAt": "2026-12-22T03:10:53.986Z",
+  "source": "https://valicepress.com/books",
+  "shelves": [
+    {
+      "slug": "romance",
+      "name": "Romance",
+      "books": [
+        "weather-permitting",
+        "ridge-runner",
+        "the-sweetest-season",
+        "the-long-way-back",
+        "all-the-quiet-places",
+        "the-stories-we-keep",
+        "salt-on-the-menu",
+        "the-house-at-low-tide",
+        "closed-set",
+        "return-to-play",
+        "back-of-house",
+        "load-bearing",
+        "opposition-research",
+        "hold-short",
+        "motion-to-compel",
+        "second-opinion",
+        "off-my-channel"
+      ]
+    },
+    {
+      "slug": "supernatural-horror",
+      "name": "Supernatural Horror",
+      "books": [
+        "black-ridge-hold-the-end",
+        "black-ridge-the-far-side",
+        "black-ridge-what-mercy-owes",
+        "field-notes-from-black-ridge",
+        "black-ridge-the-living-mountain"
+      ]
+    },
+    {
+      "slug": "myth-and-folklore",
+      "name": "Myth & Folklore",
+      "books": [
+        "codex-bestiarium",
+        "how-the-world-began",
+        "the-tricksters-table",
+        "indian-myth-and-legend",
+        "mythical-monsters",
+        "myths-and-legends-of-china",
+        "the-great-book-of-world-myths",
+        "codex-mythologica",
+        "book-of-were-wolves",
+        "british-goblins",
+        "fairy-mythology-vol-1",
+        "fairy-mythology-vol-2",
+        "kwaidan",
+        "sea-monsters-unmasked"
+      ]
+    }
+  ]
+}

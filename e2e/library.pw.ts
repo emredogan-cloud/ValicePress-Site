@@ -8,7 +8,7 @@ import { BOOKS, CATEGORIES } from "../scripts/catalog/valice-catalog.mjs";
 import { UNLOCKED, horizontalOverflow, isMobileProject, lockState, press } from "./helpers";
 
 /**
- * The spiral library on /books, as a browser gets it.
+ * The spiral library on /library, as a browser gets it.
  *
  * Expectations come from the catalogue file, never from literals: which books
  * stand on which shelf (each on the first of its collections in shelf order),
@@ -64,7 +64,22 @@ const AXE = fs.readFileSync(path.join(process.cwd(), "node_modules/axe-core/axe.
 
 const section = (page: Page) => page.locator("section[data-library]");
 
-async function openLibrary(page: Page, path = "/books"): Promise<"ready" | "list"> {
+/**
+ * Open the library. A phone opens on the 2D shelves (`openingView`); most of
+ * this suite is about the tower, so by default it opens as a reader who chose
+ * the 3D view would ("vp-library-view" = "3d", set before every load). `view:
+ * "default"` opens it as a first visit does.
+ */
+async function openLibrary(page: Page, path = "/library", view: "3d" | "default" = "3d"): Promise<"ready" | "list"> {
+  if (view === "3d") {
+    await page.addInitScript(() => {
+      try {
+        window.localStorage.setItem("vp-library-view", "3d");
+      } catch {
+        // storage blocked: the default view
+      }
+    });
+  }
   // Not the load event: under a full parallel run, software WebGL in four browsers can hold it back for half a minute.
   await page.goto(path, { waitUntil: "domcontentloaded" });
   await expect(section(page)).toHaveAttribute("data-library", /^(ready|list)$/, { timeout: 45_000 });
@@ -86,11 +101,11 @@ async function scrollToShelf(page: Page, i: number) {
 const railCurrent = (page: Page) =>
   page.locator('nav[aria-label="Shelves"]:visible a[aria-current="location"]').first();
 
-test.describe("the spiral library on /books", () => {
+test.describe("the spiral library on /library", () => {
   test("stands every published book on its shelf, in shelf order, each linked once", async ({ page }) => {
     await openLibrary(page);
     await expect(page.locator("h1")).toHaveCount(1);
-    await expect(page.locator("h1")).toHaveText("All books");
+    await expect(page.locator("h1")).toHaveText("The library");
 
     const headings = await page.locator("section[data-library] .library-index h2").allTextContents();
     expect(headings.map((h) => h.split(",")[0])).toEqual(SHELVES.map((s) => collectionName.get(s)));
@@ -157,11 +172,11 @@ test.describe("the spiral library on /books", () => {
     expect(await lockState(page)).toMatchObject({ html: "hidden", inert: true });
     await page.goBack();
     await expect(dialog).toBeHidden();
-    await expect(page).toHaveURL(/\/books$/);
+    await expect(page).toHaveURL(/\/library$/);
     expect(await lockState(page)).toEqual(UNLOCKED);
   });
 
-  test("the page's own scroll walks the shelves, then goes on into the full catalogue", async ({ page }) => {
+  test("the page's own scroll walks the shelves, then goes on to the way into the full catalogue", async ({ page }) => {
     const mode = await openLibrary(page);
     test.skip(mode !== "ready", "the list scrolls like any page");
     for (const [i, shelf] of SHELVES.entries()) {
@@ -178,7 +193,7 @@ test.describe("the spiral library on /books", () => {
     // One screen past the last shelf, the full catalogue follows.
     await scrollToShelf(page, SHELVES.length - 1);
     await page.evaluate(() => window.scrollBy({ top: window.innerHeight, behavior: "instant" }));
-    await expect(page.locator("#all-books-title")).toBeInViewport();
+    await expect(page.locator("#library-end")).toBeInViewport();
     expect(await horizontalOverflow(page)).toBe(0);
   });
 
@@ -198,7 +213,7 @@ test.describe("the spiral library on /books", () => {
     // sit "waiting for navigation to finish" on a URL with a fragment long after the page has arrived (2026-10-22,
     // under four parallel workers — the failure screenshot showed the right shelf in front).
     const arriving = await page.context().newPage();
-    await arriving.goto("/books#shelf-classics-and-philosophy", { waitUntil: "commit" });
+    await arriving.goto("/library#shelf-classics-and-philosophy", { waitUntil: "commit" });
     await expect
       .poll(
         () =>
@@ -266,7 +281,7 @@ test.describe("without WebGL", () => {
     });
   });
 
-  test("the same shelves are a list, with the same links and Quick View, and no 3D code is fetched", async ({ page }) => {
+  test("the same shelves are a list, with the same links and Quick View, and no 3D code is fetched", async ({ page }, testInfo) => {
     const scripts: string[] = [];
     page.on("response", async (r) => {
       if (r.request().resourceType() === "script") scripts.push((await r.text().catch(() => "")).includes("WebGLRenderer") ? r.url() : "");
@@ -277,7 +292,13 @@ test.describe("without WebGL", () => {
       await expect(page.locator(`#shelf-${shelf} h2`)).toBeVisible();
     }
     await expect(page.locator('section[data-library] a[href^="/books/"]:visible')).toHaveCount(published.length);
-    await expect(page.getByRole("button", { name: "Library", exact: true }), "no Library to switch to without WebGL").toBeDisabled();
+    await expect(page.getByRole("button", { name: "3D view", exact: true }), "no 3D view to switch to without WebGL").toBeDisabled();
+    if (!isMobileProject(testInfo)) {
+      // Said, not hidden (a phone opens on these shelves anyway): why there is no 3D, and a way to try again.
+      await expect(page.locator("[data-library-notice]")).toContainText("could not open the 3D library");
+      await press(page.getByRole("button", { name: "Retry 3D", exact: true }), testInfo);
+      await expect(page.locator("[data-library-notice]")).toContainText("Still no 3D in this browser");
+    }
 
     const kwaidan = published.find((b) => b.slug === "kwaidan")!;
     await page.locator('#shelf-myth-and-folklore a[href="/books/kwaidan"]').click();
@@ -302,15 +323,49 @@ test.describe("without WebGL", () => {
 });
 
 test.describe("choosing the view", () => {
-  test("the List view can be chosen, is remembered, and the Library comes back", async ({ page }, testInfo) => {
-    const mode = await openLibrary(page);
-    test.skip(mode !== "ready", "this browser only has the list");
-    await press(page.getByRole("button", { name: "List", exact: true }), testInfo);
+  test("the 2D view can be chosen, is remembered, and the 3D view comes back", async ({ page }, testInfo) => {
+    const mode = await openLibrary(page, "/library", "default");
+    test.skip(mode !== "ready", "this browser opens on the 2D shelves (a phone, or no WebGL)");
+    await press(page.getByRole("button", { name: "2D view", exact: true }), testInfo);
     await expect(section(page)).toHaveAttribute("data-library", "list");
     await page.reload();
     await expect(section(page)).toHaveAttribute("data-library", "list");
-    await press(page.getByRole("button", { name: "Library", exact: true }), testInfo);
+    await expect(section(page)).toHaveAttribute("data-library-because", "chosen");
+    await press(page.getByRole("button", { name: "3D view", exact: true }), testInfo);
     await expect(section(page)).toHaveAttribute("data-library", /^(loading|ready)$/);
+  });
+
+  test("a phone opens on the 2D shelves — a strip of covers per shelf — and the tower is one press away", async ({ page }, testInfo) => {
+    test.skip(!isMobileProject(testInfo), "a phone's first visit");
+    expect(await openLibrary(page, "/library", "default")).toBe("list");
+    await expect(section(page)).toHaveAttribute("data-library-because", "phone");
+    await expect(page.locator("section[data-library] canvas")).toHaveCount(0);
+    for (const shelf of SHELVES) await expect(page.locator(`#shelf-${shelf} ul`)).toBeVisible();
+    expect(await horizontalOverflow(page), "the strips scroll inside themselves, not the page").toBe(0);
+    // A strip scrolls sideways, and its covers snap to its start edge.
+    const strip = page.locator(`#shelf-${SHELVES[0]} ul`);
+    expect(await strip.evaluate((ul) => getComputedStyle(ul).scrollSnapType)).toContain("x");
+    await press(page.getByRole("button", { name: "3D view", exact: true }), testInfo);
+    await expect(section(page)).toHaveAttribute("data-library", /^(loading|ready)$/);
+    await expect(page.locator("section[data-library] [data-library-poster] img")).toBeVisible();
+    await expect(section(page)).toHaveAttribute("data-library", "ready", { timeout: 45_000 });
+  });
+});
+
+test.describe("when the 3D scene fails", () => {
+  test("the library says so on the 2D shelves, and Retry 3D brings the tower back", async ({ page }, testInfo) => {
+    const mode = await openLibrary(page);
+    test.skip(mode !== "ready", "no scene to lose in this browser");
+    // The GPU takes the context away and does not give it back.
+    await page.evaluate(() => {
+      const canvas = document.querySelector("section[data-library] canvas") as HTMLCanvasElement;
+      (canvas.getContext("webgl2") as WebGL2RenderingContext).getExtension("WEBGL_lose_context")?.loseContext();
+    });
+    await expect(section(page)).toHaveAttribute("data-library", "list", { timeout: 15_000 });
+    await expect(section(page)).toHaveAttribute("data-library-reason", "context-lost");
+    await expect(page.locator("[data-library-notice]")).toContainText("stopped working");
+    await press(page.getByRole("button", { name: "Retry 3D", exact: true }), testInfo);
+    await expect(section(page)).toHaveAttribute("data-library", "ready", { timeout: 45_000 });
   });
 });
 
@@ -322,7 +377,7 @@ test.describe("the newsletter popup and the library", () => {
     await expect(page.getByRole("dialog"), "the popup opened over the library").toHaveCount(0);
     expect(await lockState(page)).toEqual(UNLOCKED);
 
-    await page.evaluate(() => document.getElementById("all-books")!.scrollIntoView({ block: "start", behavior: "instant" }));
+    await page.evaluate(() => document.getElementById("library-end")!.scrollIntoView({ block: "start", behavior: "instant" }));
     await page.evaluate(() => window.scrollBy(0, 400));
     await page.clock.fastForward(4_000);
     const popup = page.getByRole("dialog", { name: /Newsletter/ });
@@ -335,7 +390,7 @@ test.describe("with full motion", () => {
   test.use({ contextOptions: { reducedMotion: "no-preference" } });
 
   test("the camera follows the scroll and comes to rest; nothing is drawn while the reader is still", async ({ page }) => {
-    const mode = await openLibrary(page, "/books?library-stats");
+    const mode = await openLibrary(page, "/library?library-stats");
     test.skip(mode !== "ready", "no WebGL in this browser");
     const frames = () => page.evaluate(() => window.__libraryStats!.frames.length);
     const drawn = await frames();

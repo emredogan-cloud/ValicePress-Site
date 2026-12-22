@@ -60,6 +60,12 @@ describe("sitemap.xml", () => {
     }
   });
 
+  it("lists the public 3D library, and not the signed-in reader's own library", async () => {
+    const { paths } = await entries();
+    expect(paths).toContain("/library");
+    expect(paths).not.toContain("/account/library");
+  });
+
   it("lists /studio and /contact, each with a real, past lastmod", async () => {
     const { list, paths } = await entries();
     for (const p of ["/studio", "/contact"]) {

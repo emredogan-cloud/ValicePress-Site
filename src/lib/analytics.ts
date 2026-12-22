@@ -58,14 +58,19 @@ export type AnalyticsEvent =
   | "email_popup_validation_failed"
   | "email_subscriber_created"
   /*
-   * The spiral library on /books. Three events: which library a visitor got
-   * (`renderer` webgl | list, `quality`, `motion`, and a `reason` when the scene
-   * failed and the list stood in), which shelves they reached (`shelf`,
-   * `position`, once per shelf per visit), and which books they opened from it
-   * (`slug`, `shelf`, `input`). Quick View's own events opened from the library
-   * carry `source: "library"`.
+   * The spiral library, /library. Which library a visitor got (`renderer`
+   * webgl | list, `quality`, `motion`, and a `reason` when the scene failed and
+   * the list stood in), how long the 3D scene took to draw its first frame and
+   * to replace the poster (`library_ready`: `first_frame_ms`, `revealed_ms`,
+   * `via` covers | timeout), whether a reader pressed "Retry 3D" after the
+   * scene failed (`library_retry`: `reason`, `outcome` scene | no-webgl),
+   * which shelves they reached (`shelf`, `position`, once per shelf per visit),
+   * and which books they opened from it (`slug`, `shelf`, `input`). Quick
+   * View's own events opened from the library carry `source: "library"`.
    */
   | "library_mode"
+  | "library_ready"
+  | "library_retry"
   | "library_shelf_view"
   | "library_book_open"
   /*
@@ -101,6 +106,8 @@ export const ANALYTICS_EVENTS: readonly AnalyticsEvent[] = [
   "email_popup_validation_failed",
   "email_subscriber_created",
   "library_mode",
+  "library_ready",
+  "library_retry",
   "library_shelf_view",
   "library_book_open",
   "studio_outbound",

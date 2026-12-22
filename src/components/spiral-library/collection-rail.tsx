@@ -67,7 +67,8 @@ export function CollectionRail({
       className={
         column
           ? "pointer-events-auto w-[15.5rem]"
-          : "pointer-events-auto w-full min-w-0 overflow-x-auto overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          : // `relative`: the row clips its chips' visually hidden text (absolute), which could otherwise widen the page.
+            "pointer-events-auto relative w-full min-w-0 overflow-x-auto overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       }
     >
       <ul className={column ? "flex flex-col gap-0.5" : "flex w-max gap-2 px-4 pb-1"}>

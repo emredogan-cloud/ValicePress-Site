@@ -32,7 +32,7 @@ const BASE = arg("url", process.env.MOBILE_BASE_URL ?? "http://localhost:3210").
 const OUT = arg("out", null);
 const REPEAT = Number(arg("repeat", 3));
 const ADB = process.env.ADB_BIN ?? "adb";
-const URL_ = `${BASE}/books?library-stats`;
+const URL_ = `${BASE}/library?library-stats`;
 
 const checks = [];
 const check = (name, pass, detail = {}) => {
@@ -75,6 +75,10 @@ async function waitFor(cdp, expr, timeoutMs, what) {
 const cdp = await connectDevice();
 console.log(`\n▸ Spiral library on the phone — ${URL_}\n  device: ${cdp.meta.browser}\n`);
 await cdp.send("Page.addScriptToEvaluateOnNewDocument", { source: WATCH });
+// A phone opens on the 2D shelves; this measures the tower, so it opens as a reader who chose the 3D view.
+await cdp.send("Page.addScriptToEvaluateOnNewDocument", {
+  source: `try { localStorage.setItem("vp-library-view", "3d"); } catch {}`,
+});
 
 /* ------------------------------------------------------------------ 1. arrival */
 const arrivals = [];
@@ -157,7 +161,7 @@ console.log(`  tap → dialog: ${opened.ms} ms (${opened.title})`);
 execFileSync(ADB, ["shell", "input", "keyevent", "KEYCODE_BACK"]);
 await sleep(1200);
 const after = await cdp.eval(`(() => ({ dialog: !!document.querySelector("[role=dialog]"), html: document.documentElement.style.overflow, body: document.body.style.overflow, inert: document.getElementById("app-root")?.hasAttribute("inert") ?? null, path: location.pathname }))()`);
-check("Android Back closes it, stays on /books, and leaves the page unlocked", !after.dialog && after.html === "" && after.body === "" && after.inert === false && after.path === "/books", after);
+check("Android Back closes it, stays on /library, and leaves the page unlocked", !after.dialog && after.html === "" && after.body === "" && after.inert === false && after.path === "/library", after);
 
 const report = {
   when: new Date().toISOString(),

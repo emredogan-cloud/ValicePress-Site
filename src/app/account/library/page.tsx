@@ -76,7 +76,9 @@ export default async function LibraryPage() {
 
   return (
     <div className="cinematic-root">
-      <CinematicHeader active="library" />
+      {/* No section is lit: the header's "Library" is the public /library. This is
+          "My library", in the account menu. */}
+      <CinematicHeader />
 
       <main id="main-content" className="relative z-10">
         {/* Poll for pending fulfillments — unchanged behavior */}

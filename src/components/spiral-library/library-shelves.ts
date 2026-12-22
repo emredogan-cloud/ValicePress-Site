@@ -2,7 +2,7 @@
  * What stands on the spiral library's shelves, and in what order.
  *
  * This module holds no book data of its own. Its input is the `CatalogItem`
- * that `/books` already builds from `listPublishedBooks()`, plus the
+ * that `/books` and `/library` build from `listPublishedBooks()`, plus the
  * collections each book belongs to; its output is that same object, sorted
  * onto shelves. The Quick View a reader opens from a shelf is handed the same
  * `item`, so the library cannot show a title, a cover or a link that the grid

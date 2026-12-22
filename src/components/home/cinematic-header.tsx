@@ -1,7 +1,7 @@
 "use client";
 
 import { SignInButton, UserButton, useAuth } from "@clerk/nextjs";
-import { Search, ShoppingCart, User } from "lucide-react";
+import { LibraryBig, Search, ShoppingCart, User } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect } from "react";
@@ -82,9 +82,10 @@ const NAV_ITEMS: NavItem[] = [
   // Previously fell through to /books because no index existed.
   { key: "genres", label: "Categories", href: "/categories" },
   { key: "blog", label: "Blog", href: "/blog" },
-  // `/account/library` is the cinematic personal library (SUB-PR — library
-  // redesign). Auth-gated server-side; the link itself is always visible.
-  { key: "library", label: "Library", href: "/account/library", prefetch: false },
+  // The public 3D library (2026-12-22). It used to point at `/account/library`,
+  // a signed-in reader's own books, so a visitor who pressed "Library" was asked
+  // to sign in. That page is "My library" in the account menu now.
+  { key: "library", label: "Library", href: "/library" },
 ];
 
 /**
@@ -364,13 +365,14 @@ function AccountSlot() {
 }
 
 /** Legacy avatar link — used when Clerk isn't configured. Keeps the
- * cinematic shell renderable on unprovisioned environments. */
+ * cinematic shell renderable on unprovisioned environments. It opens the
+ * reader's own books, which is what the account menu's "My library" opens. */
 function LegacyAccountFallback() {
   return (
     <Link
       href="/account/library"
       prefetch={false}
-      aria-label="Account"
+      aria-label="My library"
       className="flex h-11 w-11 sm:h-9 sm:w-9 items-center justify-center rounded-full bg-gradient-to-br from-[#1ddf8f] to-[#0e7f54] text-[#032015] transition-transform hover:scale-105"
     >
       <User aria-hidden className="h-4 w-4" />
@@ -426,7 +428,23 @@ function ClerkAccountSlot() {
   if (isSignedIn) {
     // After-sign-out redirect is configured at the <ClerkProvider> level
     // (defaults to "/"); not a UserButton prop in Clerk v7+.
-    return <UserButton appearance={USER_BUTTON_APPEARANCE} />;
+    //
+    // "My library" — the reader's own books (`/account/library`) — opens the
+    // menu, ahead of Clerk's own two items. The header's "Library" is the public
+    // 3D library; this is where a reader's purchases are.
+    return (
+      <UserButton appearance={USER_BUTTON_APPEARANCE}>
+        <UserButton.MenuItems>
+          <UserButton.Link
+            label="My library"
+            labelIcon={<LibraryBig aria-hidden className="h-4 w-4" />}
+            href="/account/library"
+          />
+          <UserButton.Action label="manageAccount" />
+          <UserButton.Action label="signOut" />
+        </UserButton.MenuItems>
+      </UserButton>
+    );
   }
 
   // Signed-out: small cinematic "Sign in" pill that triggers the modal.

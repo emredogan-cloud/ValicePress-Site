@@ -226,3 +226,41 @@ export function progressAt(scrollTop: number, segment: number, shelfCount: numbe
 export function stopFor(index: number, segment: number): number {
   return Math.max(0, index) * segment;
 }
+
+/*
+ * THE TRACK IS SHORT. The tower used to take a long scroll per shelf (up to
+ * 44rem), and the 3D section ran to four or five screens; a reader who wanted
+ * the shelf at the bottom scrolled past all the others to reach it, and one who
+ * did not want the tower at all had to scroll past it. Now a shelf takes a
+ * seventh of the screen's height (between 6 and 10rem) and the whole descent
+ * never more than one more stage: the section is one and a half to two screens
+ * tall, however many shelves it holds. The rail beside it jumps to any shelf;
+ * the scroll is for walking past them.
+ *
+ * So little scroll per shelf means a scroll rarely stops exactly on one — so
+ * once it rests (`SETTLE_MS`), the camera settles on the nearest.
+ */
+
+/** The scroll a reader spends per shelf, as CSS, and its bounds. */
+export const SHELF_SCROLL_CSS = "clamp(6rem, 14svh, 10rem)";
+/** The stage: the viewport less the site header. */
+export const STAGE_HEIGHT_CSS = "100svh - 4rem";
+/** After the last scroll event, how long before the camera settles on the nearest shelf. */
+export const SETTLE_MS = 160;
+
+/** The track's height, as CSS: the stage, plus the descent — a share of a screen per shelf, at most one more stage. */
+export function trackHeightCss(shelfCount: number): string {
+  const steps = Math.max(0, shelfCount - 1);
+  if (steps === 0) return `calc(${STAGE_HEIGHT_CSS})`;
+  return `calc(${STAGE_HEIGHT_CSS} + min(${STAGE_HEIGHT_CSS}, ${steps} * ${SHELF_SCROLL_CSS}))`;
+}
+
+/**
+ * The same height in pixels, for a viewport `viewportHeight` tall (1rem = 16px)
+ * — what `trackHeightCss` resolves to, for the tests and for reasoning about it.
+ */
+export function trackHeightPx(shelfCount: number, viewportHeight: number): number {
+  const stage = viewportHeight - 64;
+  const perShelf = clamp(0.14 * viewportHeight, 96, 160);
+  return stage + Math.min(stage, Math.max(0, shelfCount - 1) * perShelf);
+}

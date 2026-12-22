@@ -13,13 +13,24 @@ import { SpiralLibrary } from "./spiral-library";
  * shelves were gone — the list stood in, and "Library" was disabled until a
  * full reload. The scene's own teardown was read as a lost GPU, and the island
  * remembered that failure for the rest of the page. `scene/context-loss.test.ts`
- * pins the first half; these pin the second: what the island decides, and when.
+ * pins the root of it (a canvas that has left the page is not a lost GPU);
+ * these pin what the island decides, and when.
+ *
+ * Since 2026-12-22 the mode is chosen once per page, and a real failure is
+ * said, not hidden: the 2D shelves with a line saying the 3D library stopped,
+ * and "Retry 3D". It holds for the page — the library does not try a failing
+ * scene again on its own — and the reader can try again at any time.
  *
  * In their own file on purpose: the facts about the device are read once per
  * page, and this page has WebGL 2 (`spiral-library.test.tsx`'s does not).
  */
 
-const scene = vi.hoisted(() => ({ props: null as null | { onFailure: (reason: string) => void } }));
+interface SceneProps {
+  onFailure: (reason: string) => void;
+  onReady: () => void;
+  onCoversReady: () => void;
+}
+const scene = vi.hoisted(() => ({ props: null as null | SceneProps }));
 
 vi.mock("@/lib/analytics", () => ({ trackEvent: vi.fn() }));
 vi.mock("next/link", () => ({
@@ -36,7 +47,7 @@ vi.mock("next/image", () => ({
 // The scene needs a GPU. A stand-in takes its place and keeps the props the island handed it.
 vi.mock("next/dynamic", () => ({
   default: () =>
-    function SceneStandIn(props: { onFailure: (reason: string) => void }) {
+    function SceneStandIn(props: SceneProps) {
       scene.props = props;
       return <canvas data-scene-stand-in="" />;
     },
@@ -96,8 +107,9 @@ afterAll(() => {
 });
 
 const mode = () => document.querySelector("section[data-library]")?.getAttribute("data-library");
+const poster = () => document.querySelector("[data-library-poster]");
 const standIn = () => document.querySelector("[data-scene-stand-in]");
-const button = (name: "Library" | "List") => screen.getByRole("button", { name }) as HTMLButtonElement;
+const button = (name: "3D view" | "2D view") => screen.getByRole("button", { name }) as HTMLButtonElement;
 
 describe("SpiralLibrary — from one visit to the next", () => {
   it("asks the device once per page, after the island is on the page — never while it renders", () => {
@@ -112,37 +124,53 @@ describe("SpiralLibrary — from one visit to the next", () => {
     expect(mode()).toBe("loading");
   });
 
-  it("gives way to the list when the scene fails, and the next visit opens on the shelves again", () => {
+  it("gives way to the 2D shelves when the scene fails — saying so, with Retry 3D — and stays there for the page", () => {
     render(<SpiralLibrary library={library} />);
     act(() => scene.props?.onFailure("context-lost"));
     expect(mode()).toBe("list");
     expect(document.querySelector("section")?.getAttribute("data-library-reason")).toBe("context-lost");
+    expect(document.querySelector("section")?.getAttribute("data-library-because")).toBe("failed");
     expect(standIn()).toBeNull();
+    const notice = screen.getByRole("status");
+    expect(notice.textContent).toContain("The 3D library stopped working in this browser");
+    expect(screen.getByRole("button", { name: "Retry 3D" })).toBeTruthy();
 
     cleanup(); // to another page…
     render(<SpiralLibrary library={library} />); // …and back, without a reload
+    expect(mode(), "a failing scene is not tried again behind the reader's back").toBe("list");
+    expect(screen.getByRole("button", { name: "Retry 3D" })).toBeTruthy();
+    expect(button("3D view").disabled, "the device can draw; only this attempt failed").toBe(false);
+    // Tidy for the tests that follow, as a reader would: the scene again.
+    fireEvent.click(screen.getByRole("button", { name: "Retry 3D" }));
     expect(mode()).toBe("loading");
-    expect(standIn()).not.toBeNull();
-    expect(button("Library").disabled).toBe(false);
   });
 
-  it("after a failure, Library is still offered, and tries the scene again", () => {
+  it("after a failure, Retry 3D starts a new scene, from the poster", () => {
+    render(<SpiralLibrary library={library} />);
+    act(() => scene.props?.onFailure("threw: Error boom"));
+    expect(mode()).toBe("list");
+    fireEvent.click(screen.getByRole("button", { name: "Retry 3D" }));
+    expect(mode()).toBe("loading");
+    expect(standIn()).not.toBeNull();
+    expect(poster()?.className).toContain("opacity-100");
+    expect(screen.queryByRole("button", { name: "Retry 3D" })).toBeNull();
+  });
+
+  it("after a failure, the 3D view button tries the scene again too", () => {
     render(<SpiralLibrary library={library} />);
     act(() => scene.props?.onFailure("context-lost"));
-    expect(mode()).toBe("list");
-    expect(button("Library").disabled, "the device can draw; only this attempt failed").toBe(false);
-    fireEvent.click(button("Library"));
+    fireEvent.click(button("3D view"));
     expect(mode()).toBe("loading");
     expect(standIn()).not.toBeNull();
   });
 
   it("List and back again, on the same visit, without a reload", () => {
     render(<SpiralLibrary library={library} />);
-    fireEvent.click(button("List"));
+    fireEvent.click(button("2D view"));
     expect(mode()).toBe("list");
     expect(standIn()).toBeNull();
-    expect(button("Library").disabled).toBe(false);
-    fireEvent.click(button("Library"));
+    expect(button("3D view").disabled).toBe(false);
+    fireEvent.click(button("3D view"));
     expect(mode()).toBe("loading");
     expect(standIn()).not.toBeNull();
   });
@@ -152,13 +180,60 @@ describe("SpiralLibrary — from one visit to the next", () => {
     expect(mode()).toBe("loading");
     connection.effectiveType = "3g";
     // Anything that makes the island read its mode again: here, the view switch's own notification.
-    fireEvent.click(button("List"));
-    fireEvent.click(button("Library"));
+    fireEvent.click(button("2D view"));
+    fireEvent.click(button("3D view"));
     expect(mode()).toBe("loading");
 
     cleanup();
     render(<SpiralLibrary library={library} />);
     expect(mode()).toBe("loading");
     connection.effectiveType = "4g";
+  });
+});
+
+/**
+ * The poster stands in for the scene until the scene can show the same thing.
+ * A first frame comes before any cover has arrived; crossfading into a ring of
+ * blank panels would show the reader a worse picture than the one they had. So
+ * the hand-over waits for the front covers — or, if they do not come, five
+ * seconds after the first frame.
+ */
+describe("SpiralLibrary — the poster, then the scene", () => {
+  it("keeps the poster through the scene's first frame, and hands over once the front covers are in", () => {
+    render(<SpiralLibrary library={library} />);
+    expect(mode()).toBe("loading");
+    expect(poster()?.className).toContain("opacity-100");
+    act(() => scene.props?.onReady());
+    expect(mode(), "a first frame is not yet the picture the poster shows").toBe("loading");
+    expect(poster()?.className).toContain("opacity-100");
+    act(() => scene.props?.onCoversReady());
+    expect(mode()).toBe("ready");
+    // Reduced motion (this page's matchMedia matches nothing… except as the island reads it): a cut, or a fade.
+    expect(poster() === null || poster()!.className.includes("opacity-0")).toBe(true);
+  });
+
+  it("hands over anyway when the covers do not come, five seconds after the first frame", () => {
+    vi.useFakeTimers();
+    try {
+      render(<SpiralLibrary library={library} />);
+      act(() => scene.props?.onReady());
+      act(() => void vi.advanceTimersByTime(4900));
+      expect(mode()).toBe("loading");
+      act(() => void vi.advanceTimersByTime(200));
+      expect(mode()).toBe("ready");
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("a scene asked for again starts from the poster", () => {
+    render(<SpiralLibrary library={library} />);
+    act(() => scene.props?.onReady());
+    act(() => scene.props?.onCoversReady());
+    expect(mode()).toBe("ready");
+    fireEvent.click(button("2D view"));
+    fireEvent.click(button("3D view"));
+    expect(mode()).toBe("loading");
+    expect(poster()?.className).toContain("opacity-100");
   });
 });
