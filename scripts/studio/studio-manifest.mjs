@@ -20,7 +20,7 @@
  *   toteCommon  .yukleme/metin/printify/VP011_tote_ortak.txt
  *   journal     .yukleme/metin/printify/VP011_defter_RoseWindow.json
  *
- * VP018–VP023 are still in production and are deliberately absent.
+ * VP021 is still in production and is deliberately absent.
  */
 
 /** The three marketplace links of a design, read from the log lines that open with its code. */
@@ -65,12 +65,22 @@ const LEAKS = {
   text: "Printed PLA is not guaranteed to be leak-free. Run the leak test in the print guide before the planter goes on wood or any delicate surface.",
   evidence: "not guaranteed to be leak-free",
 };
+/** The clay cutters from VP020 on word the food rule this way. */
+const CLAY_CUTTERS = {
+  text: "The cutters are clay tools: once used with polymer clay, do not use them for food.",
+  evidence: "do not use the cutters for food",
+};
+/** The texture plates and stamps (VP019). */
+const CLAY_PLATES = {
+  text: "The plates and stamps are made for polymer clay and similar modeling compounds, not for food.",
+  evidence: "Not for food use",
+};
 const DRY_FLOWERS = {
   text: "The printed flowers are dry decor, sized to fit every Valice bud vase.",
   evidence: "FITS ALL VALICE BUD VASES (DRY DECOR)",
 };
 
-/** Listings VP003–VP017 were checked in both slicers. */
+/** Listings VP003–VP020, VP022 and VP023 were checked in both slicers. */
 const BOTH_SLICERS = { text: "Slicer-verified in PrusaSlicer 2.8 and Bambu Studio 2.9.", evidence: "slicer-verified in PrusaSlicer 2.8 and Bambu Studio 2.9" };
 /** Collection I and the Classic organizer were prepared in PrusaSlicer only. */
 const PRUSA_ONLY = { text: "Slicer-verified in PrusaSlicer 2.8.", evidence: "PrusaSlicer 2.8" };
@@ -102,9 +112,14 @@ function design(code, slug, name, { hero = "etsy_01_kahraman_2000x1500.jpg", det
 }
 
 export const PRODUCTS = [
+  design("VP018", "love-notes-reliquary", "Love Notes Reliquary", { detail: "etsy_04_parcalar_2000x1500.jpg", detailAlt: "the card stand, two note stands and six heart tags", notes: [STEMS_TUBE] }),
   design("VP016", "eternal-rose", "Eternal Rose", { detail: "etsy_04_parcalar_2000x1500.jpg", detailAlt: "the flower heads, stems and adapter", notes: [DRY_FLOWERS] }),
   design("VP017", "crown-ring-box", "Crown Ring Box", { detail: "etsy_04_parcalar_2000x1500.jpg", detailAlt: "the four pieces", notes: [STEMS_TUBE] }),
   design("VP014", "rose-window-hearts", "Rose Window Hearts", { detail: "etsy_04_kesiciler_2000x1500.jpg", detailAlt: "the twelve heart cutters", notes: [CLAY, STEMS_TUBE] }),
+  design("VP023", "heirloom-lockets", "Heirloom Lockets", { detail: "etsy_04_kesiciler_2000x1500.jpg", detailAlt: "the twelve locket cutters", notes: [CLAY_CUTTERS, STEMS_TUBE] }),
+  design("VP020", "spring-florals", "Spring Florals", { detail: "etsy_04_kesiciler_2000x1500.jpg", detailAlt: "the twelve flower cutters", notes: [CLAY_CUTTERS, STEMS_TUBE] }),
+  design("VP019", "cathedral-clay-impressions", "Cathedral Clay Impressions", { detail: "etsy_02_12_desen_2000x1500.jpg", detailAlt: "the twelve texture plates", notes: [CLAY_PLATES, STEMS_TUBE] }),
+  design("VP022", "gothic-wedding-collection", "Gothic Wedding Collection", { detail: "etsy_05_parcalar_2000x1500.jpg", detailAlt: "the card box, place card holders, table number arch and pen and ring stand" }),
   design("VP009", "crown-patisserie", "Crown Patisserie", { detail: "etsy_04_parcalar_2000x1500.jpg", detailAlt: "the tower, cutters and stamps", notes: [DOUGH, STEMS] }),
   design("VP013", "cathedral-light", "Cathedral Light", { detail: "etsy_03_detay_2000x1500.jpg", detailAlt: "close-up of the rose-window lantern", notes: [LED_ONLY, STEMS_TUBE], extra: { ledOnly: true } }),
   design("VP004", "crown-collection", "Crown Collection", { hero: "etsy_01_gilded_2000x1500.jpg", detail: "etsy_04_tac_detay_2000x1500.jpg", detailAlt: "close-up of a gold crown", notes: [VASE_SET_WATER] }),
@@ -385,3 +400,24 @@ export const HERO_CUTOUTS = [
 
 /** The share image: a crop of one render. */
 export const OG_SOURCE = { code: "VP004", file: "gorseller/etsy_01_gilded_2000x1500.jpg", alt: "Crown Collection vases by Valice Studio, 3D render" };
+
+/**
+ * Apparel: the t-shirt designs of the Amazon Merch collection (Gothic Forms,
+ * Vol. 1). Their words and pictures come from the collection's own web package
+ * (Amazon-Merch-on-Demand/gothic-forms-vol1/site-export/merch.json). None is on
+ * Amazon yet: the section says so, and a design carries no link, price or ASIN.
+ */
+export const APPAREL = {
+  status: "design — not yet on Amazon",
+  collections: {
+    "gothic-forms": "Gothic Forms",
+    seasonal: "Seasonal",
+    cat: "For cat people",
+    teacher: "For teachers",
+  },
+  seasons: {
+    valentines: "Valentine's Day",
+    pride: "Pride",
+    halloween: "Halloween",
+  },
+};

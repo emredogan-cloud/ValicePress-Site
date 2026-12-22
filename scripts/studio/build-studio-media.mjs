@@ -21,6 +21,8 @@
  * Cut-outs  the transparent renders (site_seffaf_1600.png), WebP with alpha,
  *           within 900×900, for the page's opening composition.
  * Share     a 1200×630 JPEG crop of one render, for Open Graph.
+ * Apparel   the Merch collection's flat art and shirt mockup (1200 × 1440,
+ *           from its site-export package), WebP at 1200 and 600 px wide, 5:6.
  *
  * Videos go to public/video/studio/ (the CSP's media-src is 'self'); pictures
  * to public/images/studio/<slug>/. One ffmpeg at a time; run the whole script
@@ -33,9 +35,19 @@ import { dirname, join } from "node:path";
 
 import sharp from "sharp";
 
-import { OG_PATH, OG_SIZE, cutoutPath, imagePaths, loopPaths } from "./studio-build.mjs";
+import { OG_PATH, OG_SIZE, apparelPaths, cutoutPath, imagePaths, loopPaths } from "./studio-build.mjs";
 import { HERO_CUTOUTS, OG_SOURCE, PRODUCTS } from "./studio-manifest.mjs";
-import { PUBLIC_DIR, argValue, cutoutSource, imageSource, loopFramesDir, productFolder, recordsRoot } from "./studio-sources.mjs";
+import {
+  PUBLIC_DIR,
+  apparelSource,
+  argValue,
+  cutoutSource,
+  imageSource,
+  loopFramesDir,
+  productFolder,
+  readMerch,
+  recordsRoot,
+} from "./studio-sources.mjs";
 
 const argv = process.argv.slice(2);
 const write = argv.includes("--write");
@@ -45,6 +57,7 @@ const root = recordsRoot(argv);
 
 const LOOP = { width: 640, height: 480, fps: 24, maxBytes: 400 * 1024, crf: [27, 29, 31, 33] };
 const WIDTHS = [800, 1600];
+const APPAREL_WIDTHS = [600, 1200];
 
 sharp.concurrency(2);
 
@@ -71,6 +84,16 @@ for (const c of HERO_CUTOUTS) {
   if (only && !only.includes(c.slug)) continue;
   if (need(cutoutPath(c.slug))) jobs.push({ type: "cutout", source: cutoutSource(root, c.code), target: cutoutPath(c.slug) });
 }
+for (const design of readMerch(root)) {
+  if (only && !only.includes(design.slug)) continue;
+  for (const name of ["mockup", "art"]) {
+    const paths = apparelPaths(design.slug, name);
+    const source = apparelSource(root, design, name);
+    for (const [width, target] of [[APPAREL_WIDTHS[0], paths.small], [APPAREL_WIDTHS[1], paths.src]]) {
+      if (need(target)) jobs.push({ type: "apparel", source, target, width });
+    }
+  }
+}
 if (!only && need(OG_PATH)) {
   jobs.push({ type: "og", source: join(productFolder(root, OG_SOURCE.code), "ilan", OG_SOURCE.file), target: OG_PATH });
 }
@@ -91,6 +114,15 @@ async function makeImage({ source, target, width }) {
   ensureDir(target);
   await sharp(source)
     .resize(width, Math.round((width * 3) / 4), { fit: "contain", background: "#ffffff" })
+    .webp({ quality: 80, effort: 5 })
+    .toFile(out(target));
+}
+
+/** An apparel picture: 5:6, on the art's own dark ground. */
+async function makeApparel({ source, target, width }) {
+  ensureDir(target);
+  await sharp(source)
+    .resize(width, Math.round((width * 6) / 5), { fit: "contain", background: "#0b0d0a" })
     .webp({ quality: 80, effort: 5 })
     .toFile(out(target));
 }
@@ -154,6 +186,7 @@ async function makeLoop({ frames, target, poster }) {
 let made = 0;
 for (const job of jobs) {
   if (job.type === "image") await makeImage(job);
+  else if (job.type === "apparel") await makeApparel(job);
   else if (job.type === "cutout") await makeCutout(job);
   else if (job.type === "og") await makeOg(job);
   else if (job.type === "loop") await makeLoop(job);

@@ -34,6 +34,14 @@ export function cutoutPath(slug) {
   return `/images/studio/${slug}/cutout-900.webp`;
 }
 
+/** Where each picture of an apparel design is served from ("art" or "mockup"), 600 and 1200 px wide. */
+export function apparelPaths(slug, name) {
+  return {
+    small: `/images/studio/apparel/${slug}/${name}-600.webp`,
+    src: `/images/studio/apparel/${slug}/${name}-1200.webp`,
+  };
+}
+
 export const OG_PATH = "/images/studio/og-studio.jpg";
 export const OG_SIZE = { width: 1200, height: 630 };
 
@@ -107,7 +115,59 @@ function listingCopy(product, records, seo, problems) {
  * says whether any file is there. Returns the data, what was left out and why,
  * and the problems that must stop a write.
  */
-export function buildStudioData({ manifest, records, seo, media, checkedOn }) {
+/**
+ * The apparel section: the designs of the Amazon Merch collection, from its
+ * own web package, whose pictures are in public/. Only designs that are not on
+ * Amazon yet belong here; they carry no link, price or ASIN.
+ */
+function buildApparel(manifest, merch, media, report, problems) {
+  const out = [];
+  for (const d of merch ?? []) {
+    const where = `apparel ${d.slug}`;
+    if (d.status !== manifest.APPAREL.status) {
+      problems.push(`${where}: status "${d.status}"; a design that is live on Amazon is listed on /merch with its listing, not here`);
+      continue;
+    }
+    const collection = manifest.APPAREL.collections[d.group];
+    const season = d.season ? manifest.APPAREL.seasons[d.season] : undefined;
+    if (!collection) problems.push(`${where}: unknown group "${d.group}"`);
+    if (d.season && !season) problems.push(`${where}: unknown season "${d.season}"`);
+    if (!collection || (d.season && !season)) continue;
+    const images = {};
+    for (const [name, kind, alt] of [
+      ["mockup", "digital-mockup", `${d.title} on a t-shirt, digital mockup`],
+      ["art", "artwork", `${d.title}, artwork preview`],
+    ]) {
+      const paths = apparelPaths(d.slug, name);
+      const size = media.size(paths.src);
+      if (!size || !media.size(paths.small)) {
+        report.missingMedia.push(paths.src);
+        continue;
+      }
+      images[name] = { kind, alt, src: paths.src, small: paths.small, width: size.width, height: size.height };
+    }
+    if (!images.mockup || !images.art) continue;
+    out.push({
+      slug: d.slug,
+      number: d.number,
+      name: d.title,
+      subtitle: d.subtitle,
+      summary: d.description,
+      collection,
+      ...(season ? { season } : {}),
+      colours: d.shirtColours,
+      mockup: images.mockup,
+      art: images.art,
+    });
+  }
+  return out;
+}
+
+/**
+ * @param {{ manifest: any, records: any, seo: any, media: any, checkedOn: string, merch?: Record<string, any>[] }} input
+ *   `merch`: the designs of the Merch collection's merch.json (none by default).
+ */
+export function buildStudioData({ manifest, records, seo, media, checkedOn, merch = [] }) {
   const problems = [];
   const report = { listed: [], excluded: [], missingLinks: [], membership: [], missingMedia: [] };
   const products = [];
@@ -241,9 +301,8 @@ export function buildStudioData({ manifest, records, seo, media, checkedOn }) {
     products,
     printedFormats,
     bundles,
-    // Apparel designs (coming to Amazon) are added here later; the page shows the
-    // section only when this list has entries.
-    apparel: [],
+    // Apparel designs, not on Amazon yet; the page shows the section only when this list has entries.
+    apparel: buildApparel(manifest, merch, media, report, problems),
   };
   problems.push(...validateStudioData(data));
   return { data, report, problems };

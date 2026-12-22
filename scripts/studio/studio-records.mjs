@@ -362,6 +362,27 @@ export function validateStudioData(data) {
       }
     }
   }
+  const apparelSlugs = new Set();
+  for (const a of data.apparel ?? []) {
+    const where = `apparel ${a.slug}`;
+    if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(a.slug)) problems.push(`${where}: slug is not kebab-case`);
+    if (apparelSlugs.has(a.slug)) problems.push(`${where}: duplicate slug`);
+    apparelSlugs.add(a.slug);
+    if (!a.name?.trim() || !a.subtitle?.trim() || !a.summary?.trim()) problems.push(`${where}: missing name, subtitle or summary`);
+    if (!Array.isArray(a.colours) || a.colours.length === 0) problems.push(`${where}: no shirt colour`);
+    // Not on Amazon yet: no listing of any kind until the design is live (then it belongs on /merch).
+    if ("links" in a || "asin" in a || "url" in a) problems.push(`${where}: an apparel design carries no link before it is live on Amazon`);
+    for (const [name, kind] of [["mockup", "digital-mockup"], ["art", "artwork"]]) {
+      const img = a[name];
+      if (!img) {
+        problems.push(`${where}: no ${name} picture`);
+        continue;
+      }
+      if (img.kind !== kind) problems.push(`${where}: the ${name} picture must be labelled ${kind}`);
+      if (!img.src?.startsWith(`/images/studio/apparel/${a.slug}/`)) problems.push(`${where}: picture outside its folder ${img.src}`);
+      if (!img.alt?.trim()) problems.push(`${where}: picture without alt text`);
+    }
+  }
   for (const [at, text] of textsOf(data)) {
     for (const re of FORBIDDEN_WORDS) if (re.test(text)) problems.push(`${at}: forbidden word ${re} in "${text}"`);
     for (const { re, why } of STALE_OR_UNBACKED) if (re.test(text)) problems.push(`${at}: ${why} in "${text}"`);

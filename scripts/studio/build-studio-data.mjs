@@ -22,7 +22,7 @@ import { join, relative } from "node:path";
 import { buildStudioData } from "./studio-build.mjs";
 import * as manifest from "./studio-manifest.mjs";
 import { webpSize } from "./studio-records.mjs";
-import { DATA_PATH, PUBLIC_DIR, REPO_ROOT, readRecords, recordsRoot } from "./studio-sources.mjs";
+import { DATA_PATH, PUBLIC_DIR, REPO_ROOT, readMerch, readRecords, recordsRoot } from "./studio-sources.mjs";
 
 const argv = process.argv.slice(2);
 const write = argv.includes("--write");
@@ -48,10 +48,12 @@ const media = {
 };
 
 const { records, seo } = readRecords(root);
+const merch = readMerch(root);
 const { data, report, problems } = buildStudioData({
   manifest,
   records,
   seo,
+  merch,
   media,
   checkedOn: new Date().toISOString().slice(0, 10),
 });
@@ -70,7 +72,7 @@ section("PROBLEMS", problems);
 
 console.log(
   `\n${data.products.length} products (${["designs", "art", "printed"].map((g) => `${data.products.filter((p) => p.group === g).length} ${g}`).join(", ")}), ` +
-    `${data.bundles.length} bundles, ${data.products.reduce((n, p) => n + p.links.length, 0) + data.bundles.reduce((n, b) => n + b.links.length, 0)} listing links.`,
+    `${data.bundles.length} bundles, ${data.apparel.length} apparel designs, ${data.products.reduce((n, p) => n + p.links.length, 0) + data.bundles.reduce((n, b) => n + b.links.length, 0)} listing links.`,
 );
 
 if (!write) {

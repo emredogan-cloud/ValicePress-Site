@@ -348,10 +348,97 @@ describe("validateStudioData", () => {
   });
 });
 
+/** One design of the Merch collection's web package, as merch.json writes it. */
+const MERCH_DESIGN = {
+  slug: "a-heart-in-glass",
+  number: 8,
+  title: "A Heart in Glass",
+  subtitle: "A crimson heart of leaded glass set in the tracery of a pointed Gothic window.",
+  description: "A Valentine's design in the Gothic manner.",
+  group: "seasonal",
+  season: "valentines",
+  shirtColours: ["Black", "Navy"],
+  status: "design — not yet on Amazon",
+  art: "a-heart-in-glass.webp",
+  mockup: "a-heart-in-glass-mockup.webp",
+};
+
+const apparelMedia = {
+  exists: () => true,
+  size: (p: string) => {
+    if (p.startsWith("/images/studio/apparel/")) return p.endsWith("-600.webp") ? { width: 600, height: 720 } : { width: 1200, height: 1440 };
+    return everyFileExists.size(p);
+  },
+};
+
+type MediaReader = { exists: (p: string) => boolean; size: (p: string) => { width: number; height: number } | null };
+
+function buildWithMerch(merch: Record<string, unknown>[], media: MediaReader = apparelMedia) {
+  return buildStudioData({
+    manifest: { ...FIXTURE_MANIFEST, APPAREL: realManifest.APPAREL },
+    records: { log: LOG },
+    seo: { VP004: { en: { description_en: LISTING } } },
+    media,
+    checkedOn: "2026-12-22",
+    merch,
+  });
+}
+
+describe("apparel designs (the Merch collection, not on Amazon yet)", () => {
+  it("lists a design with its two labelled pictures and no link of any kind", () => {
+    const { data, problems } = buildWithMerch([MERCH_DESIGN]);
+    expect(problems).toEqual([]);
+    expect(data.apparel).toHaveLength(1);
+    const [a] = data.apparel;
+    expect(a).toMatchObject({
+      slug: "a-heart-in-glass",
+      number: 8,
+      name: "A Heart in Glass",
+      collection: "Seasonal",
+      season: "Valentine's Day",
+      colours: ["Black", "Navy"],
+    });
+    expect(a.mockup).toMatchObject({ kind: "digital-mockup", src: "/images/studio/apparel/a-heart-in-glass/mockup-1200.webp", width: 1200, height: 1440 });
+    expect(a.art).toMatchObject({ kind: "artwork", small: "/images/studio/apparel/a-heart-in-glass/art-600.webp" });
+    expect(Object.keys(a)).not.toEqual(expect.arrayContaining(["links"]));
+    expect(JSON.stringify(a)).not.toMatch(/amazon\.com|\bB0[0-9A-Z]{8}\b/);
+  });
+
+  it("refuses a design whose status says it is live: that one belongs on /merch, with its listing", () => {
+    const { data, problems } = buildWithMerch([{ ...MERCH_DESIGN, status: "live on Amazon" }]);
+    expect(problems.join("\n")).toMatch(/listed on \/merch/);
+    expect(data.apparel).toEqual([]);
+  });
+
+  it("refuses a group or season the manifest does not name", () => {
+    const { problems } = buildWithMerch([{ ...MERCH_DESIGN, group: "dogs" }, { ...MERCH_DESIGN, slug: "x", season: "easter" }]);
+    expect(problems.join("\n")).toMatch(/unknown group "dogs"/);
+    expect(problems.join("\n")).toMatch(/unknown season "easter"/);
+  });
+
+  it("reports pictures not in public/ yet and leaves the design out", () => {
+    const { data, report } = buildWithMerch([MERCH_DESIGN], { exists: () => false, size: (p: string) => (p.startsWith("/images/studio/apparel/") ? null : everyFileExists.size(p)) });
+    expect(report.missingMedia).toContain("/images/studio/apparel/a-heart-in-glass/mockup-1200.webp");
+    expect(data.apparel).toEqual([]);
+  });
+
+  it("is checked by validateStudioData: a link or a mislabelled picture is refused", () => {
+    const { data } = buildWithMerch([MERCH_DESIGN]);
+    expect(validateStudioData(data)).toEqual([]);
+    const withLink = structuredClone(data);
+    (withLink.apparel[0] as Record<string, unknown>).links = [{ url: "https://www.amazon.com/dp/B000000000", label: "Amazon" }];
+    expect(validateStudioData(withLink).join("\n")).toMatch(/carries no link/);
+    const mislabelled = structuredClone(data);
+    mislabelled.apparel[0].mockup.kind = "render";
+    expect(validateStudioData(mislabelled).join("\n")).toMatch(/must be labelled digital-mockup/);
+  });
+});
+
 describe("the real manifest", () => {
-  it("leaves out the designs still in production (VP018–VP023)", () => {
+  it("leaves out the design still in production (VP021) and lists the five published on 22 December", () => {
     const codes = realManifest.PRODUCTS.map((p: { code: string }) => p.code);
-    for (const code of ["VP018", "VP019", "VP020", "VP021", "VP022", "VP023"]) expect(codes).not.toContain(code);
+    expect(codes).not.toContain("VP021");
+    for (const code of ["VP018", "VP019", "VP020", "VP022", "VP023"]) expect(codes).toContain(code);
   });
 
   it("names no listing itself: every link is located in the records", () => {
