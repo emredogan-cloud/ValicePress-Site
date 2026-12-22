@@ -37,12 +37,10 @@ describe("src/content/studio.json", () => {
     expect(validateStudioData(STUDIO)).toEqual([]);
   });
 
-  it("lists designs, art and printed goods, and not the design still in production", () => {
+  it("lists designs, art and printed goods", () => {
     expect(studioProducts("designs").length).toBeGreaterThan(0);
     expect(studioProducts("art").length).toBeGreaterThan(0);
     expect(studioProducts("printed").length).toBeGreaterThan(0);
-    const codes = STUDIO.products.map((p) => p.code);
-    expect(codes).not.toContain("VP021");
   });
 
   it("links every button to its own listing: well-formed, and never the same listing under two products", () => {

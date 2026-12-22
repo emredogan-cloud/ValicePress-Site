@@ -435,10 +435,9 @@ describe("apparel designs (the Merch collection, not on Amazon yet)", () => {
 });
 
 describe("the real manifest", () => {
-  it("leaves out the design still in production (VP021) and lists the five published on 22 December", () => {
+  it("lists the six designs published on 22 December", () => {
     const codes = realManifest.PRODUCTS.map((p: { code: string }) => p.code);
-    expect(codes).not.toContain("VP021");
-    for (const code of ["VP018", "VP019", "VP020", "VP022", "VP023"]) expect(codes).toContain(code);
+    for (const code of ["VP018", "VP019", "VP020", "VP021", "VP022", "VP023"]) expect(codes).toContain(code);
   });
 
   it("names no listing itself: every link is located in the records", () => {
