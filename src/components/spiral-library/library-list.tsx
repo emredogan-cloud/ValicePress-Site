@@ -28,7 +28,20 @@ export function offerLine(book: LibraryBook): string {
   return book.item.buyableHere ? "Sold here as a DRM-free digital edition" : "See the book’s page for where to buy it";
 }
 
-export type OpenVia = "pointer" | "keyboard";
+/**
+ * How a book was opened, in one vocabulary for both views: the 3D scene knows
+ * the pointer's type from its events; a link's click says it too (a click is a
+ * PointerEvent in current browsers), and a click with no pointer (`detail` 0)
+ * came from the keyboard. "pointer" only where the browser does not say.
+ */
+export type OpenVia = "keyboard" | "mouse" | "touch" | "pen" | "pointer";
+
+/** How a plain click on a book's link was made. */
+export function clickVia(e: MouseEvent<HTMLAnchorElement>): OpenVia {
+  if (e.detail === 0) return "keyboard";
+  const type = (e.nativeEvent as Partial<PointerEvent>).pointerType;
+  return type === "mouse" || type === "touch" || type === "pen" ? type : "pointer";
+}
 
 interface ListProps {
   shelves: readonly LibraryShelf[];
@@ -44,7 +57,7 @@ interface ListProps {
 function intercept(e: MouseEvent<HTMLAnchorElement>, slug: string, onOpen: ListProps["onOpen"]) {
   if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
   e.preventDefault();
-  onOpen(slug, e.detail === 0 ? "keyboard" : "pointer");
+  onOpen(slug, clickVia(e));
 }
 
 /** ← and → move along the shelf, as they would across a row of books. */

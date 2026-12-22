@@ -6,7 +6,7 @@ import { type KeyboardEvent, type MouseEvent, useCallback, useEffect, useRef, us
 import { COVER_COPIES } from "@/lib/cover-copies";
 import staticImageLoader from "@/lib/static-image-loader";
 
-import { type OpenVia, offerLine } from "./library-list";
+import { type OpenVia, clickVia, offerLine } from "./library-list";
 import type { LibraryShelf } from "./library-shelves";
 
 /**
@@ -52,7 +52,7 @@ export function stripCoverLoader({ src, width, quality }: ImageLoaderProps): str
 function intercept(e: MouseEvent<HTMLAnchorElement>, key: string, onOpen: (key: string, via: OpenVia) => void) {
   if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
   e.preventDefault();
-  onOpen(key, e.detail === 0 ? "keyboard" : "pointer");
+  onOpen(key, clickVia(e));
 }
 
 /** ← and → move along the strip, to the previous or next cover's link. */

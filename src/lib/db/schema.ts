@@ -883,7 +883,7 @@ export const libraryEvents = pgTable(
     position: integer("position"),
     /** library_book_open: the book opened. */
     bookSlug: text("book_slug"),
-    /** library_book_open: how — pointer, touch, keyboard. */
+    /** library_book_open: how — keyboard, mouse, touch or pen (the same words in both views); "pointer" where the browser did not say. */
     input: text("input"),
     /** library_ready: ms from the scene being asked for (the page's library mounting, or a "3D view" / "Retry 3D" press) to its first frame. */
     firstFrameMs: integer("first_frame_ms"),
