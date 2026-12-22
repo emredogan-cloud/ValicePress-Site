@@ -66,6 +66,17 @@ describe("sitemap.xml", () => {
     expect(paths).not.toContain("/account/library");
   });
 
+  it("lists /studio and /contact, each with a real, past lastmod", async () => {
+    const { list, paths } = await entries();
+    for (const p of ["/studio", "/contact"]) {
+      expect(paths, p).toContain(p);
+      const e = list.find((x) => new URL(x.url).pathname === p)!;
+      const d = e.lastModified instanceof Date ? e.lastModified : new Date(String(e.lastModified));
+      expect(Number.isNaN(d.getTime()), `${p} lastmod`).toBe(false);
+      expect(d.getTime(), `${p} lastmod is in the future`).toBeLessThanOrEqual(Date.now());
+    }
+  });
+
   it("lists nothing the robots file disallows", async () => {
     const { paths } = await entries();
     const rules = robots().rules;
