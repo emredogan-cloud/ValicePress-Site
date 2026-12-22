@@ -845,6 +845,69 @@ export const analyticsEvents = pgTable(
 );
 
 // -----------------------------------------------------------------------------
+// library_events — what happens in the spiral library (/library), typed.
+//
+// The library's five events (`library_mode`, `library_ready`, `library_retry`,
+// `library_shelf_view`, `library_book_open` — see src/lib/analytics.ts) went
+// only into `analytics_events`, their facts inside its `props` JSON. The
+// questions asked of them are about those facts — how many visitors got the
+// 2D shelves and why, how long the scene takes to replace the poster, which
+// shelves are reached, which books are opened, from which view — so they get
+// columns here. `/api/events` writes each library event here as well as to
+// `analytics_events` (whose per-event counts the admin reads); a row it cannot
+// write here (before this table's migration is applied, say) is logged and the
+// event is still in `analytics_events`.
+//
+// Same rules as `analytics_events`: no user id, email, IP, user agent or query
+// string. `props` keeps the event's validated props as sent, so a prop added
+// later is not lost before it has a column.
+// -----------------------------------------------------------------------------
+export const libraryEvents = pgTable(
+  "library_events",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    event: text("event").notNull(),
+    /** "3d" or "2d": the library the event happened in, where it is known. */
+    view: text("view"),
+    /** library_mode: why that view (default, phone, chosen, no-webgl, save-data, low-memory, failed). */
+    because: text("because"),
+    /** library_mode, library_retry: why the 3D scene failed (context-lost, render-error, …). */
+    reason: text("reason"),
+    /** "high" or "low": the scene's quality tier. */
+    quality: text("quality"),
+    /** "full" or "reduced". */
+    motion: text("motion"),
+    /** library_shelf_view, library_book_open: the shelf's slug. */
+    shelf: text("shelf"),
+    /** library_shelf_view: the shelf's place from the top, 1-based. */
+    position: integer("position"),
+    /** library_book_open: the book opened. */
+    bookSlug: text("book_slug"),
+    /** library_book_open: how — pointer, touch, keyboard. */
+    input: text("input"),
+    /** library_ready: ms from the scene being asked for (the page's library mounting, or a "3D view" / "Retry 3D" press) to its first frame. */
+    firstFrameMs: integer("first_frame_ms"),
+    /** library_ready: ms from the same moment to the scene replacing the poster. */
+    revealedMs: integer("revealed_ms"),
+    /** library_ready: what let the scene replace the poster — "covers" in, or a "timeout". */
+    via: text("via"),
+    /** library_retry: "scene" (the 3D library came back) or "no-webgl". */
+    outcome: text("outcome"),
+    /** The event's validated props, as sent. */
+    props: jsonb("props").$type<Record<string, string | number | boolean | null>>(),
+    /** Path only, no query string. */
+    path: text("path"),
+    createdAt: timestamp("created_at", { withTimezone: true })
+      .notNull()
+      .defaultNow(),
+  },
+  (t) => [
+    index("library_events_event_created_idx").on(t.event, t.createdAt),
+    index("library_events_book_idx").on(t.bookSlug),
+  ],
+);
+
+// -----------------------------------------------------------------------------
 // free_book_requests — the temporary "request an ebook free" promotion
 //
 // This table is a QUEUE, not an entitlement. A row here means "someone asked";
