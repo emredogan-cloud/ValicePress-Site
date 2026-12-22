@@ -74,17 +74,29 @@ function Cover({ book, shelf, index, anisotropy, quality, onHover, onOpen }: Cov
     if (!m || !mat) return;
     mat.color.copy(PLACEHOLDER);
     const covers = coversRef.current;
-    covers.set(slug, { shelf, index, mesh: m, material: mat, categorySlugs: book.categorySlugs });
+    covers.set(slug, {
+      shelf,
+      index,
+      mesh: m,
+      material: mat,
+      categorySlugs: book.categorySlugs,
+      settled: Boolean(mat.map) || coverTextureSrc(book, quality, window.devicePixelRatio) === null,
+    });
     return () => {
       covers.delete(slug);
     };
-  }, [coversRef, slug, shelf, index, book.categorySlugs]);
+  }, [coversRef, slug, shelf, index, book, quality]);
 
   useEffect(() => {
     const src = coverTextureSrc(book, quality, window.devicePixelRatio);
     if (!src) return;
     const abort = new AbortController();
     let texture: Texture | null = null;
+    const settle = () => {
+      const handle = coversRef.current.get(slug);
+      if (handle) handle.settled = true;
+      invalidate();
+    };
     loadCover(src, Math.abs(shelf - Math.round(targetRef.current)), abort.signal)
       .then((t) => {
         texture = t;
@@ -97,10 +109,11 @@ function Cover({ book, shelf, index, anisotropy, quality, onHover, onOpen }: Cov
         gl.initTexture(t);
         mat.map = t;
         mat.needsUpdate = true;
-        invalidate();
+        settle();
       })
       .catch(() => {
         // A cover that cannot be fetched stays a plain panel; the HTML list and Quick View still show the book.
+        if (!abort.signal.aborted) settle();
       });
     return () => {
       abort.abort();

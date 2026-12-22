@@ -49,6 +49,7 @@ import {
   turnedCentre,
 } from "./library-geometry";
 import { LibraryList, type OpenVia } from "./library-list";
+import { LibraryPoster } from "./library-poster";
 import type { LibraryBook, LibraryShelves } from "./library-shelves";
 import { paletteStyle } from "./palette";
 import { canCreateWebGL2, chooseRenderMode } from "./render-mode";
@@ -118,14 +119,33 @@ function chosenList(): boolean {
   }
 }
 
+/** What the island renders from: the device's answer, and what this visit has done to it. */
+interface ModeSnapshot {
+  /** "pending" until the device has been asked: the server's HTML. */
+  renderer: "pending" | "webgl" | "list";
+  quality: "high" | "low";
+  motion: "full" | "reduced";
+  /** The device's answer alone: a scene that failed this visit leaves the Library button there, to try again. */
+  capable: boolean;
+  failure: string | null;
+  /**
+   * How many scenes this page has asked for. A scene asked for again (the List
+   * and back) starts again from the poster; the island keys what it knows about
+   * a scene's progress by this number, so nothing has to be reset by hand.
+   */
+  scene: number;
+}
+
+const PENDING: ModeSnapshot = { renderer: "pending", quality: "low", motion: "reduced", capable: true, failure: null, scene: 0 };
+let snapshot: ModeSnapshot = PENDING;
+let scenesAsked = 0;
+
 /**
- * `renderer:quality:motion:capable:failure` — a string, so React can compare
- * snapshots; "pending" until the device has been asked. `capable` is the
- * device's answer alone: a scene that failed this visit leaves the Library
- * button available, to try again.
+ * The current snapshot — the same object until something in it changes, which
+ * is what `useSyncExternalStore` compares.
  */
-function readMode(): string {
-  if (device === null) return "pending";
+function readMode(): ModeSnapshot {
+  if (device === null) return PENDING;
   const mode = chooseRenderMode(
     {
       webgl2: device.webgl2 && failure === null,
@@ -138,7 +158,10 @@ function readMode(): string {
     },
     chosenList() ? "list" : null,
   );
-  return `${mode.renderer}:${mode.quality}:${mode.motion}:${device.webgl2 ? "capable" : "incapable"}:${failure ?? ""}`;
+  const next: ModeSnapshot = { ...mode, capable: device.webgl2, failure, scene: scenesAsked };
+  const same = (Object.keys(next) as Array<keyof ModeSnapshot>).every((k) => next[k] === snapshot[k]);
+  if (!same) snapshot = next;
+  return snapshot;
 }
 
 function subscribeMode(notify: () => void): () => void {
@@ -152,8 +175,11 @@ function subscribeMode(notify: () => void): () => void {
 }
 
 function chooseView(list: boolean) {
-  // Asking for the Library is also asking a scene that failed this visit to try again.
-  if (!list) failure = null;
+  // Asking for the Library is also asking a scene that failed this visit to try again — a new scene.
+  if (!list) {
+    failure = null;
+    scenesAsked++;
+  }
   try {
     if (list) window.localStorage.setItem(VIEW_KEY, "list");
     else window.localStorage.removeItem(VIEW_KEY);
@@ -186,16 +212,39 @@ class SceneBoundary extends Component<{ onError: (reason: string) => void; child
 /* The island                                                                 */
 /* -------------------------------------------------------------------------- */
 
+/** How far a scene on the page has come — see `progressOf` in the island. */
+interface SceneProgress {
+  scene: number;
+  ready: boolean;
+  revealed: boolean;
+  faded: boolean;
+}
+const freshScene = (scene: number): SceneProgress => ({ scene, ready: false, revealed: false, faded: false });
+const sceneOf = (p: SceneProgress, scene: number): SceneProgress => (p.scene === scene ? p : freshScene(scene));
+
 /** Stage edge, in px, a hover card keeps clear of. */
 const CARD_MARGIN = 16;
+/**
+ * After the scene's first frame, how long the poster waits for the front
+ * covers before handing over anyway — a cover that will not come must not
+ * keep the reader on a picture.
+ */
+const REVEAL_WAIT_MS = 5000;
+
+declare global {
+  interface Window {
+    /** With `?library-stats`: when the scene drew its first frame and when it replaced the poster, ms after the island mounted. */
+    __libraryTimings?: { firstFrame: number | null; revealed: number | null; via: "covers" | "timeout" | null };
+  }
+}
 
 export function SpiralLibrary({ library }: { library: LibraryShelves }) {
   const { shelves, crossShelfCategories, unshelved } = library;
-  const snapshot = useSyncExternalStore(subscribeMode, readMode, () => "pending");
-  const pending = snapshot === "pending";
-  const [renderer, quality, motion, capability, failed] = pending
-    ? ["pending", "low", "reduced", "capable", ""]
-    : snapshot.split(":");
+  const mode = useSyncExternalStore(subscribeMode, readMode, () => PENDING);
+  const { renderer, quality, motion } = mode;
+  const pending = renderer === "pending";
+  const failed = mode.failure ?? "";
+  const capability = mode.capable ? "capable" : "incapable";
   const webgl = renderer === "webgl";
   const listMode = renderer === "list";
   const reduced = motion === "reduced";
@@ -223,7 +272,20 @@ export function SpiralLibrary({ library }: { library: LibraryShelves }) {
   const [focused, setFocused] = useState<string | null>(null);
   const [highlight, setHighlight] = useState<string | null>(null);
   const [selected, setSelected] = useState<CatalogItem | null>(null);
-  const [ready, setReady] = useState(false);
+  /**
+   * How far the scene now on the page has come: it has drawn a frame
+   * (`ready`), it has replaced the poster (`revealed`: its front covers are in,
+   * or `REVEAL_WAIT_MS` passed), the poster has finished fading (`faded`). Kept
+   * with the number of the scene it is about, so a scene asked for again starts
+   * from the poster.
+   */
+  const [progressOf, setProgressOf] = useState<SceneProgress>(() => freshScene(0));
+  const sceneNo = mode.scene;
+  const shown = progressOf.scene === sceneNo ? progressOf : freshScene(sceneNo);
+  const { ready, revealed } = shown;
+  const sceneStartedAt = useRef(0);
+  const firstFrameAt = useRef<number | null>(null);
+  const reportedScene = useRef<number | null>(null);
   const [announcement, setAnnouncement] = useState("");
 
   const frame = useMemo(() => (stage ? frameFor(stage.width, stage.height) : null), [stage]);
@@ -263,6 +325,36 @@ export function SpiralLibrary({ library }: { library: LibraryShelves }) {
       failure = null;
     };
   }, []);
+
+  // ---- a scene asked for: its clock starts ------------------------------------
+  useEffect(() => {
+    if (!webgl) return;
+    sceneStartedAt.current = performance.now();
+    firstFrameAt.current = null;
+  }, [webgl, sceneNo]);
+
+  // ---- the poster gives way: the front covers are in, or the wait is over ----
+  useEffect(() => {
+    if (!ready || revealed) return;
+    const t = setTimeout(() => setProgressOf((p) => ({ ...sceneOf(p, sceneNo), revealed: true })), REVEAL_WAIT_MS);
+    return () => clearTimeout(t);
+  }, [ready, revealed, sceneNo]);
+
+  // ---- how long it took, once per scene --------------------------------------
+  useEffect(() => {
+    if (!revealed || firstFrameAt.current === null || reportedScene.current === sceneNo) return;
+    reportedScene.current = sceneNo;
+    const revealedAfter = Math.round(performance.now() - sceneStartedAt.current);
+    const via = revealedAfter - firstFrameAt.current >= REVEAL_WAIT_MS - 50 ? "timeout" : "covers";
+    if (stats) {
+      window.__libraryTimings = {
+        firstFrame: Math.round(sceneStartedAt.current + firstFrameAt.current),
+        revealed: Math.round(sceneStartedAt.current + revealedAfter),
+        via,
+      };
+    }
+    trackEvent("library_ready", { first_frame_ms: firstFrameAt.current, revealed_ms: revealedAfter, via, quality });
+  }, [revealed, sceneNo, stats, quality]);
 
   // ---- the mode, reported once per renderer --------------------------------
   useEffect(() => {
@@ -475,7 +567,12 @@ export function SpiralLibrary({ library }: { library: LibraryShelves }) {
     failure = reason;
     notifyMode();
   }, []);
-  const onReady = useCallback(() => setReady(true), []);
+  const onReady = useCallback(() => {
+    firstFrameAt.current = Math.round(performance.now() - sceneStartedAt.current);
+    setProgressOf((p) => ({ ...sceneOf(p, sceneNo), ready: true }));
+  }, [sceneNo]);
+  const onCoversReady = useCallback(() => setProgressOf((p) => ({ ...sceneOf(p, sceneNo), revealed: true })), [sceneNo]);
+  const onPosterFaded = useCallback(() => setProgressOf((p) => ({ ...sceneOf(p, sceneNo), faded: true })), [sceneNo]);
   const onInvalidate = useCallback((invalidate: () => void) => {
     invalidateRef.current = invalidate;
   }, []);
@@ -483,7 +580,7 @@ export function SpiralLibrary({ library }: { library: LibraryShelves }) {
   const railShelves = useMemo(() => shelves.map((s) => ({ category: s.category, count: s.books.length })), [shelves]);
   const activeShelf = shelves[active];
   const front = activeShelf ? frontWindow(activeShelf.books.length, capacity, centres[active]) : null;
-  const turnable = webgl && activeShelf !== undefined && activeShelf.books.length > capacity;
+  const turnable = webgl && revealed && activeShelf !== undefined && activeShelf.books.length > capacity;
   const hoveredBook = hovered ? (placed.get(hovered)?.book ?? null) : null;
 
   // On a phone the heading spans the top of the stage; once the reader has
@@ -594,8 +691,9 @@ export function SpiralLibrary({ library }: { library: LibraryShelves }) {
       ref={sectionRef}
       aria-labelledby="library-title"
       data-holds-popup
-      // What the library is doing, for the browser tests: pending (server HTML), loading or ready (the scene).
-      data-library={pending ? "pending" : ready ? "ready" : "loading"}
+      // What the library is doing, for the browser tests: pending (server HTML), loading (the poster) or ready (the
+      // live scene, which has replaced the poster).
+      data-library={pending ? "pending" : revealed ? "ready" : "loading"}
       className="relative scroll-mt-16"
       style={paletteStyle()}
     >
@@ -612,8 +710,18 @@ export function SpiralLibrary({ library }: { library: LibraryShelves }) {
         <div ref={stageRef} className="sticky top-16 h-[calc(100svh-4rem)] select-none overflow-hidden">
           <LibraryBackdrop />
 
+          {/* The tower as a photograph, from the server's HTML on, until the live one can show the same. */}
+          {!(revealed && (reduced || shown.faded)) ? (
+            <LibraryPoster shown={!revealed} instant={reduced} onFaded={onPosterFaded} />
+          ) : null}
+
           {webgl ? (
             <SceneBoundary onError={onFailure}>
+              <div
+                className={`absolute inset-0 ${reduced ? "" : "transition-opacity duration-700 ease-out"} ${
+                  revealed ? "opacity-100" : "pointer-events-none opacity-0"
+                }`}
+              >
               <LibraryCanvas
                 shelves={shelves}
                 quality={quality === "high" ? "high" : "low"}
@@ -630,9 +738,11 @@ export function SpiralLibrary({ library }: { library: LibraryShelves }) {
                 onTurn={onTurn}
                 onHoverRect={onHoverRect}
                 onReady={onReady}
+                onCoversReady={onCoversReady}
                 onFailure={onFailure}
                 onInvalidate={onInvalidate}
               />
+              </div>
             </SceneBoundary>
           ) : null}
 
@@ -640,12 +750,15 @@ export function SpiralLibrary({ library }: { library: LibraryShelves }) {
           <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-[24%] bg-gradient-to-b from-[var(--lib-ground)] via-[rgba(16,15,13,0.7)] to-transparent" />
           <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-[14%] bg-gradient-to-t from-[var(--lib-ground)] to-transparent" />
 
-          {/* Smaller than the heading on every screen: drawn after hydration, a
-              larger line became the page's largest paint (LCP 4.1 s instead of
-              the heading's 2.1 s, measured on the phone). */}
-          {webgl && !ready ? (
-            <p aria-hidden className="pointer-events-none absolute inset-0 grid place-items-center text-[11px] tracking-[0.16em] text-[var(--lib-brass)] uppercase sm:text-[12px]">
-              Opening the library…
+          {/* The poster is a picture of the library, not the library: until the scene has taken over, a quiet line
+              at its foot says so. Small, so it never becomes the page's largest paint. */}
+          {(pending || webgl) && !revealed ? (
+            <p
+              aria-hidden
+              data-library-overlay=""
+              className="pointer-events-none absolute bottom-[6.75rem] left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full border border-white/[0.1] bg-black/55 px-4 py-1.5 text-[11px] uppercase tracking-[0.16em] text-[var(--lib-brass)] sm:bottom-6 sm:text-[12px]"
+            >
+              Opening the 3D library…
             </p>
           ) : null}
 
@@ -702,7 +815,7 @@ export function SpiralLibrary({ library }: { library: LibraryShelves }) {
             </div>
           ) : null}
 
-          {webgl && active === 0 && !turnable ? (
+          {webgl && revealed && active === 0 && !turnable ? (
             <p aria-hidden className="pointer-events-none absolute bottom-[6.75rem] left-1/2 -translate-x-1/2 whitespace-nowrap text-[11.5px] tracking-[0.12em] text-fg-soft uppercase sm:bottom-6">
               Scroll to descend · {stage && stage.width < 768 ? "tap" : "click"} a cover
             </p>

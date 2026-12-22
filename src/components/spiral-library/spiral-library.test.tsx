@@ -89,6 +89,18 @@ describe("SpiralLibrary — the server's HTML (what a crawler and a reader witho
   it("sends no canvas: the scene is loaded in the browser, after the page", () => {
     expect(doc.querySelector("canvas")).toBeNull();
   });
+
+  it("sends the poster: the tower as a photograph, wide and tall, fetched before any script runs", () => {
+    const poster = doc.querySelector("[data-library-poster]");
+    expect(poster?.getAttribute("aria-hidden")).toBe("true");
+    const img = poster?.querySelector("img");
+    expect(img?.getAttribute("src")).toBe("/images/library/poster-wide.webp");
+    expect(img?.getAttribute("alt")).toBe("");
+    expect(img?.getAttribute("fetchpriority")).toBe("high");
+    expect(poster?.querySelector('source[media="(max-aspect-ratio: 1/1)"]')?.getAttribute("srcset")).toBe(
+      "/images/library/poster-tall.webp",
+    );
+  });
 });
 
 describe("SpiralLibrary — a browser without WebGL 2 gets the list, which is the whole library", () => {

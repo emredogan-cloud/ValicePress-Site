@@ -55,6 +55,11 @@ export interface LibraryCanvasProps {
   /** The first frame is on screen. */
   onReady: () => void;
   /**
+   * Every cover the shelf in front shows has its picture (or never will): the
+   * first frame that looks like the poster it replaces.
+   */
+  onCoversReady: () => void;
+  /**
    * The canvas cannot go on (lost its GPU context while on the page and did not
    * get it back). The page shows the list. Never called for the context fiber
    * itself releases when the scene unmounts — see `scene/context-loss.ts`.
@@ -181,6 +186,36 @@ function FirstFrame({ onReady }: { onReady: () => void }) {
   return null;
 }
 
+/**
+ * Tells the page when the books in front — the shelf the camera is at, the
+ * `capacity` covers round its centre — have settled: each has its picture, or
+ * has none to wait for. A first frame comes before any cover has arrived, and
+ * crossfading the poster into a ring of blank panels would show the reader a
+ * worse picture than the one they had; this is the frame worth handing over to.
+ * Checked as frames are drawn, and a cover's arrival asks for one.
+ */
+function FrontCovers({ capacity, onCoversReady }: { capacity: number; onCoversReady: () => void }) {
+  const { coversRef, progressRef, centresRef } = useScene();
+  const done = useRef(false);
+  useFrame(() => {
+    if (done.current) return;
+    const shelf = Math.round(progressRef.current);
+    const centre = centresRef.current[shelf];
+    if (centre === undefined) return;
+    const reach = (capacity - 1) / 2 + 0.5;
+    let front = 0;
+    for (const c of coversRef.current.values()) {
+      if (c.shelf !== shelf || Math.abs(c.index - centre) > reach) continue;
+      if (!c.settled) return;
+      front++;
+    }
+    if (front === 0) return;
+    done.current = true;
+    requestAnimationFrame(() => onCoversReady());
+  });
+  return null;
+}
+
 function Scene(props: LibraryCanvasProps) {
   const { shelves, quality, motion, onFailure } = props;
   const size = useThree((s) => s.size);
@@ -294,6 +329,7 @@ function Scene(props: LibraryCanvasProps) {
       <HoverBox onRect={props.onHoverRect} />
       <DragToTurn shelves={shelves} capacity={props.capacity} progress={props.progress} onTurn={props.onTurn} />
       <FirstFrame onReady={props.onReady} />
+      <FrontCovers capacity={props.capacity} onCoversReady={props.onCoversReady} />
       <FrameMonitor
         budgetMs={quality === "high" ? 20 : 34}
         minDpr={1}

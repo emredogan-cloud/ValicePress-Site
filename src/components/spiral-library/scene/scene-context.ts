@@ -12,6 +12,12 @@ export interface CoverHandle {
   material: MeshBasicMaterial;
   /** Until its pixels arrive (`material.map`), a cover is a plain panel of its own shape. */
   categorySlugs: readonly string[];
+  /**
+   * Its picture is on it, or never will be (no cover file, or the fetch failed):
+   * nothing more is coming for this cover. The page waits for the front books'
+   * to settle before the live scene replaces the poster.
+   */
+  settled: boolean;
 }
 
 /** What the parts of the scene share. Created once per canvas; mutated only inside frames and effects. */
