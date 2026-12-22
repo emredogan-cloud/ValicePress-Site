@@ -46,6 +46,14 @@ describe("StudioCapsulePanel", () => {
     expect(within(panel).getByText("Prepared for black and navy shirts.")).toBeTruthy();
   });
 
+  it("keeps the flat artwork in a closed disclosure whose name says which shirt it belongs to", () => {
+    const { container } = render(<StudioCapsulePanel design={DESIGN} />);
+    const details = container.querySelector("details");
+    expect(details?.open).toBe(false);
+    expect(details?.querySelector("summary")?.textContent).toMatch(/See the flat artwork.*: The Cat at Vespers$/);
+    expect(details?.querySelectorAll("img[loading=lazy]")).toHaveLength(2);
+  });
+
   it("turns the shirt with a named radio pair that starts on the back", () => {
     render(<StudioCapsulePanel design={DESIGN} />);
     const group = screen.getByRole("group", { name: "Side of the shirt: The Cat at Vespers" });
@@ -61,7 +69,7 @@ describe("StudioCapsulePanel", () => {
     render(
       <>
         <StudioCapsulePanel design={DESIGN} />
-        <StudioCapsulePanel design={{ ...DESIGN, slug: "littera-prima-capsule", name: "Littera Prima" }} flipped />
+        <StudioCapsulePanel design={{ ...DESIGN, slug: "littera-prima-capsule", name: "Littera Prima" }} />
       </>,
     );
     within(screen.getByRole("group", { name: /Littera Prima/ })).getByRole("radio", { name: "Front" }).click();

@@ -2662,6 +2662,150 @@
             "height": 1440
           }
         }
+      },
+      {
+        "slug": "the-cathedral-moth-capsule",
+        "number": 4,
+        "name": "The Cathedral Moth",
+        "subtitle": "A small moth asleep on the chest; on the back, it opens its windows.",
+        "summary": "On the back a great moth spreads wings built like leaded windows: ochre lozenges near the body, tall teal lights towards the edge, and a rose window for each eye spot. Its body is a slender column, and the barbs of its antennae climb to the shoulders as vault ribs. On the front the same moth is at rest, wings folded like two closed lancet windows.",
+        "group": "Gothic Forms",
+        "colours": [
+          "Black",
+          "Navy"
+        ],
+        "back": {
+          "mockup": {
+            "kind": "digital-mockup",
+            "alt": "The Cathedral Moth, back of the shirt: a large moth with open wings of teal, ochre and plum glass, rose windows for eye spots, a column for a body and antennae that rise as vault ribs. Digital mockup",
+            "src": "/images/studio/apparel/the-cathedral-moth-capsule/back-mockup-1200.webp",
+            "small": "/images/studio/apparel/the-cathedral-moth-capsule/back-mockup-600.webp",
+            "width": 1200,
+            "height": 1440
+          },
+          "art": {
+            "kind": "artwork",
+            "alt": "The Cathedral Moth, back artwork",
+            "src": "/images/studio/apparel/the-cathedral-moth-capsule/back-art-1200.webp",
+            "small": "/images/studio/apparel/the-cathedral-moth-capsule/back-art-600.webp",
+            "width": 1200,
+            "height": 1440
+          }
+        },
+        "front": {
+          "mockup": {
+            "kind": "digital-mockup",
+            "alt": "The Cathedral Moth, front of the shirt: a small moth at rest with folded stained-glass wings, and a spray of fine vault ribs on the opposite shoulder. Digital mockup",
+            "src": "/images/studio/apparel/the-cathedral-moth-capsule/front-mockup-1200.webp",
+            "small": "/images/studio/apparel/the-cathedral-moth-capsule/front-mockup-600.webp",
+            "width": 1200,
+            "height": 1440
+          },
+          "art": {
+            "kind": "artwork",
+            "alt": "The Cathedral Moth, front artwork",
+            "src": "/images/studio/apparel/the-cathedral-moth-capsule/front-art-1200.webp",
+            "small": "/images/studio/apparel/the-cathedral-moth-capsule/front-art-600.webp",
+            "width": 1200,
+            "height": 1440
+          }
+        }
+      },
+      {
+        "slug": "the-readers-nave-capsule",
+        "number": 5,
+        "name": "The Reader's Nave",
+        "subtitle": "A ribbon bookmark on the chest; on the back, the book it belongs to.",
+        "summary": "For readers: on the back a book lies open, and its pages rise from the fold, straighten into columns and close overhead as the vault of a nave. At the far end stands one lit window, and its light falls towards the page. The outer columns open at the shoulders into the ribs that run through the whole capsule. On the front there is only the ribbon bookmark, hanging from its own small capital.",
+        "group": "For readers",
+        "colours": [
+          "Black",
+          "Navy"
+        ],
+        "back": {
+          "mockup": {
+            "kind": "digital-mockup",
+            "alt": "The Reader's Nave, back of the shirt: an open book whose pages rise into columns and close as the vault of a Gothic nave, with a lit window at the far end and a red ribbon. Digital mockup",
+            "src": "/images/studio/apparel/the-readers-nave-capsule/back-mockup-1200.webp",
+            "small": "/images/studio/apparel/the-readers-nave-capsule/back-mockup-600.webp",
+            "width": 1200,
+            "height": 1440
+          },
+          "art": {
+            "kind": "artwork",
+            "alt": "The Reader's Nave, back artwork",
+            "src": "/images/studio/apparel/the-readers-nave-capsule/back-art-1200.webp",
+            "small": "/images/studio/apparel/the-readers-nave-capsule/back-art-600.webp",
+            "width": 1200,
+            "height": 1440
+          }
+        },
+        "front": {
+          "mockup": {
+            "kind": "digital-mockup",
+            "alt": "The Reader's Nave, front of the shirt: a long red ribbon bookmark with woven lozenges, hanging from a small capital whose ribs open at the shoulder. Digital mockup",
+            "src": "/images/studio/apparel/the-readers-nave-capsule/front-mockup-1200.webp",
+            "small": "/images/studio/apparel/the-readers-nave-capsule/front-mockup-600.webp",
+            "width": 1200,
+            "height": 1440
+          },
+          "art": {
+            "kind": "artwork",
+            "alt": "The Reader's Nave, front artwork",
+            "src": "/images/studio/apparel/the-readers-nave-capsule/front-art-1200.webp",
+            "small": "/images/studio/apparel/the-readers-nave-capsule/front-art-600.webp",
+            "width": 1200,
+            "height": 1440
+          }
+        }
+      },
+      {
+        "slug": "the-vaulted-mushroom-capsule",
+        "number": 6,
+        "name": "The Vaulted Mushroom",
+        "subtitle": "Three small mushrooms on the chest; on the back, the one they look up to.",
+        "summary": "On the back a tall mushroom is seen from below, the way a snail sees it. Its gills rise out of the stem and spread like the ribs of a fan vault, and the rim of the cap is a row of small pointed arches. Red-capped mushrooms, ferns and moss stand at its foot, and its threads fan out below the ground as the ribs do above it. On the front three slender mushrooms keep to one side of the chest.",
+        "group": "For foragers",
+        "colours": [
+          "Black",
+          "Navy"
+        ],
+        "back": {
+          "mockup": {
+            "kind": "digital-mockup",
+            "alt": "The Vaulted Mushroom, back of the shirt: a tall mushroom seen from below, its gills spreading as a fan vault to a rim of small pointed arches, with red-capped mushrooms, ferns, moss and a snail at its foot. Digital mockup",
+            "src": "/images/studio/apparel/the-vaulted-mushroom-capsule/back-mockup-1200.webp",
+            "small": "/images/studio/apparel/the-vaulted-mushroom-capsule/back-mockup-600.webp",
+            "width": 1200,
+            "height": 1440
+          },
+          "art": {
+            "kind": "artwork",
+            "alt": "The Vaulted Mushroom, back artwork",
+            "src": "/images/studio/apparel/the-vaulted-mushroom-capsule/back-art-1200.webp",
+            "small": "/images/studio/apparel/the-vaulted-mushroom-capsule/back-art-600.webp",
+            "width": 1200,
+            "height": 1440
+          }
+        },
+        "front": {
+          "mockup": {
+            "kind": "digital-mockup",
+            "alt": "The Vaulted Mushroom, front of the shirt: three slender red-capped mushrooms with ferns and moss on the chest, and a spray of fine vault ribs on the opposite shoulder. Digital mockup",
+            "src": "/images/studio/apparel/the-vaulted-mushroom-capsule/front-mockup-1200.webp",
+            "small": "/images/studio/apparel/the-vaulted-mushroom-capsule/front-mockup-600.webp",
+            "width": 1200,
+            "height": 1440
+          },
+          "art": {
+            "kind": "artwork",
+            "alt": "The Vaulted Mushroom, front artwork",
+            "src": "/images/studio/apparel/the-vaulted-mushroom-capsule/front-art-1200.webp",
+            "small": "/images/studio/apparel/the-vaulted-mushroom-capsule/front-art-600.webp",
+            "width": 1200,
+            "height": 1440
+          }
+        }
       }
     ]
   }
