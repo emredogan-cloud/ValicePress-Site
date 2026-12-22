@@ -66,6 +66,7 @@ export function CatalogBookCard({
         href={`/books/${book.slug}`}
         aria-label={`View ${book.title}`}
         title={book.title}
+        data-opens-in-place={onQuickView ? "" : undefined}
         onClick={(e) => {
           if (!onQuickView) return;
           if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;

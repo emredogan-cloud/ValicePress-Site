@@ -51,7 +51,7 @@ const VALID_VIEWS: ReadonlyArray<ViewMode> = ["grid", "list"];
  * Phase 2.I fold-in — the "Showing X-Y of 50,231" sahte global label
  * is gone; the toolbar now reflects the real catalog size.
  *
- * The page (`src/app/books/page.tsx`) stays a Server Component that
+ * The page (`src/app/books/(index)/page.tsx`) stays a Server Component that
  * fetches `listPublishedBooks()` at SSG/ISR time and passes the baked-in
  * array as a prop here. Page classification stays `○ Static + ISR 1h` —
  * URL params only affect the client view, never the SSG payload.

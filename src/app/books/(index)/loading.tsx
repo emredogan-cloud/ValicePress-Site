@@ -2,8 +2,8 @@ import { CinematicHeader } from "@/components/home/cinematic-header";
 import { LIBRARY_PALETTE } from "@/components/spiral-library/palette";
 
 /**
- * What a reader sees between choosing a page under /books — "All books" in the
- * header or the phone menu, a book's card — and its arriving, when that page
+ * What a reader sees between choosing /books — "All books" in the header or
+ * the phone menu — and its arriving, when that page
  * was not prefetched in full (a slow connection, a menu opened a moment ago).
  * Without it a tap that had to wait on the network changed nothing on screen,
  * and looked dead (2026-12-20).
@@ -12,10 +12,15 @@ import { LIBRARY_PALETTE } from "@/components/spiral-library/palette";
  * appears in the HTML of a page that rendered in full — /books and the book
  * pages are prerendered.
  *
- * A `loading.js` wraps every route below its folder, so this one serves /books
- * AND /books/[slug] and promises neither: the header both open with (the same
- * `active="books"`), and one quiet line, in the library's brass, where their
- * content will stand.
+ * It lives in the `(index)` route group so that it wraps /books alone. A
+ * `loading.js` wraps every route below its folder, and it used to sit beside
+ * `[slug]`: a book page then streamed, and a streamed page cannot change its
+ * status, so every missing or draft book answered 200 instead of 404
+ * (2026-12-22). A book page's tap is acknowledged by <NavigationPending> in the
+ * root layout instead.
+ *
+ * What it promises: the header /books opens with (`active="books"`), and one
+ * quiet line, in the library's brass, where its content will stand.
  */
 export default function BooksLoading() {
   return (
