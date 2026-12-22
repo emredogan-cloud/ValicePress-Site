@@ -9,6 +9,7 @@ import {
 } from "@/lib/db/queries/catalog";
 import { allAuthorSlugs } from "@/lib/reference-authors";
 import { getBaseUrl } from "@/lib/seo";
+import { STUDIO } from "@/lib/studio";
 
 /**
  * Dynamic XML sitemap (Roadmap §13 — "dynamic XML sitemaps").
@@ -44,6 +45,9 @@ const BONUS_PAGES: ReadonlyArray<{ path: string; lastModified: Date }> = [
   { path: "/long-way-back-bonus", lastModified: new Date("2026-09-27T00:00:00.000Z") },
   { path: "/weather-permitting-bonus", lastModified: new Date("2026-10-01T00:00:00.000Z") },
 ];
+
+/** /contact, added 2026-12-22. Bump when its copy changes. */
+const CONTACT_PAGE_REVISION = new Date("2026-12-22T00:00:00.000Z");
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = getBaseUrl();
@@ -119,6 +123,20 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified: STATIC_PAGES_REVISION,
       changeFrequency: "monthly",
       priority: 0.4,
+    },
+    // Valice Studio: the brand's 3D-printable designs and art. Its date is the day
+    // its data was last rebuilt from the shop records (src/content/studio.json).
+    {
+      url: `${baseUrl}/studio`,
+      lastModified: new Date(`${STUDIO.recordsCheckedOn}T00:00:00.000Z`),
+      changeFrequency: "weekly",
+      priority: 0.5,
+    },
+    {
+      url: `${baseUrl}/contact`,
+      lastModified: CONTACT_PAGE_REVISION,
+      changeFrequency: "yearly",
+      priority: 0.3,
     },
     // The bonus-scene landing pages. Their addresses are printed inside the
     // books and linked from the footer and /about, they are public (the scenes
