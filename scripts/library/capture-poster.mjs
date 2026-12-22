@@ -24,8 +24,13 @@
  * Re-take it when the top shelf changes. The browser carries the internal-traffic
  * cookie, so a capture against the live site records no analytics.
  *
- * Heavy (software WebGL, two page loads): run it through the shared lock on a
- * shared machine.
+ * The scene lowers its own resolution when frames come slowly, and software
+ * WebGL is slow: a framing whose canvas stepped down is taken again (up to three
+ * times), so the poster is drawn at the resolution a reader's device would draw
+ * it. `--gpu` renders on the machine's GPU instead (as `scripts/perf/library-frames.mjs`).
+ *
+ * Heavy (WebGL, two page loads): run it through the shared lock on a shared
+ * machine.
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -66,10 +71,13 @@ const HIDE_LETTERING = `
   [data-library-poster], [data-library-poster] * { display: none !important; }
 `;
 
-const browser = await chromium.launch({ args: ["--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"] });
+const GPU = argv.includes("--gpu");
+const browser = await chromium.launch({
+  args: GPU ? ["--enable-gpu", "--use-angle=vulkan", "--enable-features=Vulkan", "--ignore-gpu-blocklist"] : ["--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"],
+});
 let shelves = null;
 try {
-  for (const f of FRAMINGS) {
+  for (const f of FRAMINGS) for (let attempt = 1; attempt <= 3; attempt++) {
     const context = await browser.newContext({
       viewport: f.viewport,
       deviceScaleFactor: f.deviceScaleFactor,
@@ -110,6 +118,11 @@ try {
     }
     const dpr = await page.evaluate(() => ({ dpr: window.__libraryStats?.dpr, steps: window.__libraryStats?.dprSteps }));
     console.log(`${f.name}: ${loaded}/${total} covers; canvas DPR ${dpr.dpr}${dpr.steps?.length ? ` (stepped down: ${dpr.steps.join(" → ")})` : ""}`);
+    if (dpr.steps?.length && attempt < 3) {
+      console.log(`${f.name}: the canvas lowered its resolution — taking it again (attempt ${attempt + 1})`);
+      await context.close();
+      continue;
+    }
     await page.addStyleTag({ content: HIDE_LETTERING });
     // Two frames for the style to apply, and a beat for the last texture to reach the screen.
     await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
@@ -135,6 +148,7 @@ try {
       );
     }
     await context.close();
+    break;
   }
 } finally {
   await browser.close();
