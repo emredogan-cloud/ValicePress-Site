@@ -597,8 +597,8 @@
         {
           "kind": "render",
           "alt": "Gothic Gallery Frames, 3D render",
-          "src": "/images/studio/gothic-gallery-frames/hero-1600.webp",
-          "small": "/images/studio/gothic-gallery-frames/hero-800.webp",
+          "src": "/images/studio/gothic-gallery-frames/front-1600.webp",
+          "small": "/images/studio/gothic-gallery-frames/front-800.webp",
           "width": 1600,
           "height": 1200
         },
