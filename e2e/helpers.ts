@@ -50,7 +50,7 @@ export async function expectTouchTarget(locator: Locator, what: string, min = 44
 
 /**
  * The first book card on /books or /ebooks (a real link, intercepted on a plain press). Scoped to the
- * catalogue's own grid: /books opens on the spiral library, whose shelf list links every book too.
+ * catalogue's own grid, so nothing else on the page that links a book (a campaign strip, Quick View) is taken for it.
  */
 export function firstBookCard(page: Page): Locator {
   return page.locator('[data-catalog-grid] a[href^="/books/"]').first();

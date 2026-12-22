@@ -1,8 +1,8 @@
 "use client";
 
 /**
- * The spiral library on `/books`: the catalogue as a monumental column of
- * shelves, one per collection, that the reader descends by scrolling the page.
+ * The spiral library, the page `/library`: the catalogue as a monumental column
+ * of shelves, one per collection, that the reader descends by scrolling the page.
  *
  * THIS IS THE HTML HALF, AND IT IS THE WHOLE STORE. The heading, the shelf
  * rail, every book's link, the hover card, the shelf controls and Quick View
@@ -17,7 +17,7 @@
  * a passive scroll listener turns how far the track has scrolled into a shelf,
  * and the camera follows. No wheel or touch event is ever cancelled, so a
  * trackpad, the keyboard, the scrollbar and Find all work, and after the last
- * shelf the page simply goes on into the full catalogue.
+ * shelf the page simply goes on, to the way into the full catalogue.
  *
  * WHAT IS ON THE SHELVES is `buildLibraryShelves()`'s: the catalogue's own
  * items, one shelf per real collection, no filler. Quick View opens on the
@@ -68,7 +68,7 @@ const COARSE_POINTER = "(pointer: coarse)";
  * after the island is on screen (an effect, never a render):
  *  - the WebGL 2 probe spends a GPU context, which browsers ration, and on a
  *    busy GPU creating one can take long enough to hold up the very click that
- *    opened /books when it ran inside the render;
+ *    opened /library when it ran inside the render;
  *  - a connection estimate that wavers ("3g" for a moment) must not switch the
  *    library to the list in the middle of a visit;
  *  - the width is the one the first visit began at: crossing 768 px on a
@@ -361,7 +361,7 @@ export function SpiralLibrary({ library }: { library: LibraryShelves }) {
     return () => window.removeEventListener("hashchange", onHash);
   }, [pending, shelves, goToShelf]);
 
-  // ---- arriving at /books#shelf-<slug> ----------------------------------------
+  // ---- arriving at /library#shelf-<slug> --------------------------------------
   useEffect(() => {
     if (pending || hashHandled.current) return;
     hashHandled.current = true;
@@ -498,10 +498,10 @@ export function SpiralLibrary({ library }: { library: LibraryShelves }) {
     >
       <div>
         <p className="hidden text-[11px] font-semibold uppercase tracking-[0.32em] text-[var(--lib-brass)] sm:block sm:mb-2">
-          The library
+          Valice Press
         </p>
         <h1 id="library-title" className="font-serif text-[26px] leading-none text-[var(--lib-gold)] sm:text-[34px]">
-          All books
+          The library
         </h1>
         <p className="mt-1.5 text-[12.5px] text-fg-mid sm:mt-2 sm:text-[13px]">
           {total} books on {shelves.length} shelves
@@ -550,10 +550,10 @@ export function SpiralLibrary({ library }: { library: LibraryShelves }) {
 
   const skipLink = (
     <a
-      href="#all-books"
+      href="#library-end"
       className="sr-only z-40 rounded-full border border-[rgba(201,162,92,0.5)] bg-[var(--lib-ground)] text-sm font-medium text-fg-hi focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:px-5 focus:py-3"
     >
-      Skip the library — go to the full catalogue
+      Skip the shelves — go to the full catalogue
     </a>
   );
 

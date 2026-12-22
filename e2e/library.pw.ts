@@ -8,7 +8,7 @@ import { BOOKS, CATEGORIES } from "../scripts/catalog/valice-catalog.mjs";
 import { UNLOCKED, horizontalOverflow, isMobileProject, lockState, press } from "./helpers";
 
 /**
- * The spiral library on /books, as a browser gets it.
+ * The spiral library on /library, as a browser gets it.
  *
  * Expectations come from the catalogue file, never from literals: which books
  * stand on which shelf (each on the first of its collections in shelf order),
@@ -64,7 +64,7 @@ const AXE = fs.readFileSync(path.join(process.cwd(), "node_modules/axe-core/axe.
 
 const section = (page: Page) => page.locator("section[data-library]");
 
-async function openLibrary(page: Page, path = "/books"): Promise<"ready" | "list"> {
+async function openLibrary(page: Page, path = "/library"): Promise<"ready" | "list"> {
   // Not the load event: under a full parallel run, software WebGL in four browsers can hold it back for half a minute.
   await page.goto(path, { waitUntil: "domcontentloaded" });
   await expect(section(page)).toHaveAttribute("data-library", /^(ready|list)$/, { timeout: 45_000 });
@@ -86,11 +86,11 @@ async function scrollToShelf(page: Page, i: number) {
 const railCurrent = (page: Page) =>
   page.locator('nav[aria-label="Shelves"]:visible a[aria-current="location"]').first();
 
-test.describe("the spiral library on /books", () => {
+test.describe("the spiral library on /library", () => {
   test("stands every published book on its shelf, in shelf order, each linked once", async ({ page }) => {
     await openLibrary(page);
     await expect(page.locator("h1")).toHaveCount(1);
-    await expect(page.locator("h1")).toHaveText("All books");
+    await expect(page.locator("h1")).toHaveText("The library");
 
     const headings = await page.locator("section[data-library] .library-index h2").allTextContents();
     expect(headings.map((h) => h.split(",")[0])).toEqual(SHELVES.map((s) => collectionName.get(s)));
@@ -157,11 +157,11 @@ test.describe("the spiral library on /books", () => {
     expect(await lockState(page)).toMatchObject({ html: "hidden", inert: true });
     await page.goBack();
     await expect(dialog).toBeHidden();
-    await expect(page).toHaveURL(/\/books$/);
+    await expect(page).toHaveURL(/\/library$/);
     expect(await lockState(page)).toEqual(UNLOCKED);
   });
 
-  test("the page's own scroll walks the shelves, then goes on into the full catalogue", async ({ page }) => {
+  test("the page's own scroll walks the shelves, then goes on to the way into the full catalogue", async ({ page }) => {
     const mode = await openLibrary(page);
     test.skip(mode !== "ready", "the list scrolls like any page");
     for (const [i, shelf] of SHELVES.entries()) {
@@ -178,7 +178,7 @@ test.describe("the spiral library on /books", () => {
     // One screen past the last shelf, the full catalogue follows.
     await scrollToShelf(page, SHELVES.length - 1);
     await page.evaluate(() => window.scrollBy({ top: window.innerHeight, behavior: "instant" }));
-    await expect(page.locator("#all-books-title")).toBeInViewport();
+    await expect(page.locator("#library-end")).toBeInViewport();
     expect(await horizontalOverflow(page)).toBe(0);
   });
 
@@ -198,7 +198,7 @@ test.describe("the spiral library on /books", () => {
     // sit "waiting for navigation to finish" on a URL with a fragment long after the page has arrived (2026-10-22,
     // under four parallel workers — the failure screenshot showed the right shelf in front).
     const arriving = await page.context().newPage();
-    await arriving.goto("/books#shelf-classics-and-philosophy", { waitUntil: "commit" });
+    await arriving.goto("/library#shelf-classics-and-philosophy", { waitUntil: "commit" });
     await expect
       .poll(
         () =>
@@ -322,7 +322,7 @@ test.describe("the newsletter popup and the library", () => {
     await expect(page.getByRole("dialog"), "the popup opened over the library").toHaveCount(0);
     expect(await lockState(page)).toEqual(UNLOCKED);
 
-    await page.evaluate(() => document.getElementById("all-books")!.scrollIntoView({ block: "start", behavior: "instant" }));
+    await page.evaluate(() => document.getElementById("library-end")!.scrollIntoView({ block: "start", behavior: "instant" }));
     await page.evaluate(() => window.scrollBy(0, 400));
     await page.clock.fastForward(4_000);
     const popup = page.getByRole("dialog", { name: /Newsletter/ });
@@ -335,7 +335,7 @@ test.describe("with full motion", () => {
   test.use({ contextOptions: { reducedMotion: "no-preference" } });
 
   test("the camera follows the scroll and comes to rest; nothing is drawn while the reader is still", async ({ page }) => {
-    const mode = await openLibrary(page, "/books?library-stats");
+    const mode = await openLibrary(page, "/library?library-stats");
     test.skip(mode !== "ready", "no WebGL in this browser");
     const frames = () => page.evaluate(() => window.__libraryStats!.frames.length);
     const drawn = await frames();

@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * The spiral library's WebGL scene. Loaded only on `/books`, only after the page
+ * The spiral library's WebGL scene. Loaded only on `/library`, only after the page
  * is interactive, and only when `chooseRenderMode` says this device gets the
  * shelves (`spiral-library.tsx` imports it with `next/dynamic`, `ssr: false`).
  *

@@ -25,7 +25,7 @@ vi.mock("next/image", () => ({
   default: ({ src, alt }: { src: string; alt: string }) => <img src={src} alt={alt} />,
 }));
 
-// The real catalogue, as `/books` builds it: published records → catalogue items → collections joined.
+// The real catalogue, as `/library` builds it: published records → catalogue items → collections joined.
 interface Rec {
   slug: string;
   title: string;
@@ -62,7 +62,7 @@ describe("SpiralLibrary — the server's HTML (what a crawler and a reader witho
 
   it("holds the page's one <h1>, and marks itself as holding the newsletter popup", () => {
     expect(doc.querySelectorAll("h1")).toHaveLength(1);
-    expect(doc.querySelector("h1")?.textContent).toBe("All books");
+    expect(doc.querySelector("h1")?.textContent).toBe("The library");
     const section = doc.querySelector("section");
     expect(section?.hasAttribute("data-holds-popup")).toBe(true);
     expect(section?.getAttribute("data-library")).toBe("pending");

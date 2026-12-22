@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 
 import { buildPageMetadata } from "@/lib/metadata";
 
@@ -11,9 +12,7 @@ import {
 } from "@/components/catalog/catalog-item";
 import { CinematicHeader } from "@/components/home/cinematic-header";
 import { HomeFooter } from "@/components/home/home-footer";
-import { buildLibraryShelves, withCollections } from "@/components/spiral-library/library-shelves";
-import { SpiralLibrary } from "@/components/spiral-library/spiral-library";
-import { listPublishedBooks, listPublishedCollections } from "@/lib/db/queries/catalog";
+import { listPublishedBooks } from "@/lib/db/queries/catalog";
 
 // ISR — revalidate every hour (matches the existing classification: `○ Static + ISR 1h`).
 export const revalidate = 3600;
@@ -45,40 +44,37 @@ export const metadata: Metadata = buildPageMetadata({
  * visitor cannot distinguish "showcase" from "inventory". An empty shelf
  * is honest; a full shelf of other publishers' books is not.
  *
- * The page opens on the spiral library (`@/components/spiral-library`): the
- * same items, stood one shelf per collection, which the reader descends by
- * scrolling; the full catalogue follows it (`#all-books`). The library holds
- * the page's `<h1>`. If no book could be shelved — the collections read
- * failed, say — there is no library, and the page is the catalogue as before.
+ * THE GRID OPENS THE PAGE (2026-12-22). The spiral library stood above it
+ * from October, four to five screens of tower before the first card; it is
+ * now `/library`, which the header's "Library" opens, and this page links to
+ * it from under its heading. The grid's first row is the first screen again,
+ * so its covers are preloaded again (`priorityCovers`).
  */
 export default async function BooksCatalogPage() {
   // `toCatalogItems` attaches each book's real cover from the asset
   // manifest, so this page and every other shelf draw the same file.
-  const [rows, collections] = await Promise.all([listPublishedBooks(), listPublishedCollections()]);
-  const books: CatalogItem[] = toCatalogItems(rows);
-  const placed = withCollections(books, collections);
-  const library = buildLibraryShelves(placed.books, placed.categories);
-  const hasLibrary = library.shelves.length > 0;
+  const books: CatalogItem[] = toCatalogItems(await listPublishedBooks());
 
   return (
     <div className="cinematic-root">
       <CinematicHeader active="books" />
 
       <main id="main-content" className="relative z-10">
-        {hasLibrary ? <SpiralLibrary library={library} /> : null}
         <section id="all-books" aria-labelledby="all-books-title" className="scroll-mt-16">
-          <CatalogHero
-            heading={hasLibrary ? "h2" : "h1"}
-            headingId="all-books-title"
-            title={hasLibrary ? "The full catalogue" : undefined}
-            subtitle={hasLibrary ? "Every book in one place — filter by collection or format, sort, or search." : undefined}
-          />
+          <CatalogHero headingId="all-books-title">
+            <Link
+              href="/library"
+              className="mt-6 inline-flex min-h-11 items-center gap-2 rounded-full border border-[rgba(201,162,92,0.45)] bg-black/30 px-5 text-[14px] text-[#e8d9b0] transition-colors hover:border-[rgba(201,162,92,0.85)] hover:text-fg-hi focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#c9a25c]"
+            >
+              Walk the shelves in the 3D library <span aria-hidden>→</span>
+            </Link>
+          </CatalogHero>
           <CampaignCountdown />
           {/* The shell is server-rendered in its default view, so the cards
               and their links are in the HTML a crawler receives. The address
               bar (filters, sort, page) is applied by a child that renders
               nothing — see `<CatalogShell>`. */}
-          <CatalogShell books={books} priorityCovers={!hasLibrary} />
+          <CatalogShell books={books} />
         </section>
       </main>
 

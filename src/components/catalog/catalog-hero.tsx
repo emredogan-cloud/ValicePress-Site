@@ -9,19 +9,22 @@
  * Pure Server Component — diamond glow + dust use CSS keyframes from
  * `globals.css` (`catalog-diamond-pulse`, `catalog-dust-drift`).
  *
- * On `/books` the spiral library above it holds the page's `<h1>`, so here the
- * headline is an `<h2>` introducing the full catalogue; a page has one `<h1>`.
+ * `heading="h2"` is for a page whose `<h1>` stands above the hero; a page has
+ * one `<h1>`. `children` go under the subtitle — on `/books`, the way into the
+ * 3D library.
  */
 export function CatalogHero({
   heading = "h1",
   headingId,
   title = "All books",
   subtitle = "Explore our entire collection of digital books.",
+  children,
 }: {
   heading?: "h1" | "h2";
   headingId?: string;
   title?: string;
   subtitle?: string;
+  children?: React.ReactNode;
 } = {}) {
   const Heading = heading;
   // Pre-computed dust particle positions + per-particle timing so the
@@ -107,6 +110,7 @@ export function CatalogHero({
         <p className="mx-auto mt-5 max-w-md text-base leading-relaxed text-fg-mid sm:text-[17px]">
           {subtitle}
         </p>
+        {children}
       </div>
     </section>
   );
