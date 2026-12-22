@@ -1,7 +1,10 @@
 "use client";
 
-import Image from "next/image";
+import Image, { type ImageLoaderProps } from "next/image";
 import { type KeyboardEvent, type MouseEvent, useCallback, useEffect, useRef, useState } from "react";
+
+import { COVER_COPIES } from "@/lib/cover-copies";
+import staticImageLoader from "@/lib/static-image-loader";
 
 import { type OpenVia, offerLine } from "./library-list";
 import type { LibraryShelf } from "./library-shelves";
@@ -29,6 +32,22 @@ import type { LibraryShelf } from "./library-shelves";
 
 /** A cover's width: two and a bit in a phone's row, a fixed 168 px from a small tablet up. */
 const ITEM = "w-[38vw] max-w-[10.5rem] sm:w-[10.5rem]";
+
+/** The widest pre-built copy of a cover: the 432 px thumb. */
+const WIDEST_COPY = COVER_COPIES[COVER_COPIES.length - 1][0];
+
+/**
+ * A strip's cover is never wider than 168 CSS px, so the 432 px thumb serves
+ * any screen up to 2.5× and very nearly a 3× phone (137–163 px × 3). Left to
+ * itself, a 3× phone's srcset asks for the 640 px candidate, which the site's
+ * loader can only answer with the 1000 px original — 400–500 kB a cover:
+ * measured on a throttled low-end Android (Slow 4G), the 2D library spent
+ * about 55 s on those files, and the 3D view pressed meanwhile waited behind
+ * them. Capped here, a strip draws the thumb at most.
+ */
+export function stripCoverLoader({ src, width, quality }: ImageLoaderProps): string {
+  return staticImageLoader({ src, width: Math.min(width, WIDEST_COPY), quality });
+}
 
 function intercept(e: MouseEvent<HTMLAnchorElement>, slug: string, onOpen: (slug: string, via: OpenVia) => void) {
   if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
@@ -140,6 +159,7 @@ function Strip({
                 {b.item.coverSrc ? (
                   <Image
                     src={b.item.coverSrc}
+                    loader={stripCoverLoader}
                     alt=""
                     fill
                     sizes="(min-width: 640px) 168px, 38vw"

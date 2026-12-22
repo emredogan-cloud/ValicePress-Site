@@ -4,7 +4,7 @@ import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import { toCatalogItems } from "@/components/catalog/catalog-item";
 
 import { buildLibraryShelves } from "./library-shelves";
-import { LibraryStrips } from "./library-strips";
+import { LibraryStrips, stripCoverLoader } from "./library-strips";
 
 vi.mock("next/image", () => ({
   // eslint-disable-next-line @next/next/no-img-element -- a stand-in for next/image in jsdom
@@ -110,5 +110,20 @@ describe("LibraryStrips — the library in 2D", () => {
     expect(screen.getByRole("button", { name: "Later books on Romance" })).toBeTruthy();
     // At the start of a strip there is nothing earlier.
     expect((screen.getByRole("button", { name: "Earlier books on Romance" }) as HTMLButtonElement).disabled).toBe(true);
+  });
+});
+
+describe("stripCoverLoader — a strip never asks for more than the thumb", () => {
+  const cover = "/images/books/hold-short.webp";
+
+  it("answers every wide srcset candidate with the 432 px thumb, never the 1000 px original", () => {
+    for (const width of [432, 640, 750, 828, 1080, 3840]) {
+      expect(stripCoverLoader({ src: cover, width }), String(width)).toBe("/images/books/thumb/hold-short.webp");
+    }
+  });
+
+  it("still takes the narrower copies where they are enough", () => {
+    expect(stripCoverLoader({ src: cover, width: 256 })).toBe("/images/books/w256/hold-short.webp");
+    expect(stripCoverLoader({ src: cover, width: 96 })).toBe("/images/books/w128/hold-short.webp");
   });
 });
