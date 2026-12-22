@@ -112,6 +112,34 @@ export interface StudioApparelDesign {
   art: StudioImage;
 }
 
+/** One side of a capsule shirt: the art on a drawn shirt, and the flat artwork. */
+export interface StudioCapsuleSide {
+  mockup: StudioImage;
+  art: StudioImage;
+}
+
+/** A design of the two-sided capsule; like the apparel designs, not on Amazon yet, so without any link. */
+export interface StudioCapsuleDesign {
+  slug: string;
+  number: number;
+  name: string;
+  subtitle: string;
+  summary: string;
+  /** "Gothic Forms", "For cat people", "For teachers". */
+  group: string;
+  colours: string[];
+  back: StudioCapsuleSide;
+  front: StudioCapsuleSide;
+}
+
+export interface StudioCapsule {
+  /** "Capsule I: Shoulder Ribs". */
+  name: string;
+  /** How the artwork was made: concepts, then the drawing. Shown with the designs. */
+  made: string;
+  designs: StudioCapsuleDesign[];
+}
+
 export interface StudioCutout {
   slug: string;
   alt: string;
@@ -131,6 +159,7 @@ export interface StudioData {
   printedFormats: { label: string; text: string }[];
   bundles: StudioBundle[];
   apparel: StudioApparelDesign[];
+  capsule: StudioCapsule;
 }
 
 export const STUDIO = studio as unknown as StudioData;

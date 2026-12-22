@@ -2514,5 +2514,155 @@
         "height": 1440
       }
     }
-  ]
+  ],
+  "capsule": {
+    "name": "Capsule I: Shoulder Ribs",
+    "made": "Concepts were explored with an AI image generator; the printed artwork is drawn from scratch as vector shapes in code by an AI assistant, under our creative direction.",
+    "designs": [
+      {
+        "slug": "the-crowned-rose-capsule",
+        "number": 1,
+        "name": "The Crowned Rose",
+        "subtitle": "A long-stemmed bud over the heart; on the back, a crowned rose down to its roots.",
+        "summary": "On the back a full red rose wears an ochre crown, set a little askew. Fine ribs rise from behind it to both shoulders and end in a row of small pointed arches; the thorned stem runs down to wide roots. The front stays quiet: one bud on a long stem, and a spray of ribs on the other shoulder.",
+        "group": "Gothic Forms",
+        "colours": [
+          "Black",
+          "Navy"
+        ],
+        "back": {
+          "mockup": {
+            "kind": "digital-mockup",
+            "alt": "The Crowned Rose, back of the shirt: a large red rose under a crooked ochre crown, ribs running to both shoulders, a thorned stem and wide roots. Digital mockup",
+            "src": "/images/studio/apparel/the-crowned-rose-capsule/back-mockup-1200.webp",
+            "small": "/images/studio/apparel/the-crowned-rose-capsule/back-mockup-600.webp",
+            "width": 1200,
+            "height": 1440
+          },
+          "art": {
+            "kind": "artwork",
+            "alt": "The Crowned Rose, back artwork",
+            "src": "/images/studio/apparel/the-crowned-rose-capsule/back-art-1200.webp",
+            "small": "/images/studio/apparel/the-crowned-rose-capsule/back-art-600.webp",
+            "width": 1200,
+            "height": 1440
+          }
+        },
+        "front": {
+          "mockup": {
+            "kind": "digital-mockup",
+            "alt": "The Crowned Rose, front of the shirt: one long-stemmed red rosebud on the chest and a spray of fine vault ribs on the opposite shoulder. Digital mockup",
+            "src": "/images/studio/apparel/the-crowned-rose-capsule/front-mockup-1200.webp",
+            "small": "/images/studio/apparel/the-crowned-rose-capsule/front-mockup-600.webp",
+            "width": 1200,
+            "height": 1440
+          },
+          "art": {
+            "kind": "artwork",
+            "alt": "The Crowned Rose, front artwork",
+            "src": "/images/studio/apparel/the-crowned-rose-capsule/front-art-1200.webp",
+            "small": "/images/studio/apparel/the-crowned-rose-capsule/front-art-600.webp",
+            "width": 1200,
+            "height": 1440
+          }
+        }
+      },
+      {
+        "slug": "the-cat-at-vespers-capsule",
+        "number": 2,
+        "name": "The Cat at Vespers",
+        "subtitle": "Two green eyes in the dark; on the back, the cat at its window.",
+        "summary": "On the back a cat sits in a pointed Gothic window of ochre lozenge panes, under a quatrefoil. Its whiskers cross the stone and climb to the shoulders as vault ribs. The cat itself is the colour of the shirt: only its outline, its eyes and its nose are printed. On the front nothing shows but two green eyes and the whiskers.",
+        "group": "For cat people",
+        "colours": [
+          "Black",
+          "Navy"
+        ],
+        "back": {
+          "mockup": {
+            "kind": "digital-mockup",
+            "alt": "The Cat at Vespers, back of the shirt: a black cat in a pointed window of ochre panes, its whiskers crossing the stone and climbing to the shoulders. Digital mockup",
+            "src": "/images/studio/apparel/the-cat-at-vespers-capsule/back-mockup-1200.webp",
+            "small": "/images/studio/apparel/the-cat-at-vespers-capsule/back-mockup-600.webp",
+            "width": 1200,
+            "height": 1440
+          },
+          "art": {
+            "kind": "artwork",
+            "alt": "The Cat at Vespers, back artwork",
+            "src": "/images/studio/apparel/the-cat-at-vespers-capsule/back-art-1200.webp",
+            "small": "/images/studio/apparel/the-cat-at-vespers-capsule/back-art-600.webp",
+            "width": 1200,
+            "height": 1440
+          }
+        },
+        "front": {
+          "mockup": {
+            "kind": "digital-mockup",
+            "alt": "The Cat at Vespers, front of the shirt: two green cat eyes in the dark, with whiskers that rise to both shoulders as vault ribs. Digital mockup",
+            "src": "/images/studio/apparel/the-cat-at-vespers-capsule/front-mockup-1200.webp",
+            "small": "/images/studio/apparel/the-cat-at-vespers-capsule/front-mockup-600.webp",
+            "width": 1200,
+            "height": 1440
+          },
+          "art": {
+            "kind": "artwork",
+            "alt": "The Cat at Vespers, front artwork",
+            "src": "/images/studio/apparel/the-cat-at-vespers-capsule/front-art-1200.webp",
+            "small": "/images/studio/apparel/the-cat-at-vespers-capsule/front-art-600.webp",
+            "width": 1200,
+            "height": 1440
+          }
+        }
+      },
+      {
+        "slug": "littera-prima-capsule",
+        "number": 3,
+        "name": "Littera Prima",
+        "subtitle": "A pencil that is also a column; on the back, the first letter of the page.",
+        "summary": "For teachers: on the back a pierced ochre A opens a ruled page between two columns, and an ivy vine climbs from a red apple up and over the letter. On the front the pencil is a fluted column with a red band, and its capital opens into vault ribs at the shoulder.",
+        "group": "For teachers",
+        "colours": [
+          "Black",
+          "Navy"
+        ],
+        "back": {
+          "mockup": {
+            "kind": "digital-mockup",
+            "alt": "Littera Prima, back of the shirt: a large ochre letter A with pierced tracery on a ruled page between two columns, with an ivy vine and a red apple. Digital mockup",
+            "src": "/images/studio/apparel/littera-prima-capsule/back-mockup-1200.webp",
+            "small": "/images/studio/apparel/littera-prima-capsule/back-mockup-600.webp",
+            "width": 1200,
+            "height": 1440
+          },
+          "art": {
+            "kind": "artwork",
+            "alt": "Littera Prima, back artwork",
+            "src": "/images/studio/apparel/littera-prima-capsule/back-art-1200.webp",
+            "small": "/images/studio/apparel/littera-prima-capsule/back-art-600.webp",
+            "width": 1200,
+            "height": 1440
+          }
+        },
+        "front": {
+          "mockup": {
+            "kind": "digital-mockup",
+            "alt": "Littera Prima, front of the shirt: a pencil drawn as a fluted Gothic column whose capital opens into vault ribs, and a spray of ribs on the other shoulder. Digital mockup",
+            "src": "/images/studio/apparel/littera-prima-capsule/front-mockup-1200.webp",
+            "small": "/images/studio/apparel/littera-prima-capsule/front-mockup-600.webp",
+            "width": 1200,
+            "height": 1440
+          },
+          "art": {
+            "kind": "artwork",
+            "alt": "Littera Prima, front artwork",
+            "src": "/images/studio/apparel/littera-prima-capsule/front-art-1200.webp",
+            "small": "/images/studio/apparel/littera-prima-capsule/front-art-600.webp",
+            "width": 1200,
+            "height": 1440
+          }
+        }
+      }
+    ]
+  }
 }
