@@ -93,3 +93,21 @@ export function readMerch(root) {
 export function apparelSource(root, design, name) {
   return join(merchExportDir(root), name === "art" ? design.art : design.mockup);
 }
+
+/**
+ * The web package of the two-sided capsule (Capsule I): `merch-capsule.json`
+ * and, for each side, the art on a drawn shirt and the flat art, 1200 × 1440.
+ */
+export function capsuleExportDir(root) {
+  return join(root, "Amazon-Merch-on-Demand", "kapsul-1", "site-export");
+}
+
+/** The capsule: its name, how it was made and its designs, in design order. */
+export function readCapsule(root) {
+  return JSON.parse(readText(join(capsuleExportDir(root), "merch-capsule.json")));
+}
+
+/** The source file of one capsule picture: side "front" or "back", name "mockup" or "art". */
+export function capsuleSource(root, design, side, name) {
+  return join(capsuleExportDir(root), design.sides[side][name]);
+}

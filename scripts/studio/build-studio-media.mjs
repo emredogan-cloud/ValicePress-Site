@@ -35,16 +35,18 @@ import { dirname, join } from "node:path";
 
 import sharp from "sharp";
 
-import { OG_PATH, OG_SIZE, apparelPaths, cutoutPath, imagePaths, loopPaths } from "./studio-build.mjs";
+import { OG_PATH, OG_SIZE, apparelPaths, capsulePaths, cutoutPath, imagePaths, loopPaths } from "./studio-build.mjs";
 import { HERO_CUTOUTS, OG_SOURCE, PRODUCTS } from "./studio-manifest.mjs";
 import {
   PUBLIC_DIR,
   apparelSource,
   argValue,
+  capsuleSource,
   cutoutSource,
   imageSource,
   loopFramesDir,
   productFolder,
+  readCapsule,
   readMerch,
   recordsRoot,
 } from "./studio-sources.mjs";
@@ -91,6 +93,18 @@ for (const design of readMerch(root)) {
     const source = apparelSource(root, design, name);
     for (const [width, target] of [[APPAREL_WIDTHS[0], paths.small], [APPAREL_WIDTHS[1], paths.src]]) {
       if (need(target)) jobs.push({ type: "apparel", source, target, width });
+    }
+  }
+}
+for (const design of readCapsule(root).designs) {
+  if (only && !only.includes(design.slug)) continue;
+  for (const side of ["back", "front"]) {
+    for (const name of ["mockup", "art"]) {
+      const paths = capsulePaths(design.slug, side, name);
+      const source = capsuleSource(root, design, side, name);
+      for (const [width, target] of [[APPAREL_WIDTHS[0], paths.small], [APPAREL_WIDTHS[1], paths.src]]) {
+        if (need(target)) jobs.push({ type: "apparel", source, target, width });
+      }
     }
   }
 }

@@ -248,9 +248,10 @@ describe("buildStudioData (the dry run's output)", () => {
     const { data, problems } = build();
     expect(problems).toEqual([]);
     expect(Object.keys(data).sort()).toEqual(
-      ["apparel", "bundles", "generatedBy", "hero", "og", "printedFormats", "products", "recordsCheckedOn", "shops"].sort(),
+      ["apparel", "bundles", "capsule", "generatedBy", "hero", "og", "printedFormats", "products", "recordsCheckedOn", "shops"].sort(),
     );
     expect(data.apparel, "ready for apparel designs, empty until they exist").toEqual([]);
+    expect(data.capsule.designs, "ready for a capsule, empty until it exists").toEqual([]);
     expect(data.shops.map((s: { platform: string }) => s.platform)).toEqual(["etsy", "cults3d", "gumroad"]);
     const [crown] = data.products;
     expect(crown).toMatchObject({
@@ -431,6 +432,70 @@ describe("apparel designs (the Merch collection, not on Amazon yet)", () => {
     const mislabelled = structuredClone(data);
     mislabelled.apparel[0].mockup.kind = "render";
     expect(validateStudioData(mislabelled).join("\n")).toMatch(/must be labelled digital-mockup/);
+  });
+});
+
+/** The capsule's web package, as merch-capsule.json writes it. */
+const CAPSULE = {
+  name: "Capsule I: Shoulder Ribs",
+  made: "Concepts were explored with an AI image generator; the printed artwork is drawn from scratch as vector shapes in code.",
+  designs: [
+    {
+      slug: "the-cat-at-vespers-capsule",
+      number: 2,
+      title: "The Cat at Vespers",
+      subtitle: "Two green eyes in the dark.",
+      description: "On the back a cat sits in a pointed Gothic window.",
+      group: "For cat people",
+      shirtColours: ["Black"],
+      status: "design — not yet on Amazon",
+      sides: {
+        front: { shows: "two green eyes", mockup: "c-front.webp", art: "c-art-front.webp" },
+        back: { shows: "a cat in a window", mockup: "c-back.webp", art: "c-art-back.webp" },
+      },
+    },
+  ],
+};
+
+function buildWithCapsule(capsule: Record<string, unknown>, media: MediaReader = apparelMedia) {
+  return buildStudioData({
+    manifest: { ...FIXTURE_MANIFEST, APPAREL: realManifest.APPAREL },
+    records: { log: LOG },
+    seo: { VP004: { en: { description_en: LISTING } } },
+    media,
+    checkedOn: "2026-12-22",
+    capsule,
+  });
+}
+
+describe("the two-sided capsule (not on Amazon yet)", () => {
+  it("lists a design with a labelled picture pair for each side and how it was made", () => {
+    const { data, problems } = buildWithCapsule(CAPSULE);
+    expect(problems).toEqual([]);
+    expect(data.capsule.name).toBe("Capsule I: Shoulder Ribs");
+    const [c] = data.capsule.designs;
+    expect(c.back.mockup).toMatchObject({
+      kind: "digital-mockup",
+      alt: "The Cat at Vespers, back of the shirt: a cat in a window. Digital mockup",
+      src: "/images/studio/apparel/the-cat-at-vespers-capsule/back-mockup-1200.webp",
+    });
+    expect(c.front.art).toMatchObject({ kind: "artwork", small: "/images/studio/apparel/the-cat-at-vespers-capsule/front-art-600.webp" });
+    expect(JSON.stringify(c)).not.toMatch(/amazon\.com|\bB0[0-9A-Z]{8}\b|"links"/);
+  });
+
+  it("refuses a design whose status says it is live, and a capsule that does not say how it was made", () => {
+    const live = { ...CAPSULE, designs: [{ ...CAPSULE.designs[0], status: "live on Amazon" }] };
+    expect(buildWithCapsule(live).problems.join("\n")).toMatch(/listed on \/merch/);
+    expect(buildWithCapsule({ ...CAPSULE, made: "" }).problems.join("\n")).toMatch(/how it was made/);
+  });
+
+  it("leaves a design out while one of its pictures is missing", () => {
+    const { data, report } = buildWithCapsule(CAPSULE, {
+      exists: () => true,
+      size: (p: string) => (p.includes("front-art") ? null : apparelMedia.size(p)),
+    });
+    expect(report.missingMedia).toContain("/images/studio/apparel/the-cat-at-vespers-capsule/front-art-1200.webp");
+    expect(data.capsule.designs).toEqual([]);
   });
 });
 

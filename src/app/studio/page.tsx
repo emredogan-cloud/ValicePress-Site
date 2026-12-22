@@ -5,6 +5,7 @@ import { CinematicHeader } from "@/components/home/cinematic-header";
 import { HomeFooter } from "@/components/home/home-footer";
 import { StudioApparelCard } from "@/components/studio/studio-apparel-card";
 import { StudioBundleCard } from "@/components/studio/studio-bundle-card";
+import { StudioCapsulePanel } from "@/components/studio/studio-capsule-panel";
 import { StudioCard } from "@/components/studio/studio-card";
 import { StudioHero } from "@/components/studio/studio-hero";
 import { StudioSection } from "@/components/studio/studio-section";
@@ -45,7 +46,7 @@ export default function StudioPage() {
   const designs = studioProducts("designs");
   const art = studioProducts("art");
   const printed = studioProducts("printed");
-  const { bundles, apparel, printedFormats } = STUDIO;
+  const { bundles, apparel, capsule, printedFormats } = STUDIO;
 
   return (
     <div className="cinematic-root">
@@ -145,6 +146,35 @@ export default function StudioPage() {
                 {bundles.map((b) => (
                   <li key={b.slug} className="h-full">
                     <StudioBundleCard bundle={b} products={STUDIO.products} />
+                  </li>
+                ))}
+              </ul>
+            </StudioSection>
+          )}
+
+          {/* The two-sided capsule: also prepared for Amazon Merch and not on Amazon yet. */}
+          {capsule.designs.length > 0 && (
+            <StudioSection
+              id="capsule"
+              eyebrow="Coming to Amazon"
+              title={capsule.name}
+              intro={
+                <>
+                  <p>
+                    Shirts drawn on both sides. The fronts keep almost silent; the backs carry the drawing. Thin ribs, taken
+                    from a Gothic vault, run along the shoulders and grow out of each subject: a cat&rsquo;s whiskers, a
+                    rose&rsquo;s halo, the capital of a pencil. Turn a shirt to see its other side.
+                  </p>
+                  <p className="text-[14px] text-fg-soft">
+                    {capsule.made} The shirts are digital mockups, not photographs, and the designs are not on Amazon yet.
+                  </p>
+                </>
+              }
+            >
+              <ul className="space-y-6">
+                {capsule.designs.map((d, i) => (
+                  <li key={d.slug}>
+                    <StudioCapsulePanel design={d} flipped={i % 2 === 1} />
                   </li>
                 ))}
               </ul>

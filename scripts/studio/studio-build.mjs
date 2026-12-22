@@ -42,6 +42,11 @@ export function apparelPaths(slug, name) {
   };
 }
 
+/** Where each picture of a capsule design is served from: side "front" or "back", name "mockup" or "art". */
+export function capsulePaths(slug, side, name) {
+  return apparelPaths(slug, `${side}-${name}`);
+}
+
 export const OG_PATH = "/images/studio/og-studio.jpg";
 export const OG_SIZE = { width: 1200, height: 630 };
 
@@ -163,11 +168,54 @@ function buildApparel(manifest, merch, media, report, problems) {
   return out;
 }
 
+/** The two-sided capsule: like the apparel designs, not on Amazon yet, with a labelled picture pair for each side. */
+function buildCapsule(manifest, capsule, media, report, problems) {
+  const designs = [];
+  for (const d of capsule?.designs ?? []) {
+    const where = `capsule ${d.slug}`;
+    if (d.status !== manifest.APPAREL.status) {
+      problems.push(`${where}: status "${d.status}"; a design that is live on Amazon is listed on /merch with its listing, not here`);
+      continue;
+    }
+    const sides = {};
+    for (const side of ["back", "front"]) {
+      const pictures = {};
+      for (const [name, kind, alt] of [
+        ["mockup", "digital-mockup", `${d.title}, ${side} of the shirt: ${d.sides[side].shows}. Digital mockup`],
+        ["art", "artwork", `${d.title}, ${side} artwork`],
+      ]) {
+        const paths = capsulePaths(d.slug, side, name);
+        const size = media.size(paths.src);
+        if (!size || !media.size(paths.small)) {
+          report.missingMedia.push(paths.src);
+          continue;
+        }
+        pictures[name] = { kind, alt, src: paths.src, small: paths.small, width: size.width, height: size.height };
+      }
+      if (pictures.mockup && pictures.art) sides[side] = pictures;
+    }
+    if (!sides.back || !sides.front) continue;
+    designs.push({
+      slug: d.slug,
+      number: d.number,
+      name: d.title,
+      subtitle: d.subtitle,
+      summary: d.description,
+      group: d.group,
+      colours: d.shirtColours,
+      back: sides.back,
+      front: sides.front,
+    });
+  }
+  return { name: capsule?.name ?? "", made: capsule?.made ?? "", designs };
+}
+
 /**
- * @param {{ manifest: any, records: any, seo: any, media: any, checkedOn: string, merch?: Record<string, any>[] }} input
+ * @param {{ manifest: any, records: any, seo: any, media: any, checkedOn: string, merch?: Record<string, any>[], capsule?: Record<string, any> }} input
  *   `merch`: the designs of the Merch collection's merch.json (none by default).
+ *   `capsule`: the two-sided capsule's merch-capsule.json (none by default).
  */
-export function buildStudioData({ manifest, records, seo, media, checkedOn, merch = [] }) {
+export function buildStudioData({ manifest, records, seo, media, checkedOn, merch = [], capsule }) {
   const problems = [];
   const report = { listed: [], excluded: [], missingLinks: [], membership: [], missingMedia: [] };
   const products = [];
@@ -303,6 +351,7 @@ export function buildStudioData({ manifest, records, seo, media, checkedOn, merc
     bundles,
     // Apparel designs, not on Amazon yet; the page shows the section only when this list has entries.
     apparel: buildApparel(manifest, merch, media, report, problems),
+    capsule: buildCapsule(manifest, capsule, media, report, problems),
   };
   problems.push(...validateStudioData(data));
   return { data, report, problems };

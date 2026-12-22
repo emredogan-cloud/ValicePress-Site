@@ -83,6 +83,12 @@ describe("src/content/studio.json", () => {
         expect(sizeOf(img.small)?.width, img.small).toBe(600);
       }
     }
+    for (const c of STUDIO.capsule.designs) {
+      for (const img of [c.back.mockup, c.back.art, c.front.mockup, c.front.art]) {
+        expect(sizeOf(img.src), img.src).toEqual({ width: img.width, height: img.height });
+        expect(sizeOf(img.small)?.width, img.small).toBe(600);
+      }
+    }
     for (const c of STUDIO.hero.cutouts) expect(sizeOf(c.src), c.src).toEqual({ width: c.width, height: c.height });
     if (STUDIO.og) expect(statSync(join(PUBLIC, STUDIO.og.src)).size).toBeGreaterThan(0);
   });

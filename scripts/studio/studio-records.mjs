@@ -383,6 +383,29 @@ export function validateStudioData(data) {
       if (!img.alt?.trim()) problems.push(`${where}: picture without alt text`);
     }
   }
+  const capsule = data.capsule ?? { designs: [] };
+  if (capsule.designs.length && (!capsule.name?.trim() || !capsule.made?.trim())) problems.push("capsule: no name, or no line that says how it was made");
+  for (const c of capsule.designs) {
+    const where = `capsule ${c.slug}`;
+    if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(c.slug)) problems.push(`${where}: slug is not kebab-case`);
+    if (apparelSlugs.has(c.slug)) problems.push(`${where}: duplicate slug`);
+    apparelSlugs.add(c.slug);
+    if (!c.name?.trim() || !c.subtitle?.trim() || !c.summary?.trim()) problems.push(`${where}: missing name, subtitle or summary`);
+    if (!Array.isArray(c.colours) || c.colours.length === 0) problems.push(`${where}: no shirt colour`);
+    if ("links" in c || "asin" in c || "url" in c) problems.push(`${where}: a capsule design carries no link before it is live on Amazon`);
+    for (const side of ["back", "front"]) {
+      for (const [name, kind] of [["mockup", "digital-mockup"], ["art", "artwork"]]) {
+        const img = c[side]?.[name];
+        if (!img) {
+          problems.push(`${where}: no ${side} ${name} picture`);
+          continue;
+        }
+        if (img.kind !== kind) problems.push(`${where}: the ${side} ${name} picture must be labelled ${kind}`);
+        if (!img.src?.startsWith(`/images/studio/apparel/${c.slug}/`)) problems.push(`${where}: picture outside its folder ${img.src}`);
+        if (!img.alt?.trim()) problems.push(`${where}: picture without alt text`);
+      }
+    }
+  }
   for (const [at, text] of textsOf(data)) {
     for (const re of FORBIDDEN_WORDS) if (re.test(text)) problems.push(`${at}: forbidden word ${re} in "${text}"`);
     for (const { re, why } of STALE_OR_UNBACKED) if (re.test(text)) problems.push(`${at}: ${why} in "${text}"`);
