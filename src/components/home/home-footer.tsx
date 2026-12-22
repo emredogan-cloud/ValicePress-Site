@@ -3,7 +3,6 @@ import { Moon } from "lucide-react";
 
 import { BrandMark } from "@/components/brand/brand-mark";
 import { SocialLinks } from "@/components/brand/social-links";
-import { PUBLIC_EMAIL } from "@/lib/contact";
 
 /**
  * Minimal cinematic footer.
@@ -25,8 +24,9 @@ export function HomeFooter() {
    *              Categories (index page lands in Phase 2.D — until then
    *              this is a known soft-404).
    *   • Discover: unchanged (all three already work).
-   *   • Support:  + Contact (mailto) — closes the "where do I report a
-   *              problem?" gap the audit flagged in §5.3.
+   *   • Support:  + Contact — closes the "where do I report a problem?"
+   *              gap the audit flagged in §5.3. Was a mailto; /contact since
+   *              2026-12-22.
    *   • Legal:   + KVKK for TR compliance. URLs stay "#" until the four
    *              real pages ship in Phase 1.A — the structure itself is
    *              now production-ready.
@@ -39,6 +39,8 @@ export function HomeFooter() {
         { label: "Ebooks", href: "/ebooks" },
         { label: "New Releases", href: "/books?sort=newest" },
         { label: "Categories", href: "/categories" },
+        // The brand's 3D-printable designs and art, sold on Etsy, Cults3D and Gumroad.
+        { label: "Valice Studio", href: "/studio" },
       ],
     },
     {
@@ -58,7 +60,9 @@ export function HomeFooter() {
         { label: "Library", href: "/account/library" },
         { label: "Orders", href: "/account/orders" },
         { label: "Settings", href: "/account/settings" },
-        { label: "Contact", href: `mailto:${PUBLIC_EMAIL}` },
+        // A page rather than a bare mailto: it says which address is for what, and every
+        // topic opens the reader's mail with a subject already filled in.
+        { label: "Contact", href: "/contact" },
       ],
     },
     {

@@ -15,6 +15,8 @@ describe("rateLimitApplies — a reader turning pages is not counted", () => {
       "/categories/myth-and-folklore",
       "/blog/royal-game-of-ur-rules",
       "/about",
+      "/studio",
+      "/contact",
       "/unsubscribe",
       "/companion/world-games",
       "/sitemap.xml",

@@ -37,7 +37,15 @@ const IMAGE_RE = /\.(webp|png|jpe?g|svg|avif)$/i;
 // here — and as entries they would be 110 more rows in every client bundle that reads this manifest, and
 // "covers" for invented slugs like "w128/<slug>". `static-image-loader.test.ts` checks they all exist.
 // (The 432 px thumb stays listed: the library reads its measured size.)
-const UNLISTED_DIRS = new Set([join(IMAGES_DIR, "books", "w128"), join(IMAGES_DIR, "books", "w256")]);
+//
+// public/images/studio/ is described by src/content/studio.json (written by scripts/studio/build-studio-data.mjs,
+// with each picture's measured size), and only /studio reads it. As manifest rows it would be ~150 more entries in
+// every client bundle that imports this manifest, for pages that never show them.
+const UNLISTED_DIRS = new Set([
+  join(IMAGES_DIR, "books", "w128"),
+  join(IMAGES_DIR, "books", "w256"),
+  join(IMAGES_DIR, "studio"),
+]);
 
 function walk(dir) {
   const out = [];

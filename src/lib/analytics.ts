@@ -67,7 +67,14 @@ export type AnalyticsEvent =
    */
   | "library_mode"
   | "library_shelf_view"
-  | "library_book_open";
+  | "library_book_open"
+  /*
+   * /studio: a click out to a marketplace listing (Etsy, Cults3D, Gumroad).
+   * `product` is the studio slug ("shop" for a shop-front link), `platform`,
+   * `group` (designs | art | printed | bundle | shop) and `kind` (digital |
+   * printed). Not `slug`: that key fills the book column of the event table.
+   */
+  | "studio_outbound";
 
 export const ANALYTICS_EVENTS: readonly AnalyticsEvent[] = [
   "view_item",
@@ -96,6 +103,7 @@ export const ANALYTICS_EVENTS: readonly AnalyticsEvent[] = [
   "library_mode",
   "library_shelf_view",
   "library_book_open",
+  "studio_outbound",
 ];
 
 export type EventProps = Record<string, string | number | boolean | null>;
