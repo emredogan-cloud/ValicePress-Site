@@ -6,8 +6,10 @@
  *
  * FULL MOTION: it eases towards the shelf the scroll has reached, and turns
  * round the column with the spiral. The approach is exponential, so it slows
- * into a shelf and cannot overshoot; it is capped at a few shelves a second, so
- * a flung trackpad cannot whip the room past.
+ * into a shelf and cannot overshoot. Its speed is capped — a few shelves a
+ * second for a short way, so a flung trackpad cannot whip the room past — but
+ * the cap grows with the distance, so a jump from the rail to a shelf far down
+ * is flown in about a second rather than a long ride.
  *
  * REDUCED MOTION: it does not travel. It cuts to the nearest shelf, and stays
  * there until the scroll reaches the next one.
@@ -23,8 +25,10 @@ import { type CameraFrame, cameraAt } from "../library-geometry";
 import { useScene } from "./scene-context";
 
 const RATE = 6.5;
-/** Shelves per second, at most. */
+/** Shelves per second, at most, for a short way. */
 const TOP_SPEED = 3.2;
+/** For a long way, the cap is this many times the distance left, per second: about a second for any journey. */
+const FAR_RATE = 3;
 
 export function CameraRig({
   target,
@@ -61,7 +65,8 @@ export function CameraRig({
     } else if (p !== goal) {
       const step = dt > 0 ? Math.min(dt, 0.05) : 1 / 60;
       const eased = p + (goal - p) * (1 - Math.exp(-RATE * step));
-      const capped = p + Math.max(-TOP_SPEED * step, Math.min(TOP_SPEED * step, eased - p));
+      const cap = Math.max(TOP_SPEED, Math.abs(goal - p) * FAR_RATE) * step;
+      const capped = p + Math.max(-cap, Math.min(cap, eased - p));
       // A thousandth of a shelf is a fifth of a pixel: close enough to stop asking for frames.
       p = Math.abs(goal - capped) < 1e-3 ? goal : capped;
       if (p !== goal) state.invalidate();

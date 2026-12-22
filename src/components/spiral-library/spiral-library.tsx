@@ -13,11 +13,15 @@
  * list — the same shelves are a list of covers, with the same links and the
  * same Quick View.
  *
- * SCROLLING IS THE PAGE'S OWN. The section is a tall track with a sticky stage;
- * a passive scroll listener turns how far the track has scrolled into a shelf,
+ * SCROLLING IS THE PAGE'S OWN. The section is a track with a sticky stage; a
+ * passive scroll listener turns how far the track has scrolled into a shelf,
  * and the camera follows. No wheel or touch event is ever cancelled, so a
  * trackpad, the keyboard, the scrollbar and Find all work, and after the last
- * shelf the page simply goes on, to the way into the full catalogue.
+ * shelf the page simply goes on, to the way into the full catalogue. The track
+ * is short — one and a half to two screens, however many shelves
+ * (`trackHeightCss`) — and the rail beside the tower jumps to any shelf; when
+ * the scroll comes to rest between two shelves, the camera settles on the
+ * nearer.
  *
  * WHAT IS ON THE SHELVES is `buildLibraryShelves()`'s: the catalogue's own
  * items, one shelf per real collection, no filler. Quick View opens on the
@@ -44,8 +48,10 @@ import {
   frontWindow,
   initialCentre,
   progressAt,
+  SETTLE_MS,
   shelfCapacity,
   stopFor,
+  trackHeightCss,
   turnedCentre,
 } from "./library-geometry";
 import { LibraryList, type OpenVia } from "./library-list";
@@ -378,12 +384,22 @@ export function SpiralLibrary({ library }: { library: LibraryShelves }) {
     let trackTop = 0;
     let segment = 1;
     let stickyTop = 0;
+    let settle: ReturnType<typeof setTimeout> | undefined;
 
     const update = () => {
       const p = progressAt(window.scrollY + stickyTop - trackTop, segment, count);
       progressRef.current = p;
       invalidateRef.current?.();
       setActive(Math.round(p));
+      // A shelf is a short scroll: a scroll that comes to rest between two
+      // leaves the camera on the nearer, not halfway down the column.
+      clearTimeout(settle);
+      if (p !== Math.round(p)) {
+        settle = setTimeout(() => {
+          progressRef.current = Math.round(progressRef.current);
+          invalidateRef.current?.();
+        }, SETTLE_MS);
+      }
     };
     // Measured by the observer — which also fires once as soon as it starts.
     const observer = new ResizeObserver(() => {
@@ -407,6 +423,7 @@ export function SpiralLibrary({ library }: { library: LibraryShelves }) {
     observer.observe(stageEl);
     window.addEventListener("scroll", update, { passive: true });
     return () => {
+      clearTimeout(settle);
       observer.disconnect();
       window.removeEventListener("scroll", update);
     };
@@ -701,11 +718,7 @@ export function SpiralLibrary({ library }: { library: LibraryShelves }) {
       <div
         ref={trackRef}
         className="relative"
-        style={{
-          height: webgl
-            ? `calc(100svh - 4rem + ${Math.max(0, shelves.length - 1)} * clamp(22rem, calc((100svh - 4rem) * 0.72), 44rem))`
-            : "calc(100svh - 4rem)",
-        }}
+        style={{ height: trackHeightCss(webgl || pending ? shelves.length : 1) }}
       >
         <div ref={stageRef} className="sticky top-16 h-[calc(100svh-4rem)] select-none overflow-hidden">
           <LibraryBackdrop />

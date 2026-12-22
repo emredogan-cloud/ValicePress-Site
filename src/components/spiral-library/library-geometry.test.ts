@@ -18,6 +18,8 @@ import {
   shelfCapacity,
   shelfY,
   stopFor,
+  trackHeightCss,
+  trackHeightPx,
   turnedCentre,
 } from "./library-geometry";
 
@@ -180,5 +182,34 @@ describe("scroll", () => {
     expect(progressAt(-200, 610, 6)).toBe(0);
     expect(progressAt(99999, 610, 6)).toBe(5);
     expect(progressAt(300, 610, 1)).toBe(0);
+  });
+});
+
+describe("the track: one and a half to two screens, however many shelves", () => {
+  it.each([
+    [900, 6],
+    [900, 12],
+    [900, 20],
+    [1080, 12],
+    [800, 6],
+    [851, 12],
+  ])("a %ipx-tall window with %i shelves: never more than two screens, never less than the stage", (vh, shelves) => {
+    const height = trackHeightPx(shelves, vh);
+    const stage = vh - 64;
+    expect(height).toBeGreaterThanOrEqual(stage);
+    expect(height / vh).toBeLessThanOrEqual(2);
+  });
+
+  it("gives a library of a handful of shelves about one and a half screens, and each shelf at least 6rem of scroll", () => {
+    const height = trackHeightPx(6, 900);
+    expect(height / 900).toBeGreaterThan(1.4);
+    expect(height / 900).toBeLessThan(1.8);
+    expect((height - (900 - 64)) / 5).toBeGreaterThanOrEqual(96);
+  });
+
+  it("is a single stage for a single shelf, and says the same in CSS", () => {
+    expect(trackHeightPx(1, 900)).toBe(836);
+    expect(trackHeightCss(1)).toBe("calc(100svh - 4rem)");
+    expect(trackHeightCss(7)).toBe("calc(100svh - 4rem + min(100svh - 4rem, 6 * clamp(6rem, 14svh, 10rem)))");
   });
 });
