@@ -3,16 +3,18 @@ import Link from "next/link";
 
 import { CinematicHeader } from "@/components/home/cinematic-header";
 import { HomeFooter } from "@/components/home/home-footer";
+import { StudioApparelCard } from "@/components/studio/studio-apparel-card";
 import { StudioBundleCard } from "@/components/studio/studio-bundle-card";
 import { StudioCard } from "@/components/studio/studio-card";
 import { StudioHero } from "@/components/studio/studio-hero";
 import { StudioSection } from "@/components/studio/studio-section";
 import { buildPageMetadata } from "@/lib/metadata";
-import { STUDIO, STUDIO_CAD_LINE, studioProducts } from "@/lib/studio";
+import { STUDIO, STUDIO_APPAREL_LINE, STUDIO_CAD_LINE, studioProducts } from "@/lib/studio";
 
 /**
  * /studio — Valice Studio: the brand's own 3D-printable designs, printable art
- * and printed goods, sold on Etsy, Cults3D and Gumroad.
+ * and printed goods, sold on Etsy, Cults3D and Gumroad, and the t-shirt designs
+ * prepared for Amazon Merch (not on Amazon yet, so shown without any link).
  *
  * Everything on the page comes from `src/content/studio.json`, which
  * `scripts/studio/build-studio-data.mjs` writes from the studio's shop
@@ -37,6 +39,7 @@ export const metadata: Metadata = buildPageMetadata({
 });
 
 const GRID = "grid grid-cols-1 items-start gap-5 sm:grid-cols-2 xl:grid-cols-3";
+const APPAREL_GRID = "grid grid-cols-1 items-start gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4";
 
 export default function StudioPage() {
   const designs = studioProducts("designs");
@@ -148,15 +151,31 @@ export default function StudioPage() {
             </StudioSection>
           )}
 
-          {/* Apparel designs, to be sold through Amazon: the data has a place for them and this section
-              appears when it has entries. */}
+          {/* Apparel designs prepared for Amazon Merch: not on Amazon yet, so no link, price or ASIN. */}
           {apparel.length > 0 && (
-            <StudioSection id="apparel" eyebrow="Coming to Amazon" title="Apparel designs">
-              <ul className={GRID}>
+            <StudioSection
+              id="apparel"
+              eyebrow="Coming to Amazon"
+              title="Gothic Forms t-shirt designs"
+              intro={
+                <>
+                  <p>
+                    Our first apparel collection, in the same Gothic language as the 3D designs: rose windows, a cathedral
+                    front, a stone cat on a parapet, a scriptorium for teachers and three seasonal designs. They are prepared
+                    for Amazon Merch on Demand and are not on Amazon yet, so there is nothing to buy here: once a design is
+                    live, it will be listed with its Amazon page.
+                  </p>
+                  <p className="text-[14px] text-fg-soft">
+                    {STUDIO_APPAREL_LINE} Hover or focus a card to see the flat artwork; the shirt is a digital mockup, not a
+                    photograph.
+                  </p>
+                </>
+              }
+            >
+              <ul className={APPAREL_GRID}>
                 {apparel.map((a) => (
-                  <li key={a.slug} className="rounded-[22px] border border-[rgba(201,162,92,0.16)] p-5">
-                    <h3 className="font-serif text-[21px] text-[#f4ead2]">{a.name}</h3>
-                    <p className="mt-2 text-[14px] text-fg-mid">{a.summary}</p>
+                  <li key={a.slug} className="h-full">
+                    <StudioApparelCard design={a} />
                   </li>
                 ))}
               </ul>

@@ -48,6 +48,72 @@
   },
   "products": [
     {
+      "slug": "love-notes-reliquary",
+      "code": "VP018",
+      "group": "designs",
+      "name": "Love Notes Reliquary",
+      "tagline": "A gothic card stand with a gold-tipped crown and a single-stem bud vase, two matching note stands and six heart gift tags, made for love notes, cards and photos.",
+      "summary": "Love Notes Reliquary is a 9-piece gothic display set for Valentine's Day, Galentine's Day, anniversaries and weddings: a tall lancet-arch card stand crowned with an open, gold-tipped crown, with a slim bud-vase tower at its side, two matching note stands, and six heart gift tags, each with its own gothic relief. It is made to stay out in plain view, with a love note in the slot and a fresh rose beside it.",
+      "includes": [
+        "8 STL files (Card Stand, Note Stand, 6 Heart Tags).",
+        "30 ready-to-print 3MF projects: 15 for PrusaSlicer and 15 for Bambu Studio (Bambu Lab A1 profile), with Ivory and GoldCrown versions of the Card Stand and Ivory and GoldRelief versions of every tag. Other slicers can import the STLs directly.",
+        "One-page print guide (PDF), README, and license."
+      ],
+      "notes": [
+        "Fresh stems go in a glass test tube (not included): printed PLA is not guaranteed to hold water. Dried stems can go straight in."
+      ],
+      "slicer": "Slicer-verified in PrusaSlicer 2.8 and Bambu Studio 2.9.",
+      "images": [
+        {
+          "kind": "render",
+          "alt": "Love Notes Reliquary, 3D render",
+          "src": "/images/studio/love-notes-reliquary/hero-1600.webp",
+          "small": "/images/studio/love-notes-reliquary/hero-800.webp",
+          "width": 1600,
+          "height": 1200
+        },
+        {
+          "kind": "ai-mockup",
+          "alt": "Love Notes Reliquary in a home setting, AI-generated mockup made from our render",
+          "src": "/images/studio/love-notes-reliquary/scene-1600.webp",
+          "small": "/images/studio/love-notes-reliquary/scene-800.webp",
+          "width": 1600,
+          "height": 1200
+        },
+        {
+          "kind": "render",
+          "alt": "Love Notes Reliquary, the card stand, two note stands and six heart tags, 3D render",
+          "src": "/images/studio/love-notes-reliquary/detail-1600.webp",
+          "small": "/images/studio/love-notes-reliquary/detail-800.webp",
+          "width": 1600,
+          "height": 1200
+        }
+      ],
+      "video": {
+        "src": "/video/studio/love-notes-reliquary.mp4",
+        "poster": "/images/studio/love-notes-reliquary/loop-poster.webp",
+        "width": 640,
+        "height": 480
+      },
+      "links": [
+        {
+          "platform": "etsy",
+          "url": "https://www.etsy.com/listing/4646028670",
+          "kind": "digital"
+        },
+        {
+          "platform": "cults3d",
+          "url": "https://cults3d.com/en/3d-model/home/love-notes-reliquary-gothic-valentine-card-stand-with-bud-vase-2-note-stands",
+          "kind": "digital"
+        },
+        {
+          "platform": "gumroad",
+          "url": "https://valicestudio.gumroad.com/l/love-notes-reliquary",
+          "kind": "digital"
+        }
+      ]
+    },
+    {
       "slug": "eternal-rose",
       "code": "VP016",
       "group": "designs",
@@ -242,6 +308,271 @@
         {
           "platform": "gumroad",
           "url": "https://valicestudio.gumroad.com/l/rose-window-hearts",
+          "kind": "digital"
+        }
+      ]
+    },
+    {
+      "slug": "heirloom-lockets",
+      "code": "VP023",
+      "group": "designs",
+      "name": "Heirloom Lockets",
+      "tagline": "Twelve Mother's Day polymer clay earring cutters (six shapes in two sizes), hanging in two rows on a gothic jewelry-box display stand with three gold-tipped crowns and a single-stem bud vase.",
+      "summary": "Heirloom Lockets is a 14-piece polymer clay earring cutter set for Mother's Day in the Valice Studio architectural language: crowned hearts, a peony cameo, a rose-window heart locket, a bow-tied bouquet, a scalloped lace heart and a teardrop rosebud, hung in two rows on a reliquary display stand, plus a quick tolerance fit gauge. It is made to stay out on your craft table with a fresh flower rising from the center, and it makes a thoughtful gift for the clay maker in your family.",
+      "includes": [
+        "14 STL files (stand, 12 cutters, fit gauge).",
+        "30 ready-to-print 3MF projects: 15 for PrusaSlicer and 15 for Bambu Studio (Bambu Lab A1 profile), with Ivory and GoldCrown versions of the stand. Other slicers can import the STLs directly.",
+        "One-page print guide (PDF), README, and license."
+      ],
+      "notes": [
+        "The cutters are clay tools: once used with polymer clay, do not use them for food.",
+        "Fresh stems go in a glass test tube (not included): printed PLA is not guaranteed to hold water. Dried stems can go straight in."
+      ],
+      "slicer": "Slicer-verified in PrusaSlicer 2.8 and Bambu Studio 2.9.",
+      "images": [
+        {
+          "kind": "render",
+          "alt": "Heirloom Lockets, 3D render",
+          "src": "/images/studio/heirloom-lockets/hero-1600.webp",
+          "small": "/images/studio/heirloom-lockets/hero-800.webp",
+          "width": 1600,
+          "height": 1200
+        },
+        {
+          "kind": "ai-mockup",
+          "alt": "Heirloom Lockets in a home setting, AI-generated mockup made from our render",
+          "src": "/images/studio/heirloom-lockets/scene-1600.webp",
+          "small": "/images/studio/heirloom-lockets/scene-800.webp",
+          "width": 1600,
+          "height": 1200
+        },
+        {
+          "kind": "render",
+          "alt": "Heirloom Lockets, the twelve locket cutters, 3D render",
+          "src": "/images/studio/heirloom-lockets/detail-1600.webp",
+          "small": "/images/studio/heirloom-lockets/detail-800.webp",
+          "width": 1600,
+          "height": 1200
+        }
+      ],
+      "video": {
+        "src": "/video/studio/heirloom-lockets.mp4",
+        "poster": "/images/studio/heirloom-lockets/loop-poster.webp",
+        "width": 640,
+        "height": 480
+      },
+      "links": [
+        {
+          "platform": "etsy",
+          "url": "https://www.etsy.com/listing/4646047221",
+          "kind": "digital"
+        },
+        {
+          "platform": "cults3d",
+          "url": "https://cults3d.com/en/3d-model/jewelry/heirloom-lockets-12-polymer-clay-earring-cutters-gothic-reliquary-display-st",
+          "kind": "digital"
+        },
+        {
+          "platform": "gumroad",
+          "url": "https://valicestudio.gumroad.com/l/heirloom-lockets",
+          "kind": "digital"
+        }
+      ]
+    },
+    {
+      "slug": "spring-florals",
+      "code": "VP020",
+      "group": "designs",
+      "name": "Spring Florals",
+      "tagline": "Twelve spring flower cutters for polymer clay earrings (six shapes in two sizes), hanging in two rows on a gothic conservatory display stand with a gold crown and a single-stem bud vase.",
+      "summary": "Spring Florals is a 14-piece polymer clay earring cutter set for spring and Mother's Day in the Valice Studio architectural language: twelve flower cutters (six shapes in two sizes), a stepped gothic conservatory display stand with a single-stem bud vase, and a quick tolerance fit test. It is made to stay out on your craft table where guests will notice it, with a fresh tulip under the gold crown and all twelve cutters on two rows of gothic hook pegs.",
+      "includes": [
+        "14 STL files (stand, 12 cutters, fit test).",
+        "30 ready-to-print 3MF projects: 15 for PrusaSlicer and 15 for Bambu Studio (Bambu Lab A1 profile), with Ivory and GoldCrown versions of the stand. Other slicers can import the STLs directly.",
+        "One-page print guide (PDF), README, and license."
+      ],
+      "notes": [
+        "The cutters are clay tools: once used with polymer clay, do not use them for food.",
+        "Fresh stems go in a glass test tube (not included): printed PLA is not guaranteed to hold water. Dried stems can go straight in."
+      ],
+      "slicer": "Slicer-verified in PrusaSlicer 2.8 and Bambu Studio 2.9.",
+      "images": [
+        {
+          "kind": "render",
+          "alt": "Spring Florals, 3D render",
+          "src": "/images/studio/spring-florals/hero-1600.webp",
+          "small": "/images/studio/spring-florals/hero-800.webp",
+          "width": 1600,
+          "height": 1200
+        },
+        {
+          "kind": "ai-mockup",
+          "alt": "Spring Florals in a home setting, AI-generated mockup made from our render",
+          "src": "/images/studio/spring-florals/scene-1600.webp",
+          "small": "/images/studio/spring-florals/scene-800.webp",
+          "width": 1600,
+          "height": 1200
+        },
+        {
+          "kind": "render",
+          "alt": "Spring Florals, the twelve flower cutters, 3D render",
+          "src": "/images/studio/spring-florals/detail-1600.webp",
+          "small": "/images/studio/spring-florals/detail-800.webp",
+          "width": 1600,
+          "height": 1200
+        }
+      ],
+      "video": {
+        "src": "/video/studio/spring-florals.mp4",
+        "poster": "/images/studio/spring-florals/loop-poster.webp",
+        "width": 640,
+        "height": 480
+      },
+      "links": [
+        {
+          "platform": "etsy",
+          "url": "https://www.etsy.com/listing/4646032122",
+          "kind": "digital"
+        },
+        {
+          "platform": "cults3d",
+          "url": "https://cults3d.com/en/3d-model/jewelry/spring-florals-12-flower-polymer-clay-earring-cutters-gothic-conservatory-bu",
+          "kind": "digital"
+        },
+        {
+          "platform": "gumroad",
+          "url": "https://valicestudio.gumroad.com/l/spring-florals",
+          "kind": "digital"
+        }
+      ]
+    },
+    {
+      "slug": "cathedral-clay-impressions",
+      "code": "VP019",
+      "group": "designs",
+      "name": "Cathedral Clay Impressions",
+      "tagline": "Twelve gothic texture plates, six motif stamps and a gold-tipped crown handle for polymer clay, all standing upright in a cathedral display rack with a single-stem bud vase.",
+      "summary": "Cathedral Clay Impressions is a 21-piece clay tool set in the Valice Studio Crown Collection language. It is made to stay out on your craft table where guests will notice it: plates filed like books behind a gothic arcade, stamps resting in front of the arches, and a fresh or dried flower rising from the central tower.",
+      "includes": [
+        "21 STL files (rack, 12 plates, 6 stamps, handle, fit test).",
+        "46 ready-to-print 3MF projects: 23 for PrusaSlicer and 23 for Bambu Studio (Bambu Lab A1 profile), with Ivory and GoldCrown versions of the rack and the handle. Other slicers can import the STLs directly.",
+        "One-page print guide (PDF), README, and license."
+      ],
+      "notes": [
+        "The plates and stamps are made for polymer clay and similar modeling compounds, not for food.",
+        "Fresh stems go in a glass test tube (not included): printed PLA is not guaranteed to hold water. Dried stems can go straight in."
+      ],
+      "slicer": "Slicer-verified in PrusaSlicer 2.8 and Bambu Studio 2.9.",
+      "images": [
+        {
+          "kind": "render",
+          "alt": "Cathedral Clay Impressions, 3D render",
+          "src": "/images/studio/cathedral-clay-impressions/hero-1600.webp",
+          "small": "/images/studio/cathedral-clay-impressions/hero-800.webp",
+          "width": 1600,
+          "height": 1200
+        },
+        {
+          "kind": "ai-mockup",
+          "alt": "Cathedral Clay Impressions in a home setting, AI-generated mockup made from our render",
+          "src": "/images/studio/cathedral-clay-impressions/scene-1600.webp",
+          "small": "/images/studio/cathedral-clay-impressions/scene-800.webp",
+          "width": 1600,
+          "height": 1200
+        },
+        {
+          "kind": "render",
+          "alt": "Cathedral Clay Impressions, the twelve texture plates, 3D render",
+          "src": "/images/studio/cathedral-clay-impressions/detail-1600.webp",
+          "small": "/images/studio/cathedral-clay-impressions/detail-800.webp",
+          "width": 1600,
+          "height": 1200
+        }
+      ],
+      "video": {
+        "src": "/video/studio/cathedral-clay-impressions.mp4",
+        "poster": "/images/studio/cathedral-clay-impressions/loop-poster.webp",
+        "width": 640,
+        "height": 480
+      },
+      "links": [
+        {
+          "platform": "etsy",
+          "url": "https://www.etsy.com/listing/4645930922",
+          "kind": "digital"
+        },
+        {
+          "platform": "cults3d",
+          "url": "https://cults3d.com/en/3d-model/jewelry/cathedral-clay-impressions-12-gothic-polymer-clay-texture-plates-6-stamps-cr",
+          "kind": "digital"
+        },
+        {
+          "platform": "gumroad",
+          "url": "https://valicestudio.gumroad.com/l/cathedral-clay-impressions",
+          "kind": "digital"
+        }
+      ]
+    },
+    {
+      "slug": "gothic-wedding-collection",
+      "code": "VP022",
+      "group": "designs",
+      "name": "Gothic Wedding Collection",
+      "tagline": "A gothic wedding card box with a gold crown, six place card holders, a table number arch and a guest book pen and ring stand, all in one cathedral style.",
+      "summary": "The Gothic Wedding Collection is a matching table set for a gothic-romance wedding: a four-part cathedral card box for the gift table, six place card holders, a table number arch and a guest book pen and ring stand. Tall pointed lancet arches stepped back in three crisp layers, deep vertical flutes, faceted stepped feet, gold-tipped crowns and an oval \"V\" medallion on the back tie the pieces together.",
+      "includes": [
+        "9 STL files (Card Box Base, Body, Lid and Crown; Place Card Holder, single and 6-up plate; Table Number Arch; Pen & Ring Stand; Tolerance Fit Test).",
+        "24 ready-to-print 3MF projects: 12 for PrusaSlicer and 12 for Bambu Studio (Bambu Lab A1 profile), with Gold and Ivory versions of the Crown Topper and Ivory and GoldCrown versions of the Table Number Arch and the Pen & Ring Stand. Other slicers can import the STLs directly.",
+        "One-page print guide (PDF), README, and license."
+      ],
+      "notes": [],
+      "slicer": "Slicer-verified in PrusaSlicer 2.8 and Bambu Studio 2.9.",
+      "images": [
+        {
+          "kind": "render",
+          "alt": "Gothic Wedding Collection, 3D render",
+          "src": "/images/studio/gothic-wedding-collection/hero-1600.webp",
+          "small": "/images/studio/gothic-wedding-collection/hero-800.webp",
+          "width": 1600,
+          "height": 1200
+        },
+        {
+          "kind": "ai-mockup",
+          "alt": "Gothic Wedding Collection in a home setting, AI-generated mockup made from our render",
+          "src": "/images/studio/gothic-wedding-collection/scene-1600.webp",
+          "small": "/images/studio/gothic-wedding-collection/scene-800.webp",
+          "width": 1600,
+          "height": 1200
+        },
+        {
+          "kind": "render",
+          "alt": "Gothic Wedding Collection, the card box, place card holders, table number arch and pen and ring stand, 3D render",
+          "src": "/images/studio/gothic-wedding-collection/detail-1600.webp",
+          "small": "/images/studio/gothic-wedding-collection/detail-800.webp",
+          "width": 1600,
+          "height": 1200
+        }
+      ],
+      "video": {
+        "src": "/video/studio/gothic-wedding-collection.mp4",
+        "poster": "/images/studio/gothic-wedding-collection/loop-poster.webp",
+        "width": 640,
+        "height": 480
+      },
+      "links": [
+        {
+          "platform": "etsy",
+          "url": "https://www.etsy.com/listing/4646035476",
+          "kind": "digital"
+        },
+        {
+          "platform": "cults3d",
+          "url": "https://cults3d.com/en/3d-model/home/gothic-wedding-collection-card-box-6-place-card-holders-table-number-arch",
+          "kind": "digital"
+        },
+        {
+          "platform": "gumroad",
+          "url": "https://valicestudio.gumroad.com/l/gothic-wedding-collection",
           "kind": "digital"
         }
       ]
@@ -1661,5 +1992,467 @@
       ]
     }
   ],
-  "apparel": []
+  "apparel": [
+    {
+      "slug": "rose-window-no-01",
+      "number": 1,
+      "name": "Rose Window No. 01",
+      "subtitle": "An imaginary Gothic rose window in stained-glass colours.",
+      "summary": "An imaginary cathedral rose window, designed from scratch: an eight-petal crimson rose at the centre, twelve crimson lancets around it and an outer ring of twenty-four blue lancets, all held in cream stone tracery. A fine ochre beaded ring frames the window.",
+      "collection": "Gothic Forms",
+      "colours": [
+        "Black",
+        "Navy"
+      ],
+      "mockup": {
+        "kind": "digital-mockup",
+        "alt": "Rose Window No. 01 on a t-shirt, digital mockup",
+        "src": "/images/studio/apparel/rose-window-no-01/mockup-1200.webp",
+        "small": "/images/studio/apparel/rose-window-no-01/mockup-600.webp",
+        "width": 1200,
+        "height": 1440
+      },
+      "art": {
+        "kind": "artwork",
+        "alt": "Rose Window No. 01, artwork preview",
+        "src": "/images/studio/apparel/rose-window-no-01/art-1200.webp",
+        "small": "/images/studio/apparel/rose-window-no-01/art-600.webp",
+        "width": 1200,
+        "height": 1440
+      }
+    },
+    {
+      "slug": "the-garden-in-stone",
+      "number": 2,
+      "name": "The Garden in Stone",
+      "subtitle": "A climbing rose grows inside a pointed Gothic niche, drawn as a cream and ochre engraving.",
+      "summary": "A climbing rose grows from a carved stone planter and fills a pointed Gothic niche, drawn as a fine engraving in cream and ochre. Five open roses, thorned stems and veined leaves rise between moulded jambs, under an arch lined with crockets and topped by a fleur finial.",
+      "collection": "Gothic Forms",
+      "colours": [
+        "Black",
+        "Navy",
+        "Dark Heather"
+      ],
+      "mockup": {
+        "kind": "digital-mockup",
+        "alt": "The Garden in Stone on a t-shirt, digital mockup",
+        "src": "/images/studio/apparel/the-garden-in-stone/mockup-1200.webp",
+        "small": "/images/studio/apparel/the-garden-in-stone/mockup-600.webp",
+        "width": 1200,
+        "height": 1440
+      },
+      "art": {
+        "kind": "artwork",
+        "alt": "The Garden in Stone, artwork preview",
+        "src": "/images/studio/apparel/the-garden-in-stone/art-1200.webp",
+        "small": "/images/studio/apparel/the-garden-in-stone/art-600.webp",
+        "width": 1200,
+        "height": 1440
+      }
+    },
+    {
+      "slug": "the-gothic-herbarium",
+      "number": 3,
+      "name": "The Gothic Herbarium",
+      "subtitle": "Four specimen plants, roots and all, in the bays of a gabled Gothic arcade.",
+      "summary": "Four specimen plants drawn whole, roots and all, as on an old herbarium sheet: a Madonna lily with its bulb, a wild rose with hips, a thistle with its tap root and a bearded iris with its rhizome. Each stands in its own bay of a gabled Gothic arcade, above a plate numbered I to IV.",
+      "collection": "Gothic Forms",
+      "colours": [
+        "Black",
+        "Navy",
+        "Dark Heather"
+      ],
+      "mockup": {
+        "kind": "digital-mockup",
+        "alt": "The Gothic Herbarium on a t-shirt, digital mockup",
+        "src": "/images/studio/apparel/the-gothic-herbarium/mockup-1200.webp",
+        "small": "/images/studio/apparel/the-gothic-herbarium/mockup-600.webp",
+        "width": 1200,
+        "height": 1440
+      },
+      "art": {
+        "kind": "artwork",
+        "alt": "The Gothic Herbarium, artwork preview",
+        "src": "/images/studio/apparel/the-gothic-herbarium/art-1200.webp",
+        "small": "/images/studio/apparel/the-gothic-herbarium/art-600.webp",
+        "width": 1200,
+        "height": 1440
+      }
+    },
+    {
+      "slug": "fleur-de-lis-reliquary",
+      "number": 4,
+      "name": "Fleur-de-Lis Reliquary",
+      "subtitle": "An original fleur-de-lis in a Gothic reliquary, under a slender crown.",
+      "summary": "An original fleur-de-lis in solid ochre with engraved lines, a small two-light Gothic window set into its central petal. It stands like a relic in a Gothic shrine, under a pointed window with a rose roundel, between two crocketed pinnacles, with a slender crown on the apex and a knop and foot below.",
+      "collection": "Gothic Forms",
+      "colours": [
+        "Black",
+        "Navy",
+        "Dark Heather"
+      ],
+      "mockup": {
+        "kind": "digital-mockup",
+        "alt": "Fleur-de-Lis Reliquary on a t-shirt, digital mockup",
+        "src": "/images/studio/apparel/fleur-de-lis-reliquary/mockup-1200.webp",
+        "small": "/images/studio/apparel/fleur-de-lis-reliquary/mockup-600.webp",
+        "width": 1200,
+        "height": 1440
+      },
+      "art": {
+        "kind": "artwork",
+        "alt": "Fleur-de-Lis Reliquary, artwork preview",
+        "src": "/images/studio/apparel/fleur-de-lis-reliquary/art-1200.webp",
+        "small": "/images/studio/apparel/fleur-de-lis-reliquary/art-600.webp",
+        "width": 1200,
+        "height": 1440
+      }
+    },
+    {
+      "slug": "the-quiet-cathedral",
+      "number": 5,
+      "name": "The Quiet Cathedral",
+      "subtitle": "The west front of an imaginary Gothic cathedral, drawn as an architect's elevation.",
+      "summary": "The west front of a cathedral that was never built, drawn like an architect's elevation: two towers with octagonal spires, a rose window, three deep portals with ironwork hinges, a gallery of small arches, buttresses and crocketed pinnacles. Cream line work with ochre tracery.",
+      "collection": "Gothic Forms",
+      "colours": [
+        "Black",
+        "Navy",
+        "Dark Heather"
+      ],
+      "mockup": {
+        "kind": "digital-mockup",
+        "alt": "The Quiet Cathedral on a t-shirt, digital mockup",
+        "src": "/images/studio/apparel/the-quiet-cathedral/mockup-1200.webp",
+        "small": "/images/studio/apparel/the-quiet-cathedral/mockup-600.webp",
+        "width": 1200,
+        "height": 1440
+      },
+      "art": {
+        "kind": "artwork",
+        "alt": "The Quiet Cathedral, artwork preview",
+        "src": "/images/studio/apparel/the-quiet-cathedral/art-1200.webp",
+        "small": "/images/studio/apparel/the-quiet-cathedral/art-600.webp",
+        "width": 1200,
+        "height": 1440
+      }
+    },
+    {
+      "slug": "the-crowned-rose",
+      "number": 6,
+      "name": "The Crowned Rose",
+      "subtitle": "A great ochre rose wearing a cream crown set slightly askew, in a fine pointed-arch frame.",
+      "summary": "One large rose in solid ochre, its three rings of petals and spiral heart picked out with engraved lines, wears a cream crown set slightly askew. It stands on a thorned stem with two veined leaves inside a fine pointed arch edged with a row of beads.",
+      "collection": "Gothic Forms",
+      "colours": [
+        "Black",
+        "Navy",
+        "Dark Heather"
+      ],
+      "mockup": {
+        "kind": "digital-mockup",
+        "alt": "The Crowned Rose on a t-shirt, digital mockup",
+        "src": "/images/studio/apparel/the-crowned-rose/mockup-1200.webp",
+        "small": "/images/studio/apparel/the-crowned-rose/mockup-600.webp",
+        "width": 1200,
+        "height": 1440
+      },
+      "art": {
+        "kind": "artwork",
+        "alt": "The Crowned Rose, artwork preview",
+        "src": "/images/studio/apparel/the-crowned-rose/art-1200.webp",
+        "small": "/images/studio/apparel/the-crowned-rose/art-600.webp",
+        "width": 1200,
+        "height": 1440
+      }
+    },
+    {
+      "slug": "celestial-lancet",
+      "number": 7,
+      "name": "Celestial Lancet",
+      "subtitle": "Eight Gothic lancets carry the phases of the moon around an ochre star with a crescent at its heart.",
+      "summary": "A round Gothic window drawn in cream line: eight cusped lancets radiate from a central roundel, and each one holds a phase of the moon, from new moon to full and back, under a small star. At the centre an eight-pointed ochre star carries a cream crescent in its heart, and a border of small stars runs between the outer mouldings.",
+      "collection": "Gothic Forms",
+      "colours": [
+        "Black",
+        "Navy",
+        "Dark Heather"
+      ],
+      "mockup": {
+        "kind": "digital-mockup",
+        "alt": "Celestial Lancet on a t-shirt, digital mockup",
+        "src": "/images/studio/apparel/celestial-lancet/mockup-1200.webp",
+        "small": "/images/studio/apparel/celestial-lancet/mockup-600.webp",
+        "width": 1200,
+        "height": 1440
+      },
+      "art": {
+        "kind": "artwork",
+        "alt": "Celestial Lancet, artwork preview",
+        "src": "/images/studio/apparel/celestial-lancet/art-1200.webp",
+        "small": "/images/studio/apparel/celestial-lancet/art-600.webp",
+        "width": 1200,
+        "height": 1440
+      }
+    },
+    {
+      "slug": "a-heart-in-glass",
+      "number": 8,
+      "name": "A Heart in Glass",
+      "subtitle": "A crimson heart of leaded glass set in the tracery of a pointed Gothic window.",
+      "summary": "A Valentine's design in the Gothic manner: the head of a pointed window is filled by a heart-shaped light of crimson glass, with a rose border, leaded panes and a small ochre quatrefoil at its centre. Ivory stone tracery holds it above two tall lights glazed in a fine lattice.",
+      "collection": "Seasonal",
+      "season": "Valentine's Day",
+      "colours": [
+        "Black",
+        "Navy"
+      ],
+      "mockup": {
+        "kind": "digital-mockup",
+        "alt": "A Heart in Glass on a t-shirt, digital mockup",
+        "src": "/images/studio/apparel/a-heart-in-glass/mockup-1200.webp",
+        "small": "/images/studio/apparel/a-heart-in-glass/mockup-600.webp",
+        "width": 1200,
+        "height": 1440
+      },
+      "art": {
+        "kind": "artwork",
+        "alt": "A Heart in Glass, artwork preview",
+        "src": "/images/studio/apparel/a-heart-in-glass/art-1200.webp",
+        "small": "/images/studio/apparel/a-heart-in-glass/art-600.webp",
+        "width": 1200,
+        "height": 1440
+      }
+    },
+    {
+      "slug": "the-rainbow-rose-window",
+      "number": 9,
+      "name": "The Rainbow Rose Window",
+      "subtitle": "A Gothic rose window whose glass carries the rainbow all the way round the wheel.",
+      "summary": "A Pride design without a slogan: a Gothic rose window of ivory stone whose leaded glass carries the six colours of the rainbow round the wheel. Twelve cusped lancets, two for each colour, surround a six-petal rose in the same spectrum, with small ochre trefoils between the arches and a rim of little pointed lights.",
+      "collection": "Seasonal",
+      "season": "Pride",
+      "colours": [
+        "Black",
+        "Navy"
+      ],
+      "mockup": {
+        "kind": "digital-mockup",
+        "alt": "The Rainbow Rose Window on a t-shirt, digital mockup",
+        "src": "/images/studio/apparel/the-rainbow-rose-window/mockup-1200.webp",
+        "small": "/images/studio/apparel/the-rainbow-rose-window/mockup-600.webp",
+        "width": 1200,
+        "height": 1440
+      },
+      "art": {
+        "kind": "artwork",
+        "alt": "The Rainbow Rose Window, artwork preview",
+        "src": "/images/studio/apparel/the-rainbow-rose-window/art-1200.webp",
+        "small": "/images/studio/apparel/the-rainbow-rose-window/art-600.webp",
+        "width": 1200,
+        "height": 1440
+      }
+    },
+    {
+      "slug": "the-last-light-of-october",
+      "number": 10,
+      "name": "The Last Light of October",
+      "subtitle": "A Gothic church doorway left ajar under a crescent moon, its lamplight falling down the steps.",
+      "summary": "A Halloween design with no fright in it: a Gothic church doorway stands with one leaf ajar, and warm ochre lamplight falls down its three steps. A crescent moon hangs in the tip of a crocketed ogee arch, five bats cross the night, and a border of stars, dots and small crescents runs round the frame.",
+      "collection": "Seasonal",
+      "season": "Halloween",
+      "colours": [
+        "Black",
+        "Navy",
+        "Dark Heather"
+      ],
+      "mockup": {
+        "kind": "digital-mockup",
+        "alt": "The Last Light of October on a t-shirt, digital mockup",
+        "src": "/images/studio/apparel/the-last-light-of-october/mockup-1200.webp",
+        "small": "/images/studio/apparel/the-last-light-of-october/mockup-600.webp",
+        "width": 1200,
+        "height": 1440
+      },
+      "art": {
+        "kind": "artwork",
+        "alt": "The Last Light of October, artwork preview",
+        "src": "/images/studio/apparel/the-last-light-of-october/art-1200.webp",
+        "small": "/images/studio/apparel/the-last-light-of-october/art-600.webp",
+        "width": 1200,
+        "height": 1440
+      }
+    },
+    {
+      "slug": "the-cat-at-vespers",
+      "number": 11,
+      "name": "The Cat at Vespers",
+      "subtitle": "A cat on the sill of a Gothic window, a dark silhouette against the evening glass.",
+      "summary": "A cat sits on the sill of a tall Gothic window, seen from behind as it watches the evening. Its silhouette is one dark pane edged in cream, set against warm ochre glass in ivory stone tracery, with a small cream crescent in the quatrefoil overhead.",
+      "collection": "For cat people",
+      "colours": [
+        "Black",
+        "Navy",
+        "Dark Heather"
+      ],
+      "mockup": {
+        "kind": "digital-mockup",
+        "alt": "The Cat at Vespers on a t-shirt, digital mockup",
+        "src": "/images/studio/apparel/the-cat-at-vespers/mockup-1200.webp",
+        "small": "/images/studio/apparel/the-cat-at-vespers/mockup-600.webp",
+        "width": 1200,
+        "height": 1440
+      },
+      "art": {
+        "kind": "artwork",
+        "alt": "The Cat at Vespers, artwork preview",
+        "src": "/images/studio/apparel/the-cat-at-vespers/art-1200.webp",
+        "small": "/images/studio/apparel/the-cat-at-vespers/art-600.webp",
+        "width": 1200,
+        "height": 1440
+      }
+    },
+    {
+      "slug": "keeper-of-the-parapet",
+      "number": 12,
+      "name": "Keeper of the Parapet",
+      "subtitle": "A winged stone cat keeps watch from a cathedral parapet under an engraved moon.",
+      "summary": "A stone cat with small folded bat wings sits on the pier of a cathedral parapet, tail hanging down the stone, keeping watch under a great moon engraved in fine ochre lines. The parapet below is drawn in cream line work with pierced quatrefoils and two pinnacles.",
+      "collection": "For cat people",
+      "colours": [
+        "Black",
+        "Navy",
+        "Dark Heather"
+      ],
+      "mockup": {
+        "kind": "digital-mockup",
+        "alt": "Keeper of the Parapet on a t-shirt, digital mockup",
+        "src": "/images/studio/apparel/keeper-of-the-parapet/mockup-1200.webp",
+        "small": "/images/studio/apparel/keeper-of-the-parapet/mockup-600.webp",
+        "width": 1200,
+        "height": 1440
+      },
+      "art": {
+        "kind": "artwork",
+        "alt": "Keeper of the Parapet, artwork preview",
+        "src": "/images/studio/apparel/keeper-of-the-parapet/art-1200.webp",
+        "small": "/images/studio/apparel/keeper-of-the-parapet/art-600.webp",
+        "width": 1200,
+        "height": 1440
+      }
+    },
+    {
+      "slug": "the-watchful-rose",
+      "number": 13,
+      "name": "The Watchful Rose",
+      "subtitle": "A rose window whose tracery is a cat's face, with amber eyes and stone whiskers.",
+      "summary": "A round Gothic rose window whose tracery is a cat's face, with pointed gables for ears and amber lights with dark slit pupils for eyes. A rose-pink nose, stone whiskers and brow stripes complete the face, inside a ring of thirty blue and teal lancets.",
+      "collection": "For cat people",
+      "colours": [
+        "Black",
+        "Navy"
+      ],
+      "mockup": {
+        "kind": "digital-mockup",
+        "alt": "The Watchful Rose on a t-shirt, digital mockup",
+        "src": "/images/studio/apparel/the-watchful-rose/mockup-1200.webp",
+        "small": "/images/studio/apparel/the-watchful-rose/mockup-600.webp",
+        "width": 1200,
+        "height": 1440
+      },
+      "art": {
+        "kind": "artwork",
+        "alt": "The Watchful Rose, artwork preview",
+        "src": "/images/studio/apparel/the-watchful-rose/art-1200.webp",
+        "small": "/images/studio/apparel/the-watchful-rose/art-600.webp",
+        "width": 1200,
+        "height": 1440
+      }
+    },
+    {
+      "slug": "littera-prima",
+      "number": 14,
+      "name": "Littera Prima",
+      "subtitle": "An illuminated initial A with an apple in its counter and two crossed quills behind the page.",
+      "summary": "An illuminated initial in the manner of a Gothic manuscript: an ochre capital A in a dotted square frame, with ivy scrolls and ochre leaves round it. A red apple sits in the letter, and two crossed feather quills lie behind the page.",
+      "collection": "For teachers",
+      "colours": [
+        "Black",
+        "Navy"
+      ],
+      "mockup": {
+        "kind": "digital-mockup",
+        "alt": "Littera Prima on a t-shirt, digital mockup",
+        "src": "/images/studio/apparel/littera-prima/mockup-1200.webp",
+        "small": "/images/studio/apparel/littera-prima/mockup-600.webp",
+        "width": 1200,
+        "height": 1440
+      },
+      "art": {
+        "kind": "artwork",
+        "alt": "Littera Prima, artwork preview",
+        "src": "/images/studio/apparel/littera-prima/art-1200.webp",
+        "small": "/images/studio/apparel/littera-prima/art-600.webp",
+        "width": 1200,
+        "height": 1440
+      }
+    },
+    {
+      "slug": "the-scriptorium",
+      "number": 15,
+      "name": "The Scriptorium",
+      "subtitle": "A Gothic niche with a chalk slate, books, dividers and a lit candle.",
+      "summary": "A crocketed Gothic niche like a cloister's study carrel, with a slate on which a pointed arch is drawn in chalk from two circles, the same geometry as the stone around it. Below stand chalk, a stack of books, a pair of dividers and a lit candle.",
+      "collection": "For teachers",
+      "colours": [
+        "Black",
+        "Navy",
+        "Dark Heather"
+      ],
+      "mockup": {
+        "kind": "digital-mockup",
+        "alt": "The Scriptorium on a t-shirt, digital mockup",
+        "src": "/images/studio/apparel/the-scriptorium/mockup-1200.webp",
+        "small": "/images/studio/apparel/the-scriptorium/mockup-600.webp",
+        "width": 1200,
+        "height": 1440
+      },
+      "art": {
+        "kind": "artwork",
+        "alt": "The Scriptorium, artwork preview",
+        "src": "/images/studio/apparel/the-scriptorium/art-1200.webp",
+        "small": "/images/studio/apparel/the-scriptorium/art-600.webp",
+        "width": 1200,
+        "height": 1440
+      }
+    },
+    {
+      "slug": "rosa-scholarum",
+      "number": 16,
+      "name": "Rosa Scholarum",
+      "subtitle": "A rose window of rulers, pencils and books, with an open book at its heart.",
+      "summary": "A rose window built from a classroom: six rulers with carved tick marks are its stone spokes, and a glass pencil points to the centre in each light. An open book lies at the hub in warm light, and a ring of book spines of different heights stands round the rim.",
+      "collection": "For teachers",
+      "colours": [
+        "Black",
+        "Navy"
+      ],
+      "mockup": {
+        "kind": "digital-mockup",
+        "alt": "Rosa Scholarum on a t-shirt, digital mockup",
+        "src": "/images/studio/apparel/rosa-scholarum/mockup-1200.webp",
+        "small": "/images/studio/apparel/rosa-scholarum/mockup-600.webp",
+        "width": 1200,
+        "height": 1440
+      },
+      "art": {
+        "kind": "artwork",
+        "alt": "Rosa Scholarum, artwork preview",
+        "src": "/images/studio/apparel/rosa-scholarum/art-1200.webp",
+        "small": "/images/studio/apparel/rosa-scholarum/art-600.webp",
+        "width": 1200,
+        "height": 1440
+      }
+    }
+  ]
 }

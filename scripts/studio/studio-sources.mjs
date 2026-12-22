@@ -74,3 +74,22 @@ export function loopFramesDir(root, loopCode) {
 export function cutoutSource(root, code) {
   return join(productFolder(root, code), "ilan", "gorseller", "site_seffaf_1600.png");
 }
+
+/**
+ * The web package of the Amazon Merch collection (Gothic Forms, Vol. 1):
+ * `merch.json` and, beside it, `<slug>.webp` (the flat art) and
+ * `<slug>-mockup.webp` (the art on a drawn shirt), both 1200 × 1440.
+ */
+export function merchExportDir(root) {
+  return join(root, "Amazon-Merch-on-Demand", "gothic-forms-vol1", "site-export");
+}
+
+/** The collection's designs, in design order. */
+export function readMerch(root) {
+  return JSON.parse(readText(join(merchExportDir(root), "merch.json")));
+}
+
+/** The source file of one apparel picture ("art" or "mockup"). */
+export function apparelSource(root, design, name) {
+  return join(merchExportDir(root), name === "art" ? design.art : design.mockup);
+}

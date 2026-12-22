@@ -88,15 +88,28 @@ export interface StudioBundle {
 }
 
 /**
- * An apparel design (to be sold through Amazon). The section is ready but
- * empty: it renders only when the data has entries.
+ * An apparel design: a t-shirt artwork prepared for Amazon Merch on Demand and
+ * not on Amazon yet. Until a design is live it carries no link, price or ASIN
+ * (a live design is listed on /merch with its listing instead). Its two
+ * pictures are 5:6 WebPs made at 600 and 1200 px: a digital mockup on a drawn
+ * shirt and the flat artwork; neither is a photograph.
  */
 export interface StudioApparelDesign {
   slug: string;
+  /** Its number in the collection. */
+  number: number;
   name: string;
+  /** One line: what the artwork shows. */
+  subtitle: string;
   summary: string;
-  image: StudioImage;
-  links: { url: string; label: string }[];
+  /** "Gothic Forms", "Seasonal", "For cat people", "For teachers". */
+  collection: string;
+  /** The occasion of a seasonal design ("Valentine's Day", "Pride", "Halloween"). */
+  season?: string;
+  /** The shirt colours the artwork is prepared for. */
+  colours: string[];
+  mockup: StudioImage;
+  art: StudioImage;
 }
 
 export interface StudioCutout {
@@ -137,6 +150,17 @@ export const IMAGE_KIND_LABEL: Record<StudioImageKind, string> = {
 
 /** The one sentence every 3D design is introduced with. */
 export const STUDIO_CAD_LINE = "Designed with AI-assisted parametric CAD under our creative direction.";
+
+/** How the apparel artwork was made, said once for the collection. */
+export const STUDIO_APPAREL_LINE =
+  "The artwork is drawn as vector shapes in code by an AI assistant, under our creative direction; no image generator, stock art or photograph was used.";
+
+/** "Prepared for black, navy and dark heather shirts." */
+export function apparelColourLine(colours: string[]): string {
+  const words = colours.map((c) => c.toLowerCase());
+  const list = words.length > 1 ? `${words.slice(0, -1).join(", ")} and ${words[words.length - 1]}` : (words[0] ?? "");
+  return `Prepared for ${list} shirts.`;
+}
 
 export function studioProducts(group: StudioGroup, data: StudioData = STUDIO): StudioProduct[] {
   return data.products.filter((p) => p.group === group);

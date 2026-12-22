@@ -37,12 +37,12 @@ describe("src/content/studio.json", () => {
     expect(validateStudioData(STUDIO)).toEqual([]);
   });
 
-  it("lists designs, art and printed goods, and none of the designs still in production", () => {
+  it("lists designs, art and printed goods, and not the design still in production", () => {
     expect(studioProducts("designs").length).toBeGreaterThan(0);
     expect(studioProducts("art").length).toBeGreaterThan(0);
     expect(studioProducts("printed").length).toBeGreaterThan(0);
     const codes = STUDIO.products.map((p) => p.code);
-    for (const code of ["VP018", "VP019", "VP020", "VP021", "VP022", "VP023"]) expect(codes).not.toContain(code);
+    expect(codes).not.toContain("VP021");
   });
 
   it("links every button to its own listing: well-formed, and never the same listing under two products", () => {
@@ -79,6 +79,12 @@ describe("src/content/studio.json", () => {
         expect(sizeOf(img.small)?.width, img.small).toBe(800);
       }
     }
+    for (const a of STUDIO.apparel) {
+      for (const img of [a.mockup, a.art]) {
+        expect(sizeOf(img.src), img.src).toEqual({ width: img.width, height: img.height });
+        expect(sizeOf(img.small)?.width, img.small).toBe(600);
+      }
+    }
     for (const c of STUDIO.hero.cutouts) expect(sizeOf(c.src), c.src).toEqual({ width: c.width, height: c.height });
     if (STUDIO.og) expect(statSync(join(PUBLIC, STUDIO.og.src)).size).toBeGreaterThan(0);
   });
@@ -105,9 +111,22 @@ describe("src/content/studio.json", () => {
     expect(raw).not.toMatch(/[$€£]\s?\d/);
   });
 
-  it("is dated by when the records were read, and has a place for apparel designs", () => {
+  it("is dated by when the records were read", () => {
     expect(STUDIO.recordsCheckedOn).toMatch(/^\d{4}-\d{2}-\d{2}$/);
-    expect(Array.isArray(STUDIO.apparel)).toBe(true);
+  });
+
+  it("shows the apparel designs as not on Amazon yet: labelled pictures, no link, no ASIN", () => {
+    expect(STUDIO.apparel.length).toBeGreaterThan(0);
+    const slugs = new Set<string>();
+    for (const a of STUDIO.apparel) {
+      expect(slugs.has(a.slug), a.slug).toBe(false);
+      slugs.add(a.slug);
+      expect(a.mockup.kind, a.slug).toBe("digital-mockup");
+      expect(a.art.kind, a.slug).toBe("artwork");
+      expect(a.colours.length, a.slug).toBeGreaterThan(0);
+      expect(a, a.slug).not.toHaveProperty("links");
+    }
+    expect(JSON.stringify(STUDIO.apparel)).not.toMatch(/amazon\.com|\bB0[0-9A-Z]{8}\b/);
   });
 });
 

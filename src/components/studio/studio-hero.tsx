@@ -99,6 +99,9 @@ export function StudioHero({ data }: { data: StudioData }) {
               <li><a className="inline-flex min-h-11 items-center hover:text-[#f1e3c0]" href="#art">Wall art</a></li>
               <li><a className="inline-flex min-h-11 items-center hover:text-[#f1e3c0]" href="#printed">Printed goods</a></li>
               <li><a className="inline-flex min-h-11 items-center hover:text-[#f1e3c0]" href="#bundles">Bundles</a></li>
+              {data.apparel.length > 0 && (
+                <li><a className="inline-flex min-h-11 items-center hover:text-[#f1e3c0]" href="#apparel">T-shirt designs</a></li>
+              )}
             </ul>
           </nav>
         </div>
