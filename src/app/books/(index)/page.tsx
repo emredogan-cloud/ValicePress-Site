@@ -6,6 +6,7 @@ import { buildPageMetadata } from "@/lib/metadata";
 import { CampaignCountdown } from "@/components/campaign/campaign-countdown";
 import { CatalogHero } from "@/components/catalog/catalog-hero";
 import { CatalogShell } from "@/components/catalog/catalog-shell";
+import { ShelfLinkForward } from "@/components/catalog/shelf-link-forward";
 import {
   toCatalogItems,
   type CatalogItem,
@@ -48,7 +49,9 @@ export const metadata: Metadata = buildPageMetadata({
  * from October, four to five screens of tower before the first card; it is
  * now `/library`, which the header's "Library" opens, and this page links to
  * it from under its heading. The grid's first row is the first screen again,
- * so its covers are preloaded again (`priorityCovers`).
+ * so its covers are preloaded again (`priorityCovers`). A shelf link shared
+ * from the old page (`/books#shelf-romance`) goes on to the same shelf on
+ * `/library` (`<ShelfLinkForward>`).
  */
 export default async function BooksCatalogPage() {
   // `toCatalogItems` attaches each book's real cover from the asset
@@ -57,6 +60,7 @@ export default async function BooksCatalogPage() {
 
   return (
     <div className="cinematic-root">
+      <ShelfLinkForward />
       <CinematicHeader active="books" />
 
       <main id="main-content" className="relative z-10">
