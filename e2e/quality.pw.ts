@@ -190,15 +190,24 @@ test.describe("images — the pictures that were delivered at three times their 
     expect(r.n, "covers on the page").toBeGreaterThan(0);
     expect(r.worst, r.detail).toBeLessThanOrEqual(LIMIT);
   });
+
+  // The plan's optimiser allowance ran out once (2026-12-21) and every uncached /_next/image answered 402;
+  // the static loader (src/lib/static-image-loader.ts) keeps every picture off it.
+  test("no picture on /books is sent through the image optimiser", async ({ page }) => {
+    await page.goto("/books");
+    await scrollThrough(page);
+    const viaOptimiser = await page.locator('img[src*="/_next/image"], img[srcset*="/_next/image"]').count();
+    expect(viaOptimiser).toBe(0);
+  });
 });
 
 test.describe("caching — the press's own pictures are not re-fetched on every page", () => {
-  test("/images/** answers with a cache lifetime, and the optimiser's output with one too", async ({ request }) => {
+  test("/images/** answers with a cache lifetime, a cover's pre-built copy too", async ({ request }) => {
     const own = await request.get("/images/books/weather-permitting.webp");
     expect(own.status()).toBe(200);
     expect(own.headers()["cache-control"] ?? "", "a file under /public/images").toMatch(/max-age=(\d{5,})/);
-    const opt = await request.get("/_next/image?url=%2Fimages%2Fbooks%2Fweather-permitting.webp&w=640&q=75");
-    expect(opt.status()).toBe(200);
-    expect(opt.headers()["cache-control"] ?? "", "the optimiser's output").toMatch(/max-age=(\d{4,})/);
+    const copy = await request.get("/images/books/w256/weather-permitting.webp");
+    expect(copy.status()).toBe(200);
+    expect(copy.headers()["cache-control"] ?? "", "a cover's 256 px copy").toMatch(/max-age=(\d{5,})/);
   });
 });

@@ -6,7 +6,8 @@
  * shelf's name, the cove light and the floor are drawn on a 2D canvas when the
  * scene starts, from the palette — a few milliseconds, no download, and no
  * picture of anything that is not in the catalogue. The only files the scene
- * fetches are the covers, the same 432 px thumbs the homepage shelf draws.
+ * fetches are the covers: the same 432 px thumbs the homepage shelf draws, or
+ * their 256 px copies (`coverTextureSrc`).
  *
  * The names painted on the bands are decoration: the canvas is `aria-hidden`,
  * and the readable name is the HTML rail's.
@@ -18,6 +19,8 @@ import {
   SRGBColorSpace,
   Texture,
 } from "three";
+
+import { coverCopySrc } from "@/lib/cover-copies";
 
 import { LIBRARY_PALETTE } from "../palette";
 
@@ -269,11 +272,14 @@ function pump() {
  *   - a high-density desktop screen (more than 1.25 device pixels per CSS
  *     pixel) gets the 432 px thumb built for the homepage shelf — about twice
  *     the pixels it shows;
- *   - everything else gets a 256 px copy from the site's own image optimiser:
- *     measured 21.5 kB against the thumb's 53.3 kB for the same cover, under
- *     half the GPU memory, and still 2.5× the pixels of a 1× desktop's cover.
+ *   - everything else gets the cover's pre-built 256 px copy (`w256/`, see
+ *     `cover-copies.ts`): under half the bytes and half the GPU memory of the
+ *     thumb, and still 2.5× the pixels of a 1× desktop's cover.
  * Sending the thumb to a 1× screen was 4.3× the pixels it could show — waste
  * with no quality to lose (the rule `scripts/perf/page-weight.mjs` applies).
+ * The 256 px copy used to come from the site's image optimiser, until the
+ * plan's monthly allowance ran out (2026-12-21) and every uncached request for
+ * it answered 402: a cover that failed to load left its slot empty.
  */
 export function coverTextureSrc(
   book: { textureSrc: string | null; item: { coverSrc?: string | null } },
@@ -281,7 +287,8 @@ export function coverTextureSrc(
   devicePixelRatio: number,
 ): string | null {
   if ((quality === "low" || devicePixelRatio <= 1.25) && book.item.coverSrc) {
-    return `/_next/image?url=${encodeURIComponent(book.item.coverSrc)}&w=256&q=75`;
+    const copy = coverCopySrc(book.item.coverSrc, 256);
+    if (copy) return copy;
   }
   return book.textureSrc;
 }

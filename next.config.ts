@@ -95,10 +95,13 @@ function buildCustomR2RemotePattern():
 
 const nextConfig: NextConfig = {
   images: {
-    // WebP (the default) on purpose. AVIF was measured on the covers at the same quality setting and saves
-    // 3–20% (about 8% on average: 68 vs 72 kB, 128 vs 149 kB, 156 vs 161 kB, 57 vs 72 kB) — but the sources
-    // are lossy WebP already, so an AVIF copy is a second lossy generation of the same picture: a few
-    // kilobytes for a cost in quality that was not measured, on art whose quality is the product.
+    // Every picture is served as the static file it is, not by Vercel's optimiser: the Hobby plan's 5,000
+    // monthly transformations ran out on 2026-12-21 and every uncached `/_next/image` then answered 402, so
+    // new covers never drew. The loader picks a cover's pre-built copy by width; see its header.
+    loader: "custom",
+    loaderFile: "./src/lib/static-image-loader.ts",
+    // Read only by the optimiser, which the custom loader no longer calls; kept so going back is one line.
+    // (Its output was WebP on purpose: AVIF saved ~8% on the covers but re-encoded already-lossy WebP.)
     remotePatterns: [
       { protocol: "https", hostname: "*.r2.cloudflarestorage.com" },
       { protocol: "https", hostname: "**.r2.cloudflarestorage.com" },
