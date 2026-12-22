@@ -10,13 +10,14 @@ const SPOTS = [
 
 function Cutout({ cutout, spot, priority }: { cutout: StudioCutout; spot: (typeof SPOTS)[number]; priority: boolean }) {
   return (
+    // All three stand in the first screen on a desktop, so none is lazy (35-125 KB each); the centre one goes first.
     // eslint-disable-next-line @next/next/no-img-element -- a transparent WebP render at its own size; nothing for an optimiser to do.
     <img
       src={cutout.src}
       alt={cutout.alt}
       width={cutout.width}
       height={cutout.height}
-      loading={priority ? "eager" : "lazy"}
+      loading="eager"
       fetchPriority={priority ? "high" : "auto"}
       decoding="async"
       className="absolute w-auto drop-shadow-[0_24px_30px_rgba(0,0,0,0.55)]"
