@@ -578,6 +578,66 @@
       ]
     },
     {
+      "slug": "gothic-gallery-frames",
+      "code": "VP021",
+      "group": "designs",
+      "name": "Gothic Gallery Frames",
+      "tagline": "Frame your favorite photo or art print in a gothic lancet arch, then set a single fresh stem beside it in the matching bud vase.",
+      "summary": "Gothic Gallery Frames is a set of three cathedral-style picture frames and a bud vase in the Valice Studio Crown Collection style. Each frame has a three-step pointed arch, fluted pilasters with faceted diamond finials, a crown of sharp gold-tipped leaves and a stepped foot. Your print slides in from the back, and the same frame stands on a table or hangs on the wall.",
+      "includes": [
+        "11 STL files.",
+        "30 ready-to-print 3MF projects: 15 for PrusaSlicer and 15 for Bambu Studio (Bambu Lab A1 profile). Each frame and the bud vase come in Ivory and GoldCrown versions. Other slicers can import the STLs directly.",
+        "One-page print guide (PDF), README, and license."
+      ],
+      "notes": [
+        "Fresh stems go in a glass test tube (not included): printed PLA is not guaranteed to hold water. Dried stems can go straight in."
+      ],
+      "slicer": "Slicer-verified in PrusaSlicer 2.8 and Bambu Studio 2.9.",
+      "images": [
+        {
+          "kind": "render",
+          "alt": "Gothic Gallery Frames, 3D render",
+          "src": "/images/studio/gothic-gallery-frames/hero-1600.webp",
+          "small": "/images/studio/gothic-gallery-frames/hero-800.webp",
+          "width": 1600,
+          "height": 1200
+        },
+        {
+          "kind": "ai-mockup",
+          "alt": "Gothic Gallery Frames in a home setting, AI-generated mockup made from our render",
+          "src": "/images/studio/gothic-gallery-frames/scene-1600.webp",
+          "small": "/images/studio/gothic-gallery-frames/scene-800.webp",
+          "width": 1600,
+          "height": 1200
+        },
+        {
+          "kind": "render",
+          "alt": "Gothic Gallery Frames, close-up of a gold-tipped crown, 3D render",
+          "src": "/images/studio/gothic-gallery-frames/detail-1600.webp",
+          "small": "/images/studio/gothic-gallery-frames/detail-800.webp",
+          "width": 1600,
+          "height": 1200
+        }
+      ],
+      "links": [
+        {
+          "platform": "etsy",
+          "url": "https://www.etsy.com/listing/4646111597",
+          "kind": "digital"
+        },
+        {
+          "platform": "cults3d",
+          "url": "https://cults3d.com/en/3d-model/home/gothic-gallery-frames-lancet-arch-photo-frames-4x6-5x7-5x5-with-bud-vase-11",
+          "kind": "digital"
+        },
+        {
+          "platform": "gumroad",
+          "url": "https://valicestudio.gumroad.com/l/gothic-gallery-frames",
+          "kind": "digital"
+        }
+      ]
+    },
+    {
       "slug": "crown-patisserie",
       "code": "VP009",
       "group": "designs",
