@@ -54,7 +54,7 @@ import {
   turnedCentre,
 } from "./library-geometry";
 import { LibraryList, type OpenVia } from "./library-list";
-import { PENDING, chooseView, failScene, forgetFailure, probeDevice, readMode, subscribeMode } from "./library-mode";
+import { PENDING, chooseView, failScene, probeDevice, readMode, retryScene, subscribeMode } from "./library-mode";
 import { LibraryPoster } from "./library-poster";
 import { LibraryStrips } from "./library-strips";
 import type { LibraryBook, LibraryShelves } from "./library-shelves";
@@ -188,10 +188,9 @@ export function SpiralLibrary({ library }: { library: LibraryShelves }) {
     [crossShelfCategories, placed],
   );
 
-  // ---- a visit: the device asked once per page, after paint; a failure forgotten on leaving ----
+  // ---- a visit: the device asked once per page, after paint --------------------
   useEffect(() => {
     probeDevice();
-    return () => forgetFailure();
   }, []);
 
   // ---- a scene asked for: its clock starts ------------------------------------
@@ -541,10 +540,45 @@ export function SpiralLibrary({ library }: { library: LibraryShelves }) {
     </a>
   );
 
+  /**
+   * Why the 3D view is not on, when it should have been: the scene failed on
+   * this page, or a browser that is not a phone's has no WebGL 2. Said in so
+   * many words, with a way to try again — never a silent drop to 2D. (A phone
+   * opens on 2D by design, and a reader who chose 2D knows why.)
+   */
+  const unavailable =
+    mode.because === "failed" || (mode.because === "no-webgl" && !mode.phone) ? (
+      <div
+        role="status"
+        data-library-notice=""
+        className="mx-auto mt-4 flex max-w-[1440px] flex-wrap items-center gap-x-4 gap-y-2 px-4 sm:px-6"
+      >
+        <p className="text-[13px] text-fg-mid">
+          {mode.retryFailed
+            ? "Still no 3D in this browser — the shelves below hold every book."
+            : mode.because === "failed"
+              ? "The 3D library stopped working in this browser, so the shelves are shown in 2D."
+              : "This browser could not open the 3D library, so the shelves are shown in 2D."}
+        </p>
+        <button
+          type="button"
+          onClick={() => {
+            const before = mode.failure ?? "no-webgl";
+            retryScene();
+            trackEvent("library_retry", { reason: before, outcome: readMode().view === "3d" ? "scene" : "no-webgl" });
+          }}
+          className="inline-flex min-h-10 items-center rounded-full border border-[var(--lib-brass)] px-4 text-[13px] font-medium text-[var(--lib-gold)] transition-colors hover:bg-[rgba(201,162,92,0.14)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--lib-gold)]"
+        >
+          Retry 3D
+        </button>
+      </div>
+    ) : null;
+
   /** The library in 2D: the heading, the shelves as chips that stay in reach, and a strip of covers per shelf. */
   const flat = (headingId: string) => (
     <>
       <div className="mx-auto max-w-[1440px] px-4 pb-2 pt-8 sm:px-6">{header(headingId, false)}</div>
+      {pending ? null : unavailable}
       <div className="sticky top-16 z-20 mx-auto mt-3 max-w-[1440px] bg-[rgba(16,15,13,0.88)] py-2 backdrop-blur-sm sm:px-2">
         <CollectionRail
           shelves={railShelves}

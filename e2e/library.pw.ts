@@ -281,7 +281,7 @@ test.describe("without WebGL", () => {
     });
   });
 
-  test("the same shelves are a list, with the same links and Quick View, and no 3D code is fetched", async ({ page }) => {
+  test("the same shelves are a list, with the same links and Quick View, and no 3D code is fetched", async ({ page }, testInfo) => {
     const scripts: string[] = [];
     page.on("response", async (r) => {
       if (r.request().resourceType() === "script") scripts.push((await r.text().catch(() => "")).includes("WebGLRenderer") ? r.url() : "");
@@ -293,6 +293,12 @@ test.describe("without WebGL", () => {
     }
     await expect(page.locator('section[data-library] a[href^="/books/"]:visible')).toHaveCount(published.length);
     await expect(page.getByRole("button", { name: "3D view", exact: true }), "no 3D view to switch to without WebGL").toBeDisabled();
+    if (!isMobileProject(testInfo)) {
+      // Said, not hidden (a phone opens on these shelves anyway): why there is no 3D, and a way to try again.
+      await expect(page.locator("[data-library-notice]")).toContainText("could not open the 3D library");
+      await press(page.getByRole("button", { name: "Retry 3D", exact: true }), testInfo);
+      await expect(page.locator("[data-library-notice]")).toContainText("Still no 3D in this browser");
+    }
 
     const kwaidan = published.find((b) => b.slug === "kwaidan")!;
     await page.locator('#shelf-myth-and-folklore a[href="/books/kwaidan"]').click();
@@ -342,6 +348,23 @@ test.describe("choosing the view", () => {
     await press(page.getByRole("button", { name: "3D view", exact: true }), testInfo);
     await expect(section(page)).toHaveAttribute("data-library", /^(loading|ready)$/);
     await expect(page.locator("section[data-library] [data-library-poster] img")).toBeVisible();
+    await expect(section(page)).toHaveAttribute("data-library", "ready", { timeout: 45_000 });
+  });
+});
+
+test.describe("when the 3D scene fails", () => {
+  test("the library says so on the 2D shelves, and Retry 3D brings the tower back", async ({ page }, testInfo) => {
+    const mode = await openLibrary(page);
+    test.skip(mode !== "ready", "no scene to lose in this browser");
+    // The GPU takes the context away and does not give it back.
+    await page.evaluate(() => {
+      const canvas = document.querySelector("section[data-library] canvas") as HTMLCanvasElement;
+      (canvas.getContext("webgl2") as WebGL2RenderingContext).getExtension("WEBGL_lose_context")?.loseContext();
+    });
+    await expect(section(page)).toHaveAttribute("data-library", "list", { timeout: 15_000 });
+    await expect(section(page)).toHaveAttribute("data-library-reason", "context-lost");
+    await expect(page.locator("[data-library-notice]")).toContainText("stopped working");
+    await press(page.getByRole("button", { name: "Retry 3D", exact: true }), testInfo);
     await expect(section(page)).toHaveAttribute("data-library", "ready", { timeout: 45_000 });
   });
 });

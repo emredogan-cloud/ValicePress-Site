@@ -15,7 +15,16 @@
  *    fetch every cover again at the other quality.
  * The view the page opens on is decided then, from those facts and the reader's
  * own earlier choice (`openingView`), and afterwards changes only when the
- * reader changes it.
+ * reader changes it — or when the 3D scene fails.
+ *
+ * A FAILURE IS SAID, NOT HIDDEN. When the scene cannot go on (its context was
+ * lost and did not come back, it threw, or there is no WebGL 2 at all), the
+ * page shows the 2D shelves with a line saying so and a "Retry 3D" button —
+ * it used to drop to the list silently. The failure holds for the rest of the
+ * page's life, through visits to other pages and back: the library does not try
+ * a failing scene again on its own, only when the reader asks. (Leaving a page
+ * is not a failure: `scene/context-loss.ts` ignores a context lost by a canvas
+ * that has left the document.)
  *
  * Before it is asked the island renders as the server sent it ("pending").
  */
@@ -42,6 +51,10 @@ export interface ModeSnapshot {
   because: ViewReason | "failed" | null;
   /** The 3D scene failed on this page: what happened. */
   failure: string | null;
+  /** The page opened on a phone (read once, with the rest). */
+  phone: boolean;
+  /** The reader pressed "Retry 3D" and the browser still could not draw. */
+  retryFailed: boolean;
   /**
    * How many 3D scenes this page has asked for. A scene asked for again starts
    * again from the poster; the island keys what it knows about a scene's
@@ -57,11 +70,14 @@ export const PENDING: ModeSnapshot = {
   capable: true,
   because: null,
   failure: null,
+  phone: false,
+  retryFailed: false,
   scene: 0,
 };
 
 interface Opening {
   webgl2: boolean;
+  phone: boolean;
   view: LibraryView;
   because: ViewReason;
   quality: "high" | "low";
@@ -70,8 +86,9 @@ interface Opening {
 let opening: Opening | null = null;
 /** The view the reader chose on this page, if they have. */
 let chosen: LibraryView | null = null;
-/** Set when the 3D scene could not go on: its context was lost and did not come back, or it threw. */
+/** Set when the 3D scene could not go on: its context was lost and did not come back, or it threw. Held for the page. */
 let failure: string | null = null;
+let retryFailed = false;
 let scenes = 0;
 let snapshot: ModeSnapshot = PENDING;
 const listeners = new Set<() => void>();
@@ -103,7 +120,7 @@ export function probeDevice() {
     viewportWidth: window.innerWidth,
     phone: window.matchMedia(PHONE_QUERY).matches,
   };
-  opening = { webgl2: env.webgl2, ...openingView(env, storedView()), quality: chooseRenderMode(env).quality };
+  opening = { webgl2: env.webgl2, phone: env.phone, ...openingView(env, storedView()), quality: chooseRenderMode(env).quality };
   notify();
 }
 
@@ -117,8 +134,10 @@ export function readMode(): ModeSnapshot {
     quality: opening.quality,
     motion: window.matchMedia(REDUCED_MOTION).matches ? "reduced" : "full",
     capable: opening.webgl2,
-    because: failed ? "failed" : chosen ? "chosen" : opening.because,
+    because: failed ? "failed" : chosen && opening.webgl2 ? "chosen" : opening.webgl2 ? opening.because : "no-webgl",
     failure,
+    phone: opening.phone,
+    retryFailed,
     scene: scenes,
   };
   const same = (Object.keys(next) as Array<keyof ModeSnapshot>).every((k) => next[k] === snapshot[k]);
@@ -139,6 +158,7 @@ export function subscribeMode(listener: () => void): () => void {
 /** The reader chose a view: it applies now, and is remembered for their next visit. */
 export function chooseView(view: LibraryView) {
   chosen = view;
+  retryFailed = false;
   if (view === "3d") {
     // Asking for the tower is also asking a scene that failed this visit to try again — a new scene.
     failure = null;
@@ -159,10 +179,18 @@ export function failScene(reason: string) {
 }
 
 /**
- * A scene that failed on this visit says nothing about the next one. (It used
- * to: the flag outlived the page, and one false alarm from the scene's own
- * teardown kept every later visit on the list.)
+ * "Retry 3D": ask the device again whether it can draw — a lost GPU may have
+ * come back, a browser may have been given WebGL since — and start a new scene
+ * if it can. Spends one GPU context, on the reader's request only.
  */
-export function forgetFailure() {
-  failure = null;
+export function retryScene() {
+  if (opening === null) return;
+  const webgl2 = canCreateWebGL2(document);
+  opening = { ...opening, webgl2 };
+  if (!webgl2) {
+    retryFailed = true;
+    notify();
+    return;
+  }
+  chooseView("3d");
 }

@@ -1,4 +1,4 @@
-import { cleanup, render, screen, within } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { renderToString } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -157,5 +157,13 @@ describe("SpiralLibrary — a browser without WebGL 2 gets the 2D shelves, which
     }
     expect((screen.getByRole("button", { name: "3D view" }) as HTMLButtonElement).disabled).toBe(true);
     expect(screen.getByRole("button", { name: "2D view" }).getAttribute("aria-pressed")).toBe("true");
+  });
+
+  it("says why there is no 3D, and offers to try again — which asks the browser again, and says if it still cannot", () => {
+    render(<SpiralLibrary library={library} />);
+    expect(screen.getByRole("status").textContent).toContain("This browser could not open the 3D library");
+    fireEvent.click(screen.getByRole("button", { name: "Retry 3D" }));
+    expect(screen.getByRole("status").textContent).toContain("Still no 3D in this browser");
+    expect(document.querySelector("section")?.getAttribute("data-library")).toBe("list");
   });
 });
