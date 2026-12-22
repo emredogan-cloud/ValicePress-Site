@@ -75,6 +75,10 @@ async function waitFor(cdp, expr, timeoutMs, what) {
 const cdp = await connectDevice();
 console.log(`\n▸ Spiral library on the phone — ${URL_}\n  device: ${cdp.meta.browser}\n`);
 await cdp.send("Page.addScriptToEvaluateOnNewDocument", { source: WATCH });
+// A phone opens on the 2D shelves; this measures the tower, so it opens as a reader who chose the 3D view.
+await cdp.send("Page.addScriptToEvaluateOnNewDocument", {
+  source: `try { localStorage.setItem("vp-library-view", "3d"); } catch {}`,
+});
 
 /* ------------------------------------------------------------------ 1. arrival */
 const arrivals = [];

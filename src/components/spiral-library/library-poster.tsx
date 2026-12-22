@@ -1,3 +1,5 @@
+import { PHONE_QUERY } from "./library-mode";
+
 /**
  * A photograph of the tower, on screen at once, while the real one loads.
  *
@@ -15,6 +17,11 @@
  * Each is a single file, in the server's HTML, so the browser starts it before
  * any script runs; it is the page's largest picture, so it asks for high
  * priority.
+ *
+ * NOTHING ON A PHONE UNTIL IT IS WANTED. A phone opens on the 2D shelves, not
+ * the tower (`openingView`), so in the server's HTML — before the page knows
+ * which it is — a phone-sized screen is given a blank source for the poster and
+ * fetches nothing; the tall poster is fetched once a reader asks for the 3D view.
  *
  * `poster-manifest.json`, written by the same script, records what the
  * photograph shows — the shelves it reaches and every book on them — and when
@@ -40,14 +47,19 @@ export const POSTER: { wide: PosterFile; tall: PosterFile } = {
 
 /** A stage taller than it is wide takes the tall framing. */
 const TALL_MEDIA = "(max-aspect-ratio: 1/1)";
+/** A source that fetches nothing: the 1 × 1 transparent GIF. */
+const NOTHING = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
 
 export function LibraryPoster({
   shown,
   instant,
+  phone,
   onFaded,
 }: {
   /** False once the live scene has taken over: the poster fades out. */
   shown: boolean;
+  /** "hold": a phone fetches nothing (the server's HTML, where a phone is shown the 2D shelves); "show": the 3D view is on. */
+  phone: "hold" | "show";
   /** No crossfade (reduced motion): the swap is a cut. */
   instant: boolean;
   /** The fade-out has finished: the poster can leave the page. */
@@ -64,7 +76,9 @@ export function LibraryPoster({
         shown ? "opacity-100" : "opacity-0"
       }`}
     >
-      <picture>
+      {/* Keyed by `phone`: a browser chooses a <picture>'s source once, so the poster a phone asks for is a new one. */}
+      <picture key={phone}>
+        {phone === "hold" ? <source media={PHONE_QUERY} srcSet={NOTHING} /> : null}
         <source media={TALL_MEDIA} srcSet={POSTER.tall.src} width={POSTER.tall.width} height={POSTER.tall.height} />
         <img
           src={POSTER.wide.src}

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { type RenderEnvironment, canCreateWebGL2, chooseRenderMode } from "./render-mode";
+import { type RenderEnvironment, canCreateWebGL2, chooseRenderMode, openingView } from "./render-mode";
 
 /** A capable desktop browser. Each test changes one fact about it. */
 const desktop: RenderEnvironment = {
@@ -56,6 +56,33 @@ describe("chooseRenderMode", () => {
     expect(
       chooseRenderMode({ ...desktop, coarsePointer: true, viewportWidth: 393, deviceMemoryGb: 4 }),
     ).toEqual({ renderer: "webgl", quality: "low", motion: "full" });
+  });
+});
+
+describe("openingView", () => {
+  const wide = { ...desktop, phone: false };
+  const phone = { ...desktop, phone: true, coarsePointer: true, viewportWidth: 393, deviceMemoryGb: 4 };
+
+  it("opens a capable desktop on the tower", () => {
+    expect(openingView(wide, null)).toEqual({ view: "3d", because: "default" });
+  });
+
+  it("opens a phone on the 2D shelves — even a phone that could draw the tower", () => {
+    expect(openingView(phone, null)).toEqual({ view: "2d", because: "phone" });
+  });
+
+  it("keeps a reader's own choice: the 3D view on a phone, the 2D view on a desktop", () => {
+    expect(openingView(phone, "3d")).toEqual({ view: "3d", because: "chosen" });
+    expect(openingView(wide, "2d")).toEqual({ view: "2d", because: "chosen" });
+  });
+
+  it("cannot keep a choice of 3D the browser cannot draw", () => {
+    expect(openingView({ ...wide, webgl2: false }, "3d")).toEqual({ view: "2d", because: "no-webgl" });
+  });
+
+  it("opens on the 2D shelves for a visitor saving data, or a device under 2 GB, and says why", () => {
+    expect(openingView({ ...wide, saveData: true }, null)).toEqual({ view: "2d", because: "save-data" });
+    expect(openingView({ ...wide, deviceMemoryGb: 1 }, null)).toEqual({ view: "2d", because: "low-memory" });
   });
 });
 

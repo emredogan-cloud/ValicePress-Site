@@ -60,12 +60,31 @@ describe("SpiralLibrary — the server's HTML (what a crawler and a reader witho
   const html = renderToString(<SpiralLibrary library={library} />);
   const doc = new DOMParser().parseFromString(html, "text/html");
 
-  it("holds the page's one <h1>, and marks itself as holding the newsletter popup", () => {
-    expect(doc.querySelectorAll("h1")).toHaveLength(1);
-    expect(doc.querySelector("h1")?.textContent).toBe("The library");
+  it("holds the page's <h1> — one in each copy of the library, of which a screen shows one — and marks itself as holding the newsletter popup", () => {
+    // Before the page knows its device it sends both views: the 2D shelves a phone opens on, and the tower's stage
+    // for anything wider. A media query in globals.css shows one and hides the other (`display: none`, so the hidden
+    // heading is not read either).
+    const headings = [...doc.querySelectorAll("h1")];
+    expect(headings.map((h) => h.textContent)).toEqual(["The library", "The library"]);
+    expect(headings.map((h) => (h.closest(".library-pending-phone") ? "phone" : h.closest(".library-pending-wide") ? "wide" : "both"))).toEqual([
+      "phone",
+      "wide",
+    ]);
+    expect(doc.getElementById("library-title")?.closest(".library-pending-wide")).not.toBeNull();
     const section = doc.querySelector("section");
+    expect(section?.getAttribute("aria-labelledby")).toBe("library-title");
     expect(section?.hasAttribute("data-holds-popup")).toBe(true);
     expect(section?.getAttribute("data-library")).toBe("pending");
+  });
+
+  it("sends a phone the 2D shelves: a strip of covers per shelf, every published book a link", () => {
+    const strips = doc.querySelector(".library-pending-phone [data-library-strips]");
+    const links = [...(strips?.querySelectorAll<HTMLAnchorElement>('a[href^="/books/"]') ?? [])].map((a) => a.getAttribute("href"));
+    expect(new Set(links).size).toBe(published.length);
+    for (const shelf of library.shelves) {
+      const section = strips?.querySelector(`#shelf-${shelf.category.slug}`);
+      expect(section?.querySelectorAll("li"), shelf.category.slug).toHaveLength(shelf.books.length);
+    }
   });
 
   it("links every published book once, by its own page, shelf by shelf", () => {
@@ -77,7 +96,7 @@ describe("SpiralLibrary — the server's HTML (what a crawler and a reader witho
   });
 
   it("names the shelves in a rail, and offers the cross-shelf collection as a toggle, not a shelf", () => {
-    const rail = doc.querySelector('nav[aria-label="Shelves"]');
+    const rail = doc.querySelector('.library-pending-wide nav[aria-label="Shelves"]');
     const shelfLinks = [...(rail?.querySelectorAll('a[href^="#shelf-"]') ?? [])].map((a) => a.getAttribute("href"));
     expect(shelfLinks).toEqual(library.shelves.map((s) => `#shelf-${s.category.slug}`));
     for (const c of library.crossShelfCategories) {
@@ -95,6 +114,9 @@ describe("SpiralLibrary — the server's HTML (what a crawler and a reader witho
     expect(poster?.getAttribute("aria-hidden")).toBe("true");
     const img = poster?.querySelector("img");
     expect(img?.getAttribute("src")).toBe("/images/library/poster-wide.webp");
+    // …except to a phone, which opens on the 2D shelves: a blank source, so it fetches nothing.
+    expect(poster?.querySelector("source")?.getAttribute("media")).toBe("(max-width: 767px), (pointer: coarse) and (max-height: 599px)");
+    expect(poster?.querySelector("source")?.getAttribute("srcset")).toMatch(/^data:image\/gif/);
     expect(img?.getAttribute("alt")).toBe("");
     expect(img?.getAttribute("fetchpriority")).toBe("high");
     expect(poster?.querySelector('source[media="(max-aspect-ratio: 1/1)"]')?.getAttribute("srcset")).toBe(
@@ -103,9 +125,15 @@ describe("SpiralLibrary — the server's HTML (what a crawler and a reader witho
   });
 });
 
-describe("SpiralLibrary — a browser without WebGL 2 gets the list, which is the whole library", () => {
+describe("SpiralLibrary — a browser without WebGL 2 gets the 2D shelves, which are the whole library", () => {
   beforeEach(() => {
     vi.spyOn(HTMLCanvasElement.prototype, "getContext").mockReturnValue(null);
+    // jsdom lays nothing out: the strips measure whether they can scroll.
+    globalThis.ResizeObserver ??= class {
+      observe() {}
+      unobserve() {}
+      disconnect() {}
+    } as unknown as typeof ResizeObserver;
     window.matchMedia = ((query: string) => ({
       matches: false,
       media: query,
@@ -118,7 +146,7 @@ describe("SpiralLibrary — a browser without WebGL 2 gets the list, which is th
     vi.restoreAllMocks();
   });
 
-  it("shows every shelf as a list of its books, each a link to the book's page, and cannot switch to the scene", () => {
+  it("shows every shelf as a strip of its books, each a link to the book's page, and cannot switch to 3D", () => {
     const { container } = render(<SpiralLibrary library={library} />);
     expect(container.querySelector("section")?.getAttribute("data-library")).toBe("list");
     expect(container.querySelector("canvas")).toBeNull();
@@ -127,7 +155,7 @@ describe("SpiralLibrary — a browser without WebGL 2 gets the list, which is th
       expect(section, shelf.category.slug).not.toBeNull();
       expect(within(section).getAllByRole("link")).toHaveLength(shelf.books.length);
     }
-    expect((screen.getByRole("button", { name: "Library" }) as HTMLButtonElement).disabled).toBe(true);
-    expect(screen.getByRole("button", { name: "List" }).getAttribute("aria-pressed")).toBe("true");
+    expect((screen.getByRole("button", { name: "3D view" }) as HTMLButtonElement).disabled).toBe(true);
+    expect(screen.getByRole("button", { name: "2D view" }).getAttribute("aria-pressed")).toBe("true");
   });
 });

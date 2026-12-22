@@ -103,7 +103,7 @@ afterAll(() => {
 const mode = () => document.querySelector("section[data-library]")?.getAttribute("data-library");
 const poster = () => document.querySelector("[data-library-poster]");
 const standIn = () => document.querySelector("[data-scene-stand-in]");
-const button = (name: "Library" | "List") => screen.getByRole("button", { name }) as HTMLButtonElement;
+const button = (name: "3D view" | "2D view") => screen.getByRole("button", { name }) as HTMLButtonElement;
 
 describe("SpiralLibrary — from one visit to the next", () => {
   it("asks the device once per page, after the island is on the page — never while it renders", () => {
@@ -129,26 +129,26 @@ describe("SpiralLibrary — from one visit to the next", () => {
     render(<SpiralLibrary library={library} />); // …and back, without a reload
     expect(mode()).toBe("loading");
     expect(standIn()).not.toBeNull();
-    expect(button("Library").disabled).toBe(false);
+    expect(button("3D view").disabled).toBe(false);
   });
 
   it("after a failure, Library is still offered, and tries the scene again", () => {
     render(<SpiralLibrary library={library} />);
     act(() => scene.props?.onFailure("context-lost"));
     expect(mode()).toBe("list");
-    expect(button("Library").disabled, "the device can draw; only this attempt failed").toBe(false);
-    fireEvent.click(button("Library"));
+    expect(button("3D view").disabled, "the device can draw; only this attempt failed").toBe(false);
+    fireEvent.click(button("3D view"));
     expect(mode()).toBe("loading");
     expect(standIn()).not.toBeNull();
   });
 
   it("List and back again, on the same visit, without a reload", () => {
     render(<SpiralLibrary library={library} />);
-    fireEvent.click(button("List"));
+    fireEvent.click(button("2D view"));
     expect(mode()).toBe("list");
     expect(standIn()).toBeNull();
-    expect(button("Library").disabled).toBe(false);
-    fireEvent.click(button("Library"));
+    expect(button("3D view").disabled).toBe(false);
+    fireEvent.click(button("3D view"));
     expect(mode()).toBe("loading");
     expect(standIn()).not.toBeNull();
   });
@@ -158,8 +158,8 @@ describe("SpiralLibrary — from one visit to the next", () => {
     expect(mode()).toBe("loading");
     connection.effectiveType = "3g";
     // Anything that makes the island read its mode again: here, the view switch's own notification.
-    fireEvent.click(button("List"));
-    fireEvent.click(button("Library"));
+    fireEvent.click(button("2D view"));
+    fireEvent.click(button("3D view"));
     expect(mode()).toBe("loading");
 
     cleanup();
@@ -209,8 +209,8 @@ describe("SpiralLibrary — the poster, then the scene", () => {
     act(() => scene.props?.onReady());
     act(() => scene.props?.onCoversReady());
     expect(mode()).toBe("ready");
-    fireEvent.click(button("List"));
-    fireEvent.click(button("Library"));
+    fireEvent.click(button("2D view"));
+    fireEvent.click(button("3D view"));
     expect(mode()).toBe("loading");
     expect(poster()?.className).toContain("opacity-100");
   });

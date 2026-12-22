@@ -1781,3 +1781,21 @@
     background: var(--navigation-pending-colour);
   }
 }
+
+/*
+ * The library (/library) before the page knows its device: the server's HTML
+ * holds both views, and a phone is shown the 2D shelves it will open on while
+ * anything wider is shown the tower's stage. The query is `PHONE_QUERY` in
+ * `src/components/spiral-library/library-mode.ts`: keep the two in step.
+ */
+.library-pending-phone {
+  display: none;
+}
+@media (max-width: 767px), (pointer: coarse) and (max-height: 599px) {
+  .library-pending-phone {
+    display: block;
+  }
+  .library-pending-wide {
+    display: none;
+  }
+}

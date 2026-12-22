@@ -34,7 +34,6 @@ import { Component, type ReactNode, useCallback, useEffect, useMemo, useRef, use
 import type { CatalogItem } from "@/components/catalog/catalog-item";
 import { QuickView } from "@/components/catalog/quick-view";
 import { trackEvent } from "@/lib/analytics";
-import { connectionIsExpensive } from "@/lib/connection";
 import { useOverlayOpen } from "@/lib/overlay/use-overlay";
 
 import { CollectionRail } from "./collection-rail";
@@ -55,145 +54,13 @@ import {
   turnedCentre,
 } from "./library-geometry";
 import { LibraryList, type OpenVia } from "./library-list";
+import { PENDING, chooseView, failScene, forgetFailure, probeDevice, readMode, subscribeMode } from "./library-mode";
 import { LibraryPoster } from "./library-poster";
+import { LibraryStrips } from "./library-strips";
 import type { LibraryBook, LibraryShelves } from "./library-shelves";
 import { paletteStyle } from "./palette";
-import { canCreateWebGL2, chooseRenderMode } from "./render-mode";
 
 const LibraryCanvas = dynamic(() => import("./library-canvas"), { ssr: false, loading: () => null });
-
-/* -------------------------------------------------------------------------- */
-/* Which library this visitor gets                                            */
-/* -------------------------------------------------------------------------- */
-
-const VIEW_KEY = "vp-library-view";
-const REDUCED_MOTION = "(prefers-reduced-motion: reduce)";
-const COARSE_POINTER = "(pointer: coarse)";
-
-/**
- * The facts about this device the choice rests on, read ONCE PER PAGE, and only
- * after the island is on screen (an effect, never a render):
- *  - the WebGL 2 probe spends a GPU context, which browsers ration, and on a
- *    busy GPU creating one can take long enough to hold up the very click that
- *    opened /library when it ran inside the render;
- *  - a connection estimate that wavers ("3g" for a moment) must not switch the
- *    library to the list in the middle of a visit;
- *  - the width is the one the first visit began at: crossing 768 px on a
- *    resize would otherwise rebuild the scene and fetch every cover again at
- *    the other quality.
- * Null until asked: the island renders as the server sent it ("pending").
- */
-interface DeviceFacts {
-  webgl2: boolean;
-  saveData: boolean;
-  deviceMemoryGb: number | null;
-  logicalCores: number | null;
-  viewportWidth: number;
-}
-let device: DeviceFacts | null = null;
-/**
- * Set when the scene could not go on during this visit — its context was lost
- * on the page and did not come back, or it threw. The list stands in until the
- * reader asks for the Library again or leaves /books; it is never carried into
- * the next visit.
- */
-let failure: string | null = null;
-const listeners = new Set<() => void>();
-
-function notifyMode() {
-  for (const l of listeners) l();
-}
-
-function probeDevice() {
-  if (device) return;
-  const nav = navigator as Navigator & { deviceMemory?: number };
-  device = {
-    webgl2: canCreateWebGL2(document),
-    saveData: connectionIsExpensive(),
-    deviceMemoryGb: typeof nav.deviceMemory === "number" ? nav.deviceMemory : null,
-    logicalCores: navigator.hardwareConcurrency || null,
-    viewportWidth: window.innerWidth,
-  };
-  notifyMode();
-}
-
-function chosenList(): boolean {
-  try {
-    return window.localStorage.getItem(VIEW_KEY) === "list";
-  } catch {
-    return false; // storage blocked: the default library
-  }
-}
-
-/** What the island renders from: the device's answer, and what this visit has done to it. */
-interface ModeSnapshot {
-  /** "pending" until the device has been asked: the server's HTML. */
-  renderer: "pending" | "webgl" | "list";
-  quality: "high" | "low";
-  motion: "full" | "reduced";
-  /** The device's answer alone: a scene that failed this visit leaves the Library button there, to try again. */
-  capable: boolean;
-  failure: string | null;
-  /**
-   * How many scenes this page has asked for. A scene asked for again (the List
-   * and back) starts again from the poster; the island keys what it knows about
-   * a scene's progress by this number, so nothing has to be reset by hand.
-   */
-  scene: number;
-}
-
-const PENDING: ModeSnapshot = { renderer: "pending", quality: "low", motion: "reduced", capable: true, failure: null, scene: 0 };
-let snapshot: ModeSnapshot = PENDING;
-let scenesAsked = 0;
-
-/**
- * The current snapshot — the same object until something in it changes, which
- * is what `useSyncExternalStore` compares.
- */
-function readMode(): ModeSnapshot {
-  if (device === null) return PENDING;
-  const mode = chooseRenderMode(
-    {
-      webgl2: device.webgl2 && failure === null,
-      prefersReducedMotion: window.matchMedia(REDUCED_MOTION).matches,
-      saveData: device.saveData,
-      deviceMemoryGb: device.deviceMemoryGb,
-      logicalCores: device.logicalCores,
-      coarsePointer: window.matchMedia(COARSE_POINTER).matches,
-      viewportWidth: device.viewportWidth,
-    },
-    chosenList() ? "list" : null,
-  );
-  const next: ModeSnapshot = { ...mode, capable: device.webgl2, failure, scene: scenesAsked };
-  const same = (Object.keys(next) as Array<keyof ModeSnapshot>).every((k) => next[k] === snapshot[k]);
-  if (!same) snapshot = next;
-  return snapshot;
-}
-
-function subscribeMode(notify: () => void): () => void {
-  listeners.add(notify);
-  const queries = [window.matchMedia(REDUCED_MOTION), window.matchMedia(COARSE_POINTER)];
-  for (const q of queries) q.addEventListener("change", notify);
-  return () => {
-    listeners.delete(notify);
-    for (const q of queries) q.removeEventListener("change", notify);
-  };
-}
-
-function chooseView(list: boolean) {
-  // Asking for the Library is also asking a scene that failed this visit to try again — a new scene.
-  if (!list) {
-    failure = null;
-    scenesAsked++;
-  }
-  try {
-    if (list) window.localStorage.setItem(VIEW_KEY, "list");
-    else window.localStorage.removeItem(VIEW_KEY);
-  } catch {
-    // Not remembered; it still applies to this visit through the notification below.
-  }
-  notifyMode();
-}
 
 const subscribeNever = () => () => {};
 const readStats = () => /[?&]library-stats(=|&|$)/.test(window.location.search);
@@ -247,12 +114,12 @@ declare global {
 export function SpiralLibrary({ library }: { library: LibraryShelves }) {
   const { shelves, crossShelfCategories, unshelved } = library;
   const mode = useSyncExternalStore(subscribeMode, readMode, () => PENDING);
-  const { renderer, quality, motion } = mode;
-  const pending = renderer === "pending";
-  const failed = mode.failure ?? "";
-  const capability = mode.capable ? "capable" : "incapable";
-  const webgl = renderer === "webgl";
-  const listMode = renderer === "list";
+  const { quality, motion } = mode;
+  const pending = mode.view === "pending";
+  const webgl = mode.view === "3d";
+  const listMode = mode.view === "2d";
+  /** For analytics and the browser tests: the names the library has always reported. */
+  const renderer = webgl ? "webgl" : listMode ? "list" : "pending";
   const reduced = motion === "reduced";
   const stats = useSyncExternalStore(subscribeNever, readStats, () => false);
   const overlayOpen = useOverlayOpen();
@@ -324,12 +191,7 @@ export function SpiralLibrary({ library }: { library: LibraryShelves }) {
   // ---- a visit: the device asked once per page, after paint; a failure forgotten on leaving ----
   useEffect(() => {
     probeDevice();
-    return () => {
-      // A scene that failed on this visit says nothing about the next one. (It
-      // used to: the flag outlived the page, and one false alarm from the
-      // scene's own teardown kept every later visit on the list.)
-      failure = null;
-    };
+    return () => forgetFailure();
   }, []);
 
   // ---- a scene asked for: its clock starts ------------------------------------
@@ -370,9 +232,10 @@ export function SpiralLibrary({ library }: { library: LibraryShelves }) {
       renderer,
       quality,
       motion,
-      ...(failure ? { reason: failure } : {}),
+      ...(mode.because ? { because: mode.because } : {}),
+      ...(mode.failure ? { reason: mode.failure } : {}),
     });
-  }, [pending, renderer, quality, motion]);
+  }, [pending, renderer, quality, motion, mode.because, mode.failure]);
 
   // ---- scroll → shelf --------------------------------------------------------
   useEffect(() => {
@@ -580,10 +443,7 @@ export function SpiralLibrary({ library }: { library: LibraryShelves }) {
     }
   };
 
-  const onFailure = useCallback((reason: string) => {
-    failure = reason;
-    notifyMode();
-  }, []);
+  const onFailure = useCallback((reason: string) => failScene(reason), []);
   const onReady = useCallback(() => {
     firstFrameAt.current = Math.round(performance.now() - sceneStartedAt.current);
     setProgressOf((p) => ({ ...sceneOf(p, sceneNo), ready: true }));
@@ -604,43 +464,53 @@ export function SpiralLibrary({ library }: { library: LibraryShelves }) {
   // gone down a shelf it steps out of the way (still read by a screen reader,
   // and back as soon as a keyboard reaches the view switch).
   const descended = webgl && active > 0;
-  const header = (
+  /**
+   * The heading and the view switch. Before the page knows its device, the
+   * server's HTML holds both libraries (the stage for a wide screen, the strips
+   * for a phone, one hidden by CSS), each with its heading: `headingId` keeps
+   * their ids apart.
+   */
+  const header = (headingId: string, inStage: boolean) => (
     <div
       className={`pointer-events-auto flex items-start justify-between gap-4 lg:block ${
-        descended ? "max-lg:sr-only max-lg:focus-within:not-sr-only" : ""
+        inStage && descended ? "max-lg:sr-only max-lg:focus-within:not-sr-only" : ""
       }`}
     >
       <div>
         <p className="hidden text-[11px] font-semibold uppercase tracking-[0.32em] text-[var(--lib-brass)] sm:block sm:mb-2">
           Valice Press
         </p>
-        <h1 id="library-title" className="font-serif text-[26px] leading-none text-[var(--lib-gold)] sm:text-[34px]">
+        <h1 id={headingId} className="font-serif text-[26px] leading-none text-[var(--lib-gold)] sm:text-[34px]">
           The library
         </h1>
         <p className="mt-1.5 text-[12.5px] text-fg-mid sm:mt-2 sm:text-[13px]">
           {total} books on {shelves.length} shelves
         </p>
       </div>
-      <div role="group" aria-label="Show the books as" className="inline-flex shrink-0 rounded-full border border-white/[0.12] bg-black/40 p-0.5 lg:mt-3">
-        {[
-          { label: "Library", list: false },
-          { label: "List", list: true },
-        ].map((option) => {
-          const on = option.list === listMode;
-          const unavailable = !option.list && capability === "incapable";
+      <div role="group" aria-label="Show the library as" className="inline-flex shrink-0 rounded-full border border-white/[0.12] bg-black/40 p-0.5 lg:mt-3">
+        {(
+          [
+            { view: "3d", label: "3D", name: "3D view" },
+            { view: "2d", label: "2D", name: "2D view" },
+          ] as const
+        ).map((option) => {
+          // Before the device is known, the switch shows the view this copy of the library is.
+          const on = pending ? (option.view === "3d") === inStage : option.view === mode.view;
+          const unavailable = option.view === "3d" && !mode.capable;
           return (
             <button
-              key={option.label}
+              key={option.view}
               type="button"
+              aria-label={option.name}
               aria-pressed={on}
               disabled={unavailable}
               onClick={() => {
-                if (on) return;
-                chooseView(option.list);
+                if (on && !pending) return;
+                chooseView(option.view);
                 // Once the other view has rendered, start it from its top.
                 requestAnimationFrame(() => sectionRef.current?.scrollIntoView({ block: "start" }));
               }}
-              className={`min-h-9 rounded-full px-4 text-[12.5px] font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-40 ${
+              className={`min-h-9 min-w-12 rounded-full px-4 text-[12.5px] font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-40 ${
                 on ? "bg-[rgba(201,162,92,0.2)] text-[var(--lib-gold)]" : "text-fg-mid hover:text-fg-hi"
               }`}
             >
@@ -671,6 +541,26 @@ export function SpiralLibrary({ library }: { library: LibraryShelves }) {
     </a>
   );
 
+  /** The library in 2D: the heading, the shelves as chips that stay in reach, and a strip of covers per shelf. */
+  const flat = (headingId: string) => (
+    <>
+      <div className="mx-auto max-w-[1440px] px-4 pb-2 pt-8 sm:px-6">{header(headingId, false)}</div>
+      <div className="sticky top-16 z-20 mx-auto mt-3 max-w-[1440px] bg-[rgba(16,15,13,0.88)] py-2 backdrop-blur-sm sm:px-2">
+        <CollectionRail
+          shelves={railShelves}
+          collections={collections}
+          active={null}
+          highlight={highlight}
+          onShelf={onShelf}
+          onHighlight={setHighlight}
+          collectionsAs="links"
+          layout="chips"
+        />
+      </div>
+      <LibraryStrips shelves={shelves} onOpen={open} />
+    </>
+  );
+
   if (listMode) {
     return (
       <section
@@ -678,26 +568,14 @@ export function SpiralLibrary({ library }: { library: LibraryShelves }) {
         aria-labelledby="library-title"
         data-holds-popup
         data-library="list"
-        // Set when the scene failed on this visit and the list stood in: what happened, for the tests and the console.
-        data-library-reason={failed || undefined}
+        // Why the 2D view, for the tests and the console; and, when the scene failed on this visit, what happened.
+        data-library-because={mode.because ?? undefined}
+        data-library-reason={mode.failure ?? undefined}
         className="relative scroll-mt-16"
         style={paletteStyle()}
       >
         {skipLink}
-        <div className="mx-auto max-w-[1440px] px-4 pb-2 pt-8 sm:px-6">{header}</div>
-        <div className="mx-auto mt-4 max-w-[1440px] sm:px-2">
-          <CollectionRail
-            shelves={railShelves}
-            collections={collections}
-            active={null}
-            highlight={highlight}
-            onShelf={onShelf}
-            onHighlight={setHighlight}
-            collectionsAs="links"
-            layout="chips"
-          />
-        </div>
-        <LibraryList shelves={shelves} presentation="list" onOpen={open} />
+        {flat("library-title")}
         {quickView}
       </section>
     );
@@ -715,9 +593,11 @@ export function SpiralLibrary({ library }: { library: LibraryShelves }) {
       style={paletteStyle()}
     >
       {skipLink}
+      {/* Before the page knows its device, a phone is shown the 2D library it will open on (globals.css). */}
+      {pending ? <div className="library-pending-phone">{flat("library-title-2d")}</div> : null}
       <div
         ref={trackRef}
-        className="relative"
+        className={`relative ${pending ? "library-pending-wide" : ""}`}
         style={{ height: trackHeightCss(webgl || pending ? shelves.length : 1) }}
       >
         <div ref={stageRef} className="sticky top-16 h-[calc(100svh-4rem)] select-none overflow-hidden">
@@ -725,7 +605,7 @@ export function SpiralLibrary({ library }: { library: LibraryShelves }) {
 
           {/* The tower as a photograph, from the server's HTML on, until the live one can show the same. */}
           {!(revealed && (reduced || shown.faded)) ? (
-            <LibraryPoster shown={!revealed} instant={reduced} onFaded={onPosterFaded} />
+            <LibraryPoster shown={!revealed} instant={reduced} phone={pending ? "hold" : "show"} onFaded={onPosterFaded} />
           ) : null}
 
           {webgl ? (
@@ -776,7 +656,7 @@ export function SpiralLibrary({ library }: { library: LibraryShelves }) {
           ) : null}
 
           <div className="pointer-events-none absolute inset-x-0 top-0 flex flex-col gap-4 px-4 pt-4 sm:px-6 lg:px-8 lg:pt-6">
-            {header}
+            {header("library-title", true)}
             <div className="-mx-4 sm:-mx-6 lg:hidden">
               <CollectionRail
                 shelves={railShelves}

@@ -64,7 +64,22 @@ const AXE = fs.readFileSync(path.join(process.cwd(), "node_modules/axe-core/axe.
 
 const section = (page: Page) => page.locator("section[data-library]");
 
-async function openLibrary(page: Page, path = "/library"): Promise<"ready" | "list"> {
+/**
+ * Open the library. A phone opens on the 2D shelves (`openingView`); most of
+ * this suite is about the tower, so by default it opens as a reader who chose
+ * the 3D view would ("vp-library-view" = "3d", set before every load). `view:
+ * "default"` opens it as a first visit does.
+ */
+async function openLibrary(page: Page, path = "/library", view: "3d" | "default" = "3d"): Promise<"ready" | "list"> {
+  if (view === "3d") {
+    await page.addInitScript(() => {
+      try {
+        window.localStorage.setItem("vp-library-view", "3d");
+      } catch {
+        // storage blocked: the default view
+      }
+    });
+  }
   // Not the load event: under a full parallel run, software WebGL in four browsers can hold it back for half a minute.
   await page.goto(path, { waitUntil: "domcontentloaded" });
   await expect(section(page)).toHaveAttribute("data-library", /^(ready|list)$/, { timeout: 45_000 });
@@ -277,7 +292,7 @@ test.describe("without WebGL", () => {
       await expect(page.locator(`#shelf-${shelf} h2`)).toBeVisible();
     }
     await expect(page.locator('section[data-library] a[href^="/books/"]:visible')).toHaveCount(published.length);
-    await expect(page.getByRole("button", { name: "Library", exact: true }), "no Library to switch to without WebGL").toBeDisabled();
+    await expect(page.getByRole("button", { name: "3D view", exact: true }), "no 3D view to switch to without WebGL").toBeDisabled();
 
     const kwaidan = published.find((b) => b.slug === "kwaidan")!;
     await page.locator('#shelf-myth-and-folklore a[href="/books/kwaidan"]').click();
@@ -302,15 +317,32 @@ test.describe("without WebGL", () => {
 });
 
 test.describe("choosing the view", () => {
-  test("the List view can be chosen, is remembered, and the Library comes back", async ({ page }, testInfo) => {
-    const mode = await openLibrary(page);
-    test.skip(mode !== "ready", "this browser only has the list");
-    await press(page.getByRole("button", { name: "List", exact: true }), testInfo);
+  test("the 2D view can be chosen, is remembered, and the 3D view comes back", async ({ page }, testInfo) => {
+    const mode = await openLibrary(page, "/library", "default");
+    test.skip(mode !== "ready", "this browser opens on the 2D shelves (a phone, or no WebGL)");
+    await press(page.getByRole("button", { name: "2D view", exact: true }), testInfo);
     await expect(section(page)).toHaveAttribute("data-library", "list");
     await page.reload();
     await expect(section(page)).toHaveAttribute("data-library", "list");
-    await press(page.getByRole("button", { name: "Library", exact: true }), testInfo);
+    await expect(section(page)).toHaveAttribute("data-library-because", "chosen");
+    await press(page.getByRole("button", { name: "3D view", exact: true }), testInfo);
     await expect(section(page)).toHaveAttribute("data-library", /^(loading|ready)$/);
+  });
+
+  test("a phone opens on the 2D shelves — a strip of covers per shelf — and the tower is one press away", async ({ page }, testInfo) => {
+    test.skip(!isMobileProject(testInfo), "a phone's first visit");
+    expect(await openLibrary(page, "/library", "default")).toBe("list");
+    await expect(section(page)).toHaveAttribute("data-library-because", "phone");
+    await expect(page.locator("section[data-library] canvas")).toHaveCount(0);
+    for (const shelf of SHELVES) await expect(page.locator(`#shelf-${shelf} ul`)).toBeVisible();
+    expect(await horizontalOverflow(page), "the strips scroll inside themselves, not the page").toBe(0);
+    // A strip scrolls sideways, and its covers snap to its start edge.
+    const strip = page.locator(`#shelf-${SHELVES[0]} ul`);
+    expect(await strip.evaluate((ul) => getComputedStyle(ul).scrollSnapType)).toContain("x");
+    await press(page.getByRole("button", { name: "3D view", exact: true }), testInfo);
+    await expect(section(page)).toHaveAttribute("data-library", /^(loading|ready)$/);
+    await expect(page.locator("section[data-library] [data-library-poster] img")).toBeVisible();
+    await expect(section(page)).toHaveAttribute("data-library", "ready", { timeout: 45_000 });
   });
 });
 
