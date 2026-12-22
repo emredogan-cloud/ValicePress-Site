@@ -17,6 +17,19 @@ describe("validateEventPayload", () => {
     }
   });
 
+  it("accepts a studio outbound click without making it a book event", () => {
+    const v = validateEventPayload({
+      event: "studio_outbound",
+      props: { product: "eternal-rose", platform: "etsy", group: "designs", kind: "digital" },
+      path: "/studio",
+    });
+    expect(v.ok).toBe(true);
+    if (v.ok) {
+      expect(v.bookSlug, "studio products are not books: no `slug` prop").toBeNull();
+      expect(v.props).toEqual({ product: "eternal-rose", platform: "etsy", group: "designs", kind: "digital" });
+    }
+  });
+
   it("drops unknown events", () => {
     expect(validateEventPayload({ event: "made_up" })).toMatchObject({ ok: false, reason: "unknown-event" });
   });

@@ -1,0 +1,1665 @@
+{
+  "generatedBy": "scripts/studio/build-studio-data.mjs",
+  "recordsCheckedOn": "2026-12-22",
+  "shops": [
+    {
+      "platform": "etsy",
+      "url": "https://www.etsy.com/shop/ValiceStudio"
+    },
+    {
+      "platform": "cults3d",
+      "url": "https://cults3d.com/en/users/Valice/3d-models"
+    },
+    {
+      "platform": "gumroad",
+      "url": "https://valicestudio.gumroad.com"
+    }
+  ],
+  "hero": {
+    "cutouts": [
+      {
+        "slug": "eternal-rose",
+        "alt": "Eternal Rose, 3D render",
+        "src": "/images/studio/eternal-rose/cutout-900.webp",
+        "width": 235,
+        "height": 900
+      },
+      {
+        "slug": "cathedral-light",
+        "alt": "Cathedral Light with LED candles, 3D render",
+        "src": "/images/studio/cathedral-light/cutout-900.webp",
+        "width": 900,
+        "height": 900
+      },
+      {
+        "slug": "crown-reliquary",
+        "alt": "Crown Reliquary, 3D render",
+        "src": "/images/studio/crown-reliquary/cutout-900.webp",
+        "width": 560,
+        "height": 900
+      }
+    ]
+  },
+  "og": {
+    "src": "/images/studio/og-studio.jpg",
+    "width": 1200,
+    "height": 630,
+    "alt": "Crown Collection vases by Valice Studio, 3D render"
+  },
+  "products": [
+    {
+      "slug": "eternal-rose",
+      "code": "VP016",
+      "group": "designs",
+      "name": "Eternal Rose",
+      "tagline": "Five faceted forever flowers with stems, sized for bud vases, so a printed rose never wilts.",
+      "summary": "Eternal Rose is a sculptural, print-at-home gothic flower set in the Valice Studio Crown Collection language: five cut-stone faceted blooms, three tiered stems with sharp leaves, a fluted bud-vase sleeve adapter, and a quick tolerance gauge. Built for a bud vase in plain sight at home where every guest notices it — crisp architectural flowers that never fade, ready for Valentine's Day, Mother's Day, or year-round gothic decor.",
+      "includes": [
+        "10 STL files (5 flower heads, 3 tiered stems, 1 Tube Adapter, 1 Tolerance Test).",
+        "56 ready-to-print 3MF projects: 28 for PrusaSlicer and 28 for Bambu Studio (Bambu Lab A1 profile), including single-color and horizontal gold-tip pause versions. Other slicers (including OrcaSlicer) can import the STLs directly.",
+        "One-page print guide (PDF), README, and license."
+      ],
+      "notes": [
+        "The printed flowers are dry decor, sized to fit every Valice bud vase."
+      ],
+      "slicer": "Slicer-verified in PrusaSlicer 2.8 and Bambu Studio 2.9.",
+      "images": [
+        {
+          "kind": "render",
+          "alt": "Eternal Rose, 3D render",
+          "src": "/images/studio/eternal-rose/hero-1600.webp",
+          "small": "/images/studio/eternal-rose/hero-800.webp",
+          "width": 1600,
+          "height": 1200
+        },
+        {
+          "kind": "ai-mockup",
+          "alt": "Eternal Rose in a home setting, AI-generated mockup made from our render",
+          "src": "/images/studio/eternal-rose/scene-1600.webp",
+          "small": "/images/studio/eternal-rose/scene-800.webp",
+          "width": 1600,
+          "height": 1200
+        },
+        {
+          "kind": "render",
+          "alt": "Eternal Rose, the flower heads, stems and adapter, 3D render",
+          "src": "/images/studio/eternal-rose/detail-1600.webp",
+          "small": "/images/studio/eternal-rose/detail-800.webp",
+          "width": 1600,
+          "height": 1200
+        }
+      ],
+      "video": {
+        "src": "/video/studio/eternal-rose.mp4",
+        "poster": "/images/studio/eternal-rose/loop-poster.webp",
+        "width": 640,
+        "height": 480
+      },
+      "links": [
+        {
+          "platform": "etsy",
+          "url": "https://www.etsy.com/listing/4644704196",
+          "kind": "digital"
+        },
+        {
+          "platform": "cults3d",
+          "url": "https://cults3d.com/en/3d-model/home/eternal-rose-5-gothic-faceted-flowers-tiered-stems-bud-vase-adapter-stl",
+          "kind": "digital"
+        },
+        {
+          "platform": "gumroad",
+          "url": "https://valicestudio.gumroad.com/l/eternal-rose",
+          "kind": "digital"
+        }
+      ]
+    },
+    {
+      "slug": "crown-ring-box",
+      "code": "VP017",
+      "group": "designs",
+      "name": "Crown Ring Box",
+      "tagline": "A Gothic ring box with a cathedral dome lid and a matching trinket tray with a bud vase, made for a proposal, wedding or Valentine's gift.",
+      "summary": "Crown Ring Box is a sculptural gothic ring box and lancet trinket tray set in the Valice Studio Crown Collection language: a faceted octagonal ring box crowned with a miniature cathedral dome lid, paired with a pointed lancet jewelry dish featuring a fluted ring cone and a tall single-stem bud-vase spire. Designed to live out in plain sight on a vanity, bedside table, or proposal table with a fresh rose standing at one end.",
+      "includes": [
+        "4 STL files (Base, Lid, Tray, FitTest).",
+        "12 ready-to-print 3MF projects: 6 for PrusaSlicer and 6 for Bambu Studio (Bambu Lab A1 profile), including both Ivory and GoldCrown versions for the Lid and Tray. Other slicers can import the STLs directly.",
+        "One-page Print Guide (PDF), README, and license."
+      ],
+      "notes": [
+        "Fresh stems go in a glass test tube (not included): printed PLA is not guaranteed to hold water. Dried stems can go straight in."
+      ],
+      "slicer": "Slicer-verified in PrusaSlicer 2.8 and Bambu Studio 2.9.",
+      "images": [
+        {
+          "kind": "render",
+          "alt": "Crown Ring Box, 3D render",
+          "src": "/images/studio/crown-ring-box/hero-1600.webp",
+          "small": "/images/studio/crown-ring-box/hero-800.webp",
+          "width": 1600,
+          "height": 1200
+        },
+        {
+          "kind": "ai-mockup",
+          "alt": "Crown Ring Box in a home setting, AI-generated mockup made from our render",
+          "src": "/images/studio/crown-ring-box/scene-1600.webp",
+          "small": "/images/studio/crown-ring-box/scene-800.webp",
+          "width": 1600,
+          "height": 1200
+        },
+        {
+          "kind": "render",
+          "alt": "Crown Ring Box, the four pieces, 3D render",
+          "src": "/images/studio/crown-ring-box/detail-1600.webp",
+          "small": "/images/studio/crown-ring-box/detail-800.webp",
+          "width": 1600,
+          "height": 1200
+        }
+      ],
+      "video": {
+        "src": "/video/studio/crown-ring-box.mp4",
+        "poster": "/images/studio/crown-ring-box/loop-poster.webp",
+        "width": 640,
+        "height": 480
+      },
+      "links": [
+        {
+          "platform": "etsy",
+          "url": "https://www.etsy.com/listing/4644706076",
+          "kind": "digital"
+        },
+        {
+          "platform": "cults3d",
+          "url": "https://cults3d.com/en/3d-model/jewelry/crown-ring-box-gothic-proposal-ring-box-lancet-trinket-tray-bud-vase-set-4",
+          "kind": "digital"
+        },
+        {
+          "platform": "gumroad",
+          "url": "https://valicestudio.gumroad.com/l/crown-ring-box",
+          "kind": "digital"
+        }
+      ]
+    },
+    {
+      "slug": "rose-window-hearts",
+      "code": "VP014",
+      "group": "designs",
+      "name": "Rose Window Hearts",
+      "tagline": "Twelve Gothic heart polymer clay cutters (six shapes in two sizes) for Valentine's earrings, with a cathedral stand that displays them.",
+      "summary": "Rose Window Hearts is a 14-piece sculptural Valentine's Day polymer clay earring cutter set in the Valice Studio architectural language: twelve gothic heart-themed cutters (six shapes in two sizes), a stepped cathedral reliquary display stand with an integrated single-stem bud vase, and a quick-print tolerance fit gauge. Designed to stay out on your craft table or shelf where guests notice it—holding a fresh rose at the center and all twelve cutters organized on two rows of gothic hook pegs.",
+      "includes": [
+        "14 STL files (1 stand, 12 cutters, 1 tolerance fit test).",
+        "30 ready-to-print 3MF projects: 15 for PrusaSlicer and 15 for Bambu Studio (Bambu Lab A1 profile), including both Ivory and GoldCrown (filament change at 162.0 mm) for the stand. Other slicers can import the STLs directly.",
+        "One-page print guide (PDF), README, and license."
+      ],
+      "notes": [
+        "The cutters are clay tools: once used with polymer clay, do not use them for food.",
+        "Fresh stems go in a glass test tube (not included): printed PLA is not guaranteed to hold water. Dried stems can go straight in."
+      ],
+      "slicer": "Slicer-verified in PrusaSlicer 2.8 and Bambu Studio 2.9.",
+      "images": [
+        {
+          "kind": "render",
+          "alt": "Rose Window Hearts, 3D render",
+          "src": "/images/studio/rose-window-hearts/hero-1600.webp",
+          "small": "/images/studio/rose-window-hearts/hero-800.webp",
+          "width": 1600,
+          "height": 1200
+        },
+        {
+          "kind": "ai-mockup",
+          "alt": "Rose Window Hearts in a home setting, AI-generated mockup made from our render",
+          "src": "/images/studio/rose-window-hearts/scene-1600.webp",
+          "small": "/images/studio/rose-window-hearts/scene-800.webp",
+          "width": 1600,
+          "height": 1200
+        },
+        {
+          "kind": "render",
+          "alt": "Rose Window Hearts, the twelve heart cutters, 3D render",
+          "src": "/images/studio/rose-window-hearts/detail-1600.webp",
+          "small": "/images/studio/rose-window-hearts/detail-800.webp",
+          "width": 1600,
+          "height": 1200
+        }
+      ],
+      "video": {
+        "src": "/video/studio/rose-window-hearts.mp4",
+        "poster": "/images/studio/rose-window-hearts/loop-poster.webp",
+        "width": 640,
+        "height": 480
+      },
+      "links": [
+        {
+          "platform": "etsy",
+          "url": "https://www.etsy.com/listing/4644693336",
+          "kind": "digital"
+        },
+        {
+          "platform": "cults3d",
+          "url": "https://cults3d.com/en/3d-model/jewelry/rose-window-hearts-12-gothic-valentine-polymer-clay-earring-cutters-bud-vase",
+          "kind": "digital"
+        },
+        {
+          "platform": "gumroad",
+          "url": "https://valicestudio.gumroad.com/l/rose-window-hearts",
+          "kind": "digital"
+        }
+      ]
+    },
+    {
+      "slug": "crown-patisserie",
+      "code": "VP009",
+      "group": "designs",
+      "name": "Crown Patisserie",
+      "tagline": "Six cookie cutters, six matching stamps and a display tower for Valentine's baking that can stay out on the counter.",
+      "summary": "Turn your kitchen counter into a small Gothic showpiece with Crown Patisserie: a 3D-printable set of six cookie cutters, six matching relief stamps and a fluted cathedral display tower, topped with an open, gold-tipped crown that holds a single-stem bud vase.",
+      "includes": [
+        "13 STL files: 1 tower, 6 cutters and 6 stamps.",
+        "28 ready-to-print 3MF projects, 14 for PrusaSlicer and 14 for Bambu Studio (Bambu Lab A1 profile).",
+        "A one-page print guide (PDF), a README and the license."
+      ],
+      "notes": [
+        "The cutters and stamps are for brief contact with cool, firm dough. How a print behaves with food depends on your filament and printer; the print guide has tips, not a guarantee.",
+        "Fresh stems go in a glass test tube (not included): printed PLA does not reliably hold water on its own. Dried or faux stems can go straight in."
+      ],
+      "slicer": "Slicer-verified in PrusaSlicer 2.8 and Bambu Studio 2.9.",
+      "images": [
+        {
+          "kind": "render",
+          "alt": "Crown Patisserie, 3D render",
+          "src": "/images/studio/crown-patisserie/hero-1600.webp",
+          "small": "/images/studio/crown-patisserie/hero-800.webp",
+          "width": 1600,
+          "height": 1200
+        },
+        {
+          "kind": "ai-mockup",
+          "alt": "Crown Patisserie in a home setting, AI-generated mockup made from our render",
+          "src": "/images/studio/crown-patisserie/scene-1600.webp",
+          "small": "/images/studio/crown-patisserie/scene-800.webp",
+          "width": 1600,
+          "height": 1200
+        },
+        {
+          "kind": "render",
+          "alt": "Crown Patisserie, the tower, cutters and stamps, 3D render",
+          "src": "/images/studio/crown-patisserie/detail-1600.webp",
+          "small": "/images/studio/crown-patisserie/detail-800.webp",
+          "width": 1600,
+          "height": 1200
+        }
+      ],
+      "video": {
+        "src": "/video/studio/crown-patisserie.mp4",
+        "poster": "/images/studio/crown-patisserie/loop-poster.webp",
+        "width": 640,
+        "height": 480
+      },
+      "links": [
+        {
+          "platform": "etsy",
+          "url": "https://www.etsy.com/listing/4644651275",
+          "kind": "digital"
+        },
+        {
+          "platform": "cults3d",
+          "url": "https://cults3d.com/en/3d-model/home/crown-patisserie-13-piece-gothic-cookie-cutter-stamp-bud-vase-display-tower",
+          "kind": "digital"
+        },
+        {
+          "platform": "gumroad",
+          "url": "https://valicestudio.gumroad.com/l/crown-patisserie",
+          "kind": "digital"
+        }
+      ]
+    },
+    {
+      "slug": "cathedral-light",
+      "code": "VP013",
+      "group": "designs",
+      "name": "Cathedral Light",
+      "tagline": "A rose-window lantern with matching taper and tea-light holders, made for LED candles only, with a bud vase on the lantern base.",
+      "summary": "Cathedral Light is a sculptural gothic LED lighting collection in the Valice Studio Crown Collection language: a rose-window cathedral lantern with a lift-off faceted bud-vase base, matching gothic taper candle holders, and open pointed-arch tea light cages, all finished with crisp open crowns designed for a single-height gold filament swap. Made to sit in plain sight on a dining table, mantel, or windowsill with a fresh stem in the side bud vase and a warm LED glow shining through the arches.",
+      "includes": [
+        "6 STL files (Lantern Body, Lantern Base, Taper Holder, Votive Cage, FitTest Gauge, FitTest Plug).",
+        "20 ready-to-print 3MF projects: 10 for PrusaSlicer and 10 for Bambu Studio (Bambu Lab A1 profile), including both Ivory and GoldCrown versions for every crowned piece. Other slicers can import the STLs directly.",
+        "One-page Print Guide (PDF), README, and license."
+      ],
+      "notes": [
+        "LED candles only. Never use real candles or any open flame: PLA softens with heat and can burn.",
+        "Fresh stems go in a glass test tube (not included): printed PLA is not guaranteed to hold water. Dried stems can go straight in."
+      ],
+      "slicer": "Slicer-verified in PrusaSlicer 2.8 and Bambu Studio 2.9.",
+      "ledOnly": true,
+      "images": [
+        {
+          "kind": "render",
+          "alt": "Cathedral Light, 3D render",
+          "src": "/images/studio/cathedral-light/hero-1600.webp",
+          "small": "/images/studio/cathedral-light/hero-800.webp",
+          "width": 1600,
+          "height": 1200
+        },
+        {
+          "kind": "ai-mockup",
+          "alt": "Cathedral Light in a home setting, AI-generated mockup made from our render",
+          "src": "/images/studio/cathedral-light/scene-1600.webp",
+          "small": "/images/studio/cathedral-light/scene-800.webp",
+          "width": 1600,
+          "height": 1200
+        },
+        {
+          "kind": "render",
+          "alt": "Cathedral Light, close-up of the rose-window lantern, 3D render",
+          "src": "/images/studio/cathedral-light/detail-1600.webp",
+          "small": "/images/studio/cathedral-light/detail-800.webp",
+          "width": 1600,
+          "height": 1200
+        }
+      ],
+      "video": {
+        "src": "/video/studio/cathedral-light.mp4",
+        "poster": "/images/studio/cathedral-light/loop-poster.webp",
+        "width": 640,
+        "height": 480
+      },
+      "links": [
+        {
+          "platform": "etsy",
+          "url": "https://www.etsy.com/listing/4644706171",
+          "kind": "digital"
+        },
+        {
+          "platform": "cults3d",
+          "url": "https://cults3d.com/en/3d-model/home/cathedral-light-gothic-led-lantern-bud-vase-base-taper-holders-votive-cage",
+          "kind": "digital"
+        },
+        {
+          "platform": "gumroad",
+          "url": "https://valicestudio.gumroad.com/l/cathedral-light",
+          "kind": "digital"
+        }
+      ]
+    },
+    {
+      "slug": "crown-collection",
+      "code": "VP004",
+      "group": "designs",
+      "name": "Crown Collection",
+      "tagline": "Four bud and statement vases plus a footed bowl, all in one design language, made to stand together on a mantel or table.",
+      "summary": "Crown Collection is a set of five sculptural pieces in one design language: tall pointed arches stepped back in three crisp layers, a crown of leaf tips wrapped around the shoulder, a faceted stepped foot, and a raised oval \"V\" medallion on the back. Made to stand where guests will see it, with a single fresh stem or a full bouquet.",
+      "includes": [
+        "5 STL files.",
+        "30 ready-to-print 3MF projects, 15 for PrusaSlicer and 15 for Bambu Studio (Bambu Lab A1 profile): each piece in Ivory, GoldCrown and Gilded, with the settings and color changes built in. Other slicers import the STL; the color-change heights are in the guide.",
+        "A one-page print guide (PDF), a README and the license."
+      ],
+      "notes": [
+        "Printed PLA does not reliably hold water, so keep water in glass: test tubes, a glass cylinder or a small glass dish (not included). Dried or faux stems can go straight in."
+      ],
+      "slicer": "Slicer-verified in PrusaSlicer 2.8 and Bambu Studio 2.9.",
+      "images": [
+        {
+          "kind": "render",
+          "alt": "Crown Collection, 3D render",
+          "src": "/images/studio/crown-collection/hero-1600.webp",
+          "small": "/images/studio/crown-collection/hero-800.webp",
+          "width": 1600,
+          "height": 1200
+        },
+        {
+          "kind": "ai-mockup",
+          "alt": "Crown Collection in a home setting, AI-generated mockup made from our render",
+          "src": "/images/studio/crown-collection/scene-1600.webp",
+          "small": "/images/studio/crown-collection/scene-800.webp",
+          "width": 1600,
+          "height": 1200
+        },
+        {
+          "kind": "render",
+          "alt": "Crown Collection, close-up of a gold crown, 3D render",
+          "src": "/images/studio/crown-collection/detail-1600.webp",
+          "small": "/images/studio/crown-collection/detail-800.webp",
+          "width": 1600,
+          "height": 1200
+        }
+      ],
+      "video": {
+        "src": "/video/studio/crown-collection.mp4",
+        "poster": "/images/studio/crown-collection/loop-poster.webp",
+        "width": 640,
+        "height": 480
+      },
+      "links": [
+        {
+          "platform": "etsy",
+          "url": "https://www.etsy.com/listing/4644505839",
+          "kind": "digital"
+        },
+        {
+          "platform": "cults3d",
+          "url": "https://cults3d.com/en/3d-model/home/crown-collection-5-gothic-arch-vases-bud-vases-statement-vase-and-footed-bow",
+          "kind": "digital"
+        },
+        {
+          "platform": "gumroad",
+          "url": "https://valicestudio.gumroad.com/l/crown-collection",
+          "kind": "digital"
+        }
+      ]
+    },
+    {
+      "slug": "crown-desk-system",
+      "code": "VP012",
+      "group": "designs",
+      "name": "Crown Desk System",
+      "tagline": "Five desk pieces that slide together on a dovetail rail: pen cup, clip cup, phone and card stand, tray and bud vase.",
+      "summary": "Crown Desk System is a complete modular desk organizer in five 3D-printable pieces: a pen cup, a clip cup, a phone and business card stand, a catch-all tray and a single-stem bud vase tower. They slide together on a vertical dovetail rail, so your desk gets one sculptural Gothic skyline instead of five loose cups.",
+      "includes": [
+        "6 STL files: the five modules with the standard rail fit (groove 25 on the test block) and the tolerance test.",
+        "5 loose-fit STL files (groove 35 on the test block) in their own folder, for printers that print tight.",
+        "22 ready-to-print 3MF projects, 11 for PrusaSlicer and 11 for Bambu Studio (Bambu Lab A1 profile).",
+        "A one-page print guide (PDF), a README and the license."
+      ],
+      "notes": [
+        "Fresh stems go in a glass test tube (not included): printed PLA does not reliably hold water on its own. Dried or faux stems can go straight in."
+      ],
+      "slicer": "Slicer-verified in PrusaSlicer 2.8 and Bambu Studio 2.9.",
+      "images": [
+        {
+          "kind": "render",
+          "alt": "Crown Desk System, 3D render",
+          "src": "/images/studio/crown-desk-system/hero-1600.webp",
+          "small": "/images/studio/crown-desk-system/hero-800.webp",
+          "width": 1600,
+          "height": 1200
+        },
+        {
+          "kind": "ai-mockup",
+          "alt": "Crown Desk System in a home setting, AI-generated mockup made from our render",
+          "src": "/images/studio/crown-desk-system/scene-1600.webp",
+          "small": "/images/studio/crown-desk-system/scene-800.webp",
+          "width": 1600,
+          "height": 1200
+        },
+        {
+          "kind": "render",
+          "alt": "Crown Desk System, close-up of the dovetail rail, 3D render",
+          "src": "/images/studio/crown-desk-system/detail-1600.webp",
+          "small": "/images/studio/crown-desk-system/detail-800.webp",
+          "width": 1600,
+          "height": 1200
+        }
+      ],
+      "video": {
+        "src": "/video/studio/crown-desk-system.mp4",
+        "poster": "/images/studio/crown-desk-system/loop-poster.webp",
+        "width": 640,
+        "height": 480
+      },
+      "links": [
+        {
+          "platform": "etsy",
+          "url": "https://www.etsy.com/listing/4644540348",
+          "kind": "digital"
+        },
+        {
+          "platform": "cults3d",
+          "url": "https://cults3d.com/en/3d-model/home/crown-desk-system-5-piece-modular-gothic-desk-organizer-with-phone-stand-and-b",
+          "kind": "digital"
+        },
+        {
+          "platform": "gumroad",
+          "url": "https://valicestudio.gumroad.com/l/crown-desk-system",
+          "kind": "digital"
+        }
+      ]
+    },
+    {
+      "slug": "crown-reliquary",
+      "code": "VP003",
+      "group": "designs",
+      "name": "Crown Reliquary",
+      "tagline": "A Gothic charging stand that also holds one fresh stem, so the spot where your phone sleeps looks finished.",
+      "summary": "Give your phone a place worth looking at. Crown Reliquary is a 3D-printable Gothic charging stand with a single-stem bud vase tower, all in one piece, made for a desk or bedside table in plain sight.",
+      "includes": [
+        "1 STL file: the stand.",
+        "6 ready-to-print 3MF projects, 3 for PrusaSlicer and 3 for Bambu Studio (Bambu Lab A1 profile).",
+        "A one-page print guide (PDF), a README and the license."
+      ],
+      "notes": [
+        "Fresh stems go in a glass test tube (not included): printed PLA does not reliably hold water on its own. Dried or faux stems can go straight in."
+      ],
+      "slicer": "Slicer-verified in PrusaSlicer 2.8 and Bambu Studio 2.9.",
+      "images": [
+        {
+          "kind": "render",
+          "alt": "Crown Reliquary, 3D render",
+          "src": "/images/studio/crown-reliquary/hero-1600.webp",
+          "small": "/images/studio/crown-reliquary/hero-800.webp",
+          "width": 1600,
+          "height": 1200
+        },
+        {
+          "kind": "ai-mockup",
+          "alt": "Crown Reliquary in a home setting, AI-generated mockup made from our render",
+          "src": "/images/studio/crown-reliquary/scene-1600.webp",
+          "small": "/images/studio/crown-reliquary/scene-800.webp",
+          "width": 1600,
+          "height": 1200
+        },
+        {
+          "kind": "render",
+          "alt": "Crown Reliquary, close-up of the crown, 3D render",
+          "src": "/images/studio/crown-reliquary/detail-1600.webp",
+          "small": "/images/studio/crown-reliquary/detail-800.webp",
+          "width": 1600,
+          "height": 1200
+        }
+      ],
+      "video": {
+        "src": "/video/studio/crown-reliquary.mp4",
+        "poster": "/images/studio/crown-reliquary/loop-poster.webp",
+        "width": 640,
+        "height": 480
+      },
+      "links": [
+        {
+          "platform": "etsy",
+          "url": "https://www.etsy.com/listing/4644529490",
+          "kind": "digital"
+        },
+        {
+          "platform": "cults3d",
+          "url": "https://cults3d.com/en/3d-model/gadget/crown-reliquary-charging-stand-gothic-arch-phone-dock-bud-vase-stl-3mf-n",
+          "kind": "digital"
+        },
+        {
+          "platform": "gumroad",
+          "url": "https://valicestudio.gumroad.com/l/crown-reliquary-phone-stand",
+          "kind": "digital"
+        }
+      ]
+    },
+    {
+      "slug": "crown-atelier",
+      "code": "VP005",
+      "group": "designs",
+      "name": "Crown Atelier",
+      "tagline": "Twelve polymer clay earring cutters that live on a Gothic display stand instead of in a drawer.",
+      "summary": "Turn your polymer clay earring tools into a collectible centerpiece with Crown Atelier: twelve 3D-printable polymer clay earring cutters and a Gothic cathedral display stand with a single-stem bud vase tower.",
+      "includes": [
+        "13 STL files: the Cathedral Stand and the 12 cutters.",
+        "28 ready-to-print 3MF projects, 14 for PrusaSlicer and 14 for Bambu Studio (Bambu Lab A1 profile).",
+        "A one-page print guide (PDF), a README and the license."
+      ],
+      "notes": [
+        "The cutters are clay tools: once used with polymer clay, do not use them for food.",
+        "Fresh stems go in a glass test tube (not included): printed PLA does not reliably hold water on its own. Dried or faux stems can go straight in."
+      ],
+      "slicer": "Slicer-verified in PrusaSlicer 2.8 and Bambu Studio 2.9.",
+      "images": [
+        {
+          "kind": "render",
+          "alt": "Crown Atelier, 3D render",
+          "src": "/images/studio/crown-atelier/hero-1600.webp",
+          "small": "/images/studio/crown-atelier/hero-800.webp",
+          "width": 1600,
+          "height": 1200
+        },
+        {
+          "kind": "render",
+          "alt": "Crown Atelier, close-up of the cutters, 3D render",
+          "src": "/images/studio/crown-atelier/detail-1600.webp",
+          "small": "/images/studio/crown-atelier/detail-800.webp",
+          "width": 1600,
+          "height": 1200
+        }
+      ],
+      "links": [
+        {
+          "platform": "etsy",
+          "url": "https://www.etsy.com/listing/4644546110",
+          "kind": "digital"
+        },
+        {
+          "platform": "cults3d",
+          "url": "https://cults3d.com/en/3d-model/jewelry/crown-atelier-12-polymer-clay-earring-cutters-gothic-cathedral-bud-vase-stan",
+          "kind": "digital"
+        },
+        {
+          "platform": "gumroad",
+          "url": "https://valicestudio.gumroad.com/l/crown-atelier",
+          "kind": "digital"
+        }
+      ]
+    },
+    {
+      "slug": "crown-easter",
+      "code": "VP015",
+      "group": "designs",
+      "name": "Crown Easter",
+      "tagline": "Easter cookie cutters, matching stamps and an egg display centerpiece with a bud vase, for a spring table that looks planned.",
+      "summary": "Crown Easter is a 15-file sculptural Easter baking and table centerpiece set in the Valice Studio Crown Collection language: a gothic arcade egg display with a central bud-vase spire topped by an open gold-tipped crown, six pointed-egg cookie cutters, six matching gothic relief stamp plates, a universal crown-topped stamp handle, and a quick-print fit test bar. Made to sit right in the center of your Easter table where every guest notices it, holding six dyed hen eggs and fresh spring flowers.",
+      "includes": [
+        "15 STL files (1 Egg Display, 6 cutters, 6 stamp plates, 1 universal crown handle, 1 tolerance test bar).",
+        "34 ready-to-print 3MF projects: 17 for PrusaSlicer and 17 for Bambu Studio (Bambu Lab A1 profile), including both Ivory and GoldCrown for EggDisplay (137.0 mm) and Stamp_Handle (31.4 mm, 5 mm brim). Other slicers can import the STLs directly.",
+        "One-page Print Guide PDF, README, and license."
+      ],
+      "notes": [
+        "The cutters and stamps are for brief contact with cool, firm dough. How a print behaves with food depends on your filament and printer; the print guide has tips, not a guarantee.",
+        "Fresh stems go in a glass test tube (not included): printed PLA is not guaranteed to hold water. Dried stems can go straight in."
+      ],
+      "slicer": "Slicer-verified in PrusaSlicer 2.8 and Bambu Studio 2.9.",
+      "images": [
+        {
+          "kind": "render",
+          "alt": "Crown Easter, 3D render",
+          "src": "/images/studio/crown-easter/hero-1600.webp",
+          "small": "/images/studio/crown-easter/hero-800.webp",
+          "width": 1600,
+          "height": 1200
+        },
+        {
+          "kind": "ai-mockup",
+          "alt": "Crown Easter in a home setting, AI-generated mockup made from our render",
+          "src": "/images/studio/crown-easter/scene-1600.webp",
+          "small": "/images/studio/crown-easter/scene-800.webp",
+          "width": 1600,
+          "height": 1200
+        },
+        {
+          "kind": "render",
+          "alt": "Crown Easter, the fifteen pieces, 3D render",
+          "src": "/images/studio/crown-easter/detail-1600.webp",
+          "small": "/images/studio/crown-easter/detail-800.webp",
+          "width": 1600,
+          "height": 1200
+        }
+      ],
+      "video": {
+        "src": "/video/studio/crown-easter.mp4",
+        "poster": "/images/studio/crown-easter/loop-poster.webp",
+        "width": 640,
+        "height": 480
+      },
+      "links": [
+        {
+          "platform": "etsy",
+          "url": "https://www.etsy.com/listing/4644711815",
+          "kind": "digital"
+        },
+        {
+          "platform": "cults3d",
+          "url": "https://cults3d.com/en/3d-model/home/crown-easter-15-piece-gothic-egg-display-bud-vase-cookie-cutter-stamp-set",
+          "kind": "digital"
+        },
+        {
+          "platform": "gumroad",
+          "url": "https://valicestudio.gumroad.com/l/crown-easter",
+          "kind": "digital"
+        }
+      ]
+    },
+    {
+      "slug": "fleur-reliquary",
+      "code": "VP006",
+      "group": "designs",
+      "name": "Fleur Reliquary",
+      "tagline": "A Gothic jewelry stand and matching vanity tray that keep earrings, rings and necklaces in sight, with a bud vase for one fresh stem.",
+      "summary": "Turn your dresser or vanity into an architectural centerpiece with Fleur Reliquary: a 3D-printable Gothic jewelry stand with a single-stem bud vase tower, and a matching fluted vanity tray.",
+      "includes": [
+        "2 STL files: Stand and Tray.",
+        "10 ready-to-print 3MF projects, 5 for PrusaSlicer and 5 for Bambu Studio (Bambu Lab A1 profile).",
+        "A one-page print guide (PDF), a README and the license."
+      ],
+      "notes": [
+        "Fresh stems go in a glass test tube (not included): printed PLA does not reliably hold water on its own. Dried or faux stems can go straight in."
+      ],
+      "slicer": "Slicer-verified in PrusaSlicer 2.8 and Bambu Studio 2.9.",
+      "images": [
+        {
+          "kind": "render",
+          "alt": "Fleur Reliquary, 3D render",
+          "src": "/images/studio/fleur-reliquary/hero-1600.webp",
+          "small": "/images/studio/fleur-reliquary/hero-800.webp",
+          "width": 1600,
+          "height": 1200
+        },
+        {
+          "kind": "ai-mockup",
+          "alt": "Fleur Reliquary in a home setting, AI-generated mockup made from our render",
+          "src": "/images/studio/fleur-reliquary/scene-1600.webp",
+          "small": "/images/studio/fleur-reliquary/scene-800.webp",
+          "width": 1600,
+          "height": 1200
+        },
+        {
+          "kind": "render",
+          "alt": "Fleur Reliquary, close-up of the jewelry stand, 3D render",
+          "src": "/images/studio/fleur-reliquary/detail-1600.webp",
+          "small": "/images/studio/fleur-reliquary/detail-800.webp",
+          "width": 1600,
+          "height": 1200
+        }
+      ],
+      "video": {
+        "src": "/video/studio/fleur-reliquary.mp4",
+        "poster": "/images/studio/fleur-reliquary/loop-poster.webp",
+        "width": 640,
+        "height": 480
+      },
+      "links": [
+        {
+          "platform": "etsy",
+          "url": "https://www.etsy.com/listing/4644507635",
+          "kind": "digital"
+        },
+        {
+          "platform": "cults3d",
+          "url": "https://cults3d.com/en/3d-model/home/fleur-reliquary-gothic-arch-jewelry-stand-fluted-tray-bud-vase-no-supports",
+          "kind": "digital"
+        },
+        {
+          "platform": "gumroad",
+          "url": "https://valicestudio.gumroad.com/l/fleur-reliquary",
+          "kind": "digital"
+        }
+      ]
+    },
+    {
+      "slug": "cathedral-pair",
+      "code": "VP007",
+      "group": "designs",
+      "name": "The Cathedral Pair",
+      "tagline": "Gothic bookends with a bud vase and a matching thumb page holder, made for a dark academia shelf.",
+      "summary": "The Cathedral Pair is a set of Gothic bookends with a bud vase column and a matching thumb page holder. Tall pointed lancet silhouettes, 4 mm deep intersecting tracery ribs, deep vertical flutes, a three-step chamfered plinth and an oval serif \"V\" medallion catch side light from across the room. The right bookend has a fluted vase column for a removable glass test tube, so a single fresh lily, rose or dried stem can stand beside your hardcovers.",
+      "includes": [
+        "4 STL files: left bookend, right bookend with bud vase, page holder, ballast cover (print two).",
+        "18 ready-to-print 3MF projects, 9 for PrusaSlicer and 9 for Bambu Studio (Bambu Lab A1 profile).",
+        "A one-page print guide (PDF), a README and the license."
+      ],
+      "notes": [
+        "Fresh stems go in a glass test tube (not included): printed PLA does not reliably hold water on its own. Dried or faux stems can go straight in."
+      ],
+      "slicer": "Slicer-verified in PrusaSlicer 2.8 and Bambu Studio 2.9.",
+      "images": [
+        {
+          "kind": "render",
+          "alt": "The Cathedral Pair, 3D render",
+          "src": "/images/studio/cathedral-pair/hero-1600.webp",
+          "small": "/images/studio/cathedral-pair/hero-800.webp",
+          "width": 1600,
+          "height": 1200
+        },
+        {
+          "kind": "ai-mockup",
+          "alt": "The Cathedral Pair in a home setting, AI-generated mockup made from our render",
+          "src": "/images/studio/cathedral-pair/scene-1600.webp",
+          "small": "/images/studio/cathedral-pair/scene-800.webp",
+          "width": 1600,
+          "height": 1200
+        },
+        {
+          "kind": "render",
+          "alt": "The Cathedral Pair, close-up of a bookend, 3D render",
+          "src": "/images/studio/cathedral-pair/detail-1600.webp",
+          "small": "/images/studio/cathedral-pair/detail-800.webp",
+          "width": 1600,
+          "height": 1200
+        }
+      ],
+      "video": {
+        "src": "/video/studio/cathedral-pair.mp4",
+        "poster": "/images/studio/cathedral-pair/loop-poster.webp",
+        "width": 640,
+        "height": 480
+      },
+      "links": [
+        {
+          "platform": "etsy",
+          "url": "https://www.etsy.com/listing/4644509121",
+          "kind": "digital"
+        },
+        {
+          "platform": "cults3d",
+          "url": "https://cults3d.com/en/3d-model/home/the-cathedral-pair-gothic-arch-bookends-with-bud-vase-thumb-page-holder-no",
+          "kind": "digital"
+        },
+        {
+          "platform": "gumroad",
+          "url": "https://valicestudio.gumroad.com/l/cathedral-pair",
+          "kind": "digital"
+        }
+      ]
+    },
+    {
+      "slug": "spire-crest",
+      "code": "VP008",
+      "group": "designs",
+      "name": "Spire Crest",
+      "tagline": "A self-watering planter with a float that shows the water level, plus a matching succulent pot and saucer.",
+      "summary": "Spire Crest is a five-piece Gothic crown planter set: a statement succulent planter with its arched saucer, and a self-watering planter with a removable inner pot and a float that shows the water level. Eight pointed crown spires, 4.2 mm deep lancet relief and an oval \"V\" medallion make it a piece for a console, shelf or sunny windowsill where guests will see it.",
+      "includes": [
+        "5 STL files: succulent planter, saucer, self-watering outer, inner pot and float indicator.",
+        "20 ready-to-print 3MF projects, 10 for PrusaSlicer and 10 for Bambu Studio (Bambu Lab A1 profile).",
+        "A one-page print guide (PDF) with a leak test, a README and the license."
+      ],
+      "notes": [
+        "Printed PLA is not guaranteed to be leak-free. Run the leak test in the print guide before the planter goes on wood or any delicate surface."
+      ],
+      "slicer": "Slicer-verified in PrusaSlicer 2.8 and Bambu Studio 2.9.",
+      "images": [
+        {
+          "kind": "render",
+          "alt": "Spire Crest, 3D render",
+          "src": "/images/studio/spire-crest/hero-1600.webp",
+          "small": "/images/studio/spire-crest/hero-800.webp",
+          "width": 1600,
+          "height": 1200
+        },
+        {
+          "kind": "ai-mockup",
+          "alt": "Spire Crest in a home setting, AI-generated mockup made from our render",
+          "src": "/images/studio/spire-crest/scene-1600.webp",
+          "small": "/images/studio/spire-crest/scene-800.webp",
+          "width": 1600,
+          "height": 1200
+        },
+        {
+          "kind": "render",
+          "alt": "Spire Crest, close-up of the crown spires, 3D render",
+          "src": "/images/studio/spire-crest/detail-1600.webp",
+          "small": "/images/studio/spire-crest/detail-800.webp",
+          "width": 1600,
+          "height": 1200
+        }
+      ],
+      "video": {
+        "src": "/video/studio/spire-crest.mp4",
+        "poster": "/images/studio/spire-crest/loop-poster.webp",
+        "width": 640,
+        "height": 480
+      },
+      "links": [
+        {
+          "platform": "etsy",
+          "url": "https://www.etsy.com/listing/4644510707",
+          "kind": "digital"
+        },
+        {
+          "platform": "cults3d",
+          "url": "https://cults3d.com/en/3d-model/home/spire-crest-gothic-crown-succulent-self-watering-planter-set-with-float-no",
+          "kind": "digital"
+        },
+        {
+          "platform": "gumroad",
+          "url": "https://valicestudio.gumroad.com/l/spire-crest",
+          "kind": "digital"
+        }
+      ]
+    },
+    {
+      "slug": "crown-pet-atelier",
+      "code": "VP010",
+      "group": "designs",
+      "name": "Crown Pet Atelier",
+      "tagline": "A raised bowl stand in two sizes and a matching wall valet for leashes, keys and waste bags.",
+      "summary": "Crown Pet Atelier is a matching entryway and feeding set for cat and small-dog owners: a Gothic wall valet for leashes, keys and a waste-bag roll with a built-in bud vase, and a raised bowl stand in two sizes.",
+      "includes": [
+        "3 STL files: Wall Valet, Bowl Stand M and Bowl Stand S.",
+        "14 ready-to-print 3MF projects, 7 for PrusaSlicer and 7 for Bambu Studio (Bambu Lab A1 profile).",
+        "A one-page print guide (PDF), a README and the license."
+      ],
+      "notes": [
+        "Food and water go in a stainless steel bowl, never directly on the print. The prints are not chew toys.",
+        "Fresh stems go in a glass test tube (not included): printed PLA does not reliably hold water on its own. Dried or faux stems can go straight in."
+      ],
+      "slicer": "Slicer-verified in PrusaSlicer 2.8 and Bambu Studio 2.9.",
+      "images": [
+        {
+          "kind": "render",
+          "alt": "Crown Pet Atelier, 3D render",
+          "src": "/images/studio/crown-pet-atelier/hero-1600.webp",
+          "small": "/images/studio/crown-pet-atelier/hero-800.webp",
+          "width": 1600,
+          "height": 1200
+        },
+        {
+          "kind": "ai-mockup",
+          "alt": "Crown Pet Atelier in a home setting, AI-generated mockup made from our render",
+          "src": "/images/studio/crown-pet-atelier/scene-1600.webp",
+          "small": "/images/studio/crown-pet-atelier/scene-800.webp",
+          "width": 1600,
+          "height": 1200
+        },
+        {
+          "kind": "render",
+          "alt": "Crown Pet Atelier, both bowl stand sizes with the wall valet, 3D render",
+          "src": "/images/studio/crown-pet-atelier/detail-1600.webp",
+          "small": "/images/studio/crown-pet-atelier/detail-800.webp",
+          "width": 1600,
+          "height": 1200
+        }
+      ],
+      "video": {
+        "src": "/video/studio/crown-pet-atelier.mp4",
+        "poster": "/images/studio/crown-pet-atelier/loop-poster.webp",
+        "width": 640,
+        "height": 480
+      },
+      "links": [
+        {
+          "platform": "etsy",
+          "url": "https://www.etsy.com/listing/4644533970",
+          "kind": "digital"
+        },
+        {
+          "platform": "cults3d",
+          "url": "https://cults3d.com/en/3d-model/home/crown-pet-atelier-gothic-wall-leash-key-valet-with-bud-vase-raised-pet-bow",
+          "kind": "digital"
+        },
+        {
+          "platform": "gumroad",
+          "url": "https://valicestudio.gumroad.com/l/crown-pet-atelier",
+          "kind": "digital"
+        }
+      ]
+    },
+    {
+      "slug": "tidal-arch",
+      "code": "VP002A",
+      "group": "designs",
+      "name": "Tidal Arch",
+      "collection": "Collection I",
+      "tagline": "A wave, an arch and three fluted cups in one supportless print.",
+      "summary": "Three fluted cups at three heights, fused into one sculptural desk organizer. A wave of four ridges sweeps down the tall cup into the base, a pointed arch opens at the foot of the short cup, and an embossed Collection I medallion sits on the back.",
+      "includes": [
+        "STL, 3MF (centred on a 180 × 180 mm plate), print notes and license."
+      ],
+      "notes": [],
+      "slicer": "Slicer-verified in PrusaSlicer 2.8.",
+      "images": [
+        {
+          "kind": "render",
+          "alt": "Tidal Arch fluted desk organizer, 3D render",
+          "src": "/images/studio/tidal-arch/hero-1600.webp",
+          "small": "/images/studio/tidal-arch/hero-800.webp",
+          "width": 1600,
+          "height": 1200
+        },
+        {
+          "kind": "ai-mockup",
+          "alt": "Tidal Arch on a desk, AI-generated mockup made from our render",
+          "src": "/images/studio/tidal-arch/scene-1600.webp",
+          "small": "/images/studio/tidal-arch/scene-800.webp",
+          "width": 1600,
+          "height": 1200
+        },
+        {
+          "kind": "render",
+          "alt": "Tidal Arch, close-up of the wave and arch, 3D render",
+          "src": "/images/studio/tidal-arch/detail-1600.webp",
+          "small": "/images/studio/tidal-arch/detail-800.webp",
+          "width": 1600,
+          "height": 1200
+        }
+      ],
+      "video": {
+        "src": "/video/studio/tidal-arch.mp4",
+        "poster": "/images/studio/tidal-arch/loop-poster.webp",
+        "width": 640,
+        "height": 480
+      },
+      "links": [
+        {
+          "platform": "cults3d",
+          "url": "https://cults3d.com/en/3d-model/home/tidal-arch-fluted-desk-organizer-collection-i-no-supports",
+          "kind": "digital"
+        },
+        {
+          "platform": "gumroad",
+          "url": "https://valicestudio.gumroad.com/l/tidal-arch",
+          "kind": "digital"
+        },
+        {
+          "platform": "etsy",
+          "url": "https://www.etsy.com/listing/4644075176",
+          "kind": "printed",
+          "note": "Printed piece, made to order by Slant 3D"
+        }
+      ]
+    },
+    {
+      "slug": "ridge-line",
+      "code": "VP002B",
+      "group": "designs",
+      "name": "Ridge Line",
+      "collection": "Collection I",
+      "tagline": "Faceted mountains rising around three fluted cups.",
+      "summary": "Three fluted cups at three heights, fused into one desk organizer, with faceted low-poly mountains rising from the foot of every cup. The highest peak climbs 76 mm up the front of the tall cup, and an embossed Collection I medallion sits on the back.",
+      "includes": [
+        "STL, 3MF (centred on a 180 × 180 mm plate), print notes and license."
+      ],
+      "notes": [],
+      "slicer": "Slicer-verified in PrusaSlicer 2.8.",
+      "images": [
+        {
+          "kind": "render",
+          "alt": "Ridge Line fluted desk organizer, 3D render",
+          "src": "/images/studio/ridge-line/hero-1600.webp",
+          "small": "/images/studio/ridge-line/hero-800.webp",
+          "width": 1600,
+          "height": 1200
+        },
+        {
+          "kind": "ai-mockup",
+          "alt": "Ridge Line on a desk, AI-generated mockup made from our render",
+          "src": "/images/studio/ridge-line/scene-1600.webp",
+          "small": "/images/studio/ridge-line/scene-800.webp",
+          "width": 1600,
+          "height": 1200
+        },
+        {
+          "kind": "render",
+          "alt": "Ridge Line, close-up of the faceted mountains, 3D render",
+          "src": "/images/studio/ridge-line/detail-1600.webp",
+          "small": "/images/studio/ridge-line/detail-800.webp",
+          "width": 1600,
+          "height": 1200
+        }
+      ],
+      "video": {
+        "src": "/video/studio/ridge-line.mp4",
+        "poster": "/images/studio/ridge-line/loop-poster.webp",
+        "width": 640,
+        "height": 480
+      },
+      "links": [
+        {
+          "platform": "cults3d",
+          "url": "https://cults3d.com/en/3d-model/home/ridge-line-fluted-desk-organizer-with-mountains-collection-i-no-supports",
+          "kind": "digital"
+        },
+        {
+          "platform": "gumroad",
+          "url": "https://valicestudio.gumroad.com/l/ridge-line",
+          "kind": "digital"
+        },
+        {
+          "platform": "etsy",
+          "url": "https://www.etsy.com/listing/4644083443",
+          "kind": "printed",
+          "note": "Printed piece, made to order by Slant 3D"
+        }
+      ]
+    },
+    {
+      "slug": "fluted-desk-organizer",
+      "code": "VP002",
+      "group": "designs",
+      "name": "Fluted Desk Organizer",
+      "collection": "Classic",
+      "tagline": "Three fluted cups at three heights, fused into one piece.",
+      "summary": "A three-cup desk organizer with soft vertical fluting. Three cups at three heights are fused into one solid piece: a tall one for pens and pencils, a middle one for markers or scissors, and a short one for clips and erasers.",
+      "includes": [
+        "STL and 3MF files.",
+        "Print notes (README) and the license."
+      ],
+      "notes": [],
+      "slicer": "Slicer-verified in PrusaSlicer 2.8.",
+      "images": [
+        {
+          "kind": "render",
+          "alt": "Fluted Desk Organizer, 3D render",
+          "src": "/images/studio/fluted-desk-organizer/hero-1600.webp",
+          "small": "/images/studio/fluted-desk-organizer/hero-800.webp",
+          "width": 1600,
+          "height": 1200
+        },
+        {
+          "kind": "ai-mockup",
+          "alt": "Fluted Desk Organizer on a desk, AI-generated mockup made from our render",
+          "src": "/images/studio/fluted-desk-organizer/scene-1600.webp",
+          "small": "/images/studio/fluted-desk-organizer/scene-800.webp",
+          "width": 1600,
+          "height": 1200
+        },
+        {
+          "kind": "render",
+          "alt": "Fluted Desk Organizer, close-up of the fluting, 3D render",
+          "src": "/images/studio/fluted-desk-organizer/detail-1600.webp",
+          "small": "/images/studio/fluted-desk-organizer/detail-800.webp",
+          "width": 1600,
+          "height": 1200
+        }
+      ],
+      "video": {
+        "src": "/video/studio/fluted-desk-organizer.mp4",
+        "poster": "/images/studio/fluted-desk-organizer/loop-poster.webp",
+        "width": 640,
+        "height": 480
+      },
+      "links": [
+        {
+          "platform": "cults3d",
+          "url": "https://cults3d.com/en/3d-model/home/fluted-desk-organizer-3-cup-pen-holder-no-supports",
+          "kind": "digital"
+        },
+        {
+          "platform": "gumroad",
+          "url": "https://valicestudio.gumroad.com/l/fluted-desk-organizer",
+          "kind": "digital"
+        }
+      ]
+    },
+    {
+      "slug": "cathedral-botanicals",
+      "code": "VP011",
+      "group": "art",
+      "name": "Cathedral Botanicals",
+      "tagline": "Four calm Gothic arch botanical prints that hang together as one gallery wall.",
+      "summary": "Cathedral Botanicals is a set of four printable Gothic botanical art prints for your wall: Lily Arch, Rose Window, Cathedral Library and Crown Vase.",
+      "includes": [
+        "5 ZIP files, one for each ratio. Each ZIP holds the four prints (Lily Arch, Rose Window, Cathedral Library, Crown Vase) and a short PRINTING_GUIDE.txt.",
+        "20 print files in total, 300 DPI, sRGB, as high-quality PNG files.",
+        "The artwork is never cropped. Cream margins extend to fit every ratio."
+      ],
+      "notes": [
+        "The artwork was created with an AI image generator under our creative direction, then cleaned up and vectorized by Valice Studio."
+      ],
+      "images": [
+        {
+          "kind": "artwork",
+          "alt": "The four Cathedral Botanicals prints side by side: Lily Arch, Rose Window, Cathedral Library and Crown Vase",
+          "src": "/images/studio/cathedral-botanicals/hero-1600.webp",
+          "small": "/images/studio/cathedral-botanicals/hero-800.webp",
+          "width": 1600,
+          "height": 1200
+        },
+        {
+          "kind": "ai-mockup",
+          "alt": "The four prints framed on a wall, a room mockup: AI-generated room with our print files placed in it",
+          "src": "/images/studio/cathedral-botanicals/scene-1600.webp",
+          "small": "/images/studio/cathedral-botanicals/scene-800.webp",
+          "width": 1600,
+          "height": 1200
+        },
+        {
+          "kind": "artwork",
+          "alt": "Rose Window print: a terracotta peony in front of a sage rose window",
+          "src": "/images/studio/cathedral-botanicals/detail-1600.webp",
+          "small": "/images/studio/cathedral-botanicals/detail-800.webp",
+          "width": 1600,
+          "height": 1200
+        }
+      ],
+      "links": [
+        {
+          "platform": "etsy",
+          "url": "https://www.etsy.com/listing/4644549500",
+          "kind": "digital"
+        },
+        {
+          "platform": "gumroad",
+          "url": "https://valicestudio.gumroad.com/l/cathedral-botanicals",
+          "kind": "digital"
+        }
+      ]
+    },
+    {
+      "slug": "lily-arch",
+      "code": "VP011-LilyArch",
+      "group": "printed",
+      "name": "Lily Arch",
+      "tagline": "A white lily inside a pointed lancet arch.",
+      "summary": "A white lily inside a pointed lancet arch, drawn in cream, sage green and antique gold.",
+      "includes": [],
+      "notes": [],
+      "images": [
+        {
+          "kind": "digital-mockup",
+          "alt": "Lily Arch matte poster, digital mockup",
+          "src": "/images/studio/lily-arch/hero-1600.webp",
+          "small": "/images/studio/lily-arch/hero-800.webp",
+          "width": 1600,
+          "height": 1200
+        },
+        {
+          "kind": "ai-mockup",
+          "alt": "Lily Arch tote bag in a room, AI-generated mockup with our print file placed on the bag",
+          "src": "/images/studio/lily-arch/scene-1600.webp",
+          "small": "/images/studio/lily-arch/scene-800.webp",
+          "width": 1600,
+          "height": 1200
+        },
+        {
+          "kind": "digital-mockup",
+          "alt": "Lily Arch tote bag, digital mockup",
+          "src": "/images/studio/lily-arch/tote-1600.webp",
+          "small": "/images/studio/lily-arch/tote-800.webp",
+          "width": 1600,
+          "height": 1200
+        }
+      ],
+      "links": [
+        {
+          "platform": "etsy",
+          "url": "https://www.etsy.com/listing/4644562765",
+          "kind": "printed",
+          "label": "Poster"
+        },
+        {
+          "platform": "etsy",
+          "url": "https://www.etsy.com/listing/4644576069",
+          "kind": "printed",
+          "label": "Tote bag"
+        }
+      ]
+    },
+    {
+      "slug": "rose-window",
+      "code": "VP011-RoseWindow",
+      "group": "printed",
+      "name": "Rose Window",
+      "tagline": "A terracotta peony in front of a sage rose window.",
+      "summary": "A terracotta peony in front of a sage rose window, inside a pointed lancet arch, drawn in cream, sage green, terracotta and antique gold.",
+      "includes": [],
+      "notes": [],
+      "images": [
+        {
+          "kind": "digital-mockup",
+          "alt": "Rose Window matte poster, digital mockup",
+          "src": "/images/studio/rose-window/hero-1600.webp",
+          "small": "/images/studio/rose-window/hero-800.webp",
+          "width": 1600,
+          "height": 1200
+        },
+        {
+          "kind": "ai-mockup",
+          "alt": "Rose Window tote bag in a room, AI-generated mockup with our print file placed on the bag",
+          "src": "/images/studio/rose-window/scene-1600.webp",
+          "small": "/images/studio/rose-window/scene-800.webp",
+          "width": 1600,
+          "height": 1200
+        },
+        {
+          "kind": "digital-mockup",
+          "alt": "Rose Window tote bag, digital mockup",
+          "src": "/images/studio/rose-window/tote-1600.webp",
+          "small": "/images/studio/rose-window/tote-800.webp",
+          "width": 1600,
+          "height": 1200
+        }
+      ],
+      "links": [
+        {
+          "platform": "etsy",
+          "url": "https://www.etsy.com/listing/4644564965",
+          "kind": "printed",
+          "label": "Poster"
+        },
+        {
+          "platform": "etsy",
+          "url": "https://www.etsy.com/listing/4644570488",
+          "kind": "printed",
+          "label": "Tote bag"
+        },
+        {
+          "platform": "etsy",
+          "url": "https://www.etsy.com/listing/4645399069",
+          "kind": "printed",
+          "label": "Journal"
+        }
+      ]
+    },
+    {
+      "slug": "cathedral-library",
+      "code": "VP011-CathedralLibrary",
+      "group": "printed",
+      "name": "Cathedral Library",
+      "tagline": "A window seat under a tall tracery window.",
+      "summary": "A window seat under a tall tracery window, with a terracotta cushion, a small stack of books and a single tulip in a vase, drawn in cream, sage green, terracotta and antique gold.",
+      "includes": [],
+      "notes": [],
+      "images": [
+        {
+          "kind": "digital-mockup",
+          "alt": "Cathedral Library matte poster, digital mockup",
+          "src": "/images/studio/cathedral-library/hero-1600.webp",
+          "small": "/images/studio/cathedral-library/hero-800.webp",
+          "width": 1600,
+          "height": 1200
+        },
+        {
+          "kind": "ai-mockup",
+          "alt": "Cathedral Library tote bag in a room, AI-generated mockup with our print file placed on the bag",
+          "src": "/images/studio/cathedral-library/scene-1600.webp",
+          "small": "/images/studio/cathedral-library/scene-800.webp",
+          "width": 1600,
+          "height": 1200
+        },
+        {
+          "kind": "digital-mockup",
+          "alt": "Cathedral Library tote bag, digital mockup",
+          "src": "/images/studio/cathedral-library/tote-1600.webp",
+          "small": "/images/studio/cathedral-library/tote-800.webp",
+          "width": 1600,
+          "height": 1200
+        }
+      ],
+      "links": [
+        {
+          "platform": "etsy",
+          "url": "https://www.etsy.com/listing/4644558530",
+          "kind": "printed",
+          "label": "Poster"
+        },
+        {
+          "platform": "etsy",
+          "url": "https://www.etsy.com/listing/4644578547",
+          "kind": "printed",
+          "label": "Tote bag"
+        }
+      ]
+    },
+    {
+      "slug": "crown-vase",
+      "code": "VP011-CrownVase",
+      "group": "printed",
+      "name": "Crown Vase",
+      "tagline": "A tall fluted vase with a gold crown rim.",
+      "summary": "A tall fluted vase with a gold crown rim, holding a wildflower bouquet of daisies, lavender and terracotta blooms, inside a pointed lancet arch, drawn in cream, sage green, terracotta and antique gold.",
+      "includes": [],
+      "notes": [],
+      "images": [
+        {
+          "kind": "digital-mockup",
+          "alt": "Crown Vase matte poster, digital mockup",
+          "src": "/images/studio/crown-vase/hero-1600.webp",
+          "small": "/images/studio/crown-vase/hero-800.webp",
+          "width": 1600,
+          "height": 1200
+        },
+        {
+          "kind": "ai-mockup",
+          "alt": "Crown Vase tote bag in a room, AI-generated mockup with our print file placed on the bag",
+          "src": "/images/studio/crown-vase/scene-1600.webp",
+          "small": "/images/studio/crown-vase/scene-800.webp",
+          "width": 1600,
+          "height": 1200
+        },
+        {
+          "kind": "digital-mockup",
+          "alt": "Crown Vase tote bag, digital mockup",
+          "src": "/images/studio/crown-vase/tote-1600.webp",
+          "small": "/images/studio/crown-vase/tote-800.webp",
+          "width": 1600,
+          "height": 1200
+        }
+      ],
+      "links": [
+        {
+          "platform": "etsy",
+          "url": "https://www.etsy.com/listing/4644559538",
+          "kind": "printed",
+          "label": "Poster"
+        },
+        {
+          "platform": "etsy",
+          "url": "https://www.etsy.com/listing/4644571444",
+          "kind": "printed",
+          "label": "Tote bag"
+        }
+      ]
+    },
+    {
+      "slug": "monogram-mug",
+      "code": "MUG",
+      "group": "printed",
+      "name": "VALICE Monogram Mug",
+      "tagline": "The VALICE Studio monogram on a mug.",
+      "summary": "Our monogram, printed to order by our print partner, Printify.",
+      "includes": [],
+      "notes": [],
+      "images": [
+        {
+          "kind": "digital-mockup",
+          "alt": "VALICE Monogram Mug, front, digital mockup",
+          "src": "/images/studio/monogram-mug/hero-1600.webp",
+          "small": "/images/studio/monogram-mug/hero-800.webp",
+          "width": 1600,
+          "height": 1200
+        },
+        {
+          "kind": "digital-mockup",
+          "alt": "VALICE Monogram Mug, handle side, digital mockup",
+          "src": "/images/studio/monogram-mug/side-1600.webp",
+          "small": "/images/studio/monogram-mug/side-800.webp",
+          "width": 1600,
+          "height": 1200
+        }
+      ],
+      "links": [
+        {
+          "platform": "etsy",
+          "url": "https://www.etsy.com/listing/4644183102",
+          "kind": "printed",
+          "label": "Mug"
+        }
+      ]
+    }
+  ],
+  "printedFormats": [
+    {
+      "label": "Poster",
+      "text": "Matte poster in five sizes, from 11 × 14 in to 24 × 36 in."
+    },
+    {
+      "label": "Tote bag",
+      "text": "Printed on both sides, in 13, 16 or 18 in, with black or beige handles."
+    },
+    {
+      "label": "Journal",
+      "text": "Hardcover, about 5.7 × 8.1 in, with 150 lined pages."
+    }
+  ],
+  "bundles": [
+    {
+      "slug": "cathedral-collection",
+      "name": "Cathedral Collection",
+      "summary": "Vases, a jewelry stand, bookends and planters in one Gothic language.",
+      "links": [
+        {
+          "platform": "gumroad",
+          "url": "https://valicestudio.gumroad.com/l/cathedral-collection",
+          "productSlugs": [
+            "crown-collection",
+            "fleur-reliquary",
+            "cathedral-pair",
+            "spire-crest"
+          ]
+        },
+        {
+          "platform": "cults3d",
+          "url": "https://cults3d.com/en/bundles/valice-cathedral-collection",
+          "productSlugs": [
+            "crown-collection",
+            "fleur-reliquary",
+            "cathedral-pair",
+            "spire-crest"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "gothic-valentine-collection",
+      "name": "Gothic Valentine Collection",
+      "summary": "A ring box, a bouquet, heart clay cutters and a jewelry stand.",
+      "links": [
+        {
+          "platform": "gumroad",
+          "url": "https://valicestudio.gumroad.com/l/gothic-valentine-collection",
+          "productSlugs": [
+            "crown-ring-box",
+            "eternal-rose",
+            "rose-window-hearts",
+            "fleur-reliquary"
+          ]
+        },
+        {
+          "platform": "cults3d",
+          "url": "https://cults3d.com/en/bundles/valice-gothic-valentine-collection",
+          "productSlugs": [
+            "crown-ring-box",
+            "eternal-rose",
+            "rose-window-hearts",
+            "fleur-reliquary"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "bakery-clay-studio",
+      "name": "Bakery & Clay Studio",
+      "summary": "Cookie cutters, stamps and clay cutters, each with a display piece.",
+      "links": [
+        {
+          "platform": "gumroad",
+          "url": "https://valicestudio.gumroad.com/l/bakery-clay-studio",
+          "productSlugs": [
+            "crown-patisserie",
+            "crown-easter",
+            "crown-atelier",
+            "rose-window-hearts"
+          ]
+        },
+        {
+          "platform": "cults3d",
+          "url": "https://cults3d.com/en/bundles/valice-gothic-bakery-clay-studio",
+          "productSlugs": [
+            "crown-patisserie",
+            "crown-easter",
+            "crown-atelier",
+            "rose-window-hearts"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "desk-and-light",
+      "name": "Desk & Light",
+      "summary": "A modular desk system, a charging stand, LED lanterns and bookends.",
+      "links": [
+        {
+          "platform": "gumroad",
+          "url": "https://valicestudio.gumroad.com/l/desk-and-light",
+          "productSlugs": [
+            "crown-desk-system",
+            "crown-reliquary",
+            "cathedral-light",
+            "cathedral-pair"
+          ]
+        },
+        {
+          "platform": "cults3d",
+          "url": "https://cults3d.com/en/bundles/valice-gothic-desk-light",
+          "productSlugs": [
+            "crown-desk-system",
+            "crown-reliquary",
+            "cathedral-light",
+            "cathedral-pair"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "cathedral-home",
+      "name": "Cathedral Home",
+      "summary": "The Crown Collection vases, the Spire Crest planters and the four Cathedral Botanicals prints.",
+      "links": [
+        {
+          "platform": "gumroad",
+          "url": "https://valicestudio.gumroad.com/l/cathedral-home",
+          "productSlugs": [
+            "crown-collection",
+            "spire-crest",
+            "cathedral-botanicals"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "collection-i-bundle",
+      "name": "Collection I Bundle",
+      "summary": "Both Collection I organizers: Tidal Arch and Ridge Line.",
+      "links": [
+        {
+          "platform": "gumroad",
+          "url": "https://valicestudio.gumroad.com/l/collection-i-bundle",
+          "productSlugs": [
+            "tidal-arch",
+            "ridge-line"
+          ]
+        },
+        {
+          "platform": "cults3d",
+          "url": "https://cults3d.com/en/bundles/collection-i-bundle-tidal-arch-ridge-line",
+          "productSlugs": [
+            "tidal-arch",
+            "ridge-line"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "complete-collection",
+      "name": "Complete Collection",
+      "summary": "Every Valice Studio 3D design in one download.",
+      "links": [
+        {
+          "platform": "gumroad",
+          "url": "https://valicestudio.gumroad.com/l/complete-collection",
+          "productSlugs": [
+            "crown-reliquary",
+            "crown-collection",
+            "crown-atelier",
+            "fleur-reliquary",
+            "cathedral-pair",
+            "spire-crest",
+            "crown-patisserie",
+            "crown-pet-atelier",
+            "crown-desk-system",
+            "cathedral-light",
+            "rose-window-hearts",
+            "crown-easter",
+            "eternal-rose",
+            "crown-ring-box"
+          ]
+        },
+        {
+          "platform": "cults3d",
+          "url": "https://cults3d.com/en/bundles/valice-complete-collection",
+          "productSlugs": [
+            "crown-reliquary",
+            "crown-collection",
+            "crown-atelier",
+            "fleur-reliquary",
+            "cathedral-pair",
+            "spire-crest",
+            "crown-patisserie",
+            "crown-pet-atelier",
+            "crown-desk-system",
+            "cathedral-light",
+            "rose-window-hearts",
+            "crown-easter",
+            "eternal-rose",
+            "crown-ring-box",
+            "tidal-arch",
+            "ridge-line"
+          ]
+        }
+      ]
+    }
+  ],
+  "apparel": []
+}

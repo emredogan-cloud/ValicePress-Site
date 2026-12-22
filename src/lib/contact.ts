@@ -7,3 +7,8 @@
  * entry in AUDIT/PHASE-LOG.md.
  */
 export const PUBLIC_EMAIL = "hello@valicepress.com";
+
+/** A mailto link to `PUBLIC_EMAIL` with the subject already written (used by /contact's topics). */
+export function publicMailto(subject?: string): string {
+  return subject ? `mailto:${PUBLIC_EMAIL}?subject=${encodeURIComponent(subject)}` : `mailto:${PUBLIC_EMAIL}`;
+}

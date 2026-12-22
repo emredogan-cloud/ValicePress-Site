@@ -50,7 +50,8 @@ export type ActiveNavSection =
   | "blog"
   | "library"
   | "search"
-  | "about";
+  | "about"
+  | "studio";
 
 type NavItem = {
   key: ActiveNavSection;
@@ -94,6 +95,9 @@ const NAV_ITEMS: NavItem[] = [
  */
 const DESKTOP_NAV_ITEMS: NavItem[] = [
   ...NAV_ITEMS,
+  // Valice Studio — the brand's 3D-printable designs and art (sold on Etsy, Cults3D, Gumroad).
+  // Its room in the row comes from the search pill, which is narrower from 1280px (see there).
+  { key: "studio", label: "Studio", href: "/studio" },
   // Phase 1.B — was `<a href="#about">` (an anchor hack to the footer's id="about";
   // only worked on the homepage). Points at the real /about page.
   { key: "about", label: "About", href: "/about" },
@@ -257,12 +261,17 @@ export function CinematicHeader({
           {/* Search pill — from 768px. Between 640 and 767 the 256px pill plus the
               99px Sign-in pill does not fit (53px over at 640), so those widths get
               the icon below, as phones do. */}
+          {/* From 1280px, where the nav row shows, the pill is 160px and says "Search…": the
+              row had about 5px to spare at 1280px, and the Studio link (about 60px plus a 24px
+              gap) needed room. 256 -> 160 gives back 96px, so the row is narrower than before
+              the link was added, whatever the exact width of the label. */}
           <Link
             href="/search"
-            className="group hidden h-9 w-64 items-center gap-2.5 rounded-full border border-white/[0.08] bg-white/[0.03] px-3.5 text-sm text-fg-soft transition-colors hover:border-white/[0.14] hover:bg-white/[0.05] hover:text-fg-hi md:flex"
+            className="group hidden h-9 w-64 items-center gap-2.5 rounded-full border border-white/[0.08] bg-white/[0.03] px-3.5 text-sm text-fg-soft transition-colors hover:border-white/[0.14] hover:bg-white/[0.05] hover:text-fg-hi md:flex xl:w-40"
           >
             <Search aria-hidden className="h-4 w-4" />
-            <span className="flex-1 text-left">Search books, authors…</span>
+            <span className="flex-1 text-left xl:hidden">Search books, authors…</span>
+            <span className="hidden flex-1 text-left xl:inline">Search…</span>
             <kbd className="rounded border border-white/[0.1] bg-white/[0.04] px-1.5 py-0.5 font-mono text-[12px] lg:text-[10px] text-fg-mid">
               ⌘K
             </kbd>
