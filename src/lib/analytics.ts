@@ -44,6 +44,7 @@ export type AnalyticsEvent =
   | "quick_view_open"
   | "format_selected"
   | "price_revealed"
+  /* A click out to an edition on Amazon: `slug`, `format`, and `source` "book" (its page) or "library". */
   | "amazon_click"
   | "direct_checkout_click"
   /*
@@ -76,7 +77,8 @@ export type AnalyticsEvent =
   | "library_shelf_view"
   | "library_book_open"
   /*
-   * /studio and its product pages: a click out to a marketplace listing (Etsy, Cults3D, Gumroad).
+   * /studio, its product pages and /where-to-buy: a click out to a marketplace listing
+   * (Etsy, Cults3D, Gumroad, Thangs).
    * `product` is the studio slug ("shop" for a shop-front link), `platform`,
    * `group` (designs | art | printed | bundle | shop) and `kind` (digital |
    * printed). Not `slug`: that key fills the book column of the event table.

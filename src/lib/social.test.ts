@@ -7,7 +7,7 @@ import { SOCIAL_LINKS, SOCIAL_URLS, TWITTER_SITE } from "./social";
 
 /**
  * The press's social addresses are written ONCE (`./social.ts`). Everything that shows
- * them — footer, mobile menu, About page, founder card, structured data, Twitter card —
+ * them — footer, mobile menu, structured data, Twitter card —
  * reads that list, so correcting an address is a one-line change and a stale one cannot
  * survive in a corner nobody looked at.
  */
@@ -49,7 +49,6 @@ describe("the press's social profiles", () => {
       if (l.id !== "facebook") expect(u.search).toBe("");
       expect(l.label.length).toBeGreaterThan(0);
       expect(l.handle.length).toBeGreaterThan(0);
-      expect(l.blurb.length).toBeGreaterThan(0);
     }
     expect(new Set(SOCIAL_URLS).size).toBe(SOCIAL_URLS.length);
     expect(SOCIAL_URLS).toEqual(SOCIAL_LINKS.map((l) => l.href));
@@ -88,10 +87,9 @@ describe("one source", () => {
   });
 
   it("every consumer reads the list (no component keeps a private copy of the networks)", () => {
-    for (const f of ["components/home/home-footer.tsx", "components/home/mobile-nav.tsx", "components/about/founder-card.tsx"]) {
+    for (const f of ["components/home/home-footer.tsx", "components/home/mobile-nav.tsx"]) {
       expect(read(path.join(SRC, f)), f).toMatch(/SocialLinks/);
     }
-    expect(read(path.join(SRC, "components/about/next-steps-grid.tsx"))).toMatch(/SOCIAL_LINKS/);
     expect(read(path.join(SRC, "lib/seo.ts"))).toMatch(/SOCIAL_URLS/);
     expect(read(path.join(SRC, "lib/metadata.ts"))).toMatch(/TWITTER_SITE/);
     expect(read(path.join(SRC, "app/layout.tsx"))).toMatch(/TWITTER_SITE/);

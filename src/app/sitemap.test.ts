@@ -50,15 +50,15 @@ describe("sitemap.xml", () => {
 
   it("gives each bonus page a real, past lastmod of its own (not the static-pages revision)", async () => {
     const { list } = await entries();
-    const about = list.find((e) => new URL(e.url).pathname === "/about")!;
+    const companion = list.find((e) => new URL(e.url).pathname.startsWith("/companion/"))!;
     for (const p of BONUS) {
       const e = list.find((x) => new URL(x.url).pathname === p)!;
       const d = e.lastModified instanceof Date ? e.lastModified : new Date(String(e.lastModified));
       expect(Number.isNaN(d.getTime()), `${p} lastmod`).toBe(false);
       expect(d.getTime(), `${p} lastmod is in the future`).toBeLessThanOrEqual(Date.now());
-      // Each of these pages was created after the 2026-09-02 revision of /about; a lastmod from before the page
-      // existed would be a claim nothing supports.
-      expect(d.getTime(), `${p} lastmod predates the page`).toBeGreaterThan(new Date(String(about.lastModified)).getTime());
+      // Each of these pages was created after the 2026-09-02 revision the companions carry; a lastmod from before
+      // the page existed would be a claim nothing supports.
+      expect(d.getTime(), `${p} lastmod predates the page`).toBeGreaterThan(new Date(String(companion.lastModified)).getTime());
     }
   });
 
@@ -68,11 +68,11 @@ describe("sitemap.xml", () => {
     expect(paths).not.toContain("/account/library");
   });
 
-  it("lists the studio's wall, a page for every product, the shirts and /contact, each with a real, past lastmod", async () => {
+  it("lists the studio's wall, a page for every product, the shirts, every shop, /about and /contact, each with a real, past lastmod", async () => {
     const { list, paths } = await entries();
     const products = STUDIO.products.map((p) => `/studio/${p.slug}`);
     expect(products.length).toBeGreaterThan(20);
-    for (const p of ["/studio", ...products, "/shirts", "/contact"]) {
+    for (const p of ["/studio", ...products, "/shirts", "/where-to-buy", "/about", "/contact"]) {
       expect(paths, p).toContain(p);
       const e = list.find((x) => new URL(x.url).pathname === p)!;
       const d = e.lastModified instanceof Date ? e.lastModified : new Date(String(e.lastModified));

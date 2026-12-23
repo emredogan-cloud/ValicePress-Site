@@ -5,6 +5,7 @@ import { StarRating } from "@/components/book-detail/star-rating";
 import type { AmazonEdition } from "@/lib/book-detail";
 import { formatPrice } from "@/lib/format";
 
+import { AmazonLink } from "./amazon-link";
 import { LINK, MAIN_BUTTON, SECOND_BUTTON } from "./look";
 
 /**
@@ -93,12 +94,14 @@ export function BookWords({
 }
 
 export function BookPrice({
+  slug,
   title,
   editions,
   soldHere,
   amazon,
   addToCart,
 }: {
+  slug: string;
   title: string;
   /** How many editions there are to choose from. */
   editions: number;
@@ -127,10 +130,10 @@ export function BookPrice({
         {soldHere ? (
           <div className="max-sm:w-full sm:min-w-[13rem]">{addToCart}</div>
         ) : amazon ? (
-          <a href={amazon.href} target="_blank" rel="noopener noreferrer" className={`${MAIN_BUTTON} max-sm:w-full`}>
+          <AmazonLink href={amazon.href} slug={slug} format={amazon.format} className={`${MAIN_BUTTON} max-sm:w-full`}>
             Buy on Amazon
             <span className="sr-only">{`: ${title}, ${amazon.label} (opens amazon.com in a new tab)`}</span>
-          </a>
+          </AmazonLink>
         ) : (
           <a href="#editions" className={MAIN_BUTTON}>
             See the editions

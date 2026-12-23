@@ -7,10 +7,10 @@ import type { ReactNode } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+import { askedEarly } from "@/components/media/early-still.testing";
 import { CHOICE_HOUR, formatHour, hourFor, type LightChoice } from "@/lib/light";
 import { STUDIO } from "@/lib/studio";
 
-import { EARLY_STILL_SCRIPT } from "./early-still";
 import { Ledge } from "./ledge";
 import { LEDGE_ROOMS, onPicture, roomPictures } from "./ledge-rooms";
 import { NEW_THINGS, NewThings } from "./new-things";
@@ -228,28 +228,10 @@ describe("the first screen as the server sends it", () => {
   });
 
   it("the still is asked for by a script of its own, in the light it works out itself, on the home page only", () => {
-    const run = new Script(EARLY_STILL_SCRIPT);
-    const asked = (pathname: string, stored: string, tall: boolean) => {
-      const root: Record<string, string> = {};
-      const links: object[] = [];
-      run.runInContext(
-        createContext({
-          location: { pathname },
-          localStorage: { getItem: () => stored },
-          matchMedia: () => ({ matches: tall }),
-          document: {
-            documentElement: { setAttribute: (k: string, v: string) => (root[k] = v), getAttribute: (k: string) => root[k] ?? null },
-            createElement: () => ({}),
-            head: { appendChild: (link: object) => links.push(link) },
-          },
-        }),
-      );
-      return links;
-    };
     for (const [stored, tall, file] of [["day", false, "day"], ["day", true, "day-tall"], ["night", false, "night"], ["night", true, "night-tall"]] as const) {
-      expect(asked("/", stored, tall)).toEqual([{ rel: "preload", as: "image", fetchPriority: "high", href: `/images/home/ledge/${file}.webp` }]);
+      expect(askedEarly("/", stored, tall)).toEqual([{ rel: "preload", as: "image", fetchPriority: "high", href: `/images/home/ledge/${file}.webp` }]);
       expect(html, "the picture that is then drawn is the one that was asked for").toContain(`/images/home/ledge/${file}.webp`);
-      expect(asked("/books", stored, tall)).toEqual([]);
+      expect(askedEarly("/books", stored, tall)).toEqual([]);
     }
   });
 

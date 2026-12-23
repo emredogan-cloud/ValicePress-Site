@@ -21,12 +21,13 @@
  *   journal     .yukleme/metin/printify/VP011_defter_RoseWindow.json
  */
 
-/** The three marketplace links of a design, read from the log lines that open with its code. */
+/** The marketplace links of a design, one for each shop that has it, read from the log lines that open with its code. */
 function coded(code) {
   return [
     { platform: "etsy", coded: code },
     { platform: "cults3d", coded: code },
     { platform: "gumroad", coded: code },
+    { platform: "thangs", coded: code },
   ];
 }
 
@@ -174,6 +175,7 @@ export const PRODUCTS = [
       { platform: "cults3d", source: "collection", match: /^\| A · Tidal Arch \|[^\n]*?(https:\/\/cults3d\.com\/en\/3d-model\/[a-z0-9/-]+)/m },
       { platform: "gumroad", source: "collection", match: /^\s*- A \$[\d.]+: (https:\/\/valicestudio\.gumroad\.com\/l\/[a-z0-9-]+)/m },
       { platform: "etsy", source: "collection", match: /^\s*- A: (https:\/\/www\.etsy\.com\/listing\/\d+)/m, kind: "printed", note: "Printed piece, made to order by Slant 3D" },
+      { platform: "thangs", coded: "VP002A" },
     ],
   },
   {
@@ -200,6 +202,7 @@ export const PRODUCTS = [
       { platform: "cults3d", source: "collection", match: /^\| B · Ridge Line \|[^\n]*?(https:\/\/cults3d\.com\/en\/3d-model\/[a-z0-9/-]+)/m },
       { platform: "gumroad", source: "collection", match: /^\s*- B \$[\d.]+: (https:\/\/valicestudio\.gumroad\.com\/l\/[a-z0-9-]+)/m },
       { platform: "etsy", source: "collection", match: /^\s*- B: (https:\/\/www\.etsy\.com\/listing\/\d+)/m, kind: "printed", note: "Printed piece, made to order by Slant 3D" },
+      { platform: "thangs", coded: "VP002B" },
     ],
   },
   {
@@ -229,6 +232,7 @@ export const PRODUCTS = [
     links: [
       { platform: "cults3d", source: "collection", match: /^\| Classic \|[^\n]*?(https:\/\/cults3d\.com\/en\/3d-model\/[a-z0-9/-]+)/m },
       { platform: "gumroad", source: "collection", match: /^\s*- Classic [^:\n]*: (https:\/\/valicestudio\.gumroad\.com\/l\/[a-z0-9-]+)/m },
+      { platform: "thangs", coded: "VP002" },
     ],
   },
 

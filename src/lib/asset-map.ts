@@ -17,7 +17,7 @@
  *                    → (social card = the cover, absolutised by the page)
  *   category slug    → /images/categories/<slug>.webp        optional bespoke art;
  *                      when absent, the card composes the covers of the books
- *                      actually filed in the category (see <CategoryCoverStack>)
+ *                      actually filed in the category
  *   author slug      → /images/authors/<slug>.webp           portrait, 3:4 — only
  *                      a verified photograph or a public-domain likeness; when
  *                      absent, the designed identity mark renders instead

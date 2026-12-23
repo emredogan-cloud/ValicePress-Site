@@ -368,23 +368,6 @@ async function cartShelf() {
 async function glass() {
   section("what the glass showed  (shapes and first looks)");
 
-  await go("/about");
-  const stacks = await cdp.eval(`(() => {
-    const out = [];
-    for (const stack of document.querySelectorAll("[data-category-stack]")) {
-      const f = stack.getBoundingClientRect();
-      for (const img of stack.querySelectorAll("img")) {
-        const box = img.parentElement, r = box.getBoundingClientRect();
-        out.push({ w: box.offsetWidth, h: box.offsetHeight, spill: Math.max(f.left - r.left, r.right - f.right, f.top - r.top, r.bottom - f.bottom) });
-      }
-    }
-    return out;
-  })()`);
-  const squares = stacks.filter((c) => Math.abs(c.w / c.h - 2 / 3) > 0.03);
-  check("/about: every cover on a shelf card is a cover's 2:3 — none cut to a square", stacks.length > 0 && squares.length === 0, { covers: stacks.length, wrong: squares.slice(0, 3) });
-  const spilling = stacks.filter((c) => c.spill > 1);
-  check("/about: the fan stays inside its frame", stacks.length > 0 && spilling.length === 0, { spilling: spilling.slice(0, 3) });
-
   await go("/authors");
   const arrows = await cdp.eval(`(() => Array.from(document.querySelectorAll("article span[aria-hidden]"))
     .filter((s) => s.querySelector(":scope > svg"))

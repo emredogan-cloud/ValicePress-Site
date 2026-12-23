@@ -1,22 +1,21 @@
 /**
  * Valice Studio — the brand's own 3D-printable designs, art and printed goods,
- * sold on Etsy, Cults3D and Gumroad. This module is the typed view of
+ * sold on Etsy, Cults3D, Gumroad and Thangs. This module is the typed view of
  * `src/content/studio.json`, which `scripts/studio/build-studio-data.mjs`
  * writes from the studio's shop records: a product is in the file only when
  * its listings are recorded as live, and every link is the exact listing the
  * record names.
  *
  * WHAT THE DATA NEVER CARRIES
- *  - Prices or discounts. An opening sale runs on all three platforms and the
- *    prices move; a stale price on this site would be a false claim. The
- *    marketplace shows the price.
+ *  - Prices or discounts. Sales run in the shops and the prices move; a stale
+ *    price on this site would be a false claim. The marketplace shows the price.
  *  - Ratings, reviews or sales numbers.
  *  - Any claim of physical testing. The files are slicer-verified; the
  *    pictures are renders and labelled mockups, never photographs of prints.
  */
 import studio from "@/content/studio.json";
 
-export type StudioPlatform = "etsy" | "cults3d" | "gumroad";
+export type StudioPlatform = "etsy" | "cults3d" | "gumroad" | "thangs";
 export type StudioGroup = "designs" | "art" | "printed";
 /** What a picture is. Each kind is labelled on the page; none of them is a photograph. */
 export type StudioImageKind = "render" | "ai-mockup" | "digital-mockup" | "artwork";
@@ -158,6 +157,7 @@ export const PLATFORM_NAME: Record<StudioPlatform, string> = {
   etsy: "Etsy",
   cults3d: "Cults3D",
   gumroad: "Gumroad",
+  thangs: "Thangs",
 };
 
 export const IMAGE_KIND_LABEL: Record<StudioImageKind, string> = {

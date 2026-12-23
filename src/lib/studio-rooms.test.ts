@@ -117,7 +117,10 @@ describe("the pictures and meshes", () => {
     for (const { slug } of STUDIO.products) {
       const set = STUDIO_SETS[slug]!;
       expect(set, slug).toBeTruthy();
-      expect(set.widths).toHaveLength(4);
+      // Four for the wall, and a small one for a line in a list.
+      expect(set.widths[0], slug).toBeLessThanOrEqual(300);
+      expect(set.widths.length, slug).toBeGreaterThanOrEqual(4);
+      expect([...set.widths].sort((a, b) => a - b), slug).toEqual([...set.widths]);
       for (const w of set.widths) {
         const size = avifSize(file(`${set.src}-${w}.avif`));
         expect(size.height / size.width, `${slug} ${w}`).toBeCloseTo(set.height / set.width, 1);

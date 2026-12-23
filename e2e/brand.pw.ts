@@ -87,13 +87,6 @@ test.describe("social profiles", () => {
     });
   }
 
-  test("/about links them from the founder card and the 'where to go next' grid too", async ({ page }) => {
-    await page.goto("/about", { waitUntil: "load" });
-    for (const [name, href] of PROFILES) {
-      expect(await page.locator(`main a[href="${href}"]`).count(), `${name} on /about`).toBeGreaterThanOrEqual(2);
-    }
-  });
-
   test("the phone drawer offers them", async ({ page }, testInfo) => {
     test.skip(!isMobileProject(testInfo), "the drawer is the phone / tablet navigation");
     await page.goto("/", { waitUntil: "load" });

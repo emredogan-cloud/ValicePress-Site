@@ -6,9 +6,7 @@ import { isMobileProject, MOBILE_WIDTHS } from "./helpers";
  * PHASE 14 — what the screen of a physical phone showed that no automated check had asked about: pictures
  * and controls drawn in the wrong SHAPE, and pages whose first screen said the wrong thing.
  *
- * All four were found by looking at a Redmi Note 8:
- *   - the covers fanned on a shelf card on /about were cut to squares, so every title was sliced through the
- *     middle: the box was sized by the frame's width, and the frame there is 16:9 (wrong at every width);
+ * All of it was found by looking at a Redmi Note 8:
  *   - the arrow at the foot of an author card was squeezed into an oval whenever its label wrapped onto two
  *     lines ("REFERENCE / AUTHOR"): a flex item shrinks unless it is told not to (wrong at every width);
  *   - the Look Inside row on a book's page showed its first picture and nothing to say there were more: the
@@ -18,45 +16,6 @@ import { isMobileProject, MOBILE_WIDTHS } from "./helpers";
  * Measured, not styled: the assertions read the boxes the browser laid out, so a different set of classes that
  * draws the same wrong shape fails here too.
  */
-
-/** A cover is 2:3. The tolerance is what rounding a 56px-wide box to whole pixels can do (about 0.012). */
-const COVER = 2 / 3;
-const COVER_TOLERANCE = 0.03;
-
-test.describe("shape — a cover is drawn as a cover", () => {
-  for (const route of ["/about"]) {
-    test(`${route}: every cover fanned on a shelf card keeps the shape of a cover and stays inside its frame`, async ({ page }, testInfo) => {
-      test.setTimeout(90_000);
-      const widths = isMobileProject(testInfo) ? [320, 360, 393, 412] : [1024, 1440];
-      await page.goto(route, { waitUntil: "load" });
-      for (const w of widths) {
-        await page.setViewportSize({ width: w, height: 900 });
-        await page.waitForTimeout(150);
-        const covers = await page.evaluate(() =>
-          [...document.querySelectorAll<HTMLElement>("[data-category-stack]")].flatMap((stack, s) => {
-            const frame = stack.getBoundingClientRect();
-            return [...stack.querySelectorAll<HTMLImageElement>("img")].map((img, i) => {
-              const box = img.parentElement as HTMLElement;
-              const r = box.getBoundingClientRect(); // after the fan's rotation: what the eye sees
-              return {
-                at: `stack ${s}, cover ${i}`,
-                // the laid-out box, before the transform
-                width: box.offsetWidth,
-                height: box.offsetHeight,
-                spill: Math.max(frame.left - r.left, r.right - frame.right, frame.top - r.top, r.bottom - frame.bottom),
-              };
-            });
-          }),
-        );
-        expect(covers.length, `${route} at ${w}px: covers in the stacks`).toBeGreaterThan(0);
-        for (const c of covers) {
-          expect(Math.abs(c.width / c.height - COVER), `${route} at ${w}px, ${c.at}: ${c.width}×${c.height} is not a cover's 2:3`).toBeLessThanOrEqual(COVER_TOLERANCE);
-          expect(c.spill, `${route} at ${w}px, ${c.at}: the fan spills ${Math.round(c.spill)}px past its frame and is cut`).toBeLessThanOrEqual(1);
-        }
-      }
-    });
-  }
-});
 
 test.describe("shape — a round control is round", () => {
   test("the arrow at the foot of an author card is a circle at every width, whatever its label does", async ({ page }, testInfo) => {

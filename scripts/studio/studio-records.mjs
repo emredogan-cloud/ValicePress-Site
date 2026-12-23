@@ -19,15 +19,16 @@
  *    safety words, prices, ratings, e-mail addresses (`validateStudioData`).
  */
 
-export const PLATFORMS = /** @type {const} */ (["etsy", "cults3d", "gumroad"]);
+export const PLATFORMS = /** @type {const} */ (["etsy", "cults3d", "gumroad", "thangs"]);
 
-export const PLATFORM_LABEL = { etsy: "Etsy", cults3d: "Cults3D", gumroad: "Gumroad" };
+export const PLATFORM_LABEL = { etsy: "Etsy", cults3d: "Cults3D", gumroad: "Gumroad", thangs: "Thangs" };
 
 /** The shop front on each platform. */
 export const SHOP_LINKS = [
   { platform: "etsy", url: "https://www.etsy.com/shop/ValiceStudio" },
   { platform: "cults3d", url: "https://cults3d.com/en/users/Valice/3d-models" },
   { platform: "gumroad", url: "https://valicestudio.gumroad.com" },
+  { platform: "thangs", url: "https://thangs.com/designer/ValiceStudio" },
 ];
 
 /** The only shapes a listing link may have once normalised. */
@@ -35,6 +36,7 @@ export const URL_FORMAT = {
   etsy: /^https:\/\/www\.etsy\.com\/listing\/\d{8,12}$/,
   cults3d: /^https:\/\/cults3d\.com\/en\/(?:3d-model\/[a-z0-9-]+\/[a-z0-9-]+|bundles\/[a-z0-9-]+)$/,
   gumroad: /^https:\/\/valicestudio\.gumroad\.com\/l\/[a-z0-9-]+$/,
+  thangs: /^https:\/\/thangs\.com\/designer\/ValiceStudio\/3d-model\/(?:[A-Za-z0-9-]|%20)+-\d{6,9}$/,
 };
 
 /** How a listing link appears inside running text. */
@@ -42,6 +44,7 @@ const URL_IN_TEXT = {
   etsy: /https:\/\/www\.etsy\.com\/listing\/(\d{8,12})/,
   cults3d: /https:\/\/cults3d\.com\/en\/(?:3d-model\/[a-z0-9-]+\/[a-z0-9-]+|bundles\/[a-z0-9-]+)/,
   gumroad: /https:\/\/valicestudio\.gumroad\.com\/l\/[a-z0-9-]+/,
+  thangs: /https:\/\/thangs\.com\/designer\/ValiceStudio\/3d-model\/(?:[A-Za-z0-9-]|%20)+-\d{6,9}/,
 };
 
 /**
