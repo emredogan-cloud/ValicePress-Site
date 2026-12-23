@@ -224,6 +224,29 @@ describe("the first screen as the server sends it", () => {
     expect(html, "without scripts every line is open and the slider is away").toMatch(/<noscript>.*grid-template-rows:1fr.*display:none/);
   });
 
+  it("the still is asked for by an async module, which no style sheet holds back, in the light it works out itself", () => {
+    const [, attributes, script] = [...html.matchAll(/<script([^>]*)>([\s\S]*?)<\/script>/g)].find((m) => m[2].includes("preload"))!;
+    // jsdom, where the component is rendered, is a browser: the type is the client's there. The attribute is what the server and the client share.
+    expect(attributes).toContain("async");
+    for (const [stored, tall, file] of [["day", false, "day.webp"], ["day", true, "day-tall.webp"], ["night", false, "night.webp"], ["night", true, "night-tall.webp"]] as const) {
+      const root: Record<string, string> = {};
+      const links: { rel?: string; as?: string; href?: string; fetchPriority?: string }[] = [];
+      new Script(script).runInContext(
+        createContext({
+          localStorage: { getItem: () => stored },
+          matchMedia: () => ({ matches: tall }),
+          document: {
+            documentElement: { setAttribute: (k: string, v: string) => (root[k] = v), getAttribute: (k: string) => root[k] ?? null },
+            createElement: () => ({}),
+            head: { appendChild: (link: object) => links.push(link) },
+          },
+        }),
+      );
+      expect(root["data-light"]).toBe(stored);
+      expect(links).toEqual([{ rel: "preload", as: "image", fetchPriority: "high", href: `/images/home/ledge/${file}` }]);
+    }
+  });
+
   it("the slider's own script puts it at the visitor's hour before React arrives, by the same rule as the module", () => {
     const script = [...html.matchAll(/<script[^>]*>([\s\S]*?)<\/script>/g)].map((m) => m[1]).find((s) => s.includes("ledge-hour"))!;
     const slider = { value: 0 };
