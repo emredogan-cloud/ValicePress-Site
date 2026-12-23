@@ -18,7 +18,13 @@
       ],
       "height": 742
     },
-    "tall": 216
+    "tall": 216,
+    "leaves": {
+      "7": "/images/books/cut/all-the-quiet-places-page-64ec5757",
+      "8": "/images/books/cut/all-the-quiet-places-p8-231d17c0",
+      "9": "/images/books/cut/all-the-quiet-places-p9-3170d353",
+      "10": "/images/books/cut/all-the-quiet-places-p10-672f8d99"
+    }
   },
   "back-of-house": {
     "cover": {
@@ -39,7 +45,13 @@
       ],
       "height": 742
     },
-    "tall": 216
+    "tall": 216,
+    "leaves": {
+      "7": "/images/books/cut/back-of-house-page-f7721846",
+      "8": "/images/books/cut/back-of-house-p8-4ee36348",
+      "9": "/images/books/cut/back-of-house-p9-9b3bf4ef",
+      "10": "/images/books/cut/back-of-house-p10-cb22903a"
+    }
   },
   "black-ridge-hold-the-end": {
     "cover": {
@@ -60,7 +72,13 @@
       ],
       "height": 725
     },
-    "tall": 229
+    "tall": 229,
+    "leaves": {
+      "11": "/images/books/cut/black-ridge-hold-the-end-page-a47e8343",
+      "12": "/images/books/cut/black-ridge-hold-the-end-p12-e311e5a3",
+      "13": "/images/books/cut/black-ridge-hold-the-end-p13-5e32c478",
+      "14": "/images/books/cut/black-ridge-hold-the-end-p14-f5bd1a21"
+    }
   },
   "black-ridge-the-far-side": {
     "cover": {
@@ -81,7 +99,13 @@
       ],
       "height": 725
     },
-    "tall": 229
+    "tall": 229,
+    "leaves": {
+      "11": "/images/books/cut/black-ridge-the-far-side-page-bd810a91",
+      "12": "/images/books/cut/black-ridge-the-far-side-p12-71db0f93",
+      "13": "/images/books/cut/black-ridge-the-far-side-p13-99f49852",
+      "14": "/images/books/cut/black-ridge-the-far-side-p14-3483c5a9"
+    }
   },
   "black-ridge-the-living-mountain": {
     "cover": {
@@ -102,7 +126,13 @@
       ],
       "height": 725
     },
-    "tall": 229
+    "tall": 229,
+    "leaves": {
+      "9": "/images/books/cut/black-ridge-the-living-mountain-page-a629fd2e",
+      "10": "/images/books/cut/black-ridge-the-living-mountain-p10-f20c9ce3",
+      "11": "/images/books/cut/black-ridge-the-living-mountain-p11-9f6c390c",
+      "12": "/images/books/cut/black-ridge-the-living-mountain-p12-fecedb41"
+    }
   },
   "black-ridge-what-mercy-owes": {
     "cover": {
@@ -123,7 +153,13 @@
       ],
       "height": 725
     },
-    "tall": 229
+    "tall": 229,
+    "leaves": {
+      "11": "/images/books/cut/black-ridge-what-mercy-owes-page-097ced31",
+      "12": "/images/books/cut/black-ridge-what-mercy-owes-p12-eb785def",
+      "13": "/images/books/cut/black-ridge-what-mercy-owes-p13-adc1d869",
+      "14": "/images/books/cut/black-ridge-what-mercy-owes-p14-182e065c"
+    }
   },
   "book-of-were-wolves": {
     "cover": {
@@ -144,7 +180,13 @@
       ],
       "height": 720
     },
-    "tall": 229
+    "tall": 229,
+    "leaves": {
+      "27": "/images/books/cut/book-of-were-wolves-page-bfaa411c",
+      "28": "/images/books/cut/book-of-were-wolves-p28-64777dfd",
+      "29": "/images/books/cut/book-of-were-wolves-p29-5e5db1ef",
+      "30": "/images/books/cut/book-of-were-wolves-p30-fceb4e90"
+    }
   },
   "british-goblins": {
     "cover": {
@@ -165,7 +207,13 @@
       ],
       "height": 720
     },
-    "tall": 229
+    "tall": 229,
+    "leaves": {
+      "30": "/images/books/cut/british-goblins-p30-1a724c44",
+      "31": "/images/books/cut/british-goblins-p31-e2422933",
+      "32": "/images/books/cut/british-goblins-page-8cc6fdbc",
+      "33": "/images/books/cut/british-goblins-p33-18643373"
+    }
   },
   "chess-and-playing-cards": {
     "cover": {
@@ -186,7 +234,13 @@
       ],
       "height": 720
     },
-    "tall": 229
+    "tall": 229,
+    "leaves": {
+      "28": "/images/books/cut/chess-and-playing-cards-p28-951cc1ae",
+      "29": "/images/books/cut/chess-and-playing-cards-page-714c5bff",
+      "30": "/images/books/cut/chess-and-playing-cards-p30-0160935b",
+      "31": "/images/books/cut/chess-and-playing-cards-p31-d15e8b5e"
+    }
   },
   "closed-set": {
     "cover": {
@@ -207,7 +261,13 @@
       ],
       "height": 742
     },
-    "tall": 216
+    "tall": 216,
+    "leaves": {
+      "7": "/images/books/cut/closed-set-page-f60e6b57",
+      "8": "/images/books/cut/closed-set-p8-80185873",
+      "9": "/images/books/cut/closed-set-p9-bfb3d238",
+      "10": "/images/books/cut/closed-set-p10-2f642aee"
+    }
   },
   "codex-bestiarium": {
     "cover": {
@@ -228,7 +288,13 @@
       ],
       "height": 720
     },
-    "tall": 229
+    "tall": 229,
+    "leaves": {
+      "39": "/images/books/cut/codex-bestiarium-p39-df7f0064",
+      "40": "/images/books/cut/codex-bestiarium-page-06aea4b6",
+      "41": "/images/books/cut/codex-bestiarium-p41-2b3fd2d9",
+      "42": "/images/books/cut/codex-bestiarium-p42-a44a01a2"
+    }
   },
   "codex-enigmatica": {
     "cover": {
@@ -249,7 +315,13 @@
       ],
       "height": 720
     },
-    "tall": 229
+    "tall": 229,
+    "leaves": {
+      "24": "/images/books/cut/codex-enigmatica-page-77cd223f",
+      "25": "/images/books/cut/codex-enigmatica-p25-5a07e677",
+      "26": "/images/books/cut/codex-enigmatica-p26-2d67370a",
+      "27": "/images/books/cut/codex-enigmatica-p27-eeaa1f80"
+    }
   },
   "codex-mythologica": {
     "cover": {
@@ -270,7 +342,13 @@
       ],
       "height": 720
     },
-    "tall": 229
+    "tall": 229,
+    "leaves": {
+      "24": "/images/books/cut/codex-mythologica-p24-b28f0120",
+      "25": "/images/books/cut/codex-mythologica-page-6f57f373",
+      "26": "/images/books/cut/codex-mythologica-p26-d3f11529",
+      "27": "/images/books/cut/codex-mythologica-p27-8a707f2e"
+    }
   },
   "codex-mythologica-the-puzzle-book": {
     "cover": {
@@ -291,7 +369,13 @@
       ],
       "height": 621
     },
-    "tall": 279
+    "tall": 279,
+    "leaves": {
+      "59": "/images/books/cut/codex-mythologica-the-puzzle-book-page-94e7f0e6",
+      "60": "/images/books/cut/codex-mythologica-the-puzzle-book-p60-b5fc3fdd",
+      "61": "/images/books/cut/codex-mythologica-the-puzzle-book-p61-7e926e11",
+      "62": "/images/books/cut/codex-mythologica-the-puzzle-book-p62-b0627ec8"
+    }
   },
   "epictetus-discourses-and-enchiridion": {
     "cover": {
@@ -312,7 +396,13 @@
       ],
       "height": 720
     },
-    "tall": 229
+    "tall": 229,
+    "leaves": {
+      "60": "/images/books/cut/epictetus-discourses-and-enchiridion-page-60346d9a",
+      "61": "/images/books/cut/epictetus-discourses-and-enchiridion-p61-16ba397a",
+      "62": "/images/books/cut/epictetus-discourses-and-enchiridion-p62-bbf619a6",
+      "63": "/images/books/cut/epictetus-discourses-and-enchiridion-p63-35124776"
+    }
   },
   "fairy-mythology-vol-1": {
     "cover": {
@@ -333,7 +423,13 @@
       ],
       "height": 720
     },
-    "tall": 229
+    "tall": 229,
+    "leaves": {
+      "23": "/images/books/cut/fairy-mythology-vol-1-page-28193335",
+      "24": "/images/books/cut/fairy-mythology-vol-1-p24-5925bf4d",
+      "25": "/images/books/cut/fairy-mythology-vol-1-p25-168f3281",
+      "26": "/images/books/cut/fairy-mythology-vol-1-p26-8148d83c"
+    }
   },
   "fairy-mythology-vol-2": {
     "cover": {
@@ -354,7 +450,13 @@
       ],
       "height": 720
     },
-    "tall": 229
+    "tall": 229,
+    "leaves": {
+      "15": "/images/books/cut/fairy-mythology-vol-2-page-88258d58",
+      "16": "/images/books/cut/fairy-mythology-vol-2-p16-ff6d81eb",
+      "17": "/images/books/cut/fairy-mythology-vol-2-p17-7cbd6e23",
+      "18": "/images/books/cut/fairy-mythology-vol-2-p18-399f3524"
+    }
   },
   "field-notes-from-black-ridge": {
     "cover": {
@@ -375,7 +477,13 @@
       ],
       "height": 691
     },
-    "tall": 254
+    "tall": 254,
+    "leaves": {
+      "41": "/images/books/cut/field-notes-from-black-ridge-page-d3d93130",
+      "42": "/images/books/cut/field-notes-from-black-ridge-p42-b4bf5a69",
+      "43": "/images/books/cut/field-notes-from-black-ridge-p43-4737d774",
+      "44": "/images/books/cut/field-notes-from-black-ridge-p44-b9d75068"
+    }
   },
   "games-ancient-and-oriental": {
     "cover": {
@@ -396,7 +504,12 @@
       ],
       "height": 720
     },
-    "tall": 229
+    "tall": 229,
+    "leaves": {
+      "21": "/images/books/cut/games-ancient-and-oriental-page-a229cce3",
+      "22": "/images/books/cut/games-ancient-and-oriental-p22-c5dbea83",
+      "23": "/images/books/cut/games-ancient-and-oriental-p23-3cf63c48"
+    }
   },
   "greek-alphabet-handwriting-workbook": {
     "cover": {
@@ -417,7 +530,11 @@
       ],
       "height": 621
     },
-    "tall": 279
+    "tall": 279,
+    "leaves": {
+      "30": "/images/books/cut/greek-alphabet-handwriting-workbook-page-dd5e8f9b",
+      "31": "/images/books/cut/greek-alphabet-handwriting-workbook-p31-af206ebb"
+    }
   },
   "hold-short": {
     "cover": {
@@ -438,7 +555,13 @@
       ],
       "height": 742
     },
-    "tall": 216
+    "tall": 216,
+    "leaves": {
+      "7": "/images/books/cut/hold-short-page-c2e6e479",
+      "8": "/images/books/cut/hold-short-p8-f0ac9972",
+      "9": "/images/books/cut/hold-short-p9-1ee8e7e0",
+      "10": "/images/books/cut/hold-short-p10-2271eddc"
+    }
   },
   "home-is-the-harbor": {
     "cover": {
@@ -459,7 +582,13 @@
       ],
       "height": 742
     },
-    "tall": 216
+    "tall": 216,
+    "leaves": {
+      "11": "/images/books/cut/home-is-the-harbor-page-5d6d56e3",
+      "12": "/images/books/cut/home-is-the-harbor-p12-5b598d70",
+      "13": "/images/books/cut/home-is-the-harbor-p13-8b57718d",
+      "14": "/images/books/cut/home-is-the-harbor-p14-574edc13"
+    }
   },
   "how-the-world-began": {
     "cover": {
@@ -480,7 +609,13 @@
       ],
       "height": 720
     },
-    "tall": 229
+    "tall": 229,
+    "leaves": {
+      "25": "/images/books/cut/how-the-world-began-page-27bcaba9",
+      "26": "/images/books/cut/how-the-world-began-p26-a0bb26c9",
+      "27": "/images/books/cut/how-the-world-began-p27-28882b0f",
+      "28": "/images/books/cut/how-the-world-began-p28-1fd1a496"
+    }
   },
   "indian-myth-and-legend": {
     "cover": {
@@ -501,7 +636,13 @@
       ],
       "height": 720
     },
-    "tall": 229
+    "tall": 229,
+    "leaves": {
+      "30": "/images/books/cut/indian-myth-and-legend-page-000d409c",
+      "31": "/images/books/cut/indian-myth-and-legend-p31-bce90d74",
+      "32": "/images/books/cut/indian-myth-and-legend-p32-1962bbc0",
+      "33": "/images/books/cut/indian-myth-and-legend-p33-43151264"
+    }
   },
   "korean-games": {
     "cover": {
@@ -522,7 +663,13 @@
       ],
       "height": 720
     },
-    "tall": 229
+    "tall": 229,
+    "leaves": {
+      "61": "/images/books/cut/korean-games-page-b59372d3",
+      "62": "/images/books/cut/korean-games-p62-bbe81cf0",
+      "63": "/images/books/cut/korean-games-p63-cee7f1ce",
+      "64": "/images/books/cut/korean-games-p64-c981b160"
+    }
   },
   "korean-hangul-handwriting-workbook": {
     "cover": {
@@ -543,7 +690,13 @@
       ],
       "height": 621
     },
-    "tall": 279
+    "tall": 279,
+    "leaves": {
+      "13": "/images/books/cut/korean-hangul-handwriting-workbook-page-c2fd1faf",
+      "14": "/images/books/cut/korean-hangul-handwriting-workbook-p14-df7fc57f",
+      "15": "/images/books/cut/korean-hangul-handwriting-workbook-p15-f79a633e",
+      "16": "/images/books/cut/korean-hangul-handwriting-workbook-p16-1d4978c0"
+    }
   },
   "kwaidan": {
     "cover": {
@@ -564,7 +717,13 @@
       ],
       "height": 720
     },
-    "tall": 229
+    "tall": 229,
+    "leaves": {
+      "18": "/images/books/cut/kwaidan-page-f2391e8d",
+      "19": "/images/books/cut/kwaidan-p19-b6018e3d",
+      "20": "/images/books/cut/kwaidan-p20-c2efc287",
+      "21": "/images/books/cut/kwaidan-p21-351c17c0"
+    }
   },
   "load-bearing": {
     "cover": {
@@ -585,7 +744,13 @@
       ],
       "height": 742
     },
-    "tall": 216
+    "tall": 216,
+    "leaves": {
+      "7": "/images/books/cut/load-bearing-page-f8734d22",
+      "8": "/images/books/cut/load-bearing-p8-e60ad1ce",
+      "9": "/images/books/cut/load-bearing-p9-e28fac89",
+      "10": "/images/books/cut/load-bearing-p10-a90c8f72"
+    }
   },
   "mancala": {
     "cover": {
@@ -606,7 +771,10 @@
       ],
       "height": 720
     },
-    "tall": 229
+    "tall": 229,
+    "leaves": {
+      "19": "/images/books/cut/mancala-page-f0959068"
+    }
   },
   "meditations": {
     "cover": {
@@ -627,7 +795,13 @@
       ],
       "height": 720
     },
-    "tall": 229
+    "tall": 229,
+    "leaves": {
+      "21": "/images/books/cut/meditations-page-b1132fd2",
+      "22": "/images/books/cut/meditations-p22-edc24ae6",
+      "23": "/images/books/cut/meditations-p23-9f457538",
+      "24": "/images/books/cut/meditations-p24-9c55b65f"
+    }
   },
   "motion-to-compel": {
     "cover": {
@@ -648,7 +822,13 @@
       ],
       "height": 742
     },
-    "tall": 216
+    "tall": 216,
+    "leaves": {
+      "7": "/images/books/cut/motion-to-compel-page-d87dfe57",
+      "8": "/images/books/cut/motion-to-compel-p8-bb0f9933",
+      "9": "/images/books/cut/motion-to-compel-p9-2ff93ff8",
+      "10": "/images/books/cut/motion-to-compel-p10-653d2952"
+    }
   },
   "mythical-monsters": {
     "cover": {
@@ -669,7 +849,12 @@
       ],
       "height": 720
     },
-    "tall": 229
+    "tall": 229,
+    "leaves": {
+      "55": "/images/books/cut/mythical-monsters-page-f0f1b72f",
+      "56": "/images/books/cut/mythical-monsters-p56-022f3229",
+      "57": "/images/books/cut/mythical-monsters-p57-9d77a2ab"
+    }
   },
   "myths-and-legends-of-china": {
     "cover": {
@@ -690,7 +875,13 @@
       ],
       "height": 720
     },
-    "tall": 229
+    "tall": 229,
+    "leaves": {
+      "40": "/images/books/cut/myths-and-legends-of-china-p40-7f5cd2e4",
+      "41": "/images/books/cut/myths-and-legends-of-china-p41-0cba0e16",
+      "42": "/images/books/cut/myths-and-legends-of-china-page-98715d05",
+      "43": "/images/books/cut/myths-and-legends-of-china-p43-1aabc1ca"
+    }
   },
   "off-my-channel": {
     "cover": {
@@ -711,7 +902,13 @@
       ],
       "height": 720
     },
-    "tall": 229
+    "tall": 229,
+    "leaves": {
+      "13": "/images/books/cut/off-my-channel-page-b915c260",
+      "14": "/images/books/cut/off-my-channel-p14-85ea655c",
+      "15": "/images/books/cut/off-my-channel-p15-7f707cd0",
+      "16": "/images/books/cut/off-my-channel-p16-7ec54f21"
+    }
   },
   "opposition-research": {
     "cover": {
@@ -732,7 +929,13 @@
       ],
       "height": 742
     },
-    "tall": 216
+    "tall": 216,
+    "leaves": {
+      "7": "/images/books/cut/opposition-research-page-accd4a8c",
+      "8": "/images/books/cut/opposition-research-p8-580dfc3c",
+      "9": "/images/books/cut/opposition-research-p9-486d012d",
+      "10": "/images/books/cut/opposition-research-p10-60447c6e"
+    }
   },
   "pencil-and-paper": {
     "cover": {
@@ -753,7 +956,11 @@
       ],
       "height": 768
     },
-    "tall": 203
+    "tall": 203,
+    "leaves": {
+      "40": "/images/books/cut/pencil-and-paper-page-ea22ef9b",
+      "41": "/images/books/cut/pencil-and-paper-p41-4f58fbf6"
+    }
   },
   "puzzles-old-and-new": {
     "cover": {
@@ -774,7 +981,11 @@
       ],
       "height": 720
     },
-    "tall": 229
+    "tall": 229,
+    "leaves": {
+      "34": "/images/books/cut/puzzles-old-and-new-page-b6a69ba4",
+      "35": "/images/books/cut/puzzles-old-and-new-p35-a4315d0f"
+    }
   },
   "return-to-play": {
     "cover": {
@@ -795,7 +1006,13 @@
       ],
       "height": 742
     },
-    "tall": 216
+    "tall": 216,
+    "leaves": {
+      "7": "/images/books/cut/return-to-play-page-1e00a0eb",
+      "8": "/images/books/cut/return-to-play-p8-797ccfe9",
+      "9": "/images/books/cut/return-to-play-p9-1b339186",
+      "10": "/images/books/cut/return-to-play-p10-28f27bbb"
+    }
   },
   "ridge-runner": {
     "cover": {
@@ -816,7 +1033,13 @@
       ],
       "height": 720
     },
-    "tall": 229
+    "tall": 229,
+    "leaves": {
+      "9": "/images/books/cut/ridge-runner-page-eb92f756",
+      "10": "/images/books/cut/ridge-runner-p10-e9361874",
+      "11": "/images/books/cut/ridge-runner-p11-45d583ff",
+      "12": "/images/books/cut/ridge-runner-p12-367b6e1a"
+    }
   },
   "salt-on-the-menu": {
     "cover": {
@@ -837,7 +1060,13 @@
       ],
       "height": 742
     },
-    "tall": 216
+    "tall": 216,
+    "leaves": {
+      "7": "/images/books/cut/salt-on-the-menu-page-7d8e1abb",
+      "8": "/images/books/cut/salt-on-the-menu-p8-d6ac3fa7",
+      "9": "/images/books/cut/salt-on-the-menu-p9-79495052",
+      "10": "/images/books/cut/salt-on-the-menu-p10-789f8666"
+    }
   },
   "sea-monsters-unmasked": {
     "cover": {
@@ -858,7 +1087,13 @@
       ],
       "height": 720
     },
-    "tall": 229
+    "tall": 229,
+    "leaves": {
+      "20": "/images/books/cut/sea-monsters-unmasked-page-f0a0f444",
+      "21": "/images/books/cut/sea-monsters-unmasked-p21-2a53b65c",
+      "22": "/images/books/cut/sea-monsters-unmasked-p22-32eee731",
+      "23": "/images/books/cut/sea-monsters-unmasked-p23-cac49e42"
+    }
   },
   "second-opinion": {
     "cover": {
@@ -879,7 +1114,13 @@
       ],
       "height": 742
     },
-    "tall": 216
+    "tall": 216,
+    "leaves": {
+      "9": "/images/books/cut/second-opinion-page-0ddb3cd3",
+      "10": "/images/books/cut/second-opinion-p10-624b3118",
+      "11": "/images/books/cut/second-opinion-p11-adf4b55f",
+      "12": "/images/books/cut/second-opinion-p12-59934db8"
+    }
   },
   "seneca-selected-dialogues": {
     "cover": {
@@ -900,7 +1141,13 @@
       ],
       "height": 720
     },
-    "tall": 229
+    "tall": 229,
+    "leaves": {
+      "45": "/images/books/cut/seneca-selected-dialogues-page-10207070",
+      "46": "/images/books/cut/seneca-selected-dialogues-p46-800c6732",
+      "47": "/images/books/cut/seneca-selected-dialogues-p47-de3dc712",
+      "48": "/images/books/cut/seneca-selected-dialogues-p48-24547d3a"
+    }
   },
   "the-great-book-of-world-games": {
     "cover": {
@@ -921,7 +1168,13 @@
       ],
       "height": 621
     },
-    "tall": 279
+    "tall": 279,
+    "leaves": {
+      "16": "/images/books/cut/the-great-book-of-world-games-page-7f1c7e57",
+      "17": "/images/books/cut/the-great-book-of-world-games-p17-c8a42b01",
+      "18": "/images/books/cut/the-great-book-of-world-games-p18-e55fd265",
+      "19": "/images/books/cut/the-great-book-of-world-games-p19-88ca2fa1"
+    }
   },
   "the-great-book-of-world-myths": {
     "cover": {
@@ -942,7 +1195,13 @@
       ],
       "height": 720
     },
-    "tall": 229
+    "tall": 229,
+    "leaves": {
+      "22": "/images/books/cut/the-great-book-of-world-myths-page-dbc95df6",
+      "23": "/images/books/cut/the-great-book-of-world-myths-p23-d64715f5",
+      "24": "/images/books/cut/the-great-book-of-world-myths-p24-8cba6251",
+      "25": "/images/books/cut/the-great-book-of-world-myths-p25-6c8cd1d0"
+    }
   },
   "the-house-at-low-tide": {
     "cover": {
@@ -963,7 +1222,13 @@
       ],
       "height": 742
     },
-    "tall": 216
+    "tall": 216,
+    "leaves": {
+      "7": "/images/books/cut/the-house-at-low-tide-page-fa94ce43",
+      "8": "/images/books/cut/the-house-at-low-tide-p8-ced8969c",
+      "9": "/images/books/cut/the-house-at-low-tide-p9-b3dcd339",
+      "10": "/images/books/cut/the-house-at-low-tide-p10-c24166f5"
+    }
   },
   "the-long-way-back": {
     "cover": {
@@ -984,7 +1249,13 @@
       ],
       "height": 742
     },
-    "tall": 216
+    "tall": 216,
+    "leaves": {
+      "9": "/images/books/cut/the-long-way-back-page-96a8f047",
+      "10": "/images/books/cut/the-long-way-back-p10-bec800a2",
+      "11": "/images/books/cut/the-long-way-back-p11-7d33933e",
+      "12": "/images/books/cut/the-long-way-back-p12-2937fc5d"
+    }
   },
   "the-myth-hunters-field-book": {
     "cover": {
@@ -1005,7 +1276,13 @@
       ],
       "height": 621
     },
-    "tall": 279
+    "tall": 279,
+    "leaves": {
+      "14": "/images/books/cut/the-myth-hunters-field-book-page-bd37f4fe",
+      "15": "/images/books/cut/the-myth-hunters-field-book-p15-2f65f479",
+      "16": "/images/books/cut/the-myth-hunters-field-book-p16-3565755b",
+      "17": "/images/books/cut/the-myth-hunters-field-book-p17-51d3e2e1"
+    }
   },
   "the-puzzles-of-henry-dudeney": {
     "cover": {
@@ -1026,7 +1303,11 @@
       ],
       "height": 720
     },
-    "tall": 229
+    "tall": 229,
+    "leaves": {
+      "29": "/images/books/cut/the-puzzles-of-henry-dudeney-page-d7a85bc9",
+      "30": "/images/books/cut/the-puzzles-of-henry-dudeney-p30-a8d325b9"
+    }
   },
   "the-stories-we-keep": {
     "cover": {
@@ -1047,7 +1328,13 @@
       ],
       "height": 742
     },
-    "tall": 216
+    "tall": 216,
+    "leaves": {
+      "7": "/images/books/cut/the-stories-we-keep-page-086b8a12",
+      "8": "/images/books/cut/the-stories-we-keep-p8-cbe22290",
+      "9": "/images/books/cut/the-stories-we-keep-p9-8ccdc97b",
+      "10": "/images/books/cut/the-stories-we-keep-p10-00156406"
+    }
   },
   "the-sweetest-season": {
     "cover": {
@@ -1068,7 +1355,13 @@
       ],
       "height": 742
     },
-    "tall": 216
+    "tall": 216,
+    "leaves": {
+      "9": "/images/books/cut/the-sweetest-season-page-c423e679",
+      "10": "/images/books/cut/the-sweetest-season-p10-53a95539",
+      "11": "/images/books/cut/the-sweetest-season-p11-41afedcf",
+      "12": "/images/books/cut/the-sweetest-season-p12-3ff8eb6b"
+    }
   },
   "the-tricksters-table": {
     "cover": {
@@ -1089,7 +1382,12 @@
       ],
       "height": 720
     },
-    "tall": 229
+    "tall": 229,
+    "leaves": {
+      "21": "/images/books/cut/the-tricksters-table-page-94c5badc",
+      "22": "/images/books/cut/the-tricksters-table-p22-a8d0d737",
+      "23": "/images/books/cut/the-tricksters-table-p23-38be385a"
+    }
   },
   "traditional-games": {
     "cover": {
@@ -1110,7 +1408,13 @@
       ],
       "height": 720
     },
-    "tall": 229
+    "tall": 229,
+    "leaves": {
+      "75": "/images/books/cut/traditional-games-page-b1b69dd1",
+      "76": "/images/books/cut/traditional-games-p76-63849e6d",
+      "77": "/images/books/cut/traditional-games-p77-45d96c7a",
+      "78": "/images/books/cut/traditional-games-p78-38d7a166"
+    }
   },
   "weather-permitting": {
     "cover": {
@@ -1131,7 +1435,13 @@
       ],
       "height": 720
     },
-    "tall": 229
+    "tall": 229,
+    "leaves": {
+      "7": "/images/books/cut/weather-permitting-page-d580c99a",
+      "8": "/images/books/cut/weather-permitting-p8-8b551fb2",
+      "9": "/images/books/cut/weather-permitting-p9-06b858f6",
+      "10": "/images/books/cut/weather-permitting-p10-c44a99d9"
+    }
   },
   "words-from-the-gods": {
     "cover": {
@@ -1152,6 +1462,10 @@
       ],
       "height": 742
     },
-    "tall": 216
+    "tall": 216,
+    "leaves": {
+      "9": "/images/books/cut/words-from-the-gods-p9-ca591d9e",
+      "10": "/images/books/cut/words-from-the-gods-page-01658225"
+    }
   }
 }

@@ -7,36 +7,28 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { Dialog, DialogBody, DialogClose } from "@/components/ui/dialog";
 import type { LookInsideTile } from "@/lib/book-detail";
 
+import { HEADING, MAIN_BUTTON, SECTION } from "./look";
+
 /**
- * What the browser is told about the width of a strip tile — the same numbers the tile's classes use
- * below: a banner (ratio > 1.15) is `min(100vw - 128px, 440px)` wide on a phone, a page is 230px tall there,
- * and from `sm` every tile is 290px tall. Promising `80vw` for a 150px page made a phone fetch a 1080px file.
- *
- * The 128px is what makes the row look like a row: the strip is `100vw - 72px` wide (16px of page gutter and
- * 20px of card padding a side), so a banner of `100vw - 128px` leaves 56px, of which the 16px gap is not a
- * tile — 40px of the next one shows. At `78vw` the banner and the gap filled the strip exactly, and the
- * phone showed one picture and nothing to say there were more.
+ * How wide a tile is drawn, for the browser's choice of file. Every tile of the row is as
+ * tall as the others, 240 px on a phone and 340 px from `sm`, except a wide picture on a
+ * phone: that one is as wide as the screen allows less a piece of the next tile, so the row
+ * shows that it goes on.
  */
 export function tileSizes(width: number, height: number): string {
   const ratio = width / height;
   const wide = ratio > 1.15;
-  return `(min-width: 640px) ${Math.round(290 * ratio)}px, ${wide ? "min(calc(100vw - 128px), 440px)" : `${Math.round(230 * ratio)}px`}`;
+  return `(min-width: 640px) ${Math.round(340 * ratio)}px, ${wide ? "min(calc(100vw - 88px), 440px)" : `${Math.round(240 * ratio)}px`}`;
 }
 
 /**
- * Look inside — the card on a book's page that shows what is in the book before
- * anyone buys it: the book's own A+ pictures first, then real pages of the
- * interior (rendered from the same PDF the buyer gets), then the back cover and
- * the two passages. The row shows the first of them; the button (or any tile)
- * opens a viewer that steps through all of it.
+ * Look inside: what is in the book, large enough to read, before anyone buys it. First the
+ * book's own A+ pictures, then real pages (made from the same PDF the buyer gets), then the
+ * back cover and the passages. The row shows the first of them; the button or any tile opens
+ * a viewer that steps through all.
  *
- * What it will not do: show another book's picture, repeat a picture, or pad a
- * book that has little with something that is not its own. `lookInsideTiles`
- * builds the list from files that exist under this book's slug.
- *
- * The viewer is the shared `Dialog` — it locks the page once, closes on Escape
- * and on Android Back, returns focus to the tile that opened it — and adds
- * Left/Right arrows and swipe for stepping.
+ * It never shows another book's picture, repeats one, or fills up a book that has little:
+ * `lookInsideTiles` builds the list from files that exist under this book's slug.
  */
 export function LookInside({
   title,
@@ -55,7 +47,7 @@ export function LookInside({
   const [open, setOpen] = useState(false);
   const [index, setIndex] = useState(0);
 
-  // Focus goes back to whatever opened the viewer: `Dialog` captures the active element itself.
+  // Focus goes back to whatever opened the viewer: `Dialog` remembers the active element itself.
   const openAt = useCallback(
     (id: string) => {
       setIndex(Math.max(0, all.findIndex((t) => t.id === id)));
@@ -65,74 +57,53 @@ export function LookInside({
   );
 
   if (strip.length === 0) return null;
-  const firstIsAplus = strip[0].kind === "aplus";
 
   return (
-    <section id="preview" aria-labelledby="look-inside-heading" className="mx-auto mt-10 max-w-[1180px] scroll-mt-36 px-4 sm:mt-14 sm:px-6">
-      <div className="home-glass overflow-hidden rounded-[22px] p-5 sm:p-8 lg:grid lg:grid-cols-[minmax(0,_250px)_minmax(0,_1fr)] lg:items-center lg:gap-10">
+    <section id="preview" aria-labelledby="look-inside-heading" className={`${SECTION} bg-ground-deep/45 !pr-0`}>
+      <div className="flex flex-wrap items-end justify-between gap-x-12 gap-y-5 pr-[var(--gutter)]">
         <div>
-          <p className="text-[12px] font-semibold uppercase tracking-[0.3em] text-glow lg:text-[11px]">Preview</p>
-          <h2 id="look-inside-heading" className="mt-3 font-serif text-[34px] font-medium leading-tight text-fg-hi sm:text-[42px]">
+          <h2 id="look-inside-heading" className={HEADING}>
             Look inside
           </h2>
-          <p className="mt-4 text-[15px] leading-relaxed text-fg-mid">
-            {note ??
-              (firstIsAplus
-                ? `Pictures from ${title}’s own A+ page, and what is inside the cover.`
-                : `What is inside ${title}.`)}
-          </p>
-          <button
-            type="button"
-            onClick={() => openAt(all[0].id)}
-            className="mt-6 inline-flex h-11 items-center gap-2 rounded-full border border-glow/45 px-6 text-[14px] font-medium text-glow transition-colors hover:bg-glow/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-glow"
-          >
-            Read preview
-            <span aria-hidden>→</span>
-          </button>
+          <p className="mt-3 max-w-[60ch] text-pretty text-[1.125rem] leading-[1.5]">{note ?? `What is between the covers of ${title}.`}</p>
         </div>
+        <button type="button" onClick={() => openAt(all[0]!.id)} className={`${MAIN_BUTTON} cursor-pointer`}>
+          Read preview
+        </button>
+      </div>
 
-        {/* The row. Each tile keeps the shape of its picture (a page is portrait, an A+
-            picture is a wide banner), so nothing is cropped or stretched; on a phone a banner is
-            shorter than a page and sits in the middle of the row's height rather than hanging from
-            the top of it. It scrolls sideways inside itself; the page never does. */}
-        <ul
-          aria-label={`Pictures from ${title}`}
-          className="mt-7 flex snap-x snap-mandatory items-center gap-4 overflow-x-auto pb-3 [scrollbar-width:thin] lg:mt-0"
-        >
-          {strip.map((t) => {
-            // A banner is sized by width on a phone (so one is visible whole beside a hint of the next),
-            // everything else by height; from `sm` all of them share one height.
-            const wide = t.width / t.height > 1.15;
-            return (
-              <li key={t.id} className="shrink-0 snap-start">
-                <button
-                  type="button"
-                  onClick={() => openAt(t.id)}
-                  aria-label={`Open: ${t.alt}`}
-                  className={`group relative block overflow-hidden rounded-[12px] border border-ink/[0.08] bg-surface transition-transform duration-300 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-glow sm:h-[290px] sm:w-auto ${
-                    wide ? "w-[min(calc(100vw_-_128px),440px)]" : "h-[230px]"
-                  }`}
+      {/* Every tile keeps the shape of its picture, so nothing is cropped. The row scrolls inside itself; the page never does. */}
+      <ul aria-label={`Pictures from ${title}`} className="mt-7 flex snap-x snap-proximity items-start gap-4 overflow-x-auto scroll-pl-1 py-1 pl-1 pr-[var(--gutter)] [scrollbar-width:thin] sm:gap-5">
+        {strip.map((t) => {
+          const wide = t.width / t.height > 1.15;
+          return (
+            <li key={t.id} className="shrink-0 snap-start">
+              <button
+                type="button"
+                onClick={() => openAt(t.id)}
+                aria-label={`Open: ${t.alt}`}
+                className={`group block cursor-pointer text-left ${wide ? "w-[min(calc(100vw_-_88px),440px)] sm:w-auto" : ""}`}
+              >
+                <span
+                  className={`relative block overflow-hidden bg-[#f8f4ea] shadow-[6px_8px_20px_-8px_rgb(4_24_28/0.6)] transition-shadow duration-300 group-hover:shadow-[8px_14px_30px_-8px_rgb(4_24_28/0.75)] sm:h-[340px] sm:w-auto ${wide ? "w-full" : "h-[240px]"}`}
                   style={{ aspectRatio: `${t.width} / ${t.height}` }}
                 >
-                  <Image src={t.src} alt="" fill sizes={tileSizes(t.width, t.height)} className="object-cover" />
-                  {t.kind === "page" && (
-                    <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent px-2 pb-1.5 pt-6 text-center text-[11px] tabular-nums text-white/80">
-                      {t.caption}
-                    </span>
-                  )}
-                </button>
-              </li>
-            );
-          })}
-        </ul>
-      </div>
+                  <Image src={t.src} alt="" fill sizes={tileSizes(t.width, t.height)} className={`object-cover ${t.kind === "page" ? "mix-blend-multiply" : ""}`} />
+                </span>
+              </button>
+              {t.caption && <p className="mt-2 text-ink-mid">{t.caption}</p>}
+            </li>
+          );
+        })}
+      </ul>
 
       <Viewer title={title} tiles={all} index={index} setIndex={setIndex} open={open} onOpenChange={setOpen} />
     </section>
   );
 }
 
-/* ------------------------------------------------------------------ viewer */
+const STEP =
+  "absolute top-1/2 flex h-12 w-12 -translate-y-1/2 cursor-pointer items-center justify-center rounded-[3px_3px_12px_3px] bg-ground/90 text-ink transition-opacity hover:bg-ink hover:text-on-ink disabled:pointer-events-none disabled:opacity-0";
 
 function Viewer({
   title,
@@ -167,26 +138,32 @@ function Viewer({
   if (!tile) return null;
 
   return (
-    <Dialog open={open} onOpenChange={onOpenChange} labelledBy="look-inside-viewer-title" size="xl">
-      <div className="flex items-center justify-between gap-3 border-b border-ink/[0.07] px-4 py-2 sm:px-6">
-        <div className="min-w-0">
-          <h2 id="look-inside-viewer-title" className="truncate font-serif text-[17px] text-fg-hi sm:text-[19px]">
-            Look inside · {title}
+    <Dialog
+      open={open}
+      onOpenChange={onOpenChange}
+      labelledBy="look-inside-viewer-title"
+      size="xl"
+      panelClassName="chrome !rounded-[4px_4px_0_0] sm:!rounded-[4px_4px_26px_4px] !border-0 !bg-ground font-text text-[1.0625rem] leading-normal text-ink"
+    >
+      <div className="flex flex-none items-start gap-3 py-3 pl-5 pr-2 sm:pl-8 sm:pr-4">
+        <div className="min-w-0 flex-1">
+          <h2 id="look-inside-viewer-title" className="truncate pb-[0.1em] font-serif text-[1.375rem] font-semibold leading-[1.15] tracking-[-0.01em] sm:text-[1.75rem]">
+            Look inside {title}
           </h2>
-          <p className="text-[12px] tabular-nums text-fg-soft" aria-live="polite">
+          <p className="tabular-nums text-ink-mid" aria-live="polite">
             {Math.min(index, last) + 1} / {tiles.length}
-            {tile.caption ? ` · ${tile.caption}` : ""}
+            {tile.caption ? `, ${tile.caption.charAt(0).toLowerCase()}${tile.caption.slice(1)}` : ""}
           </p>
         </div>
-        <DialogClose aria-label="Close preview" />
+        <DialogClose aria-label="Close preview" className="!rounded-[3px_3px_12px_3px] !text-ink hover:!bg-ink hover:!text-on-ink" />
       </div>
 
-      <DialogBody className="bg-black/30 p-3 sm:p-5">
+      <DialogBody className="bg-ground-deep p-3 sm:p-6">
         <div
           className="relative mx-auto flex max-w-full items-center justify-center"
           onTouchStart={(e) => {
             const t = e.touches[0];
-            touch.current = { x: t.clientX, y: t.clientY };
+            touch.current = t ? { x: t.clientX, y: t.clientY } : null;
           }}
           onTouchEnd={(e) => {
             const start = touch.current;
@@ -194,7 +171,7 @@ function Viewer({
             const t = e.changedTouches[0];
             if (!start || !t) return;
             const dx = t.clientX - start.x;
-            // a deliberate sideways swipe only — a vertical scroll must not turn the page
+            // a deliberate sideways swipe only: a vertical scroll must not turn the page
             if (Math.abs(dx) > 50 && Math.abs(dx) > 2 * Math.abs(t.clientY - start.y)) step(dx < 0 ? 1 : -1);
           }}
         >
@@ -206,34 +183,22 @@ function Viewer({
             width={tile.width}
             height={tile.height}
             decoding="async"
-            className="block h-auto max-h-[calc(100dvh-210px)] w-auto max-w-full rounded-[10px] object-contain"
+            className={`block h-auto max-h-[calc(100dvh-230px)] w-auto max-w-full object-contain shadow-[8px_10px_28px_-8px_rgb(4_24_28/0.6)] ${tile.kind === "page" ? "sepia-[0.09]" : ""}`}
           />
           {tiles.length > 1 && (
             <>
-              <button
-                type="button"
-                onClick={() => step(-1)}
-                disabled={index === 0}
-                aria-label="Previous picture"
-                className="absolute left-1 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-black/60 text-fg-hi backdrop-blur transition-opacity hover:bg-black/75 focus-visible:outline-2 focus-visible:outline-glow disabled:pointer-events-none disabled:opacity-0"
-              >
-                <ChevronLeft aria-hidden className="h-5 w-5" />
+              <button type="button" onClick={() => step(-1)} disabled={index === 0} aria-label="Previous picture" className={`${STEP} left-0`}>
+                <ChevronLeft aria-hidden className="h-6 w-6" />
               </button>
-              <button
-                type="button"
-                onClick={() => step(1)}
-                disabled={index === last}
-                aria-label="Next picture"
-                className="absolute right-1 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-black/60 text-fg-hi backdrop-blur transition-opacity hover:bg-black/75 focus-visible:outline-2 focus-visible:outline-glow disabled:pointer-events-none disabled:opacity-0"
-              >
-                <ChevronRight aria-hidden className="h-5 w-5" />
+              <button type="button" onClick={() => step(1)} disabled={index === last} aria-label="Next picture" className={`${STEP} right-0`}>
+                <ChevronRight aria-hidden className="h-6 w-6" />
               </button>
             </>
           )}
         </div>
 
         {tiles.length > 1 && (
-          <div className="mt-4 flex gap-2 overflow-x-auto pb-1" role="group" aria-label="All pictures">
+          <div className="mt-4 flex gap-2.5 overflow-x-auto p-1" role="group" aria-label="All pictures">
             {tiles.map((t, i) => (
               <button
                 key={t.id}
@@ -241,9 +206,7 @@ function Viewer({
                 onClick={() => setIndex(i)}
                 aria-label={`Show picture ${i + 1}: ${t.caption || t.kind}`}
                 aria-current={i === index ? "true" : undefined}
-                className={`relative h-14 shrink-0 overflow-hidden rounded-md border transition-colors focus-visible:outline-2 focus-visible:outline-glow ${
-                  i === index ? "border-glow" : "border-ink/[0.1] opacity-70 hover:opacity-100"
-                }`}
+                className={`relative h-16 shrink-0 cursor-pointer overflow-hidden ${i === index ? "shadow-[0_0_0_3px_rgb(var(--vp-glow))]" : "shadow-[0_0_0_1px_rgb(var(--vp-ink)/0.35)] hover:shadow-[0_0_0_2px_rgb(var(--vp-ink))]"}`}
                 style={{ aspectRatio: `${t.width} / ${t.height}` }}
               >
                 <Image src={t.src} alt="" fill sizes="120px" className="object-cover" />

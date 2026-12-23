@@ -177,3 +177,35 @@ export function bookRooms(books: readonly LibraryInput[], categories: readonly S
   }
   return rooms;
 }
+
+/** How many books stand beside one that belongs to no series: a shelf with room left for the window's light. */
+const BESIDE_IT = 4;
+
+const roomOf = (slug: string, rooms: readonly BookRoom[]) => rooms.find((room) => room.key !== "start" && room.books.some((b) => b.item.slug === slug));
+
+/** The room of a series a book belongs to, and its number there; null for a book by itself. */
+export function seriesRoomOf(slug: string, rooms: readonly BookRoom[]): { room: BookRoom; number: number | null } | null {
+  const room = roomOf(slug, rooms);
+  return room?.key.startsWith("series-") ? { room, number: room.books.find((b) => b.item.slug === slug)!.number } : null;
+}
+
+/**
+ * What stands beside a book, for the shelf on its own page: the rest of its series in
+ * reading order. For a book by itself its neighbours on its own shelf, the ones most like
+ * it first (`alike`: slugs in the order of `relatedBooks`), then others like it.
+ * `shelf` is the place on /books where they all stand.
+ */
+export function besideBook(slug: string, rooms: readonly BookRoom[], alike: readonly string[]): (BookRoom & { shelf: string }) | null {
+  const own = roomOf(slug, rooms);
+  if (!own) return null;
+  if (own.key.startsWith("series-")) {
+    const books = own.books.filter((b) => b.item.slug !== slug);
+    return books.length ? { key: "beside", heading: `More of ${own.heading}`, text: own.text, books, shelf: own.key } : null;
+  }
+  const all = new Map(rooms.flatMap((room) => room.books.map((b) => [b.item.slug, b] as const)));
+  const near = new Set(own.books.map((b) => b.item.slug));
+  const books = [...alike.filter((s) => near.has(s)), ...alike.filter((s) => !near.has(s))].filter((s) => s !== slug).flatMap((s) => all.get(s) ?? []);
+  return books.length
+    ? { key: "beside", heading: "Beside it on the shelf", text: "", books: books.slice(0, BESIDE_IT).map((b) => ({ ...b, name: b.item.title, number: null })), shelf: own.key }
+    : null;
+}

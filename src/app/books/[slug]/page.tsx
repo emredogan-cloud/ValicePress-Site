@@ -1,67 +1,55 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 
-import { AboutBook, type AuthorProfile } from "@/components/book-detail/about-book";
-import { BookHero } from "@/components/book-detail/book-hero";
-import { DetailTabs, type DetailTab } from "@/components/book-detail/detail-tabs";
-import { LookInside } from "@/components/book-detail/look-inside";
-import { CinematicReviewForm } from "@/components/book-detail/cinematic-review-form";
-import { CinematicReviewsList } from "@/components/book-detail/cinematic-reviews-list";
-import { CinematicStarRating } from "@/components/book-detail/cinematic-star-rating";
-import { ExploreStrip } from "@/components/book-detail/explore-strip";
-import { DirectEditionPanel } from "@/components/book-detail/direct-edition-panel";
-import { FormatTable } from "@/components/book-detail/format-table";
-import { RelatedBooksShelf } from "@/components/book-detail/related-books-shelf";
-import { CompanionCallout } from "@/components/book-detail/companion-callout";
-import { authorPortraitSrc } from "@/lib/asset-map";
-import { bookHighlights, descriptionParagraphs, heroBlurb, lookInsideTiles, primaryAmazonEdition } from "@/lib/book-detail";
-import { bundlesContaining } from "@/lib/bundles";
+import { TrackEvent } from "@/components/analytics/track-event";
+import { AboutAuthors, AboutBook, type AuthorProfile } from "@/components/book-detail/about-book";
 import { BookAddToCart } from "@/components/book-detail/book-add-to-cart";
+import { BookPrice, BookWords } from "@/components/book-detail/book-opening";
+import { BoughtHere, CompanionLine, Editions } from "@/components/book-detail/editions";
+import { LINK } from "@/components/book-detail/look";
+import { LookInside } from "@/components/book-detail/look-inside";
+import { OpenBook } from "@/components/book-detail/open/open-book";
+import { ReviewForm } from "@/components/book-detail/review-form";
+import { Reviews } from "@/components/book-detail/reviews";
+import { BookShelf } from "@/components/books/wall/book-wall";
+import { GiftStrip } from "@/components/campaign/gift-strip";
 import { CinematicHeader } from "@/components/home/cinematic-header";
 import { HomeFooter } from "@/components/home/home-footer";
-import { relatedBooks } from "@/lib/related-books";
+import { EarlyPicture } from "@/components/media/early-picture";
+import { authorPortraitSrc } from "@/lib/asset-map";
+import { bookHighlights, descriptionParagraphs, lookInsideTiles, primaryAmazonEdition } from "@/lib/book-detail";
+import { besideBook, bookKinds, bookRooms, seriesRoomOf } from "@/lib/book-wall";
+import { readBookWall } from "@/lib/book-wall-data";
+import { bundlesContaining } from "@/lib/bundles";
+import { isAnnotated } from "@/lib/byline";
+import { wordsOf } from "@/lib/catalog-words";
 import { getCompanionForBook } from "@/lib/companions";
-import {
-  getPublishedBookBySlug,
-  listPublishedBooks,
-  listPublishedBookSlugs,
-} from "@/lib/db/queries/catalog";
-import {
-  getBookRatingAggregate,
-  getReviewsForBook,
-} from "@/lib/db/queries/reviews";
-import { buildBookJsonLd, getBaseUrl, getCoverImageUrl } from "@/lib/seo";
+import { getPublishedBookBySlug, listPublishedBooks, listPublishedBookSlugs } from "@/lib/db/queries/catalog";
+import { getBookRatingAggregate, getReviewsForBook } from "@/lib/db/queries/reviews";
 import { bookDescription } from "@/lib/meta-text";
 import { buildPageMetadata } from "@/lib/metadata";
-import { TrackEvent } from "@/components/analytics/track-event";
+import { openBook } from "@/lib/open-book";
+import { relatedBooks } from "@/lib/related-books";
+import { buildBookJsonLd, getBaseUrl, getCoverImageUrl } from "@/lib/seo";
 
 /**
- * /books/[slug] — Product Detail page.
+ * /books/[slug]: a book, standing on the studio's ledge, that opens at its own pages
+ * (`OpenBook`), with its price and the way to get it on the ledge in front of it. Under it:
  *
- * Follows the reference design (`images/book-details-page.png`), in this order:
+ *   Editions        every edition, and where each one is bought
+ *   Look inside     pictures, pages and passages, large enough to read
+ *   About the book  the description, what is inside, whom it is for
+ *   The author
+ *   Reviews         and the form to write one
+ *   The shelf       the rest of its series in reading order, or the books most like it
  *
- *   1. <BookHero>      — cover; author, title, subtitle, rating line, blurb,
- *                        chips, the primary buy action and "Read a preview"
- *   2. <DetailTabs>    — Overview · Preview · About the book · About the author ·
- *                        Editions (anchors; only the sections that exist)
- *   3. <FormatTable>   — Editions card: every edition and the route that buys it
- *   4. <LookInside>    — the book's own A+ pictures, real interior pages, back
- *                        cover and passages, with a viewer
- *   5. <AboutBook>     — the description, "What you'll find inside", the author
- *   6. Reviews, related books, the closing strip (unchanged)
- *
- * Classification target preserved: `● SSG` via `generateStaticParams`
- * over `listPublishedBookSlugs()`. ISR `revalidate = 3600`.
- *
- * Functional contracts preserved end-to-end:
- *   - JSON-LD payload (Book + Product + Offer + AggregateRating when reviews
- *     exist) is rendered verbatim, and no Offer for a title not sold here
- *   - Preview pages land in the static payload (paywall-content fix)
- *   - Review submission (server action `submitReview` → revalidate) untouched
- *   - Add-to-cart uses the same `addToCart` server action; the page then shows
- *     what the server's cart says (`cart-store`), so the control stays "In your
- *     cart" instead of reverting
- *   - Every Amazon link is the edition's own URL from the catalogue
+ * What has to stay as it is:
+ *   - The JSON-LD payload (Book, Product, Offer; a rating only with reviews), and no Offer
+ *     for a title that is not sold here
+ *   - The sample pages in the static HTML, no page behind the paywall
+ *   - `submitReview` and `addToCart`, the server's own decisions about both
+ *   - Every Amazon link is the edition's own address from the catalogue
  */
 
 // SSG + ISR per ADR-1. The review SUBMISSION flow calls `revalidatePath`
@@ -70,6 +58,8 @@ import { TrackEvent } from "@/components/analytics/track-event";
 export const revalidate = 3600;
 
 type BookSlugParams = Promise<{ slug: string }>;
+
+const LANGUAGES: Record<string, string> = { en: "English", tr: "Turkish", de: "German", fr: "French", es: "Spanish" };
 
 export async function generateStaticParams(): Promise<Array<{ slug: string }>> {
   const slugs = await listPublishedBookSlugs();
@@ -154,14 +144,16 @@ export default async function BookDetailPage({
   // `[]` / `[]` respectively. The related-books query is the simplest
   // possible "anything else published" pick; a future SUB-PR can swap
   // it for a category- or author-similarity query.
-  const [reviewItems, ratingAggregate, allBooks] = await Promise.all([
+  const [reviewItems, ratingAggregate, allBooks, wall] = await Promise.all([
     getReviewsForBook(book.id),
     getBookRatingAggregate(book.id),
     listPublishedBooks(),
+    readBookWall(),
   ]);
 
   const related = relatedBooks(book, allBooks, {
     bundledWith: bundlesContaining(slug).flatMap((bundle) => bundle.bookSlugs),
+    limit: allBooks.length,
   });
 
   const aggregateRatingForJsonLd =
@@ -172,30 +164,26 @@ export default async function BookDetailPage({
         }
       : null;
 
-  // Everything below is derived from records that are verified elsewhere
-  // (see src/lib/book-detail.ts) — nothing is written for the page.
+  // Everything below comes from records that are checked elsewhere; nothing is written for the page.
   const paragraphs = descriptionParagraphs(book.description);
-  const blurb = heroBlurb(paragraphs);
-  const highlights = bookHighlights(slug);
-  const amazonEdition = primaryAmazonEdition(book.formats);
+  const words = wordsOf(slug);
   const look = lookInsideTiles({ slug, title: book.title });
+  const companion = getCompanionForBook(slug);
+  const rooms = bookRooms(wall.books, wall.collections);
+  const series = seriesRoomOf(slug, rooms);
+  const [kind] = bookKinds(wall.collections.filter((c) => c.bookSlugs.includes(slug)));
+  const beside = besideBook(slug, rooms, related.map((b) => b.slug));
   const authorProfiles: AuthorProfile[] = book.authorProfiles.map((a) => {
     const theirs = allBooks.filter((b) => b.authors.some((x) => x.slug === a.slug)).map((b) => b.title);
     const shown = theirs.slice(0, 3).join(", ") + (theirs.length > 3 ? ` and ${theirs.length - 3} more` : "");
     return {
       ...a,
       portraitSrc: authorPortraitSrc(a.slug),
-      // No biography on file → say only what the catalogue shows, never write one.
+      // No biography on file: say only what the catalogue shows, never write one.
       line: theirs.length > 0 ? `Author of ${shown} on Valice Press.` : null,
     };
   });
-  const tabs: DetailTab[] = [
-    { id: "overview", label: "Overview" },
-    ...(look.strip.length > 0 ? [{ id: "preview", label: "Preview" }] : []),
-    ...(paragraphs.length > 0 ? [{ id: "about-the-book", label: "About the book" }] : []),
-    ...(authorProfiles.length > 0 ? [{ id: "about-the-author", label: "About the author" }] : []),
-    ...(book.formats.length > 0 ? [{ id: "editions", label: "Editions" }] : []),
-  ];
+  const addToCart = sellsHere ? <BookAddToCart bookId={book.id} /> : null;
 
   // JSON-LD payload — identical shape to the pre-cinematic page.
   const baseUrl = getBaseUrl();
@@ -237,174 +225,97 @@ export default async function BookDetailPage({
   });
 
   return (
-    <div className="cinematic-root">
+    <div className="light-page">
       <CinematicHeader active="books" />
 
-      <main id="main-content" className="relative z-10">
-        {/* JSON-LD — same payload, same emission strategy */}
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
-        <TrackEvent
-          event="view_item"
-          props={{ slug, priceCents: book.priceCents, currency: book.currency }}
-        />
+      <main id="main-content">
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+        <TrackEvent event="view_item" props={{ slug, priceCents: book.priceCents, currency: book.currency }} />
+        <EarlyPicture src="/images/studio/wall/stone.webp" type="image/webp" />
 
-        <BookHero
-          bookId={book.id}
-          slug={slug}
+        <OpenBook
+          {...openBook(book)}
           title={book.title}
-          subtitle={book.subtitle}
-          description={book.description}
-          blurb={blurb}
-          coverKey={book.coverKey}
-          coverSrc={coverSrc}
-          priceCents={book.priceCents}
-          currency={book.currency}
-          pageCount={book.pageCount}
-          language={book.language}
-          isbn={book.isbn}
-          authors={book.authors}
-          ratingAggregate={ratingAggregate}
-          highlights={highlights}
-          amazon={amazonEdition}
-          hasPreview={look.strip.length > 0}
-          // Two questions, two answers.
-          //
-          // `directSale` — may we CHARGE here? Only with a live provider price
-          // behind the button, so a title held out of the paid checkout gets no
-          // add-to-cart rather than a button that fails at the till.
-          //
-          // `deliverableHere` — do we hold the file? That is what the
-          // free-ebook campaign runs on. Gating the gift box on `directSale`
-          // would have taken the free offer off two thirds of the catalogue.
-          directSale={sellsHere}
-          deliverableHere={deliverableHere}
-        />
-
-        <DetailTabs tabs={tabs} />
-
-        {/* The free companion, before any buy route. A reader arriving from
-            outside — a podcast, a forum, a printed QR code — is offered the
-            free material first; it is free whether or not they ever buy, and
-            <DirectEditionPanel> below only renders for books we sell here. */}
-        {(() => {
-          const companion = getCompanionForBook(slug);
-          if (!companion) return null;
-          return (
-            <CompanionCallout
-              companionSlug={companion.slug}
-              label={
-                companion.calloutLabel ??
-                "Printable material for this book — free, no sign-up."
-              }
+          words={
+            <BookWords
+              title={book.title}
+              subtitle={book.subtitle}
+              promise={words.promise}
+              authors={book.authors}
+              annotated={isAnnotated(book)}
+              series={series && { name: series.room.heading, volume: series.number, href: `/books#${series.room.key}` }}
+              kind={kind ?? null}
+              rating={ratingAggregate}
             />
-          );
-        })()}
-
-        {/* Editions — every format this title exists in, with the buy route each
-            one actually supports. Print goes to Amazon because Amazon is what
-            fulfils it; see <FormatTable>. */}
-        <FormatTable
-          title={book.title}
-          formats={book.formats}
-          sellsDirectEbook={sellsHere}
-          addToCartSlot={sellsHere ? <BookAddToCart bookId={book.id} /> : undefined}
-        />
-
-        {/* Only for a book we actually sell here. A reader whose only route is
-            Amazon does not need to be told what our library would have given
-            them. */}
-        {sellsHere && (
-          <DirectEditionPanel
+          }
+        >
+          <BookPrice
             title={book.title}
-            pageCount={book.pageCount}
-            hasEpub={book.hasEpub}
-            companionSlug={getCompanionForBook(slug)?.slug ?? null}
+            editions={book.formats.length}
+            soldHere={sellsHere ? { priceCents: book.priceCents, currency: book.currency, hasEpub: book.hasEpub } : null}
+            amazon={primaryAmazonEdition(book.formats)}
+            addToCart={addToCart}
           />
-        )}
+          {/* On a phone the sentence about the book follows the button; beside the title there is no room. */}
+          {words.promise && <p className="mt-3 text-pretty text-[1.1875rem] leading-[1.45] min-[700px]:hidden">{words.promise}</p>}
+          {/* The free-book campaign's strip, while there is one. Its own dress is dark. */}
+          <div className="always-night max-w-[34rem]">
+            <GiftStrip
+              book={{
+                slug,
+                title: book.title,
+                author: book.authors[0]?.name ?? null,
+                description: book.description,
+                priceCents: book.priceCents,
+                deliverableFree: deliverableHere,
+                currency: book.currency,
+                coverSrc: coverSrc ?? null,
+                pageCount: book.pageCount,
+              }}
+            />
+          </div>
+        </OpenBook>
+
+        {/* The free companion comes first: whoever followed a link or a printed code to it has not decided to buy anything yet. */}
+        {companion && <CompanionLine slug={companion.slug} label={companion.calloutLabel ?? "Sheets to print for this book, free and without signing up."} />}
+
+        <Editions title={book.title} formats={book.formats} sellsDirectEbook={sellsHere} addToCart={addToCart}>
+          {/* Only for a book we sell: a reader who can only go to Amazon need not hear what our library would have given them. */}
+          {sellsHere && <BoughtHere title={book.title} pageCount={book.pageCount} hasEpub={book.hasEpub} companionSlug={companion?.slug ?? null} />}
+        </Editions>
 
         <LookInside title={book.title} note={look.note} strip={look.strip} all={look.all} />
         {look.strip.length > 0 && <TrackEvent event="sample_read" onView props={{ slug }} />}
 
-        <AboutBook title={book.title} paragraphs={paragraphs} highlights={highlights} authors={authorProfiles} />
+        <AboutBook
+          paragraphs={paragraphs}
+          highlights={bookHighlights(slug)}
+          reader={words.reader}
+          facts={[
+            book.pageCount !== null && `${book.pageCount} pages`,
+            LANGUAGES[book.language] ?? book.language,
+            book.isbn && `ISBN ${book.isbn}`,
+          ].filter((fact): fact is string => Boolean(fact))}
+        />
 
-        {/* Reviews section */}
-        <section
-          id="reviews"
-          aria-labelledby="reviews-heading"
-          className="mx-auto mt-14 sm:mt-24 max-w-3xl px-4 sm:px-6"
-        >
-          <header className="text-center">
-            <p className="text-[12px] sm:text-[11px] font-semibold uppercase tracking-[0.3em] text-glow">
-              Reader reviews
+        <AboutAuthors authors={authorProfiles} />
+
+        <Reviews reviews={reviewItems} rating={ratingAggregate}>
+          <ReviewForm slug={slug} bookId={book.id} />
+        </Reviews>
+
+        {beside && (
+          <BookShelf room={beside}>
+            <p className="mt-2">
+              <Link href={`/books#${beside.shelf}`} className={`inline-flex min-h-11 items-center !underline ${LINK}`}>
+                See the whole shelf
+              </Link>
             </p>
-
-            <div className="relative mx-auto mt-4 flex h-6 w-6 items-center justify-center">
-              <div
-                aria-hidden
-                className="absolute h-6 w-6 rounded-full opacity-60"
-                style={{
-                  background:
-                    "radial-gradient(circle, rgb(var(--vp-glow)/0.7) 0%, transparent 70%)",
-                }}
-              />
-              <span
-                aria-hidden
-                className="catalog-diamond block h-2 w-2 rounded-[1px] bg-glow"
-                style={{ transform: "rotate(45deg)" }}
-              />
-            </div>
-
-            <h2
-              id="reviews-heading"
-              className="mt-5 font-serif text-[32px] font-medium leading-tight text-fg-hi sm:text-[40px]"
-            >
-              What readers say
-            </h2>
-
-            {ratingAggregate.count > 0 && ratingAggregate.average !== null && (
-              <div className="mt-5 flex items-center justify-center gap-3">
-                <CinematicStarRating
-                  value={ratingAggregate.average}
-                  size="md"
-                />
-                <p className="text-sm text-fg-mid">
-                  <span className="font-medium text-fg-hi">
-                    {ratingAggregate.average.toFixed(1)}
-                  </span>{" "}
-                  across {ratingAggregate.count}{" "}
-                  {ratingAggregate.count === 1 ? "review" : "reviews"}
-                </p>
-              </div>
-            )}
-          </header>
-
-          <CinematicReviewsList reviews={reviewItems} />
-
-          {/* Write-a-review form */}
-          <div className="mt-12">
-            <h3 className="text-center text-[12px] sm:text-[11px] font-semibold uppercase tracking-[0.2em] text-fg-soft">
-              Write a review
-            </h3>
-            <CinematicReviewForm slug={slug} bookId={book.id} />
-          </div>
-        </section>
-
-        {/* Phase 3.F — RelatedBooksShelf resolves the Phase 1.C
-            "related shelf follow-up" carry-forward. ExploreStrip stays
-            below as the closing quiet line; both surfaces complement
-            each other (catalog discovery + brand closer). */}
-        <RelatedBooksShelf books={related} />
-
-        <ExploreStrip />
-
-        <div className="h-20" />
+          </BookShelf>
+        )}
       </main>
 
       <HomeFooter />
     </div>
   );
 }
-

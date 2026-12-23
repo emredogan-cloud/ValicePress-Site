@@ -34,20 +34,21 @@ function pageOf({ src, widths }: Cuts): string {
 export function StandingBook({
   book,
   early,
-  open,
+  open = false,
   onOpen,
 }: {
   book: WallBook;
   /** On the first screen. */
   early: boolean;
   /** Somebody has it in hand: its quick look is up. */
-  open: boolean;
-  onOpen: (event: MouseEvent, book: CatalogItem) => void;
+  open?: boolean;
+  /** What a plain press does instead of following the link; without it the link is followed. */
+  onOpen?: (event: MouseEvent, book: CatalogItem) => void;
 }) {
   const { item, cover, page, number, name, line } = book;
   return (
     <li className={styles.thing} style={{ "--w": book.wide, "--h": book.high, "--edge": Math.round(book.thick * EDGE * 10) / 10 } as CSSProperties}>
-      <Link href={`/books/${item.slug}`} prefetch={false} data-opens-in-place="" data-open={open || undefined} onClick={(event) => onOpen(event, item)}>
+      <Link href={`/books/${item.slug}`} prefetch={false} data-opens-in-place={onOpen && ""} data-open={open || undefined} onClick={onOpen && ((event) => onOpen(event, item))}>
         <div aria-hidden className={styles.book} style={page ? ({ "--page": pageOf(page) } as CSSProperties) : undefined}>
           <span className={styles.leaves} />
           {page && <span className={styles.page} />}

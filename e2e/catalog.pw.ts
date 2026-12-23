@@ -114,11 +114,10 @@ test.describe("detail pages — each book shows only itself", () => {
       expect(res?.status()).toBe(200);
       await expect(page.locator("h1").first()).toContainText(b.title);
 
-      // The cover is this book's file (next/image rewrites the src, so read the original out of it).
-      const cover = page.locator(`img[src*="${slug}"]`).first();
+      // The cover is this book's, cut for the size it is drawn at.
+      const cover = page.locator("#overview img").first();
       await expect(cover, "cover image").toBeVisible();
-      const src = decodeURIComponent((await cover.getAttribute("src")) ?? "");
-      expect(src).toContain(`/images/books/${slug}`);
+      expect(await cover.getAttribute("src")).toContain(`/images/books/cut/${slug}-`);
 
       // Exactly the catalogue's Amazon URLs for this book, no more, no fewer.
       const hrefs = await page.$$eval('a[href*="amazon.com"]', (as) => [...new Set(as.map((a) => a.getAttribute("href") as string))]);

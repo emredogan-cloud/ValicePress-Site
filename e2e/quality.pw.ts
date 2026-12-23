@@ -136,7 +136,7 @@ test.describe("images — the pictures that were delivered at three times their 
   /**
    * Delivered width of each next/image in `selector`, over the width the device needs for it. The static loader
    * (src/lib/static-image-loader.ts) names a cover's copy by its folder (w128, w256, and thumb, which is 432 px wide);
-   * any other picture carries the width it was asked for as `?w=`.
+   * a picture cut for the shelves ends in its width; any other carries the width it was asked for as `?w=`.
    */
   async function oversize(page: Page, selector: string): Promise<{ n: number; worst: number; detail: string }> {
     return page.evaluate((sel) => {
@@ -147,7 +147,7 @@ test.describe("images — the pictures that were delivered at three times their 
       for (const img of document.querySelectorAll<HTMLImageElement>(sel)) {
         const r = img.getBoundingClientRect();
         const copy = img.currentSrc.match(/\/books\/(?:w(\d+)|thumb)\//);
-        const width = copy ? Number(copy[1] ?? 432) : Number(img.currentSrc.match(/[?&]w=(\d+)/)?.[1] ?? 0);
+        const width = copy ? Number(copy[1] ?? 432) : Number(img.currentSrc.match(/[?&]w=(\d+)|\/cut\/.*-(\d+)\.(?:avif|webp)$/)?.slice(1).find(Boolean) ?? 0);
         if (!r.width || !width) continue;
         n++;
         const ratio = width / (r.width * dpr);
@@ -188,11 +188,11 @@ test.describe("images — the pictures that were delivered at three times their 
     expect(r.worst, r.detail).toBeLessThanOrEqual(LIMIT);
   });
 
-  test("the catalogue's covers are delivered at about the size they are drawn", async ({ page }) => {
+  test("the covers on the shelves are delivered at about the size they are drawn", async ({ page }) => {
     await page.goto("/books");
     await scrollThrough(page);
-    const r = await oversize(page, "main article img");
-    expect(r.n, "covers on the page").toBeGreaterThan(0);
+    const r = await oversize(page, "main section a[data-opens-in-place] img");
+    expect(r.n, "covers on the page").toBeGreaterThan(40);
     expect(r.worst, r.detail).toBeLessThanOrEqual(LIMIT);
   });
 

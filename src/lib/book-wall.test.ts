@@ -10,7 +10,7 @@ import { SERIES_SHELVES, withCollections } from "@/components/spiral-library/lib
 import cutBooks from "@/content/book-cuts.json";
 import { PINNED_BOOK_SLUGS } from "@/lib/pinned-books";
 
-import { START_HERE, bookKinds, bookRooms } from "./book-wall";
+import { START_HERE, besideBook, bookKinds, bookRooms, seriesRoomOf } from "./book-wall";
 
 /** The real catalogue, as `readBookWall` hands it over: published books with their collections and series. */
 interface Rec {
@@ -108,6 +108,34 @@ describe("the bookshelves, on the real catalogue", () => {
   });
 });
 
+describe("beside a book, on its own page", () => {
+  const alike = books.map((b) => b.item.slug);
+  const beside = (slug: string) => besideBook(slug, all, alike)!;
+
+  it("stands the rest of its series, in reading order, with the numbers", () => {
+    expect(beside("black-ridge-the-far-side")).toMatchObject({ heading: "More of Black Ridge", shelf: "series-black-ridge-series" });
+    expect(beside("black-ridge-the-far-side").books.map((b) => b.number)).toEqual([1, 3, 4, null]);
+    expect(seriesRoomOf("black-ridge-the-far-side", all)?.number).toBe(2);
+  });
+
+  it("stand its neighbours on the shelf, the most alike first, when it belongs to no series", () => {
+    const games = shelves.find((room) => room.key === "games-and-play")!.books.map((b) => b.item.slug);
+    const room = besideBook("the-great-book-of-world-games", all, ["codex-bestiarium", "korean-games", "mancala", ...alike])!;
+    expect(room.books.map((b) => b.item.slug).slice(0, 2)).toEqual(["korean-games", "mancala"]);
+    for (const b of room.books) expect(games).toContain(b.item.slug);
+    expect(seriesRoomOf("the-great-book-of-world-games", all)).toBeNull();
+  });
+
+  it("is never empty, never the book itself, and always on a shelf that exists", () => {
+    for (const { slug } of published) {
+      const room = beside(slug);
+      expect(room.books.length, slug).toBeGreaterThan(0);
+      expect(room.books.some((b) => b.item.slug === slug), slug).toBe(false);
+      expect(shelves.some((s) => s.key === room.shelf), slug).toBe(true);
+    }
+  });
+});
+
 describe("one kind of book", () => {
   const romance = books.filter((b) => b.categorySlugs.includes("romance"));
 
@@ -136,15 +164,20 @@ describe("a book the catalogue has and our pictures do not", () => {
 describe("the cut pictures", () => {
   const root = process.cwd();
   const hashOf = (file: string) => createHash("sha256").update(readFileSync(file)).digest("hex").slice(0, 8);
-  const cuts = cutBooks as Record<string, { cover: { src: string; widths: number[] }; page?: { src: string; widths: number[] } }>;
+  const cuts = cutBooks as Record<string, { cover: { src: string; widths: number[] }; page?: { src: string; widths: number[] }; leaves?: Record<string, string> }>;
 
   it("are those of the covers and sample pages we have (else: node scripts/books/build-wall-media.mjs --write)", () => {
     const covers = readdirSync(join(root, "public/images/books")).filter((f) => f.endsWith(".webp"));
     expect(Object.keys(cuts).sort()).toEqual(covers.map((f) => f.slice(0, -5)).sort());
-    for (const [slug, { cover, page }] of Object.entries(cuts)) {
+    for (const [slug, { cover, page, leaves = {} }] of Object.entries(cuts)) {
       expect(cover.src, slug).toBe(`/images/books/cut/${slug}-${hashOf(join(root, `public/images/books/${slug}.webp`))}`);
       const pages = existsSync(join(root, `public/images/previews/${slug}`)) ? readdirSync(join(root, `public/images/previews/${slug}`)).filter((f) => /^p\d+\.webp$/.test(f)) : [];
       if (page) expect(pages.map((f) => `/images/books/cut/${slug}-page-${hashOf(join(root, `public/images/previews/${slug}/${f}`))}`), slug).toContain(page.src);
+      expect(Object.keys(leaves).map((n) => Number(n)).sort((a, b) => a - b), slug).toEqual(pages.map((f) => Number(f.slice(1, -5))).sort((a, b) => a - b));
+      for (const [n, src] of Object.entries(leaves)) {
+        expect(src.split("-").pop(), `${slug}, page ${n}`).toBe(hashOf(join(root, `public/images/previews/${slug}/p${n}.webp`)));
+        expect(existsSync(join(root, "public", `${src}-480.avif`)), `${src}-480.avif`).toBe(true);
+      }
       for (const cut of [cover, page]) {
         if (!cut) continue;
         for (const w of cut.widths) expect(existsSync(join(root, "public", `${cut.src}-${w}.avif`)), `${cut.src}-${w}.avif`).toBe(true);
@@ -154,7 +187,7 @@ describe("the cut pictures", () => {
   });
 
   it("leave nothing behind from an earlier cover", () => {
-    const known = new Set(Object.values(cuts).flatMap(({ cover, page }) => [cover, page].flatMap((c) => (c ? [c.src.split("/").pop()!] : []))));
+    const known = new Set(Object.values(cuts).flatMap(({ cover, page, leaves = {} }) => [cover.src, ...(page ? [page.src] : []), ...Object.values(leaves)].map((src) => src.split("/").pop()!)));
     for (const file of readdirSync(join(root, "public/images/books/cut"))) expect(known.has(file.replace(/-\d+\.(avif|webp)$/, "")), file).toBe(true);
   });
 });

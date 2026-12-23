@@ -5,13 +5,12 @@ import { BOOKS } from "../scripts/catalog/valice-catalog.mjs";
 import { horizontalOverflow, isMobileProject, MOBILE_WIDTHS } from "./helpers";
 
 /**
- * PHASE 5 — a book's page follows the reference design and shows only that book.
+ * A book's page: the book that opens at its own pages, then the sections, and only this book.
  *
- * What is asserted is structure and identity, not pixels: the sections the
- * reference has, in the order it has them; a tab for every section that exists;
- * an Editions card whose rows are exactly the catalogue's available editions; a
- * Look Inside whose viewer steps through pictures and closes cleanly; nothing
- * wider than the screen; and not one picture on the page from another book.
+ * What is asserted is structure and identity, not pixels: a book on the ledge that the slider,
+ * the keyboard and a hand open; the sections in their order; editions that are exactly the
+ * catalogue's available ones; a Look Inside whose viewer steps through pictures and closes
+ * cleanly; nothing wider than the screen; and not one picture on the page from another book.
  */
 
 interface Fmt {
@@ -34,9 +33,10 @@ for (const slug of SAMPLE) {
   const book = published.find((b) => b.slug === slug)!;
 
   test.describe(`/books/${slug}`, () => {
-    test("has the reference's sections, in the reference's order, and a tab for each", async ({ page }) => {
+    test("has its sections, in order, under one heading", async ({ page }) => {
       const res = await page.goto(`/books/${slug}`);
       expect(res?.status()).toBe(200);
+      await expect(page.locator("h1")).toHaveCount(1);
       await expect(page.locator("h1")).toContainText(book.title);
 
       // vertical order of the section anchors on the page
@@ -48,10 +48,23 @@ for (const slug of SAMPLE) {
       expect(ys.overview!).toBeLessThan(ys.editions!);
       expect(ys.editions!).toBeLessThan(ys.preview!);
       expect(ys.preview!).toBeLessThan(ys.about!);
+      expect(ys.about!).toBeLessThan(ys.author!);
+    });
 
-      // the strip offers exactly these, in the reference's order
-      const tabs = page.getByRole("navigation", { name: "Sections of this page" }).getByRole("link");
-      await expect(tabs).toHaveText(["Overview", "Preview", "About the book", "About the author", "Editions"]);
+    test("the book opens at its own pages, and closes again", async ({ page }) => {
+      await page.goto(`/books/${slug}`);
+      const slider = page.getByRole("slider", { name: "Open the book" });
+      const lying = page.locator("#overview").getByRole("img", { name: new RegExp(`Closed, front cover`) });
+      await expect(lying).toBeVisible();
+      await slider.focus();
+      await page.keyboard.press("ArrowRight");
+      await expect(slider).toHaveAttribute("aria-valuetext", /^Open at pages? \d+/);
+      // Every page that was fetched for it is one of this book's.
+      const pages = await page.locator("#overview [style*='--z']").evaluateAll((all) => all.flatMap((e) => [...(e.getAttribute("style") ?? "").matchAll(/url\("([^"]+)"\)/g)].map((m) => m[1]!)));
+      expect(pages.length).toBeGreaterThan(0);
+      for (const src of pages) expect(src).toContain(slug);
+      await page.keyboard.press("Home");
+      await expect(lying).toBeVisible();
     });
 
     test("Editions: one row per available edition, each Amazon button leading to its own URL", async ({ page }) => {
@@ -125,15 +138,71 @@ for (const slug of SAMPLE) {
   });
 }
 
-test.describe("detail pages — the tabs follow the reader", () => {
-  test("a tab scrolls to its section and marks itself current", async ({ page }, testInfo) => {
-    test.skip(isMobileProject(testInfo), "pointer-driven; the strip is the same on a phone");
-    await page.goto("/books/the-sweetest-season");
-    const nav = page.getByRole("navigation", { name: "Sections of this page" });
-    await nav.getByRole("link", { name: "Editions" }).click();
-    await expect(page).toHaveURL(/#editions$/);
-    await expect(page.locator("#editions")).toBeInViewport();
-    await expect(nav.getByRole("link", { name: "Editions" })).toHaveAttribute("aria-current", "true");
+test.describe("detail pages — the book under one's hand", () => {
+  test.use({ contextOptions: { reducedMotion: "no-preference" } });
+  const slug = "the-great-book-of-world-games";
+
+  test("a press on the right half turns a leaf on, one on the left half turns it back", async ({ page }) => {
+    await page.goto(`/books/${slug}`);
+    const slider = page.getByRole("slider", { name: "Open the book" });
+    const book = page.locator("#overview").getByRole("img", { name: /^The Great Book of World Games\. / });
+    const press = async (part: number) => {
+      const box = (await book.boundingBox())!;
+      await page.mouse.click(box.x + box.width * part, box.y + box.height * 0.6);
+    };
+    await press(0.5);
+    await expect(slider).toHaveAttribute("aria-valuetext", "Open at pages 16 and 17");
+    await press(0.8);
+    await expect(slider).toHaveAttribute("aria-valuetext", "Open at pages 18 and 19");
+    await expect(slider).toHaveValue("200");
+    await press(0.2);
+    await expect(slider).toHaveAttribute("aria-valuetext", "Open at pages 16 and 17");
+  });
+
+  test("a page can be pulled over, and falls back when it is let go too soon", async ({ page }, testInfo) => {
+    test.skip(isMobileProject(testInfo), "a mouse here; the pointer events are the same for a finger");
+    await page.goto(`/books/${slug}`);
+    const slider = page.getByRole("slider", { name: "Open the book" });
+    await slider.focus();
+    await page.keyboard.press("ArrowRight");
+    await expect(slider).toHaveValue("100");
+    const box = (await page.locator("#overview").getByRole("img", { name: /^The Great Book/ }).boundingBox())!;
+    const pull = async (to: number) => {
+      await page.mouse.move(box.x + box.width * 0.9, box.y + box.height / 2);
+      await page.mouse.down();
+      await page.mouse.move(box.x + box.width * to, box.y + box.height / 2, { steps: 12 });
+      await page.waitForTimeout(250);
+      await page.mouse.up();
+    };
+    await pull(0.75);
+    await expect(slider).toHaveValue("100");
+    await expect(slider).toHaveAttribute("aria-valuetext", "Open at pages 16 and 17");
+    await pull(0.3);
+    await expect(slider).toHaveValue("200");
+    await expect(slider).toHaveAttribute("aria-valuetext", "Open at pages 18 and 19");
+  });
+
+  test("the cover lifts once by itself and lies down again, and a visitor who wants no motion sees none", async ({ page, browser }, testInfo) => {
+    const lifted = async (p: typeof page) =>
+      p.evaluate(async () => {
+        const cover = document.querySelector<HTMLElement>("#overview [style*='--z']")!;
+        let most = 0;
+        const end = performance.now() + 5000;
+        while (performance.now() < end) {
+          most = Math.max(most, Math.abs(parseFloat(cover.style.getPropertyValue("--turn")) || 0));
+          await new Promise((r) => setTimeout(r, 40));
+        }
+        return { most, now: Math.abs(parseFloat(cover.style.getPropertyValue("--turn")) || 0) };
+      });
+    await page.goto(`/books/${slug}`);
+    const seen = await lifted(page);
+    expect(seen.most).toBeGreaterThan(20);
+    expect(seen.now).toBeLessThan(1);
+    const calm = await browser.newContext({ ...testInfo.project.use, reducedMotion: "reduce" });
+    const still = await calm.newPage();
+    await still.goto(new URL(`/books/${slug}`, page.url()).href);
+    expect((await lifted(still)).most).toBe(0);
+    await calm.close();
   });
 });
 
