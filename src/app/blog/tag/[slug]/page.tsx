@@ -77,13 +77,13 @@ export default async function BlogTagPage({
         >
           <Link
             href="/blog"
-            className="transition-colors hover:text-emerald-bright"
+            className="transition-colors hover:text-glow"
           >
             Blog
           </Link>
-          <span aria-hidden className="mx-2 text-emerald-bright">/</span>
+          <span aria-hidden className="mx-2 text-glow">/</span>
           <span className="text-fg-mid">Tag</span>
-          <span aria-hidden className="mx-2 text-emerald-bright">/</span>
+          <span aria-hidden className="mx-2 text-glow">/</span>
           <span className="text-fg-hi">{tag.name}</span>
         </nav>
 
@@ -113,21 +113,21 @@ export default async function BlogTagPage({
                 >
                   <div
                     aria-hidden
-                    className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#33f0aa]/25 to-transparent"
+                    className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-glow/25 to-transparent"
                   />
                   <p className="flex items-center gap-2 text-[12px] lg:text-[11px] font-semibold uppercase tracking-[0.2em] text-fg-soft">
                     <time dateTime={post.date}>
                       {DATE_FMT.format(new Date(post.date))}
                     </time>
-                    <span aria-hidden className="text-emerald-bright">•</span>
+                    <span aria-hidden className="text-glow">•</span>
                     <Link
                       href={`/blog/category/${post.categorySlug}`}
-                      className="transition-colors hover:text-emerald-bright"
+                      className="transition-colors hover:text-glow"
                     >
                       {post.category}
                     </Link>
                   </p>
-                  <h2 className="mt-3 font-serif text-[22px] font-medium leading-tight text-fg-hi transition-colors group-hover:text-emerald-bright sm:text-[26px]">
+                  <h2 className="mt-3 font-serif text-[22px] font-medium leading-tight text-fg-hi transition-colors group-hover:text-glow sm:text-[26px]">
                     {post.title}
                   </h2>
                   <p className="mt-3 line-clamp-3 text-[15px] leading-relaxed text-fg-mid">

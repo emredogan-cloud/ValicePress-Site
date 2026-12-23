@@ -26,8 +26,8 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Books" };
 
 const STATUS_TONE: Record<BookStatus, string> = {
-  published: "border-emerald-bright/30 bg-emerald-bright/10 text-emerald-bright",
-  draft: "border-white/[0.14] bg-white/[0.04] text-fg-mid",
+  published: "border-glow/30 bg-glow/10 text-glow",
+  draft: "border-ink/[0.14] bg-ink/[0.04] text-fg-mid",
   archived: "border-[#ffce63]/30 bg-[#ffce63]/10 text-[#ffce63]",
 };
 
@@ -46,21 +46,21 @@ export default async function AdminBooksPage() {
       </AdminPageHeader>
 
       {stat.state !== "ok" ? (
-        <p role="alert" data-state={stat.state} className="mt-8 rounded-2xl border border-white/[0.08] bg-white/[0.02] p-6 text-sm text-fg-mid">
+        <p role="alert" data-state={stat.state} className="mt-8 rounded-2xl border border-ink/[0.08] bg-ink/[0.02] p-6 text-sm text-fg-mid">
           {stat.state === "unavailable" ? stat.reason : stat.message}
         </p>
       ) : stat.value.length === 0 ? (
-        <p className="mt-8 rounded-2xl border border-white/[0.08] bg-white/[0.02] p-6 text-sm text-fg-mid">There are no books in this database.</p>
+        <p className="mt-8 rounded-2xl border border-ink/[0.08] bg-ink/[0.02] p-6 text-sm text-fg-mid">There are no books in this database.</p>
       ) : (
         <>
           <p className="mt-8 text-[12.5px] text-fg-soft" data-books-count={stat.value.length}>
             {stat.value.length} title{stat.value.length === 1 ? "" : "s"} · {stat.value.filter((b) => b.status === "published").length} published
           </p>
-          <div className="mt-3 overflow-x-auto rounded-2xl border border-white/[0.06]">
+          <div className="mt-3 overflow-x-auto rounded-2xl border border-ink/[0.06]">
             <table className="w-full min-w-[860px] border-collapse text-left text-[13px]">
               <caption className="sr-only">Every book in the database</caption>
               <thead>
-                <tr className="border-b border-white/[0.07] text-[11px] uppercase tracking-[0.14em] text-fg-fade">
+                <tr className="border-b border-ink/[0.07] text-[11px] uppercase tracking-[0.14em] text-fg-fade">
                   <th scope="col" className="px-4 py-3 font-medium">Title</th>
                   <th scope="col" className="px-4 py-3 font-medium">Status</th>
                   <th scope="col" className="px-4 py-3 text-right font-medium">Price here</th>
@@ -72,10 +72,10 @@ export default async function AdminBooksPage() {
               </thead>
               <tbody>
                 {stat.value.map((b) => (
-                  <tr key={b.id} data-book={b.slug} className="border-b border-white/[0.04] last:border-0">
+                  <tr key={b.id} data-book={b.slug} className="border-b border-ink/[0.04] last:border-0">
                     <td className="px-4 py-3">
                       {b.status === "published" ? (
-                        <Link prefetch={false} href={`/books/${b.slug}`} className="inline-block py-3 font-medium text-fg-hi underline-offset-2 hover:text-emerald-bright hover:underline">
+                        <Link prefetch={false} href={`/books/${b.slug}`} className="inline-block py-3 font-medium text-fg-hi underline-offset-2 hover:text-glow hover:underline">
                           {b.title}
                         </Link>
                       ) : (

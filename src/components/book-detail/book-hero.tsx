@@ -108,7 +108,7 @@ export function BookHero({
           {/* beside the cover on a phone; the top of the words column from md */}
           <div className="col-start-2 row-start-1 min-w-0 self-start">
           {authors.length > 0 && (
-            <p className="text-[12px] font-semibold uppercase tracking-[0.3em] text-emerald-bright lg:text-[11px]">
+            <p className="text-[12px] font-semibold uppercase tracking-[0.3em] text-glow lg:text-[11px]">
               {authors.map((a, i) => (
                 <span key={`${a.slug}-${i}`}>
                   <Link href={`/authors/${a.slug}`} className="transition-colors hover:text-fg-hi">
@@ -140,20 +140,20 @@ export function BookHero({
                     · {ratingAggregate.count} {ratingAggregate.count === 1 ? "review" : "reviews"}
                   </span>
                 </span>
-                <span aria-hidden className="h-4 w-px bg-white/15" />
+                <span aria-hidden className="h-4 w-px bg-ink/15" />
               </>
             )}
             <span className="text-fg-soft">A Valice Press publication</span>
           </div>
 
           {blurb.paragraphs.length > 0 && (
-            <div className="order-5 col-span-full mt-6 max-w-[62ch] space-y-3 text-pretty text-[15.5px] leading-[1.7] text-[#d4d4cc] sm:text-[16px]">
+            <div className="order-5 col-span-full mt-6 max-w-[62ch] space-y-3 text-pretty text-[15.5px] leading-[1.7] text-fg-hi/85 sm:text-[16px]">
               {blurb.paragraphs.map((p, i) => (
                 <p key={i}>{p}</p>
               ))}
               {blurb.truncated && (
                 <p>
-                  <a href="#about-the-book" className="text-[14px] font-medium text-emerald-bright underline-offset-4 hover:underline">
+                  <a href="#about-the-book" className="text-[14px] font-medium text-glow underline-offset-4 hover:underline">
                     Read the full description
                   </a>
                 </p>
@@ -166,9 +166,9 @@ export function BookHero({
               {highlights.slice(0, 6).map((h) => (
                 <li
                   key={h.label}
-                  className="inline-flex items-center gap-2 rounded-full border border-white/[0.1] bg-white/[0.03] px-3.5 py-1.5 text-[13px] text-fg-hi"
+                  className="inline-flex items-center gap-2 rounded-full border border-ink/[0.1] bg-ink/[0.03] px-3.5 py-1.5 text-[13px] text-fg-hi"
                 >
-                  <span aria-hidden className="h-1.5 w-1.5 rotate-45 rounded-[1px] bg-[#33f0aa]" />
+                  <span aria-hidden className="h-1.5 w-1.5 rotate-45 rounded-[1px] bg-glow" />
                   {h.label}
                 </li>
               ))}
@@ -191,7 +191,7 @@ export function BookHero({
                 rel="noopener noreferrer"
                 className="home-cta-primary inline-flex h-12 items-center justify-center gap-3 rounded-full px-7 text-[15px] font-semibold tracking-tight max-sm:w-full"
               >
-                <span aria-hidden className="flex h-6 w-6 items-center justify-center rounded-full bg-[#032015]/90 text-[15px] font-bold leading-none text-[#33f0aa]">
+                <span aria-hidden className="flex h-6 w-6 items-center justify-center rounded-full bg-on-glow/90 text-[15px] font-bold leading-none text-glow">
                   a
                 </span>
                 Buy on Amazon
@@ -241,7 +241,7 @@ export function BookHero({
             <ul className="order-4 col-span-full mt-5 grid max-w-[560px] gap-x-6 gap-y-1.5 text-[12.5px] text-fg-mid sm:grid-cols-2">
               {["Instant download — nothing is shipped", "Yours to keep — never locked", "Watermarked PDF, no DRM", "14-day refund before download"].map((line) => (
                 <li key={line} className="flex items-center gap-2">
-                  <span aria-hidden className="h-1 w-1 shrink-0 rounded-full bg-[#33f0aa] shadow-[0_0_4px_#33f0aa]" />
+                  <span aria-hidden className="h-1 w-1 shrink-0 rounded-full bg-glow shadow-[0_0_4px_rgb(var(--vp-glow))]" />
                   {line}
                 </li>
               ))}

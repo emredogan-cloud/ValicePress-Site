@@ -121,16 +121,16 @@ export default async function BlogCategoryPage({
         {/* Breadcrumb — keeps the path back to /blog visible */}
         <nav
           aria-label="Breadcrumb"
-          className="mx-auto mt-6 max-w-[1320px] px-4 text-[12px] lg:text-[11px] uppercase tracking-[0.18em] text-[#88918a] sm:px-6"
+          className="mx-auto mt-6 max-w-[1320px] px-4 text-[12px] lg:text-[11px] uppercase tracking-[0.18em] text-fg-soft sm:px-6"
         >
           <Link
             href="/blog"
-            className="transition-colors hover:text-[#33f0aa]"
+            className="transition-colors hover:text-glow"
           >
             Blog
           </Link>
-          <span aria-hidden className="mx-2 text-[#33f0aa]">/</span>
-          <span className="text-[#e6e6e0]">{category.name}</span>
+          <span aria-hidden className="mx-2 text-glow">/</span>
+          <span className="text-fg-hi">{category.name}</span>
         </nav>
 
         <CategoryHero

@@ -13,6 +13,7 @@ const config: Config = {
     extend: {
       fontFamily: {
         sans: ["var(--font-geist-sans)", "ui-sans-serif", "system-ui", "sans-serif"],
+        text: ["var(--font-text)", "ui-sans-serif", "system-ui", "sans-serif"],
         serif: [
           "var(--font-serif)",
           "ui-serif",

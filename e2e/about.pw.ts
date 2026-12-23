@@ -175,3 +175,19 @@ test.describe("/about — link audit", () => {
     }
   });
 });
+
+test.describe("about — the brand film", () => {
+  test("its poster is asked for when the film is about to be seen, not at load", async ({ page }) => {
+    const poster: string[] = [];
+    page.on("request", (r) => {
+      if (r.url().includes("/video/valice-brand-film-poster")) poster.push(r.url());
+    });
+    await page.goto("/about", { waitUntil: "load" });
+    await page.waitForTimeout(1500);
+    expect(poster, "the poster before the film is near").toEqual([]);
+    await page.locator("#brand-film-heading").scrollIntoViewIfNeeded();
+    await expect
+      .poll(() => page.evaluate(() => Array.from(document.querySelectorAll<HTMLImageElement>('section[aria-labelledby="brand-film-heading"] img')).some((i) => i.currentSrc.includes("valice-brand-film-poster") && i.naturalWidth > 100)), { timeout: 20_000 })
+      .toBe(true);
+  });
+});

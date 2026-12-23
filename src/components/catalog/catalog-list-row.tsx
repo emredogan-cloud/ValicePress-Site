@@ -53,7 +53,7 @@ export function CatalogListRow({
           e.preventDefault();
           onQuickView(book);
         }}
-        className="absolute inset-0 z-[1] rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-bright/50"
+        className="absolute inset-0 z-[1] rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-glow/50"
       />
 
       <div
@@ -91,7 +91,7 @@ export function CatalogListRow({
       </div>
 
       <div className="flex min-w-0 flex-1 flex-col self-stretch">
-        <h2 className="catalog-card__title font-serif font-medium text-fg-hi transition-colors group-hover:text-emerald-bright">
+        <h2 className="catalog-card__title font-serif font-medium text-fg-hi transition-colors group-hover:text-glow">
           {book.title}
         </h2>
         <p className="mt-1 truncate text-xs leading-4 text-fg-soft sm:text-sm sm:leading-5">{book.author}</p>

@@ -98,7 +98,7 @@ export function VerifyForm() {
           spellCheck={false}
           placeholder="Your answer"
           aria-describedby="codex-answer-help"
-          className="h-12 w-full sm:flex-1 rounded-full border border-white/[0.08] bg-white/[0.03] px-5 text-sm tracking-[0.15em] text-fg-hi placeholder:tracking-normal placeholder:text-fg-fade focus:border-emerald-bright/40 focus:outline-none focus:ring-2 focus:ring-emerald-bright/20 disabled:cursor-not-allowed disabled:opacity-60"
+          className="h-12 w-full sm:flex-1 rounded-full border border-ink/[0.08] bg-ink/[0.03] px-5 text-sm tracking-[0.15em] text-fg-hi placeholder:tracking-normal placeholder:text-fg-fade focus:border-glow/40 focus:outline-none focus:ring-2 focus:ring-glow/20 disabled:cursor-not-allowed disabled:opacity-60"
         />
         <button
           type="submit"
@@ -117,7 +117,7 @@ export function VerifyForm() {
       {state.kind === "incorrect" && (
         <p
           role="status"
-          className="mt-8 rounded-2xl border border-white/[0.08] bg-white/[0.03] px-5 py-4 text-sm leading-relaxed text-fg-mid"
+          className="mt-8 rounded-2xl border border-ink/[0.08] bg-ink/[0.03] px-5 py-4 text-sm leading-relaxed text-fg-mid"
         >
           That isn&apos;t the verification value for this edition.
         </p>
@@ -183,10 +183,10 @@ function VerifiedPanel() {
           className="pointer-events-none absolute left-1/2 top-0 -z-10 h-[320px] w-[520px] -translate-x-1/2 -translate-y-1/2 rounded-full"
           style={{
             background:
-              "radial-gradient(circle, rgba(22, 199, 132, 0.18) 0%, transparent 60%)",
+              "radial-gradient(circle, rgb(var(--vp-glow-deep) / 0.18) 0%, transparent 60%)",
           }}
         />
-        <p className="text-[12px] lg:text-[11px] font-semibold uppercase tracking-[0.3em] text-emerald-bright">
+        <p className="text-[12px] lg:text-[11px] font-semibold uppercase tracking-[0.3em] text-glow">
           Verified
         </p>
         <h2 className="mt-4 font-serif text-[30px] font-medium leading-tight tracking-tight text-fg-hi sm:text-[36px]">
@@ -205,7 +205,7 @@ function VerifiedPanel() {
       </div>
 
       {/* ── Optional. Genuinely. ─────────────────────────────────────── */}
-      <div className="mt-8 rounded-2xl border border-white/[0.08] bg-white/[0.02] px-6 py-7">
+      <div className="mt-8 rounded-2xl border border-ink/[0.08] bg-ink/[0.02] px-6 py-7">
         <p className="text-[12px] lg:text-[11px] font-medium uppercase tracking-[0.25em] text-fg-soft">
           Optional
         </p>
@@ -222,7 +222,7 @@ function VerifiedPanel() {
         {sub.kind === "ok" ? (
           <p
             role="status"
-            className="mt-6 inline-block rounded-full border border-emerald-bright/30 bg-emerald-bright/10 px-5 py-2.5 text-sm text-emerald-bright"
+            className="mt-6 inline-block rounded-full border border-glow/30 bg-glow/10 px-5 py-2.5 text-sm text-glow"
           >
             Noted. You&apos;ll hear from me when there is a reason to.
           </p>
@@ -242,12 +242,12 @@ function VerifiedPanel() {
               value={email}
               onChange={(e) => setEmail(e.currentTarget.value)}
               disabled={sub.kind === "loading"}
-              className="h-11 w-full sm:flex-1 rounded-full border border-white/[0.08] bg-white/[0.03] px-5 text-sm text-fg-hi placeholder:text-fg-fade focus:border-emerald-bright/40 focus:outline-none focus:ring-2 focus:ring-emerald-bright/20 disabled:cursor-not-allowed disabled:opacity-60"
+              className="h-11 w-full sm:flex-1 rounded-full border border-ink/[0.08] bg-ink/[0.03] px-5 text-sm text-fg-hi placeholder:text-fg-fade focus:border-glow/40 focus:outline-none focus:ring-2 focus:ring-glow/20 disabled:cursor-not-allowed disabled:opacity-60"
             />
             <button
               type="submit"
               disabled={sub.kind === "loading"}
-              className="inline-flex h-11 items-center justify-center rounded-full border border-white/[0.12] px-6 text-sm font-medium text-fg-hi transition-colors hover:border-emerald-bright/40 hover:text-emerald-bright disabled:cursor-not-allowed disabled:opacity-70"
+              className="inline-flex h-11 items-center justify-center rounded-full border border-ink/[0.12] px-6 text-sm font-medium text-fg-hi transition-colors hover:border-glow/40 hover:text-glow disabled:cursor-not-allowed disabled:opacity-70"
             >
               {sub.kind === "loading" ? "Sending…" : "Keep me posted"}
             </button>

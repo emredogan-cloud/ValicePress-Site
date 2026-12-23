@@ -154,6 +154,9 @@ function report(action: "shown" | "dismissed" | "submitted") {
   }
 }
 
+const BUTTON =
+  "inline-flex h-12 cursor-pointer items-center justify-center rounded-[3px_3px_14px_3px] bg-ink px-6 text-[1.125rem] font-bold text-on-ink transition-colors hover:bg-glow hover:text-on-glow";
+
 export function NewsletterPopup() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
@@ -305,149 +308,75 @@ export function NewsletterPopup() {
         if (!next) close("dismissed");
       }}
       labelledBy="newsletter-popup-heading"
-      size="xl"
-      panelClassName="shadow-[0_30px_90px_-20px_rgba(0,0,0,0.75)]"
+      size="lg"
+      panelClassName="chrome !rounded-[4px_4px_0_0] sm:!rounded-[4px_4px_26px_4px] !border-0 !bg-ground font-text text-ink"
     >
       {/* The close control is a direct child of the panel, OUTSIDE the scroller,
           so a tall form on a short phone cannot scroll the way out of sight. */}
       <DialogClose
         aria-label="Close and don’t show this again"
-        className="absolute right-2 top-2 z-10 bg-black/40 text-[#e8e0cd]/80 backdrop-blur-sm hover:bg-black/60 hover:text-[#e8e0cd] sm:right-4 sm:top-4 sm:bg-transparent"
+        className="absolute right-2 top-2 z-10 !rounded-[3px_3px_12px_3px] bg-ground/85 !text-ink hover:!bg-ink hover:!text-on-ink"
       />
 
-      <DialogBody className="sm:grid sm:grid-cols-[minmax(0,0.95fr)_minmax(0,1fr)] sm:grid-rows-[minmax(0,1fr)] sm:overflow-hidden">
-        {/* ---------------- left: the plate ---------------- */}
-        <div className="relative hidden sm:block">
-          <picture>
-            <source type="image/avif" srcSet="/images/popup/newsletter-panel.avif" />
-            <source type="image/webp" srcSet="/images/popup/newsletter-panel.webp" />
+      <DialogBody className="text-[1.0625rem] leading-normal sm:grid sm:grid-cols-[minmax(0,0.8fr)_minmax(0,1fr)] sm:grid-rows-[minmax(0,1fr)] sm:overflow-hidden">
+        {/* The ledge of the home page, in the light the page is in. A short band on a phone, so the
+            form is never pushed below the fold. The other light's picture is hidden and never fetched. */}
+        <div aria-hidden className="relative h-32 sm:h-auto">
+          {(["day", "night"] as const).map((light) => (
+            // eslint-disable-next-line @next/next/no-img-element -- one file at the size it is drawn, made by scripts/home
             <img
-              src="/images/popup/newsletter-panel.webp"
+              key={light}
+              src={`/images/home/ledge/${light}-lit-tall.webp`}
               alt=""
-              aria-hidden
-              className="h-full w-full object-cover"
+              width={1080}
+              height={938}
+              loading="lazy"
+              decoding="async"
+              className={`absolute inset-0 h-full w-full object-cover object-[42%_66%] ${light === "day" ? "night:hidden" : "hidden night:block"}`}
             />
-          </picture>
-          <div
-            aria-hidden
-            className="absolute inset-0"
-            style={{
-              background:
-                "linear-gradient(to right, rgba(6,17,12,0.30) 0%, rgba(6,17,12,0) 45%, rgba(11,29,22,0.55) 100%)",
-            }}
-          />
-          <figcaption className="absolute inset-x-0 bottom-0 p-6">
-            <p className="font-serif text-[14px] italic leading-snug text-[#e8e0cd]/85">
-              “Books are compasses for a more intentional world.”
-            </p>
-            <p className="mt-1.5 text-[10px] uppercase tracking-[0.28em] text-[#c9a24a]/80">
-              Valice Press
-            </p>
-          </figcaption>
+          ))}
         </div>
 
-        {/* A short band instead of the tall plate on a phone, so the form is
-            never pushed below the fold by decoration. */}
-        <div className="relative h-28 sm:hidden">
-          <picture>
-            <source type="image/avif" srcSet="/images/popup/newsletter-panel-wide.avif" />
-            <source type="image/webp" srcSet="/images/popup/newsletter-panel-wide.webp" />
-            <img
-              src="/images/popup/newsletter-panel-wide.webp"
-              alt=""
-              aria-hidden
-              className="h-full w-full object-cover"
-            />
-          </picture>
-          <div
-            aria-hidden
-            className="absolute inset-0"
-            style={{
-              background:
-                "linear-gradient(to bottom, rgba(11,29,22,0.15) 0%, rgba(11,29,22,0.95) 100%)",
-            }}
-          />
-        </div>
-
-        {/* ---------------- right: the offer ---------------- */}
         <div className="relative px-6 py-7 sm:min-h-0 sm:overflow-y-auto sm:px-9 sm:py-10">
           {status === "ok" ? (
             <div className="flex min-h-[260px] flex-col justify-center">
-              <p className="text-[10px] font-medium uppercase tracking-[0.3em] text-[#c9a24a]">
-                You’re on the list
-              </p>
-              <h2
-                id="newsletter-popup-heading"
-                className="mt-3 font-serif text-[28px] leading-tight text-[#f2ece0]"
-              >
-                Thank you — check your inbox
+              <h2 id="newsletter-popup-heading" className="font-serif text-[1.9rem] font-semibold leading-[1.12] tracking-[-0.015em]">
+                Thank you. Check your inbox.
               </h2>
-              <p id="newsletter-popup-body" className="mt-3 text-[14px] leading-relaxed text-[#e8e0cd]/70">
-                A short welcome note is on its way. Every email we send carries
-                an unsubscribe link, and one click is all it takes.
+              <p id="newsletter-popup-body" className="mt-3 text-fg-mid">
+                A short welcome note is on its way. Every email we send carries an unsubscribe link, and one click is all it takes.
               </p>
-              <button
-                type="button"
-                onClick={() => close("submitted")}
-                className="mt-7 self-start rounded-full bg-[#c9a24a] px-6 py-2.5 text-[13px] font-semibold text-[#0b1d16] transition-colors hover:bg-[#d7b05b] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c9a24a]"
-              >
+              <button type="button" onClick={() => close("submitted")} className={`mt-7 self-start ${BUTTON}`}>
                 Back to reading
               </button>
             </div>
           ) : (
             <>
-              <p className="text-[10px] font-medium uppercase tracking-[0.3em] text-[#c9a24a]">
-                Stay in the loop
-              </p>
               <h2
                 id="newsletter-popup-heading"
-                className="mt-3 font-serif text-[27px] leading-[1.14] text-[#f2ece0] sm:text-[32px]"
+                className="pr-8 font-serif text-[1.9rem] font-semibold leading-[1.12] tracking-[-0.015em] text-balance"
               >
-                Join the Valice Press&nbsp;Newsletter
+                Join the Valice Press newsletter
               </h2>
-              <p
-                id="newsletter-popup-body"
-                className="mt-3 text-[14px] leading-relaxed text-[#e8e0cd]/72"
-              >
-                A few emails a year, when there is something to say: a new
-                edition, a companion pack, or a book given away free for a
-                while.
+              <p id="newsletter-popup-body" className="mt-3 text-fg-mid">
+                A few emails a year, when there is something to say: a new edition, a companion pack, or a book given away free for a while.
               </p>
 
-              <ul className="mt-6 space-y-3.5">
+              <ul className="mt-5 space-y-2.5">
                 {[
-                  {
-                    title: "New editions",
-                    body: "Told first, before the listing goes up",
-                  },
-                  {
-                    title: "Free companion material",
-                    body: "Printable boards, indexes and worksheets",
-                  },
-                  {
-                    title: "Occasional giveaways",
-                    body: "When a book is free for a while, you’ll know",
-                  },
-                ].map((item) => (
-                  <li key={item.title} className="flex gap-3">
-                    <span
-                      aria-hidden
-                      className="mt-[7px] h-[5px] w-[5px] shrink-0 rounded-full bg-[#c9a24a]"
-                    />
-                    <span>
-                      <span className="block text-[13.5px] font-medium text-[#f2ece0]">
-                        {item.title}
-                      </span>
-                      <span className="block text-[12.5px] text-[#e8e0cd]/60">
-                        {item.body}
-                      </span>
-                    </span>
+                  ["New editions", "told first, before the listing goes up"],
+                  ["Free companion material", "printable boards, indexes and worksheets"],
+                  ["Occasional giveaways", "when a book is free for a while, you’ll know"],
+                ].map(([title, body]) => (
+                  <li key={title} className="border-l-[3px] border-glow pl-3">
+                    <strong>{title}</strong>
+                    <span className="block text-fg-mid">{body}</span>
                   </li>
                 ))}
               </ul>
 
-              <form onSubmit={onSubmit} noValidate className="mt-7">
-                <label htmlFor="newsletter-popup-email" className="sr-only">
+              <form onSubmit={onSubmit} noValidate className="mt-6">
+                <label htmlFor="newsletter-popup-email" className="block font-bold">
                   Your email address
                 </label>
                 <input
@@ -459,20 +388,13 @@ export function NewsletterPopup() {
                   autoComplete="email"
                   inputMode="email"
                   required
-                  placeholder="Your email address"
                   aria-invalid={status === "error" || undefined}
-                  aria-describedby={
-                    status === "error" ? "newsletter-popup-error" : "newsletter-popup-consent"
-                  }
-                  className="w-full rounded-full border border-[#c9a24a]/30 bg-[#06110c] px-5 py-3 text-[14px] text-[#f2ece0] placeholder:text-[#e8e0cd]/40 focus:border-[#c9a24a]/70 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#c9a24a]/40"
+                  aria-describedby={status === "error" ? "newsletter-popup-error" : "newsletter-popup-consent"}
+                  className="mt-1.5 h-12 w-full rounded-[3px] border border-ink/55 bg-panel-hi/60 px-4 text-[1.125rem] text-ink"
                 />
 
                 {status === "error" && error ? (
-                  <p
-                    id="newsletter-popup-error"
-                    role="alert"
-                    className="mt-2.5 px-2 text-[12.5px] text-[#f0b2a0]"
-                  >
+                  <p id="newsletter-popup-error" role="alert" className="mt-2 font-bold">
                     {error}
                   </p>
                 ) : null}
@@ -480,21 +402,14 @@ export function NewsletterPopup() {
                 <button
                   type="submit"
                   disabled={status === "sending"}
-                  className="mt-3 flex w-full items-center justify-center gap-2 rounded-full bg-[#c9a24a] px-6 py-3 text-[14px] font-semibold text-[#0b1d16] transition-colors hover:bg-[#d7b05b] disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c9a24a]"
+                  className={`mt-3 w-full disabled:cursor-not-allowed disabled:opacity-60 ${BUTTON}`}
                 >
-                  {status === "sending" ? "Joining…" : "Join the Journey"}
-                  {status === "sending" ? null : <span aria-hidden>→</span>}
+                  {status === "sending" ? "Subscribing" : "Subscribe"}
                 </button>
 
-                <p
-                  id="newsletter-popup-consent"
-                  className="mt-3.5 text-[11.5px] leading-relaxed text-[#e8e0cd]/50"
-                >
+                <p id="newsletter-popup-consent" className="mt-3 text-[0.95rem] leading-snug text-fg-soft">
                   {CONSENT_TEXT} We never sell or share your address. See our{" "}
-                  <a
-                    href="/privacy"
-                    className="underline decoration-[#c9a24a]/40 underline-offset-2 hover:text-[#e8e0cd]/80"
-                  >
+                  <a href="/privacy" className="underline decoration-1 underline-offset-2 hover:text-ink">
                     privacy notice
                   </a>
                   .

@@ -48,7 +48,7 @@ export function AboutReaders({ directCount }: { directCount: number }) {
   return (
     <section aria-labelledby="readers-heading">
       <header className="max-w-2xl">
-        <p className="text-[12px] font-semibold uppercase tracking-[0.3em] text-emerald-bright lg:text-[11px]">Formats</p>
+        <p className="text-[12px] font-semibold uppercase tracking-[0.3em] text-glow lg:text-[11px]">Formats</p>
         <h2 id="readers-heading" className="mt-3 font-serif text-[32px] font-medium leading-tight tracking-[-0.02em] text-fg-hi sm:text-[40px]">
           How to read them
         </h2>
@@ -56,10 +56,10 @@ export function AboutReaders({ directCount }: { directCount: number }) {
       <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
         {cards.map((c) => (
           <li key={c.title} className="home-glass home-card-hover relative flex flex-col overflow-hidden rounded-[28px] p-7">
-            <span className="inline-flex h-11 w-11 items-center justify-center rounded-2xl border border-emerald-deep/30 bg-emerald-deep/10 text-emerald-bright">{c.icon}</span>
+            <span className="inline-flex h-11 w-11 items-center justify-center rounded-2xl border border-glow-deep/30 bg-glow-deep/10 text-glow">{c.icon}</span>
             <h3 className="mt-5 font-serif text-[20px] font-medium leading-tight text-fg-hi">{c.title}</h3>
             <p className="mt-3 flex-1 text-sm leading-relaxed text-fg-mid">{c.body}</p>
-            <Link href={c.href} className="mt-5 text-sm font-medium text-emerald-bright underline decoration-emerald-bright/30 underline-offset-4 hover:decoration-emerald-bright">
+            <Link href={c.href} className="mt-5 text-sm font-medium text-glow underline decoration-glow/30 underline-offset-4 hover:decoration-glow">
               {c.cta}
             </Link>
           </li>

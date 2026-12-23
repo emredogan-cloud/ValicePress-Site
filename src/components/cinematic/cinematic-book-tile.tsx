@@ -34,12 +34,12 @@ export function CinematicBookTile({
   return (
     <Link
       href={`/books/${book.slug}`}
-      className="home-card-hover home-glass group relative flex flex-col overflow-hidden rounded-[22px] p-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-bright/40"
+      className="home-card-hover home-glass group relative flex flex-col overflow-hidden rounded-[22px] p-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-glow/40"
     >
       {/* Top emerald edge */}
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-x-0 top-0 z-20 h-px bg-gradient-to-r from-transparent via-[#33f0aa]/30 to-transparent"
+        className="pointer-events-none absolute inset-x-0 top-0 z-20 h-px bg-gradient-to-r from-transparent via-glow/30 to-transparent"
       />
 
       {/* Measured tile cover widths: 103-110px at 392, 153-200px at 768,
@@ -53,7 +53,7 @@ export function CinematicBookTile({
       />
 
       <div className="mt-4 flex flex-1 flex-col gap-1 px-1 pb-1">
-        <Heading className="line-clamp-2 font-serif text-[15px] font-medium leading-snug text-fg-hi transition-colors group-hover:text-emerald-bright">
+        <Heading className="line-clamp-2 font-serif text-[15px] font-medium leading-snug text-fg-hi transition-colors group-hover:text-glow">
           {book.title}
         </Heading>
 

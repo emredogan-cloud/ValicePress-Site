@@ -73,7 +73,7 @@ export function CatalogBookCard({
           e.preventDefault();
           onQuickView(book);
         }}
-        className="absolute inset-0 z-[1] rounded-[22px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-bright/50"
+        className="absolute inset-0 z-[1] rounded-[22px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-glow/50"
       />
 
       {/* Cover */}
@@ -198,7 +198,7 @@ export function CatalogBookCard({
 
       {/* Meta — every area reserved; see `.catalog-card*` in globals.css. */}
       <div className="mt-3 flex flex-1 flex-col sm:mt-3.5">
-        <h2 className="catalog-card__title font-serif font-medium text-fg-hi transition-colors group-hover:text-emerald-bright">
+        <h2 className="catalog-card__title font-serif font-medium text-fg-hi transition-colors group-hover:text-glow">
           {book.title}
         </h2>
         <p className="mt-1 truncate text-xs leading-4 text-fg-soft">{book.author}</p>
@@ -253,9 +253,9 @@ function BadgePill({
 }) {
   const tones = {
     bestseller: {
-      bg: "rgba(22, 199, 132, 0.95)",
-      color: "#03281b",
-      shadow: "0 4px 12px rgba(22,199,132,0.4)",
+      bg: "rgb(var(--vp-glow-deep) / 0.95)",
+      color: "rgb(var(--vp-on-glow))",
+      shadow: "0 4px 12px rgb(var(--vp-glow-deep)/0.4)",
     },
     popular: {
       bg: "rgba(94, 156, 245, 0.95)",

@@ -52,7 +52,7 @@ export default async function ReaderSupportPage({
 
   return (
     <div>
-        <p className="text-[11px] font-semibold uppercase tracking-[0.3em] text-emerald-bright">
+        <p className="text-[11px] font-semibold uppercase tracking-[0.3em] text-glow">
           Internal
         </p>
         <h1 className="mt-3 font-serif text-[30px] font-medium leading-tight text-fg-hi sm:text-[38px]">
@@ -78,7 +78,7 @@ export default async function ReaderSupportPage({
             defaultValue={email ?? ""}
             placeholder="customer@example.com"
             autoComplete="off"
-            className="h-11 min-w-[280px] flex-1 rounded-full border border-white/[0.12] bg-white/[0.04] px-5 text-sm text-fg-hi placeholder:text-fg-muted"
+            className="h-11 min-w-[280px] flex-1 rounded-full border border-ink/[0.12] bg-ink/[0.04] px-5 text-sm text-fg-hi placeholder:text-fg-muted"
           />
           <button
             type="submit"
@@ -89,7 +89,7 @@ export default async function ReaderSupportPage({
         </form>
 
         {readProblem && readProblem.state !== "ok" && (
-          <p role="alert" data-state={readProblem.state} className="mt-8 rounded-xl border border-white/[0.1] bg-white/[0.03] px-4 py-3 text-sm text-fg-mid">
+          <p role="alert" data-state={readProblem.state} className="mt-8 rounded-xl border border-ink/[0.1] bg-ink/[0.03] px-4 py-3 text-sm text-fg-mid">
             {readProblem.state === "unavailable" ? readProblem.reason : readProblem.message}
           </p>
         )}
@@ -158,7 +158,7 @@ function LookupResult({ lookup }: { lookup: SupportLookup }) {
                 <span
                   className={
                     e.outcome === "reader_opened"
-                      ? "text-emerald-bright"
+                      ? "text-glow"
                       : "text-[#ffb3b3]"
                   }
                 >
@@ -177,7 +177,7 @@ function LookupResult({ lookup }: { lookup: SupportLookup }) {
 function EntitlementCard({ row }: { row: SupportEntitlementRow }) {
   const tone =
     row.status === "ready"
-      ? "text-emerald-bright"
+      ? "text-glow"
       : row.status === "pending"
         ? "text-[#f5d27a]"
         : "text-[#ffb3b3]";
@@ -230,7 +230,7 @@ function EntitlementCard({ row }: { row: SupportEntitlementRow }) {
       </dl>
 
       {row.job?.error && (
-        <pre className="mt-3 overflow-x-auto rounded-lg border border-white/[0.08] bg-black/40 p-3 text-[11px] leading-relaxed text-[#ffb3b3]">
+        <pre className="mt-3 overflow-x-auto rounded-lg border border-ink/[0.08] bg-black/40 p-3 text-[11px] leading-relaxed text-[#ffb3b3]">
           {row.job.error}
         </pre>
       )}

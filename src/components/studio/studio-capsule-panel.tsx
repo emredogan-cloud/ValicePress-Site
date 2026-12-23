@@ -45,8 +45,9 @@ export function StudioCapsulePanel({ design }: { design: StudioCapsuleDesign }) 
 
   return (
     <article
+      id={design.slug}
       aria-labelledby={`${id}-title`}
-      className="group/turn flex h-full flex-col overflow-hidden rounded-[26px] border border-[rgba(201,162,92,0.18)] bg-[linear-gradient(180deg,#14110d_0%,#0b0907_100%)]"
+      className="group/turn flex scroll-mt-24 h-full flex-col overflow-hidden rounded-[26px] border border-[rgba(201,162,92,0.18)] bg-[linear-gradient(180deg,#14110d_0%,#0b0907_100%)]"
     >
       <div className="p-3">
         <div

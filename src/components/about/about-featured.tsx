@@ -13,12 +13,12 @@ export function AboutFeatured({ books, total }: { books: BookCardData[]; total: 
     <section aria-labelledby="featured-heading">
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div className="max-w-2xl">
-          <p className="text-[12px] font-semibold uppercase tracking-[0.3em] text-emerald-bright lg:text-[11px]">Featured</p>
+          <p className="text-[12px] font-semibold uppercase tracking-[0.3em] text-glow lg:text-[11px]">Featured</p>
           <h2 id="featured-heading" className="mt-3 font-serif text-[32px] font-medium leading-tight tracking-[-0.02em] text-fg-hi sm:text-[40px]">
             Start here
           </h2>
         </div>
-        <Link href="/books" className="text-sm font-medium text-emerald-bright underline decoration-emerald-bright/30 underline-offset-4 hover:decoration-emerald-bright">
+        <Link href="/books" className="text-sm font-medium text-glow underline decoration-glow/30 underline-offset-4 hover:decoration-glow">
           {total > 0 ? `All ${total} titles` : "All titles"}
         </Link>
       </header>

@@ -49,9 +49,9 @@ const STATES = ["all", "active", "suppressed", "inactive"] as const;
 const STATE_LABEL: Record<(typeof STATES)[number], string> = { all: "All", active: "Active (mailable)", suppressed: "Suppressed", inactive: "Not subscribed" };
 
 const ACTIVITY_TONE: Record<ContactActivity, string> = {
-  active: "border-emerald-bright/35 bg-emerald-bright/[0.10] text-emerald-bright",
+  active: "border-glow/35 bg-glow/[0.10] text-glow",
   suppressed: "border-[#f0b2a0]/30 bg-[#f0b2a0]/[0.08] text-[#f0b2a0]",
-  inactive: "border-white/[0.12] bg-white/[0.03] text-fg-soft",
+  inactive: "border-ink/[0.12] bg-ink/[0.03] text-fg-soft",
 };
 
 const PAGE_SIZE = 100;
@@ -112,24 +112,24 @@ export default async function AdminEmailPage({ searchParams }: { searchParams: P
     <div>
       <div className="flex flex-wrap items-end justify-between gap-4">
         <AdminPageHeader title="Email">
-          Every address this press holds, with the footing it is held on. Having an address is not permission to email it — only the <strong className="font-medium text-emerald-bright">mailable</strong> figure authorises a send.
+          Every address this press holds, with the footing it is held on. Having an address is not permission to email it — only the <strong className="font-medium text-glow">mailable</strong> figure authorises a send.
         </AdminPageHeader>
         <div className="flex flex-wrap gap-3">
           <Link
             href={duplicates ? `/admin/email${qs({ view: undefined })}` : `/admin/email${qs({ view: "duplicates" })}`}
             prefetch={false}
-            className="inline-flex h-11 items-center rounded-full border border-white/[0.14] px-5 text-[13px] font-medium text-fg-hi transition-colors hover:border-emerald-bright/50"
+            className="inline-flex h-11 items-center rounded-full border border-ink/[0.14] px-5 text-[13px] font-medium text-fg-hi transition-colors hover:border-glow/50"
           >
             {duplicates ? "Hide duplicates" : "Find duplicates"}
           </Link>
-          <a href={exportHref} className="inline-flex h-11 items-center rounded-full border border-white/[0.14] px-5 text-[13px] font-medium text-fg-hi transition-colors hover:border-emerald-bright/50">
+          <a href={exportHref} className="inline-flex h-11 items-center rounded-full border border-ink/[0.14] px-5 text-[13px] font-medium text-fg-hi transition-colors hover:border-glow/50">
             Export this view (CSV)
           </a>
         </div>
       </div>
 
       {sp.deleted === "1" && (
-        <p role="status" className="mt-6 rounded-lg border border-emerald-bright/30 bg-emerald-bright/[0.07] px-4 py-3 text-[13.5px] text-emerald-bright">
+        <p role="status" className="mt-6 rounded-lg border border-glow/30 bg-glow/[0.07] px-4 py-3 text-[13.5px] text-glow">
           Contact deleted.
         </p>
       )}
@@ -163,7 +163,7 @@ export default async function AdminEmailPage({ searchParams }: { searchParams: P
                 name="q"
                 defaultValue={q}
                 placeholder="Email or name"
-                className="h-11 rounded-lg border border-white/[0.08] bg-white/[0.02] px-3 text-sm text-fg-hi placeholder:text-fg-fade focus:border-emerald-bright/40 focus:outline-none"
+                className="h-11 rounded-lg border border-ink/[0.08] bg-ink/[0.02] px-3 text-sm text-fg-hi placeholder:text-fg-fade focus:border-glow/40 focus:outline-none"
               />
             </label>
             <Select name="state" label="Status" value={state}>
@@ -200,10 +200,10 @@ export default async function AdminEmailPage({ searchParams }: { searchParams: P
                 </option>
               ))}
             </Select>
-            <button type="submit" className="h-11 rounded-lg bg-emerald-bright px-5 text-[13px] font-semibold text-[#03281b]">
+            <button type="submit" className="h-11 rounded-lg bg-glow px-5 text-[13px] font-semibold text-on-glow">
               Apply
             </button>
-            <Link href="/admin/email" prefetch={false} className="inline-flex h-11 items-center rounded-lg border border-white/[0.1] px-4 text-[13px] text-fg-mid">
+            <Link href="/admin/email" prefetch={false} className="inline-flex h-11 items-center rounded-lg border border-ink/[0.1] px-4 text-[13px] text-fg-mid">
               Reset
             </Link>
           </form>
@@ -217,12 +217,12 @@ export default async function AdminEmailPage({ searchParams }: { searchParams: P
 
 function MissingTable() {
   return (
-    <section className="mt-10 max-w-3xl rounded-2xl border border-white/[0.08] bg-white/[0.02] p-6" data-state="unavailable">
+    <section className="mt-10 max-w-3xl rounded-2xl border border-ink/[0.08] bg-ink/[0.02] p-6" data-state="unavailable">
       <h2 className="font-serif text-[22px] text-fg-hi">The contact book is not on this database yet</h2>
       <p className="mt-3 text-[14px] leading-relaxed text-fg-mid">
         Nothing is wrong with the page — the migration that creates the contact book (<code className="text-fg-hi">0013_long_slayback</code>) has not been applied here.
       </p>
-      <pre className="mt-4 overflow-x-auto rounded-xl border border-white/[0.08] bg-black/40 p-4 text-[12.5px] text-fg-soft">{`ENVFILE=<file holding the production DATABASE_URL> \\
+      <pre className="mt-4 overflow-x-auto rounded-xl border border-ink/[0.08] bg-black/40 p-4 text-[12.5px] text-fg-soft">{`ENVFILE=<file holding the production DATABASE_URL> \\
   node scripts/db/apply-migration.mjs drizzle/0013_long_slayback.sql`}</pre>
     </section>
   );
@@ -230,7 +230,7 @@ function MissingTable() {
 
 function DuplicatesPanel({ stat }: { stat: Stat<Awaited<ReturnType<typeof listAliasGroups>>> }) {
   return (
-    <section aria-labelledby="dupes-heading" className="mt-8 rounded-2xl border border-white/[0.08] bg-white/[0.02] p-5" data-stat="Duplicates" data-state={stat.state}>
+    <section aria-labelledby="dupes-heading" className="mt-8 rounded-2xl border border-ink/[0.08] bg-ink/[0.02] p-5" data-stat="Duplicates" data-state={stat.state}>
       <h2 id="dupes-heading" className="font-serif text-[20px] text-fg-hi">
         Possible duplicates
       </h2>
@@ -240,16 +240,16 @@ function DuplicatesPanel({ stat }: { stat: Stat<Awaited<ReturnType<typeof listAl
       {stat.state !== "ok" ? (
         <p className="mt-4 text-[13px] text-fg-soft">{stat.state === "unavailable" ? stat.reason : stat.message}</p>
       ) : stat.value.length === 0 ? (
-        <p className="mt-4 text-[13.5px] text-emerald-bright">No duplicates found.</p>
+        <p className="mt-4 text-[13.5px] text-glow">No duplicates found.</p>
       ) : (
         <ul className="mt-4 space-y-4">
           {stat.value.map((g) => (
-            <li key={g.canonical} className="rounded-xl border border-white/[0.06] p-4" data-duplicate-group={g.canonical}>
+            <li key={g.canonical} className="rounded-xl border border-ink/[0.06] p-4" data-duplicate-group={g.canonical}>
               <p className="text-[12px] uppercase tracking-[0.14em] text-fg-fade">{g.members.length} addresses, one mailbox</p>
               <ul className="mt-2 space-y-1.5 text-[13.5px]">
                 {g.members.map((m) => (
                   <li key={m.id} className="flex flex-wrap items-baseline gap-x-3">
-                    <Link prefetch={false} href={`/admin/email/${m.id}`} className="inline-block break-all py-3 text-fg-hi underline-offset-2 hover:text-emerald-bright hover:underline">
+                    <Link prefetch={false} href={`/admin/email/${m.id}`} className="inline-block break-all py-3 text-fg-hi underline-offset-2 hover:text-glow hover:underline">
                       {m.email}
                     </Link>
                     <span className="text-[12px] text-fg-soft">
@@ -277,7 +277,7 @@ function ContactTable({
 }) {
   if (list.state !== "ok") {
     return (
-      <p role="alert" className="mt-8 rounded-2xl border border-white/[0.08] p-5 text-sm text-fg-mid" data-state={list.state}>
+      <p role="alert" className="mt-8 rounded-2xl border border-ink/[0.08] p-5 text-sm text-fg-mid" data-state={list.state}>
         {list.state === "unavailable" ? list.reason : list.message}
       </p>
     );
@@ -293,11 +293,11 @@ function ContactTable({
         {rows.length < total ? ` · showing ${rows.length}` : ""}
       </p>
 
-      <div className="mt-3 overflow-x-auto rounded-2xl border border-white/[0.06]">
+      <div className="mt-3 overflow-x-auto rounded-2xl border border-ink/[0.06]">
         <table className="w-full min-w-[1000px] border-collapse text-left text-[13px]">
           <caption className="sr-only">Contacts</caption>
           <thead>
-            <tr className="border-b border-white/[0.07] text-[11px] uppercase tracking-[0.14em] text-fg-fade">
+            <tr className="border-b border-ink/[0.07] text-[11px] uppercase tracking-[0.14em] text-fg-fade">
               {["Email", "Name", "Status", "Consent evidence", "Source", "Bought", "First seen", "Last seen"].map((h) => (
                 <th key={h} scope="col" className="px-4 py-3 font-medium">
                   {h}
@@ -316,9 +316,9 @@ function ContactTable({
               rows.map((c) => {
                 const activity = contactActivity(c);
                 return (
-                  <tr key={c.id} data-contact={c.email} data-activity={activity} className="border-b border-white/[0.04] last:border-0">
+                  <tr key={c.id} data-contact={c.email} data-activity={activity} className="border-b border-ink/[0.04] last:border-0">
                     <td className="px-4 py-3 align-top">
-                      <Link href={`/admin/email/${c.id}`} prefetch={false} className="inline-block break-all py-3 text-fg-hi underline-offset-2 hover:text-emerald-bright hover:underline">
+                      <Link href={`/admin/email/${c.id}`} prefetch={false} className="inline-block break-all py-3 text-fg-hi underline-offset-2 hover:text-glow hover:underline">
                         {c.email}
                       </Link>
                     </td>
@@ -358,7 +358,7 @@ function ContactTable({
       {totalPages > 1 && (
         <nav aria-label="Pages" className="mt-6 flex items-center gap-3 text-[13px]">
           {pageNum > 1 && (
-            <Link href={`/admin/email${qs({ page: String(pageNum - 1) })}`} prefetch={false} className="inline-flex h-11 items-center rounded-full border border-white/[0.12] px-5 text-fg-hi">
+            <Link href={`/admin/email${qs({ page: String(pageNum - 1) })}`} prefetch={false} className="inline-flex h-11 items-center rounded-full border border-ink/[0.12] px-5 text-fg-hi">
               Previous
             </Link>
           )}
@@ -366,7 +366,7 @@ function ContactTable({
             Page {pageNum} of {totalPages}
           </span>
           {pageNum < totalPages && (
-            <Link href={`/admin/email${qs({ page: String(pageNum + 1) })}`} prefetch={false} className="inline-flex h-11 items-center rounded-full border border-white/[0.12] px-5 text-fg-hi">
+            <Link href={`/admin/email${qs({ page: String(pageNum + 1) })}`} prefetch={false} className="inline-flex h-11 items-center rounded-full border border-ink/[0.12] px-5 text-fg-hi">
               Next
             </Link>
           )}
@@ -380,7 +380,7 @@ function Select({ name, label, value, children }: { name: string; label: string;
   return (
     <label className="flex flex-col gap-1.5">
       <span className="text-[11px] uppercase tracking-[0.2em] text-fg-soft">{label}</span>
-      <select name={name} defaultValue={value} className="h-11 rounded-lg border border-white/[0.08] bg-[#0b1410] px-3 text-sm text-fg-hi focus:border-emerald-bright/40 focus:outline-none">
+      <select name={name} defaultValue={value} className="h-11 rounded-lg border border-ink/[0.08] bg-[#0b1410] px-3 text-sm text-fg-hi focus:border-glow/40 focus:outline-none">
         {children}
       </select>
     </label>

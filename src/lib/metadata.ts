@@ -19,20 +19,18 @@ import { SITE_NAME } from "./seo";
  * Next's prior homepage behavior), so a single OG image yields a Twitter card.
  */
 
-/** Alt mirrors `app/opengraph-image.tsx`'s `alt` export. */
-const DEFAULT_OG_ALT =
-  "Valice Press — Buy once, own forever. DRM-free, watermarked PDFs you can read on any device.";
-
 /**
- * Branded default social image — the `/opengraph-image` route (1200×630 PNG),
- * resolved against `metadataBase` at render time.
+ * The picture a shared link shows when the page has none of its own: the home page's
+ * ledge by day, made by `scripts/home/build-ledge-media.mjs --social`. Resolved against
+ * `metadataBase` at render time. (`/opengraph-image`, the address of the one before it,
+ * redirects here: `next.config.ts`.)
  */
 export const DEFAULT_OG_IMAGE = {
-  url: "/opengraph-image",
+  url: "/images/brand/valice-social.jpg",
   width: 1200,
   height: 630,
-  type: "image/png",
-  alt: DEFAULT_OG_ALT,
+  type: "image/jpeg",
+  alt: "Valice: books to read, objects to print, shirts to wear. A stone ledge with a lantern, vases and a picture frame, lit through a stained-glass window.",
 } as const;
 
 type OgType = "website" | "article" | "book" | "profile";

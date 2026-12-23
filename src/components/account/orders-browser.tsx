@@ -111,7 +111,7 @@ function FilteredEmpty({ onReset }: { onReset: () => void }) {
     <div className="home-glass relative overflow-hidden rounded-[24px] p-10 text-center">
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-emerald-bright/35 to-transparent"
+        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-glow/35 to-transparent"
       />
       <p className="font-serif text-[18px] font-medium leading-tight text-fg-hi sm:text-[20px]">
         No orders match those filters

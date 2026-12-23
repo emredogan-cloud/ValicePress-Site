@@ -37,7 +37,7 @@ export function AuthorsHero() {
         className="pointer-events-none absolute left-1/2 top-[40%] -z-10 h-[520px] w-[1100px] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-90"
         style={{
           background:
-            "radial-gradient(ellipse at center, rgba(22, 199, 132, 0.16) 0%, rgba(22, 199, 132, 0.05) 45%, transparent 70%)",
+            "radial-gradient(ellipse at center, rgb(var(--vp-glow-deep) / 0.16) 0%, rgb(var(--vp-glow-deep) / 0.05) 45%, transparent 70%)",
         }}
       />
 
@@ -75,13 +75,13 @@ export function AuthorsHero() {
         {dust.map((d, i) => (
           <span
             key={i}
-            className="catalog-dust absolute bottom-0 block h-[3px] w-[3px] rounded-full bg-[#33f0aa]"
+            className="catalog-dust absolute bottom-0 block h-[3px] w-[3px] rounded-full bg-glow"
             style={
               {
                 left: d.left,
                 animationDelay: `${d.delay}s`,
                 ["--dust-x" as string]: d.xDrift,
-                boxShadow: "0 0 6px rgba(51, 240, 170, 0.7)",
+                boxShadow: "0 0 6px rgb(var(--vp-glow) / 0.7)",
                 opacity: 0,
               } as React.CSSProperties
             }
@@ -91,7 +91,7 @@ export function AuthorsHero() {
 
       <div className="relative mx-auto max-w-3xl">
         {/* Eyebrow */}
-        <p className="text-[12px] lg:text-[11px] font-semibold uppercase tracking-[0.3em] text-emerald-bright">
+        <p className="text-[12px] lg:text-[11px] font-semibold uppercase tracking-[0.3em] text-glow">
           Authors
         </p>
 
@@ -102,12 +102,12 @@ export function AuthorsHero() {
             className="absolute h-6 w-6 rounded-full opacity-60"
             style={{
               background:
-                "radial-gradient(circle, rgba(51, 240, 170, 0.7) 0%, transparent 70%)",
+                "radial-gradient(circle, rgb(var(--vp-glow) / 0.7) 0%, transparent 70%)",
             }}
           />
           <span
             aria-hidden
-            className="catalog-diamond block h-2 w-2 rounded-[1px] bg-[#33f0aa]"
+            className="catalog-diamond block h-2 w-2 rounded-[1px] bg-glow"
             style={{ transform: "rotate(45deg)" }}
           />
         </div>
@@ -118,7 +118,7 @@ export function AuthorsHero() {
           <span
             style={{
               background:
-                "linear-gradient(135deg, #33f0aa 0%, #1ddf8f 60%, #16c784 100%)",
+                "linear-gradient(135deg, rgb(var(--vp-glow)) 0%, rgb(var(--vp-glow-mid)) 60%, rgb(var(--vp-glow-deep)) 100%)",
               WebkitBackgroundClip: "text",
               WebkitTextFillColor: "transparent",
               backgroundClip: "text",
@@ -172,10 +172,10 @@ function PortalArchBackdrop() {
         className="absolute left-1/2 top-[55%] h-[280px] w-[180px] -translate-x-1/2 -translate-y-1/2"
         style={{
           background:
-            "linear-gradient(180deg, rgba(51, 240, 170, 0.55) 0%, rgba(22, 199, 132, 0.4) 65%, rgba(8, 60, 38, 0.2) 100%)",
+            "linear-gradient(180deg, rgb(var(--vp-glow) / 0.55) 0%, rgb(var(--vp-glow-deep) / 0.4) 65%, rgba(8, 60, 38, 0.2) 100%)",
           borderRadius: "50% 50% 8px 8px / 28% 28% 8px 8px",
           boxShadow:
-            "0 0 80px 16px rgba(51, 240, 170, 0.4), inset 0 -20px 40px rgba(0,0,0,0.3)",
+            "0 0 80px 16px rgb(var(--vp-glow) / 0.4), inset 0 -20px 40px rgba(0,0,0,0.3)",
           opacity: 0.85,
         }}
       />
@@ -196,7 +196,7 @@ function PortalArchBackdrop() {
         <path
           d="M 38,80 L 38,40 C 38,32 34,28 30,28"
           fill="none"
-          stroke="rgba(51, 240, 170, 0.5)"
+          stroke="rgb(var(--vp-glow) / 0.5)"
           strokeWidth="0.6"
         />
       </svg>
@@ -206,7 +206,7 @@ function PortalArchBackdrop() {
         className="absolute left-1/2 top-[88%] h-[40px] w-[280px] -translate-x-1/2 rounded-full"
         style={{
           background:
-            "radial-gradient(ellipse, rgba(51, 240, 170, 0.32) 0%, transparent 70%)",
+            "radial-gradient(ellipse, rgb(var(--vp-glow) / 0.32) 0%, transparent 70%)",
           filter: "blur(10px)",
         }}
       />

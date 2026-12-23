@@ -337,7 +337,7 @@ export default async function BookDetailPage({
           className="mx-auto mt-14 sm:mt-24 max-w-3xl px-4 sm:px-6"
         >
           <header className="text-center">
-            <p className="text-[12px] sm:text-[11px] font-semibold uppercase tracking-[0.3em] text-emerald-bright">
+            <p className="text-[12px] sm:text-[11px] font-semibold uppercase tracking-[0.3em] text-glow">
               Reader reviews
             </p>
 
@@ -347,12 +347,12 @@ export default async function BookDetailPage({
                 className="absolute h-6 w-6 rounded-full opacity-60"
                 style={{
                   background:
-                    "radial-gradient(circle, rgba(51,240,170,0.7) 0%, transparent 70%)",
+                    "radial-gradient(circle, rgb(var(--vp-glow)/0.7) 0%, transparent 70%)",
                 }}
               />
               <span
                 aria-hidden
-                className="catalog-diamond block h-2 w-2 rounded-[1px] bg-[#33f0aa]"
+                className="catalog-diamond block h-2 w-2 rounded-[1px] bg-glow"
                 style={{ transform: "rotate(45deg)" }}
               />
             </div>

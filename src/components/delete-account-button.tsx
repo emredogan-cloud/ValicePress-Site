@@ -99,7 +99,7 @@ export function DeleteAccountButton() {
       </ul>
       <p className="mt-4 text-xs text-fg-mid">
         Type{" "}
-        <code className="rounded border border-white/[0.08] bg-white/[0.04] px-1.5 py-0.5 font-mono text-[12px] lg:text-[10px] text-[#ff9b9b]">
+        <code className="rounded border border-ink/[0.08] bg-ink/[0.04] px-1.5 py-0.5 font-mono text-[12px] lg:text-[10px] text-[#ff9b9b]">
           DELETE
         </code>{" "}
         to confirm.
@@ -111,7 +111,7 @@ export function DeleteAccountButton() {
         autoCapitalize="characters"
         autoComplete="off"
         spellCheck={false}
-        className="mt-2 block h-9 w-40 rounded-full border border-white/[0.1] bg-white/[0.03] px-4 font-mono text-sm text-fg-hi focus-visible:border-[#ff7a7a]/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff7a7a]/20"
+        className="mt-2 block h-9 w-40 rounded-full border border-ink/[0.1] bg-ink/[0.03] px-4 font-mono text-sm text-fg-hi focus-visible:border-[#ff7a7a]/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff7a7a]/20"
         aria-label="Type DELETE to confirm"
       />
       <div className="mt-5 flex gap-2.5">
@@ -127,7 +127,7 @@ export function DeleteAccountButton() {
           type="button"
           onClick={reset}
           disabled={pending}
-          className="inline-flex h-10 items-center justify-center rounded-full px-5 text-sm font-medium text-fg-mid transition-colors hover:bg-white/[0.04] hover:text-fg-hi disabled:cursor-not-allowed disabled:opacity-50"
+          className="inline-flex h-10 items-center justify-center rounded-full px-5 text-sm font-medium text-fg-mid transition-colors hover:bg-ink/[0.04] hover:text-fg-hi disabled:cursor-not-allowed disabled:opacity-50"
         >
           Cancel
         </button>

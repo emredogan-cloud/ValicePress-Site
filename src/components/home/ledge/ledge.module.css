@@ -1,0 +1,348 @@
+/*
+  The ledge fills the first screen. On a wide window the wall is the whole picture
+  and the words stand on its empty left side; on a phone or an upright tablet the
+  picture comes first and the words follow on the page's own ground.
+
+  `.view` is a size container, so the stills, the canvas and the names under the
+  things all crop the picture the same way: it covers the box, 72% down, held at
+  the right edge (at 92% when the box is narrower than 1.15:1). `measure()` in
+  ledge-scene.ts holds the same three numbers.
+*/
+.ledge {
+  --accent: var(--vp-glow);
+  /* The least room the names and the slider keep from the picture's lower edge. */
+  --foot: 4.6rem;
+  position: relative;
+  height: 100svh;
+  min-height: 640px;
+  max-height: 1180px;
+  overflow: hidden;
+  container-type: size;
+}
+.ledge[data-room="books"] {
+  --accent: var(--vp-ruby);
+}
+.ledge[data-room="shirts"] {
+  --accent: var(--vp-mauve);
+}
+
+/* ---- the picture ---- */
+.view {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  container-type: size;
+}
+.still {
+  display: none;
+}
+:root:not([data-light="night"]) .still[data-for="day"],
+:root[data-light="night"] .still[data-for="night"] {
+  display: block;
+}
+.still img,
+.scene {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.still img {
+  object-fit: cover;
+  object-position: 100% 72%;
+}
+.scene {
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+.ledge[data-stage="drawn"] .scene {
+  opacity: 1;
+}
+.lit img {
+  animation: arrive 1.2s both;
+}
+@keyframes arrive {
+  from {
+    opacity: 0;
+  }
+}
+
+/* ---- the names under the things ---- */
+.names {
+  --anchor: 1;
+  --wide: max(100cqw, 160cqh);
+  --tall: max(100cqh, 62.5cqw);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.names li {
+  position: absolute;
+  left: calc((100cqw - var(--wide)) * var(--anchor) + var(--wide) * var(--x));
+  /* On the ledge's front. A very wide window cuts the front low, so never below its foot. */
+  top: min(calc((100cqh - var(--tall)) * 0.72 + var(--tall) * var(--y)), 100cqh - var(--foot));
+  transform: translateX(-50%);
+}
+.names a {
+  display: block;
+  padding: 0.3rem 0.55rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  text-underline-offset: 0.22em;
+  white-space: nowrap;
+}
+.names a:hover {
+  text-decoration: underline;
+}
+.names small {
+  display: block;
+  font-size: 0.94em;
+  font-weight: 400;
+}
+@container (max-aspect-ratio: 23/20) {
+  .still img {
+    object-position: 92% 72%;
+  }
+  .names {
+    --anchor: 0.92;
+  }
+}
+
+/* ---- the words ---- */
+.words {
+  position: absolute;
+  left: var(--gutter);
+  top: 50%;
+  width: min(35rem, 40vw);
+  transform: translateY(-54%);
+}
+.line h2 {
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: clamp(2.5rem, 5.1vw, 5.4rem);
+  line-height: 1.08;
+  letter-spacing: -0.022em;
+}
+.line button {
+  display: block;
+  padding: 0.05em 0;
+  font-weight: 360;
+  text-align: left;
+  white-space: nowrap;
+  color: rgb(var(--vp-ink) / 0.72);
+  cursor: pointer;
+  transition:
+    font-weight 0.45s,
+    color 0.45s;
+}
+.line button:hover {
+  color: rgb(var(--vp-ink));
+}
+.line button[aria-expanded="true"] {
+  font-weight: 580;
+  color: rgb(var(--vp-ink));
+}
+.panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.55s cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+.panel > div {
+  overflow: hidden;
+  visibility: hidden;
+  transition: visibility 0.55s;
+}
+.panel[data-open="true"] {
+  grid-template-rows: 1fr;
+}
+.panel[data-open="true"] > div {
+  visibility: visible;
+}
+.panel p {
+  max-width: 27em;
+  padding: 0.6rem 0 0.9rem;
+  font-size: 1.1875rem;
+  line-height: 1.5;
+}
+.panel .ways {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1.5rem;
+  max-width: none;
+  /* Room for the focus ring inside the clipped panel. */
+  padding: 0 0 1.4rem 7px;
+  margin-left: -7px;
+}
+.ways a {
+  text-underline-offset: 0.22em;
+  text-decoration-thickness: 1px;
+}
+.ways a:not(.go) {
+  padding: 0.4rem 0;
+  text-decoration-line: underline;
+}
+.ways a:not(.go):hover {
+  text-decoration-thickness: 2px;
+}
+.go {
+  display: inline-block;
+  padding: 0.62rem 1.15rem 0.68rem;
+  border-radius: 3px 3px 14px 3px;
+  background: rgb(var(--vp-ink));
+  color: rgb(var(--vp-on-ink));
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 0.3s;
+}
+.go:hover {
+  background: rgb(var(--accent));
+}
+
+/* ---- the time of day ---- */
+.clock {
+  --tall: max(100cqh, 62.5cqw);
+  position: absolute;
+  left: var(--gutter);
+  top: min(calc((100cqh - var(--tall)) * 0.72 + var(--tall) * var(--y)), 100cqh - var(--foot));
+  display: grid;
+  grid-template-columns: max-content 3.1em max-content;
+  align-items: baseline;
+  column-gap: 0.7rem;
+  white-space: nowrap;
+  font-size: 1.0625rem;
+  line-height: 1.5;
+}
+.clock output {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.clock button {
+  justify-self: start;
+  padding: 0.15rem 0;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+  cursor: pointer;
+}
+.clock button:hover {
+  text-decoration-thickness: 2px;
+}
+.clock input {
+  grid-column: 1 / -1;
+  appearance: none;
+  width: min(19rem, 70vw);
+  height: 2.5rem;
+  margin: 0;
+  background: none;
+  cursor: pointer;
+}
+/* The track is the day itself: sunrise, noon, sunset, moonlight. */
+.clock input::-webkit-slider-runnable-track {
+  height: 4px;
+  background: linear-gradient(90deg, #e29a5b, #f6eccd 34%, #f6eccd 52%, #e07a4b 76%, #3b4c78);
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.28);
+}
+.clock input::-moz-range-track {
+  height: 4px;
+  background: linear-gradient(90deg, #e29a5b, #f6eccd 34%, #f6eccd 52%, #e07a4b 76%, #3b4c78);
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.28);
+}
+.clock input::-webkit-slider-thumb {
+  appearance: none;
+  width: 1.35rem;
+  height: 1.35rem;
+  margin-top: -0.6rem;
+  border-radius: 50% 50% 50% 0;
+  background: rgb(var(--vp-ink));
+  transform: rotate(-45deg);
+}
+.clock input::-moz-range-thumb {
+  width: 1.35rem;
+  height: 1.35rem;
+  border: 0;
+  border-radius: 50% 50% 50% 0;
+  background: rgb(var(--vp-ink));
+}
+
+/* A small landscape screen: the first thing on the ledge stands close to the words. */
+@media (max-width: 1100px) {
+  .line h2 {
+    font-size: clamp(2.5rem, 1.9rem + 3vw, 2.75rem);
+  }
+}
+
+/* A phone on its side: the first name stands where the slider's label would. The label stays for screen readers. */
+@media (min-width: 821px) and (max-width: 960px) and (min-aspect-ratio: 1/1) {
+  .clock {
+    grid-template-columns: 3.1em max-content;
+  }
+  .clock label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .clock input {
+    width: 11rem;
+  }
+}
+
+/* ---- picture first, words after ---- */
+@media (max-width: 820px), (max-aspect-ratio: 1/1) {
+  .ledge {
+    --foot: 2.9rem;
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    min-height: 0;
+    max-height: none;
+    overflow: visible;
+    container-type: normal;
+  }
+  .view {
+    position: relative;
+    inset: auto;
+    height: min(118vw, 64svh);
+  }
+  .names li {
+    left: clamp(3.4rem, calc((100cqw - var(--wide)) * var(--anchor) + var(--wide) * var(--x)), calc(100cqw - 3.4rem));
+    width: clamp(4.9rem, 26cqw, 6.6rem);
+  }
+  .names a {
+    padding: 0.25rem 0;
+    font-size: 0.96rem;
+    line-height: 1.12;
+    white-space: normal;
+  }
+  .names small {
+    display: none;
+  }
+  .words {
+    position: static;
+    width: auto;
+    padding: 1.6rem var(--gutter) 0;
+    transform: none;
+  }
+  .clock {
+    position: static;
+    padding: 0.4rem var(--gutter) 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scene,
+  .line button,
+  .panel,
+  .panel > div,
+  .go {
+    transition: none;
+  }
+  .lit img {
+    animation: none;
+  }
+}

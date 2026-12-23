@@ -148,36 +148,20 @@ export function AssistantPanel({
       aria-modal="false"
       aria-label="Ask about our books"
       className={[
-        "fixed z-40 flex flex-col overflow-hidden rounded-2xl border shadow-2xl print:hidden",
-        "bottom-20 right-4 left-4 max-h-[min(30rem,70vh)] sm:bottom-24 sm:right-6 sm:left-auto sm:w-[24rem]",
+        "chrome fixed z-40 flex flex-col overflow-hidden rounded-[4px_4px_22px_4px] border border-ink/20 bg-panel font-text text-ink shadow-[0_24px_60px_-20px_rgb(0_0_0/0.6)] print:hidden",
+        "bottom-20 right-4 left-4 max-h-[min(32rem,72vh)] sm:bottom-24 sm:right-6 sm:left-auto sm:w-[25rem]",
         reduced ? "" : "promo-card-in",
       ].join(" ")}
-      style={{
-        borderColor: "rgba(214,178,102,0.32)",
-        background: "linear-gradient(160deg, rgba(20,30,24,0.98) 0%, rgba(9,18,14,0.99) 72%)",
-        backdropFilter: "blur(10px)",
-      }}
     >
-      <header
-        className="flex items-center justify-between gap-3 border-b px-4 py-3"
-        style={{ borderColor: "rgba(214,178,102,0.18)" }}
-      >
-        <div className="min-w-0">
-          <p
-            className="text-[10px] font-semibold uppercase tracking-[0.26em]"
-            style={{ color: "#d6b266" }}
-          >
-            Valice Press
-          </p>
-          <p className="text-[13px] text-fg-mid">Ask about our books</p>
-        </div>
+      <header className="flex items-center justify-between gap-3 border-b border-ink/15 py-2 pl-5 pr-2">
+        <h2 className="font-serif text-[1.25rem] font-semibold">Ask about our books</h2>
         <button
           type="button"
           onClick={onClose}
           aria-label="Close the reading assistant"
-          className="shrink-0 rounded-full p-1.5 text-fg-soft transition-colors hover:bg-white/5 hover:text-fg-hi focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d6b266]/60"
+          className="flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-[3px_3px_12px_3px] transition-colors hover:bg-ink/10"
         >
-          <svg viewBox="0 0 24 24" className="h-4 w-4" aria-hidden focusable="false">
+          <svg viewBox="0 0 24 24" className="h-5 w-5" aria-hidden focusable="false">
             <path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
           </svg>
         </button>
@@ -189,11 +173,11 @@ export function AssistantPanel({
         // having to go looking for it. Polite, so it never interrupts.
         aria-live="polite"
         aria-atomic="false"
-        className="flex-1 space-y-3 overflow-y-auto px-4 py-4"
+        className="flex-1 space-y-3 overflow-y-auto px-5 py-4 text-[1.0625rem] leading-normal"
       >
         {turns.length === 0 ? (
           <div className="space-y-3">
-            <p className="text-[13px] leading-relaxed text-fg-mid">
+            <p className="text-fg-mid">
               I can look anything up in our catalogue — subjects, authors, formats, prices,
               and how the free-ebook offer works.
             </p>
@@ -203,8 +187,7 @@ export function AssistantPanel({
                   key={q}
                   type="button"
                   onClick={() => void send(q)}
-                  className="rounded-full border px-3 py-1.5 text-[12px] text-fg-mid transition-colors hover:text-fg-hi focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d6b266]/60"
-                  style={{ borderColor: "rgba(214,178,102,0.28)" }}
+                  className="cursor-pointer rounded-[3px_3px_12px_3px] border border-ink/30 px-3 py-1.5 text-left transition-colors hover:bg-ink hover:text-on-ink"
                 >
                   {q}
                 </button>
@@ -221,8 +204,7 @@ export function AssistantPanel({
           e.preventDefault();
           void send(draft);
         }}
-        className="flex items-end gap-2 border-t px-3 py-3"
-        style={{ borderColor: "rgba(214,178,102,0.18)" }}
+        className="flex items-end gap-2 border-t border-ink/15 p-3"
       >
         <label htmlFor="assistant-input" className="sr-only">
           Your question
@@ -243,18 +225,13 @@ export function AssistantPanel({
           }}
           maxLength={1000}
           placeholder="Ask about a book…"
-          className="max-h-24 min-h-[2.25rem] flex-1 resize-none rounded-xl border bg-transparent px-3 py-2 text-[13px] text-fg-hi placeholder:text-fg-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d6b266]/50"
-          style={{ borderColor: "rgba(214,178,102,0.24)" }}
+          className="max-h-28 min-h-11 flex-1 resize-none rounded-[3px] border border-ink/55 bg-panel-hi/60 px-3 py-2 text-[1.0625rem] text-ink placeholder:text-fg-soft"
         />
         <button
           type="submit"
           disabled={busy || draft.trim() === ""}
           aria-label="Send"
-          className="mb-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full transition-opacity disabled:opacity-35 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d6b266]/60"
-          style={{
-            background: "linear-gradient(140deg, rgba(247,222,160,0.95) 0%, rgba(214,178,102,0.95) 100%)",
-            color: "#2a1f06",
-          }}
+          className="flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-[3px_3px_12px_3px] bg-ink text-on-ink transition-[background-color,opacity] hover:bg-glow hover:text-on-glow disabled:cursor-default disabled:opacity-40"
         >
           <svg viewBox="0 0 24 24" className="h-4 w-4" aria-hidden focusable="false">
             {/* A paper plane pointing at the send direction. */}
@@ -270,8 +247,7 @@ function Bubble({ turn, pending }: { turn: Turn; pending: boolean }) {
   if (turn.role === "user") {
     return (
       <p
-        className="ml-auto w-fit max-w-[85%] rounded-2xl rounded-br-sm px-3 py-2 text-[13px] leading-relaxed"
-        style={{ background: "rgba(214,178,102,0.16)", color: "#f0e7d2" }}
+        className="ml-auto w-fit max-w-[85%] rounded-[12px_12px_3px_12px] bg-ink/12 px-3.5 py-2"
       >
         {turn.content}
       </p>
@@ -279,7 +255,7 @@ function Bubble({ turn, pending }: { turn: Turn; pending: boolean }) {
   }
   if (pending && turn.content === "") {
     return (
-      <p className="text-[13px] text-fg-soft" aria-label="Looking that up">
+      <p className="text-fg-soft" aria-label="Looking that up">
         <span className="assistant-dots" aria-hidden>
           <i />
           <i />
@@ -289,7 +265,7 @@ function Bubble({ turn, pending }: { turn: Turn; pending: boolean }) {
     );
   }
   return (
-    <p className="max-w-[92%] whitespace-pre-wrap text-[13px] leading-relaxed text-fg-mid">
+    <p className="max-w-[94%] whitespace-pre-wrap">
       {linkify(turn.content)}
     </p>
   );
@@ -320,8 +296,7 @@ function linkify(text: string): React.ReactNode[] {
       <Link
         key={`l${key++}`}
         href={href}
-        className="font-medium underline decoration-[#d6b266]/40 underline-offset-2 transition-colors hover:text-[#f0dfae]"
-        style={{ color: "#e2c074" }}
+        className="font-bold text-glow underline decoration-1 underline-offset-[0.2em] hover:decoration-2"
       >
         {href}
       </Link>,

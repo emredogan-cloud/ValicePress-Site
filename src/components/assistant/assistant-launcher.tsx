@@ -136,13 +136,7 @@ export function AssistantLauncher() {
         aria-expanded={open}
         aria-haspopup="dialog"
         aria-label={open ? "Close the reading assistant" : "Ask about our books"}
-        className={`assistant-launcher fixed bottom-4 right-4 z-40 flex h-14 w-14 items-center justify-center rounded-full border shadow-2xl transition-transform hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d6b266]/70 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0a1410] print:hidden sm:bottom-6 sm:right-6 ${tucked && !open ? "max-md:pointer-events-none max-md:translate-x-[calc(100%+1.5rem)] max-md:opacity-0 max-md:focus-visible:pointer-events-auto max-md:focus-visible:translate-x-0 max-md:focus-visible:opacity-100" : ""}`}
-        style={{
-          borderColor: "rgba(214,178,102,0.45)",
-          background:
-            "linear-gradient(140deg, rgba(24,34,27,0.97) 0%, rgba(10,20,16,0.98) 70%)",
-          color: "#e2c074",
-        }}
+        className={`assistant-launcher fixed bottom-4 right-4 z-40 flex h-14 w-14 cursor-pointer items-center justify-center rounded-[4px_4px_18px_4px] border border-ink/20 bg-panel text-ink shadow-[0_10px_26px_-10px_rgb(0_0_0/0.55)] transition-[transform,background-color,color] hover:bg-ink hover:text-on-ink focus-visible:outline-[3px] focus-visible:outline-offset-[3px] focus-visible:outline-glow print:hidden sm:bottom-6 sm:right-6 ${tucked && !open ? "max-md:pointer-events-none max-md:translate-x-[calc(100%+1.5rem)] max-md:opacity-0 max-md:focus-visible:pointer-events-auto max-md:focus-visible:translate-x-0 max-md:focus-visible:opacity-100" : ""}`}
       >
         {open ? <CloseGlyph /> : <ConciergeGlyph />}
       </button>

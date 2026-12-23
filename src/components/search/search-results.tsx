@@ -79,9 +79,9 @@ function ResultCard({ book }: { book: BookCardData }) {
   return (
     <Link
       href={`/books/${book.slug}`}
-      className="group block rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-bright/60"
+      className="group block rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-glow/60"
     >
-      <div className="home-card-hover relative aspect-[2/3] overflow-hidden rounded-md border border-white/[0.08] bg-[#0a1410] shadow-[0_24px_48px_-20px_rgba(0,0,0,0.7)]">
+      <div className="home-card-hover relative aspect-[2/3] overflow-hidden rounded-md border border-ink/[0.08] bg-surface shadow-[0_24px_48px_-20px_rgba(0,0,0,0.7)]">
         <CoverArt
           src={book.coverSrc}
           title={book.title}
@@ -89,7 +89,7 @@ function ResultCard({ book }: { book: BookCardData }) {
         />
       </div>
       <div className="mt-3 px-0.5">
-        <h2 className="line-clamp-2 font-serif text-sm font-medium leading-snug text-fg-hi transition-colors group-hover:text-emerald-bright">
+        <h2 className="line-clamp-2 font-serif text-sm font-medium leading-snug text-fg-hi transition-colors group-hover:text-glow">
           {book.title}
         </h2>
         <p className="mt-1 text-xs text-fg-soft">{author}</p>

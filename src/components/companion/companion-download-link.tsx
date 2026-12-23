@@ -55,7 +55,7 @@ export function CompanionDownloadLink({
          one hand and the phone in the other, and this link IS the page's job.
          44px below sm:, the original 37px from sm: up so the desktop
          composition is untouched. */
-      className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-xl border border-emerald-bright/40 px-4 py-2 text-sm font-medium text-emerald-bright transition hover:bg-emerald-bright/10 sm:min-h-0"
+      className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-xl border border-glow/40 px-4 py-2 text-sm font-medium text-glow transition hover:bg-glow/10 sm:min-h-0"
     >
       {openLabel(href)}
       <span aria-hidden>↓</span>

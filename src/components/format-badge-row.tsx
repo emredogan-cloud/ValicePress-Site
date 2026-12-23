@@ -33,8 +33,8 @@ export function FormatBadgeRow({
           key={b.label}
           className={`rounded-full border px-2 py-[3px] ${text} font-medium tracking-[0.02em] ${
             b.tone === "format"
-              ? "border-emerald-bright/25 bg-emerald-bright/[0.08] text-emerald-bright/90"
-              : "border-white/[0.09] bg-white/[0.03] text-fg-soft"
+              ? "border-glow/25 bg-glow/[0.08] text-glow/90"
+              : "border-ink/[0.09] bg-ink/[0.03] text-fg-soft"
           }`}
         >
           {b.label}

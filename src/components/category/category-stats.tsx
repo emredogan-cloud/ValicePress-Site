@@ -55,17 +55,17 @@ export function CategoryStats({
           >
             <div
               aria-hidden
-              className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#33f0aa]/25 to-transparent"
+              className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-glow/25 to-transparent"
             />
             <div className="flex items-center gap-3">
-              <span className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-lg border border-[#16c784]/30 bg-[#16c784]/10 text-[#33f0aa] shadow-[0_0_10px_-2px_rgba(51,240,170,0.4)]">
+              <span className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-lg border border-glow-deep/30 bg-glow-deep/10 text-glow shadow-[0_0_10px_-2px_rgb(var(--vp-glow)/0.4)]">
                 <Icon aria-hidden className="h-4 w-4" strokeWidth={1.6} />
               </span>
               <div className="min-w-0 flex-1">
-                <p className="font-serif text-[18px] font-medium leading-none tabular-nums text-[#e6e6e0]">
+                <p className="font-serif text-[18px] font-medium leading-none tabular-nums text-fg-hi">
                   {stat.number}
                 </p>
-                <p className="mt-1 text-[12px] lg:text-[10px] uppercase tracking-[0.12em] text-[#88918a]">
+                <p className="mt-1 text-[12px] lg:text-[10px] uppercase tracking-[0.12em] text-fg-soft">
                   {stat.label}
                 </p>
               </div>

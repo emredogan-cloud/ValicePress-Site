@@ -20,12 +20,12 @@ export function ExploreStrip() {
           className="absolute h-5 w-5 rounded-full opacity-50"
           style={{
             background:
-              "radial-gradient(circle, rgba(51,240,170,0.6) 0%, transparent 70%)",
+              "radial-gradient(circle, rgb(var(--vp-glow)/0.6) 0%, transparent 70%)",
           }}
         />
         <span
           aria-hidden
-          className="catalog-diamond block h-1.5 w-1.5 rounded-[1px] bg-[#33f0aa]"
+          className="catalog-diamond block h-1.5 w-1.5 rounded-[1px] bg-glow"
           style={{ transform: "rotate(45deg)" }}
         />
       </div>
@@ -43,7 +43,7 @@ export function ExploreStrip() {
         </Link>
         <Link
           href="/blog/category/reading-guides"
-          className="text-sm text-fg-mid transition-colors hover:text-emerald-bright"
+          className="text-sm text-fg-mid transition-colors hover:text-glow"
         >
           Or pick from our reading guides →
         </Link>

@@ -74,7 +74,7 @@ export function LibraryFilters({
                 onClick={() => onTabChange(tab)}
                 className={`rounded-full px-4 py-1.5 text-xs font-medium transition-all ${
                   isActive
-                    ? "bg-gradient-to-b from-[#0e3a28] to-[#0a2c1f] text-emerald-bright shadow-[inset_0_1px_0_rgba(51,240,170,0.15),0_0_14px_-2px_rgba(51,240,170,0.35)]"
+                    ? "bg-gradient-to-b from-panel-hi to-panel-hi text-glow shadow-[inset_0_1px_0_rgb(var(--vp-glow)/0.15),0_0_14px_-2px_rgb(var(--vp-glow)/0.35)]"
                     : "text-fg-soft hover:text-fg-hi"
                 }`}
               >
@@ -100,10 +100,10 @@ export function LibraryFilters({
                 onSortChange(e.currentTarget.value as LibrarySort)
               }
               aria-label="Sort library"
-              className="h-10 cursor-pointer appearance-none rounded-full border border-white/[0.08] bg-white/[0.03] pl-[68px] pr-9 text-sm text-fg-hi transition-colors hover:border-white/[0.14] focus:border-emerald-bright/40 focus:outline-none focus:ring-2 focus:ring-emerald-bright/20"
+              className="h-10 cursor-pointer appearance-none rounded-full border border-ink/[0.08] bg-ink/[0.03] pl-[68px] pr-9 text-sm text-fg-hi transition-colors hover:border-ink/[0.14] focus:border-glow/40 focus:outline-none focus:ring-2 focus:ring-glow/20"
             >
               {LIBRARY_SORTS.map((s) => (
-                <option key={s} value={s} className="bg-[#0a1410]">
+                <option key={s} value={s} className="bg-surface">
                   {s}
                 </option>
               ))}
@@ -115,7 +115,7 @@ export function LibraryFilters({
           </div>
 
           {/* View toggle — Grid / Shelf / List */}
-          <div className="flex h-10 items-center gap-0.5 rounded-full border border-white/[0.08] bg-white/[0.03] p-0.5">
+          <div className="flex h-10 items-center gap-0.5 rounded-full border border-ink/[0.08] bg-ink/[0.03] p-0.5">
             <ViewButton
               active={view === "grid"}
               label="Grid view"
@@ -163,7 +163,7 @@ function ViewButton({
       aria-label={label}
       className={`flex h-9 w-9 items-center justify-center rounded-full transition-all ${
         active
-          ? "bg-emerald-bright/15 text-emerald-bright shadow-[0_0_12px_rgba(51,240,170,0.3)]"
+          ? "bg-glow/15 text-glow shadow-[0_0_12px_rgb(var(--vp-glow)/0.3)]"
           : "text-fg-soft hover:text-fg-hi"
       }`}
     >

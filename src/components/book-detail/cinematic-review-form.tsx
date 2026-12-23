@@ -58,7 +58,7 @@ function CinematicReviewFormAuthed({
   if (!isLoaded) {
     return (
       <div
-        className="mt-8 h-32 animate-pulse rounded-[20px] border border-white/[0.06] bg-white/[0.02]"
+        className="mt-8 h-32 animate-pulse rounded-[20px] border border-ink/[0.06] bg-ink/[0.02]"
         aria-hidden
       />
     );
@@ -114,7 +114,7 @@ function CinematicReviewFormAuthed({
     >
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#33f0aa]/35 to-transparent"
+        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-glow/35 to-transparent"
       />
       <fieldset disabled={pending} className="space-y-3">
         <legend className="text-[12px] lg:text-[11px] font-semibold uppercase tracking-[0.2em] text-fg-soft">
@@ -128,14 +128,14 @@ function CinematicReviewFormAuthed({
               aria-label={`${n} star${n === 1 ? "" : "s"}`}
               aria-pressed={rating === n}
               onClick={() => setRating(n)}
-              className="rounded-md p-1 transition-colors hover:bg-white/[0.04] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-bright/40"
+              className="rounded-md p-1 transition-colors hover:bg-ink/[0.04] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-glow/40"
             >
               <Star
                 aria-hidden
                 className={cn(
                   "h-7 w-7 transition-colors",
                   n <= rating
-                    ? "fill-[#33f0aa] text-emerald-bright [filter:drop-shadow(0_0_6px_rgba(51,240,170,0.55))]"
+                    ? "fill-glow text-glow [filter:drop-shadow(0_0_6px_rgb(var(--vp-glow)/0.55))]"
                     : "fill-transparent text-white/15",
                 )}
               />
@@ -163,7 +163,7 @@ function CinematicReviewFormAuthed({
           onChange={(e) => setBody(e.currentTarget.value)}
           disabled={pending}
           placeholder="Share what you thought — what worked, what didn't, who you'd recommend it to…"
-          className="mt-2 w-full rounded-[14px] border border-white/[0.08] bg-white/[0.03] px-4 py-3 text-sm leading-relaxed text-fg-hi placeholder:text-fg-fade focus-visible:border-emerald-bright/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-bright/20 disabled:cursor-not-allowed disabled:opacity-60"
+          className="mt-2 w-full rounded-[14px] border border-ink/[0.08] bg-ink/[0.03] px-4 py-3 text-sm leading-relaxed text-fg-hi placeholder:text-fg-fade focus-visible:border-glow/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-glow/20 disabled:cursor-not-allowed disabled:opacity-60"
         />
         <p className="mt-2 text-[12px] lg:text-[11px] text-fg-fade">
           {body.length.toLocaleString()} / {MAX_BODY_LENGTH.toLocaleString()}{" "}
@@ -182,7 +182,7 @@ function CinematicReviewFormAuthed({
       {success && (
         <p
           role="status"
-          className="rounded-[14px] border border-emerald-bright/30 bg-emerald-bright/5 px-4 py-3 text-sm text-emerald-bright"
+          className="rounded-[14px] border border-glow/30 bg-glow/5 px-4 py-3 text-sm text-glow"
         >
           Thanks — your review has been published. It will appear on the next
           page refresh.

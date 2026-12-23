@@ -45,7 +45,7 @@ export function ProfileIdentityCard({
       {/* Top emerald edge */}
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-emerald-bright/40 to-transparent"
+        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-glow/40 to-transparent"
       />
 
       {/* Section header */}
@@ -65,7 +65,7 @@ export function ProfileIdentityCard({
             className="absolute inset-0 -m-3 rounded-full opacity-50"
             style={{
               background:
-                "radial-gradient(circle, rgba(51, 240, 170, 0.4) 0%, transparent 70%)",
+                "radial-gradient(circle, rgb(var(--vp-glow) / 0.4) 0%, transparent 70%)",
             }}
           />
           <ProfileAvatar initial={initial} />
@@ -91,10 +91,10 @@ export function ProfileIdentityCard({
           <EditProfileButton />
 
           {/* Premium Member pill */}
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-bright/30 bg-emerald-bright/8 px-3 py-1 text-[12px] lg:text-[10px] font-semibold uppercase tracking-[0.2em] text-emerald-bright">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-glow/30 bg-glow/8 px-3 py-1 text-[12px] lg:text-[10px] font-semibold uppercase tracking-[0.2em] text-glow">
             <span
               aria-hidden
-              className="h-1.5 w-1.5 rounded-full bg-emerald-bright shadow-[0_0_6px_#33f0aa]"
+              className="h-1.5 w-1.5 rounded-full bg-glow shadow-[0_0_6px_rgb(var(--vp-glow))]"
             />
             Premium Member
           </span>

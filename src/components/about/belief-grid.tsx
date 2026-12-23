@@ -54,7 +54,7 @@ export function BeliefGrid() {
   return (
     <section aria-labelledby="beliefs-heading">
       <header className="max-w-2xl">
-        <p className="text-[12px] lg:text-[11px] font-semibold uppercase tracking-[0.3em] text-emerald-bright">
+        <p className="text-[12px] lg:text-[11px] font-semibold uppercase tracking-[0.3em] text-glow">
           Our convictions
         </p>
         <h2
@@ -80,12 +80,12 @@ export function BeliefGrid() {
               {/* Top emerald edge line */}
               <div
                 aria-hidden
-                className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-emerald-bright/35 to-transparent"
+                className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-glow/35 to-transparent"
               />
               {/* Corner index — small, calm */}
               <span
                 aria-hidden
-                className="absolute right-5 top-5 font-serif text-sm text-fg-fade transition-colors group-hover:text-emerald-bright/70"
+                className="absolute right-5 top-5 font-serif text-sm text-fg-fade transition-colors group-hover:text-glow/70"
               >
                 0{i + 1}
               </span>
@@ -93,11 +93,11 @@ export function BeliefGrid() {
               {/* Self-contained tile (layered utilities only) so the hover
                   bloom actually animates — the shared `.home-icon-tile` is
                   unlayered and would override utility hover states. */}
-              <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl border border-emerald-deep/30 bg-emerald-deep/10 text-emerald-bright shadow-[0_0_12px_-2px_rgba(51,240,170,0.45)] transition-all duration-300 group-hover:border-emerald-bright/50 group-hover:bg-emerald-deep/20 group-hover:shadow-[0_0_20px_-2px_rgba(51,240,170,0.65)]">
+              <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl border border-glow-deep/30 bg-glow-deep/10 text-glow shadow-[0_0_12px_-2px_rgb(var(--vp-glow)/0.45)] transition-all duration-300 group-hover:border-glow/50 group-hover:bg-glow-deep/20 group-hover:shadow-[0_0_20px_-2px_rgb(var(--vp-glow)/0.65)]">
                 <Icon aria-hidden className="h-5 w-5" strokeWidth={1.7} />
               </span>
 
-              <h3 className="mt-6 font-serif text-[20px] font-medium leading-tight text-fg-hi transition-colors group-hover:text-emerald-bright">
+              <h3 className="mt-6 font-serif text-[20px] font-medium leading-tight text-fg-hi transition-colors group-hover:text-glow">
                 {belief.title}
               </h3>
               <p className="mt-3 text-sm leading-relaxed text-fg-mid">

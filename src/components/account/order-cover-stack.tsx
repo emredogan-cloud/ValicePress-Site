@@ -30,7 +30,7 @@ export function OrderCoverStack({ items }: { items: CoverItem[] }) {
           className={i > 0 ? "-ml-4" : ""}
           style={{ zIndex: i + 1 }}
         >
-          <div className="relative h-16 w-11 overflow-hidden rounded-[5px] border border-white/10 bg-[#0a1410] shadow-[0_6px_14px_-6px_rgba(0,0,0,0.8)]">
+          <div className="relative h-16 w-11 overflow-hidden rounded-[5px] border border-ink/10 bg-surface shadow-[0_6px_14px_-6px_rgba(0,0,0,0.8)]">
             <CoverArt
               src={item.coverSrc}
               title={item.bookTitle}
@@ -43,8 +43,8 @@ export function OrderCoverStack({ items }: { items: CoverItem[] }) {
 
       {overflow > 0 && (
         <div className="-ml-4" style={{ zIndex: visible.length + 1 }}>
-          <div className="flex h-16 w-11 items-center justify-center rounded-[5px] border border-white/[0.12] bg-[#0c1813]/90 shadow-[0_6px_14px_-6px_rgba(0,0,0,0.85)] backdrop-blur-sm">
-            <span className="font-serif text-sm font-medium text-emerald-bright">
+          <div className="flex h-16 w-11 items-center justify-center rounded-[5px] border border-ink/[0.12] bg-panel/90 shadow-[0_6px_14px_-6px_rgba(0,0,0,0.85)] backdrop-blur-sm">
+            <span className="font-serif text-sm font-medium text-glow">
               +{overflow}
             </span>
           </div>

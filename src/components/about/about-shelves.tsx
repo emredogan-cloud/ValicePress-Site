@@ -45,7 +45,7 @@ export function AboutShelves({ categories, total }: { categories: CategorySummar
   return (
     <section aria-labelledby="shelves-heading">
       <header className="max-w-2xl">
-        <p className="text-[12px] font-semibold uppercase tracking-[0.3em] text-emerald-bright lg:text-[11px]">The catalogue</p>
+        <p className="text-[12px] font-semibold uppercase tracking-[0.3em] text-glow lg:text-[11px]">The catalogue</p>
         <h2 id="shelves-heading" className="mt-3 font-serif text-[32px] font-medium leading-tight tracking-[-0.02em] text-fg-hi sm:text-[40px]">
           What we publish
         </h2>
@@ -64,26 +64,26 @@ export function AboutShelves({ categories, total }: { categories: CategorySummar
             <li key={slug} className={wide ? "lg:col-span-3" : undefined}>
               <Link
                 href={`/categories/${slug}`}
-                className={`home-card-hover home-glass group flex h-full flex-col overflow-hidden rounded-[26px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-bright/60 ${wide ? "lg:flex-row" : ""}`}
+                className={`home-card-hover home-glass group flex h-full flex-col overflow-hidden rounded-[26px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-glow/60 ${wide ? "lg:flex-row" : ""}`}
               >
                 <div className={`relative w-full overflow-hidden ${wide ? "aspect-[16/9] lg:aspect-auto lg:min-h-[240px] lg:w-[34%] lg:shrink-0" : "aspect-[16/9]"}`}>
                   {c && c.coverSrcs.length > 0 ? (
                     <CategoryCoverStack coverSrcs={c.coverSrcs} name={NAME[slug]} tint={look.tint} sizes="(min-width: 1024px) 34vw, (min-width: 640px) 47vw, 90vw" coverFraction={wide ? undefined : SHELF_COVER_FRACTION} />
                   ) : (
-                    <div aria-hidden className="absolute inset-0" style={{ background: `radial-gradient(ellipse at 50% 30%, ${look.tint} 0%, transparent 65%), linear-gradient(170deg, #0f1c16 0%, #07110b 100%)` }} />
+                    <div aria-hidden className="absolute inset-0" style={{ background: `radial-gradient(ellipse at 50% 30%, ${look.tint} 0%, transparent 65%), linear-gradient(170deg, rgb(var(--vp-panel)) 0%, rgb(var(--vp-surface-low)) 100%)` }} />
                   )}
                 </div>
                 <div className={`flex flex-1 flex-col p-6 ${wide ? "lg:justify-center lg:p-10" : ""}`}>
                   <p className="flex items-center gap-2.5">
-                    <span className="flex h-8 w-8 items-center justify-center rounded-xl border border-emerald-deep/30 bg-emerald-deep/10 text-emerald-bright">
+                    <span className="flex h-8 w-8 items-center justify-center rounded-xl border border-glow-deep/30 bg-glow-deep/10 text-glow">
                       <Icon aria-hidden className="h-4 w-4" strokeWidth={1.7} />
                     </span>
-                    <span className="font-serif text-[21px] font-medium leading-tight text-fg-hi transition-colors group-hover:text-emerald-bright">{NAME[slug]}</span>
+                    <span className="font-serif text-[21px] font-medium leading-tight text-fg-hi transition-colors group-hover:text-glow">{NAME[slug]}</span>
                   </p>
                   <p className="mt-3 flex-1 text-[14.5px] leading-relaxed text-fg-mid">{SHELF_COPY[slug].blurb}</p>
                   <p className="mt-5 flex items-center justify-between text-[12px] font-semibold uppercase tracking-[0.14em] text-fg-fade">
                     <span>{c ? `${c.bookCount} ${c.bookCount === 1 ? "title" : "titles"}` : "Browse the shelf"}</span>
-                    <ArrowUpRight aria-hidden className="h-4 w-4 text-fg-soft transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-emerald-bright" />
+                    <ArrowUpRight aria-hidden className="h-4 w-4 text-fg-soft transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-glow" />
                   </p>
                 </div>
               </Link>

@@ -235,12 +235,12 @@ test.describe("the newsletter popup stays out of the reader's way", () => {
     await page.clock.fastForward(15_000);
     await expect(quickView, "the popup opened on top of the quick view").toHaveCount(1);
     const heading = page.locator('[role="dialog"] h2').first();
-    await expect(heading).not.toHaveText(/Newsletter/);
+    await expect(heading).not.toHaveText(/newsletter/i);
 
     // Close the quick view; the next quiet-moment check opens the popup.
     await page.keyboard.press("Escape");
     await page.clock.fastForward(4_000);
-    const popup = page.getByRole("dialog", { name: /Newsletter/ });
+    const popup = page.getByRole("dialog", { name: /newsletter/i });
     test.skip((await popup.count()) === 0, "popup not eligible in this environment (/api/popup said no) — the deferral itself is asserted above");
     await expect(popup).toBeVisible();
     expect(await lockState(page)).toMatchObject({ html: "hidden", inert: true });

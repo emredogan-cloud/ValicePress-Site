@@ -1,0 +1,117 @@
+.section {
+  padding: clamp(3rem, 7vw, 6.5rem) var(--gutter) clamp(2.5rem, 5vw, 5rem);
+  overflow: hidden;
+}
+.section h2 {
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: clamp(1.8rem, 3vw, 3rem);
+  font-weight: 560;
+  line-height: 1.1;
+  letter-spacing: -0.018em;
+}
+.row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2.2rem clamp(1rem, 2.4vw, 2.6rem);
+  margin-top: clamp(1.4rem, 2.6vw, 2.6rem);
+}
+.row a {
+  display: block;
+}
+.row a:hover h3 {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+.row h3 {
+  margin: 0.9rem 0 0.2rem;
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: 1.35rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+.row p,
+.note {
+  font-size: 1.0625rem;
+  line-height: 1.42;
+  color: rgb(var(--vp-ink-soft));
+}
+.note {
+  margin-top: clamp(1.6rem, 2.6vw, 2.4rem);
+}
+
+/* The niche: the thing, the board it stands on, and the window's light over both. */
+.niche {
+  position: relative;
+  display: block;
+  aspect-ratio: 8 / 9;
+  overflow: hidden;
+  isolation: isolate;
+  background: rgb(var(--vp-ground));
+  transition: background-color 0.6s;
+}
+.niche::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 3px;
+  background: rgb(var(--vp-ink) / 0.18);
+}
+.niche img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  /* The cut-outs are 4:5 with air at the top; the niche shows the lower part. */
+  object-fit: cover;
+  object-position: 50% 100%;
+  transition: filter 0.5s;
+}
+/* At night the things stand in the dark with a little moon behind them. */
+:root[data-light="night"] .niche {
+  background: radial-gradient(62% 58% at 50% 60%, rgb(var(--vp-ink) / 0.16), rgb(var(--vp-ink) / 0)) rgb(var(--vp-ground));
+}
+:root[data-light="night"] .niche img {
+  filter: brightness(0.72) saturate(0.9);
+}
+:root[data-light="night"] .row a:is(:hover, :focus-visible) .niche img {
+  filter: none;
+}
+.niche::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: -6% -18% 4%;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
+  filter: blur(5px) saturate(1.15);
+  mix-blend-mode: screen;
+  mask: radial-gradient(closest-side, #000 62%, #0000);
+  opacity: 0;
+  transform: translate(-26%, -10%) skewY(17deg) scale(1.04);
+  transition:
+    opacity 0.5s,
+    transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+/* The three windows are fetched when the pointer or the keyboard first reaches the row. */
+.row:is(:hover, :focus-within) .niche::before {
+  background-image: var(--glass);
+}
+.row a:is(:hover, :focus-visible) .niche::before {
+  opacity: 0.62;
+  transform: translate(0, 0) skewY(17deg) scale(1.12);
+}
+
+@media (max-width: 820px), (max-aspect-ratio: 1/1) {
+  .row {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .niche,
+  .niche::before,
+  .niche img {
+    transition: none;
+  }
+}

@@ -21,7 +21,7 @@ export function CategoriesBackground() {
         className="absolute -top-[280px] left-1/2 h-[700px] w-[1200px] -translate-x-1/2 rounded-full"
         style={{
           background:
-            "radial-gradient(ellipse, rgba(22, 199, 132, 0.13) 0%, rgba(22, 199, 132, 0.045) 38%, transparent 70%)",
+            "radial-gradient(ellipse, rgb(var(--vp-glow-deep) / 0.13) 0%, rgb(var(--vp-glow-deep) / 0.045) 38%, transparent 70%)",
           filter: "blur(14px)",
         }}
       />
@@ -31,7 +31,7 @@ export function CategoriesBackground() {
         className="absolute left-[-220px] top-[40%] h-[560px] w-[560px] rounded-full"
         style={{
           background:
-            "radial-gradient(circle, rgba(51, 240, 170, 0.07) 0%, transparent 62%)",
+            "radial-gradient(circle, rgb(var(--vp-glow) / 0.07) 0%, transparent 62%)",
           filter: "blur(18px)",
         }}
       />
@@ -39,7 +39,7 @@ export function CategoriesBackground() {
         className="absolute right-[-200px] top-[52%] h-[520px] w-[520px] rounded-full"
         style={{
           background:
-            "radial-gradient(circle, rgba(94, 156, 245, 0.05) 0%, rgba(51, 240, 170, 0.05) 40%, transparent 70%)",
+            "radial-gradient(circle, rgba(94, 156, 245, 0.05) 0%, rgb(var(--vp-glow) / 0.05) 40%, transparent 70%)",
           filter: "blur(18px)",
         }}
       />
@@ -49,7 +49,7 @@ export function CategoriesBackground() {
         className="absolute inset-x-0 top-[58%] h-[280px]"
         style={{
           background:
-            "linear-gradient(180deg, transparent 0%, rgba(22, 199, 132, 0.05) 45%, transparent 100%)",
+            "linear-gradient(180deg, transparent 0%, rgb(var(--vp-glow-deep) / 0.05) 45%, transparent 100%)",
           filter: "blur(22px)",
         }}
       />
@@ -59,7 +59,7 @@ export function CategoriesBackground() {
         className="absolute -bottom-[240px] left-1/2 h-[500px] w-[1100px] -translate-x-1/2 rounded-full"
         style={{
           background:
-            "radial-gradient(ellipse, rgba(22, 199, 132, 0.08) 0%, transparent 60%)",
+            "radial-gradient(ellipse, rgb(var(--vp-glow-deep) / 0.08) 0%, transparent 60%)",
           filter: "blur(20px)",
         }}
       />
@@ -69,13 +69,13 @@ export function CategoriesBackground() {
         {DUST.map((d, i) => (
           <span
             key={i}
-            className="catalog-dust absolute h-[3px] w-[3px] rounded-full bg-emerald-bright"
+            className="catalog-dust absolute h-[3px] w-[3px] rounded-full bg-glow"
             style={
               {
                 left: d.left,
                 top: d.top,
                 animationDelay: `${d.delay}s`,
-                boxShadow: "0 0 6px rgba(51, 240, 170, 0.7)",
+                boxShadow: "0 0 6px rgb(var(--vp-glow) / 0.7)",
                 ["--dust-x" as string]: d.dustX,
               } as React.CSSProperties
             }

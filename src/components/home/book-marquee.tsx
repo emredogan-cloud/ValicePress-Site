@@ -49,7 +49,12 @@ export interface MarqueeBook {
 const CARD_ADVANCE = 216 + 26;
 const PIXELS_PER_SECOND = 34;
 
-export function BookMarquee({ books }: { books: MarqueeBook[] }) {
+export interface ShelfCategory {
+  slug: string;
+  name: string;
+}
+
+export function BookMarquee({ books, categories = [] }: { books: MarqueeBook[]; categories?: ShelfCategory[] }) {
   /**
    * A book with no cover in the asset manifest is left off the shelf rather
    * than rendered as a hole. `bookCoverSrc` also returns null for art whose
@@ -77,23 +82,15 @@ export function BookMarquee({ books }: { books: MarqueeBook[] }) {
   ];
 
   return (
-    <section data-scroller className="relative overflow-hidden py-12 sm:py-16" aria-labelledby="shelf-heading">
+    <section data-scroller className="relative overflow-hidden py-[clamp(2.5rem,5vw,5rem)]" aria-labelledby="shelf-heading">
       <ImageDeferrer />
-      <div className="mx-auto w-full max-w-[1700px] px-6 lg:px-12 xl:px-16 2xl:px-20">
-        <h2
-          id="shelf-heading"
-          className="text-[10px] font-semibold uppercase tracking-[0.3em] text-emerald-bright/70 sm:text-[11px]"
-        >
-          The shelf
+      <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-3 px-[var(--gutter)]">
+        <h2 id="shelf-heading" className="font-serif text-[clamp(1.8rem,3vw,3rem)] font-[560] leading-[1.1] tracking-[-0.018em] text-balance">
+          {`${books.length} books on one long shelf`}
         </h2>
-        <p className="mt-2.5 max-w-[560px] text-[14px] leading-relaxed text-fg-soft sm:text-[15px]">
-          {/* Not "every book Valice Press publishes". It was, until the
-              public-domain series came off the storefront on 2026-09-12 for
-              the Paddle domain review and the shelf went from twenty-seven
-              books to twelve — at which point the line was a claim the shelf
-              no longer kept. This wording is true at either size. */}
-          What&apos;s on the Valice Press shelf right now, moving past. Pick one up.
-        </p>
+        <Link href="/books" className="py-1 font-bold underline decoration-1 underline-offset-[0.22em] hover:decoration-2">
+          See them all
+        </Link>
       </div>
 
       {/* The wrapper is `<MarqueeMotion>`: it owns the speed, and nothing
@@ -113,66 +110,70 @@ export function BookMarquee({ books }: { books: MarqueeBook[] }) {
             <ul
               key={li}
               aria-hidden={l.hidden || undefined}
-              className="flex shrink-0 list-none gap-4 pe-4 sm:gap-5 sm:pe-5 xl:gap-[26px] xl:pe-[26px]"
+              className="flex shrink-0 list-none"
             >
               {l.copy.map((b) => (
-                <li key={`${li}-${b.slug}`} className="shrink-0">
+                <li key={`${li}-${b.slug}`} className="w-[166px] shrink-0 sm:w-[190px] lg:w-[210px] xl:w-[242px]">
+                  {/*
+                    FEWER BOOKS, BIGGER BOOKS. The first shelf put 12+ covers on a desktop screen at 132px each: a
+                    contact sheet, not a bookshelf. Now about 7.7 are visible at 1854px, 6.0 at 1280, 4.0 at 768 and
+                    2.3 at 390.
+
+                    THE BOARD THEY STAND ON is each card's own lower edge. The space between two books is padding
+                    inside the card, not a gap between cards, so the edges meet and the board runs on without a break,
+                    across the seam of the loop too.
+                  */}
                   <Link
                     href={`/books/${b.slug}`}
                     tabIndex={l.hidden ? -1 : undefined}
-                    /*
-                      FEWER BOOKS, BIGGER BOOKS. The old shelf put 12+ covers
-                      on a desktop screen at 132px each, which is a contact
-                      sheet, not a bookshelf. Measured targets at these sizes:
-                      ~7.7 visible at 1854px, ~6.0 at 1280, ~4.0 at 768,
-                      ~2.3 at 390.
-                    */
-                    className="group/card block w-[150px] focus-visible:outline-none sm:w-[170px] lg:w-[190px] xl:w-[216px]"
+                    className="group/card block focus-visible:outline-none"
                   >
-                    <div className="relative aspect-[2/3] overflow-hidden rounded-lg border border-white/[0.07] bg-[#07110b] shadow-[0_12px_28px_-18px_rgba(0,0,0,0.9)] transition-[transform,border-color] duration-300 group-hover/card:-translate-y-1 group-hover/card:border-emerald-bright/30 group-focus-visible/card:ring-2 group-focus-visible/card:ring-[#33f0aa] motion-reduce:transition-none motion-reduce:group-hover/card:translate-y-0">
-                      {/*
-                        A plain <img> against a pre-built 264px thumbnail,
-                        deliberately — not next/image.
+                    <span className="block border-b-[3px] border-ink/25 pe-4 pt-2 sm:pe-5 xl:pe-[26px]">
+                      <span className="relative block aspect-[2/3] origin-bottom overflow-hidden rounded-[2px] bg-surface-low shadow-[5px_0_9px_-5px_rgb(0_0_0/0.55)] transition-transform duration-300 group-hover/card:-translate-y-1.5 group-focus-visible/card:outline-[3px] group-focus-visible/card:-outline-offset-[3px] group-focus-visible/card:outline-glow motion-reduce:transition-none motion-reduce:group-hover/card:translate-y-0">
+                        {/*
+                          A plain <img> against a pre-built 264px thumbnail,
+                          deliberately — not next/image.
 
-                        `next/image` emits a fifteen-entry srcset up to 3840w
-                        for every cover and falls back to `src=…&w=3840`. Fifty
-                        four of those on one page is fifty four optimiser
-                        round-trips for pictures rendered 132px wide, and it
-                        locked the renderer up hard enough that screenshots
-                        timed out. These are fixed-size thumbnails of local
-                        files: one static 2x asset each, 15 KB, is the whole
-                        job.
+                          `next/image` emits a fifteen-entry srcset up to 3840w
+                          for every cover and falls back to `src=…&w=3840`. Fifty
+                          four of those on one page is fifty four optimiser
+                          round-trips for pictures rendered 132px wide, and it
+                          locked the renderer up hard enough that screenshots
+                          timed out. These are fixed-size thumbnails of local
+                          files: one static 2x asset each, 15 KB, is the whole
+                          job.
 
-                        THE FILE IS ASKED FOR WHEN THE CARD IS ABOUT TO BE SEEN, not
-                        when the browser decides it is "near": `src` is a 1x1
-                        placeholder and `data-src` the real address, swapped in by
-                        `<ImageDeferrer>` (mounted once, at the top of this section). On a slow link
-                        Chrome widens `loading="lazy"` to a few thousand pixels, so
-                        these twelve (~550 kB) were requested 1.7 s in, while the
-                        hero photograph — the page's largest paint — was still
-                        arriving; `fetchpriority="low"` alone changed nothing over
-                        HTTP/1.1. See `image-deferrer.tsx` for the measurement.
-                      */}
-                      {/* eslint-disable-next-line @next/next/no-img-element -- see above: fixed-size local thumbnail, next/image is the regression here */}
-                      <img
-                        src={DEFERRED_IMAGE_PLACEHOLDER}
-                        data-src={b.cover}
-                        alt={l.hidden ? "" : `${b.title} — cover`}
-                        width={432}
-                        height={648}
-                        fetchPriority="low"
-                        decoding="async"
-                        className="h-full w-full object-cover"
-                      />
-                      {/* No JavaScript, no <ImageDeferrer>: the real file, drawn over the placeholder. */}
-                      <noscript>
-                        {/* eslint-disable-next-line @next/next/no-img-element -- as above */}
-                        <img src={b.cover} alt="" width={432} height={648} className="absolute inset-0 h-full w-full object-cover" />
-                      </noscript>
-                    </div>
-                    <p className="mt-3 line-clamp-2 text-[13px] leading-snug text-fg-mid transition-colors group-hover/card:text-fg-hi sm:text-[14px]">
+                          THE FILE IS ASKED FOR WHEN THE CARD IS ABOUT TO BE SEEN, not
+                          when the browser decides it is "near": `src` is a 1x1
+                          placeholder and `data-src` the real address, swapped in by
+                          `<ImageDeferrer>` (mounted once, at the top of this section). On a slow link
+                          Chrome widens `loading="lazy"` to a few thousand pixels, so
+                          these twelve (~550 kB) were requested 1.7 s in, while the
+                          hero photograph — the page's largest paint — was still
+                          arriving; `fetchpriority="low"` alone changed nothing over
+                          HTTP/1.1. See `image-deferrer.tsx` for the measurement.
+                        */}
+                        {/* eslint-disable-next-line @next/next/no-img-element -- see above: fixed-size local thumbnail, next/image is the regression here */}
+                        <img
+                          src={DEFERRED_IMAGE_PLACEHOLDER}
+                          data-src={b.cover}
+                          alt={l.hidden ? "" : `${b.title} — cover`}
+                          width={432}
+                          height={648}
+                          fetchPriority="low"
+                          decoding="async"
+                          className="h-full w-full object-cover"
+                        />
+                        {/* No JavaScript, no <ImageDeferrer>: the real file, drawn over the placeholder. */}
+                        <noscript>
+                          {/* eslint-disable-next-line @next/next/no-img-element -- as above */}
+                          <img src={b.cover} alt="" width={432} height={648} className="absolute inset-0 h-full w-full object-cover" />
+                        </noscript>
+                      </span>
+                    </span>
+                    <span className="mt-3 line-clamp-2 pe-4 text-[1.0625rem] leading-snug text-fg-mid group-hover/card:text-ink group-hover/card:underline group-hover/card:decoration-1 group-hover/card:underline-offset-[0.2em]">
                       {b.title}
-                    </p>
+                    </span>
                   </Link>
                 </li>
               ))}
@@ -184,14 +185,28 @@ export function BookMarquee({ books }: { books: MarqueeBook[] }) {
         <div
           aria-hidden
           className="pointer-events-none absolute inset-y-0 left-0 w-16 sm:w-28"
-          style={{ background: "linear-gradient(90deg, #050705 0%, rgba(5,7,5,0) 100%)" }}
+          style={{ background: "linear-gradient(90deg, rgb(var(--vp-ground)) 0%, rgb(var(--vp-ground)/0) 100%)" }}
         />
         <div
           aria-hidden
           className="pointer-events-none absolute inset-y-0 right-0 w-16 sm:w-28"
-          style={{ background: "linear-gradient(270deg, #050705 0%, rgba(5,7,5,0) 100%)" }}
+          style={{ background: "linear-gradient(270deg, rgb(var(--vp-ground)) 0%, rgb(var(--vp-ground)/0) 100%)" }}
         />
       </MarqueeMotion>
+
+      {categories.length > 0 && (
+        <nav aria-label="Books by category" className="mt-8 px-[var(--gutter)] sm:mt-10">
+          <ul className="flex flex-wrap gap-x-7 gap-y-1">
+            {categories.map((c) => (
+              <li key={c.slug}>
+                <Link href={`/categories/${c.slug}`} className="inline-block py-1 underline decoration-1 underline-offset-[0.22em] hover:decoration-2">
+                  {c.name}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )}
     </section>
   );
 }

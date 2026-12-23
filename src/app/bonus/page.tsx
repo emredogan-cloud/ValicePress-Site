@@ -138,7 +138,7 @@ export default function BonusPage() {
                 Mara&rsquo;s tested brown-butter peach cobbler recipe.
               </p>
 
-              <div className="mt-6 border-t border-white/[0.07] pt-5">
+              <div className="mt-6 border-t border-ink/[0.07] pt-5">
                 <p className="text-[0.66rem] font-semibold uppercase tracking-[0.22em] text-[var(--bonus-accent)]">
                   Free bonus
                 </p>
@@ -165,7 +165,7 @@ export default function BonusPage() {
                 books. Unsubscribe any time. See our{" "}
                 <Link
                   href="/privacy"
-                  className="underline decoration-white/25 underline-offset-2 transition-colors hover:text-fg-soft"
+                  className="underline decoration-ink/25 underline-offset-2 transition-colors hover:text-fg-soft"
                 >
                   privacy policy
                 </Link>

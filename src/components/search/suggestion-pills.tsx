@@ -32,7 +32,7 @@ export function SuggestionPills({
       <p className="inline-flex items-center gap-1.5 text-[12px] lg:text-[11px] font-semibold uppercase tracking-[0.2em] text-fg-soft">
         <Sparkles
           aria-hidden
-          className="h-3 w-3 text-emerald-bright"
+          className="h-3 w-3 text-glow"
           strokeWidth={2.2}
         />
         <span>Try searching for</span>
@@ -44,11 +44,11 @@ export function SuggestionPills({
           <Link
             key={s}
             href={`/search?q=${encodeURIComponent(s)}`}
-            className="group inline-flex items-center gap-1.5 rounded-full border border-white/[0.08] bg-white/[0.03] px-3 py-1.5 text-xs text-fg-mid transition-all hover:-translate-y-0.5 hover:border-emerald-bright/30 hover:bg-emerald-bright/8 hover:text-fg-hi hover:shadow-[0_8px_24px_-8px_rgba(51,240,170,0.3)]"
+            className="group inline-flex items-center gap-1.5 rounded-full border border-ink/[0.08] bg-ink/[0.03] px-3 py-1.5 text-xs text-fg-mid transition-all hover:-translate-y-0.5 hover:border-glow/30 hover:bg-glow/8 hover:text-fg-hi hover:shadow-[0_8px_24px_-8px_rgb(var(--vp-glow)/0.3)]"
           >
             <Search
               aria-hidden
-              className="h-3 w-3 text-fg-fade transition-colors group-hover:text-emerald-bright"
+              className="h-3 w-3 text-fg-fade transition-colors group-hover:text-glow"
               strokeWidth={2.4}
             />
             <span>{s}</span>

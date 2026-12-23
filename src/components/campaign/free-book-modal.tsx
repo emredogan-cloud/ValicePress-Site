@@ -253,7 +253,7 @@ export function FreeBookModal({
         describedBy={descId}
         size="lg"
         panelClassName={[
-          "!border-[rgba(214,178,102,0.28)] !bg-[#0c1813] shadow-2xl",
+          "!border-[rgba(214,178,102,0.28)] !bg-panel shadow-2xl",
           reduced ? "" : "free-book-modal-in",
         ].join(" ")}
       >
@@ -272,7 +272,7 @@ export function FreeBookModal({
               card that was clicked, so the wrong book cannot appear here.
               --------------------------------------------------------------- */}
           <aside
-            className="border-b border-white/5 p-6 sm:border-b-0 sm:border-r"
+            className="border-b border-ink/5 p-6 sm:border-b-0 sm:border-r"
             style={{ background: "rgba(255,255,255,0.02)" }}
           >
             <div className="mx-auto w-[140px] overflow-hidden rounded-lg shadow-lg sm:w-[160px]">
@@ -391,7 +391,7 @@ export function FreeBookModal({
                     aria-invalid={error ? true : undefined}
                     aria-describedby={error ? "free-book-error" : undefined}
                     placeholder="you@example.com"
-                    className="mt-2 w-full rounded-xl border border-white/10 bg-black/30 px-3.5 py-2.5 text-[15px] text-fg-hi placeholder:text-fg-fade focus:border-[#d6b266]/60 focus:outline-none focus:ring-2 focus:ring-[#d6b266]/25"
+                    className="mt-2 w-full rounded-xl border border-ink/10 bg-black/30 px-3.5 py-2.5 text-[15px] text-fg-hi placeholder:text-fg-fade focus:border-[#d6b266]/60 focus:outline-none focus:ring-2 focus:ring-[#d6b266]/25"
                   />
                 </div>
 
@@ -411,7 +411,7 @@ export function FreeBookModal({
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
                     placeholder="Anything you'd like us to know — another title you're after, a format question, or nothing at all."
-                    className="mt-2 w-full resize-y rounded-xl border border-white/10 bg-black/30 px-3.5 py-2.5 text-[14px] text-fg-hi placeholder:text-fg-fade focus:border-[#d6b266]/60 focus:outline-none focus:ring-2 focus:ring-[#d6b266]/25"
+                    className="mt-2 w-full resize-y rounded-xl border border-ink/10 bg-black/30 px-3.5 py-2.5 text-[14px] text-fg-hi placeholder:text-fg-fade focus:border-[#d6b266]/60 focus:outline-none focus:ring-2 focus:ring-[#d6b266]/25"
                   />
                 </div>
 
@@ -420,7 +420,7 @@ export function FreeBookModal({
                     type="checkbox"
                     checked={consent}
                     onChange={(e) => setConsent(e.target.checked)}
-                    className="mt-0.5 h-4 w-4 shrink-0 rounded border-white/20 bg-black/30 accent-[#d6b266]"
+                    className="mt-0.5 h-4 w-4 shrink-0 rounded border-ink/20 bg-black/30 accent-[#d6b266]"
                   />
                   <span>
                     Email me occasionally about new books and editions. Optional
@@ -572,7 +572,7 @@ function SuccessPanel({
         )}
       </p>
 
-      <div className="mt-5 rounded-xl border border-white/8 bg-white/[0.02] p-4">
+      <div className="mt-5 rounded-xl border border-ink/8 bg-ink/[0.02] p-4">
         <p className="text-[13px] leading-relaxed text-fg-mid">
           If you have time after reading, we&apos;d be grateful for an honest
           review on Amazon. Reviews are completely optional and do not affect

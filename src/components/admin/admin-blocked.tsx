@@ -4,7 +4,7 @@ import type { AdminBlocked as Blocked } from "@/lib/admin/context";
 export function AdminBlocked({ ctx }: { ctx: Blocked }) {
   return (
     <section aria-labelledby="admin-blocked-title" className="mx-auto max-w-xl py-16 text-center">
-      <p className="text-[12px] font-semibold uppercase tracking-[0.3em] text-emerald-bright">Admin</p>
+      <p className="text-[12px] font-semibold uppercase tracking-[0.3em] text-glow">Admin</p>
       <h1 id="admin-blocked-title" className="mt-4 font-serif text-[30px] font-medium text-fg-hi">
         {ctx.title}
       </h1>

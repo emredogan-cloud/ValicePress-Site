@@ -106,7 +106,7 @@ export function NextStepsGrid() {
   return (
     <section aria-labelledby="next-steps-heading">
       <header className="max-w-2xl">
-        <p className="text-[12px] lg:text-[11px] font-semibold uppercase tracking-[0.3em] text-emerald-bright">
+        <p className="text-[12px] lg:text-[11px] font-semibold uppercase tracking-[0.3em] text-glow">
           Keep going
         </p>
         <h2
@@ -129,13 +129,13 @@ export function NextStepsGrid() {
           >
             <div
               aria-hidden
-              className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-emerald-bright/30 to-transparent"
+              className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-glow/30 to-transparent"
             />
             <NextStepLink step={step}>
               <span className="home-icon-tile">{step.icon}</span>
 
               <span className="min-w-0 flex-1">
-                <span className="block font-serif text-[17px] font-medium leading-tight text-fg-hi transition-colors group-hover:text-emerald-bright">
+                <span className="block font-serif text-[17px] font-medium leading-tight text-fg-hi transition-colors group-hover:text-glow">
                   {step.label}
                 </span>
                 <span className="mt-0.5 block truncate text-xs text-fg-soft">
@@ -146,13 +146,13 @@ export function NextStepsGrid() {
               {step.external ? (
                 <ArrowUpRight
                   aria-hidden
-                  className="h-4 w-4 flex-shrink-0 text-fg-soft transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-emerald-bright"
+                  className="h-4 w-4 flex-shrink-0 text-fg-soft transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-glow"
                   strokeWidth={1.8}
                 />
               ) : (
                 <ArrowRight
                   aria-hidden
-                  className="h-4 w-4 flex-shrink-0 text-fg-soft transition-all duration-300 group-hover:translate-x-0.5 group-hover:text-emerald-bright"
+                  className="h-4 w-4 flex-shrink-0 text-fg-soft transition-all duration-300 group-hover:translate-x-0.5 group-hover:text-glow"
                   strokeWidth={1.8}
                 />
               )}

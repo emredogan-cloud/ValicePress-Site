@@ -45,7 +45,7 @@ export function OrdersFilterBar({
     <div className="home-glass relative overflow-hidden rounded-[20px] p-3 sm:p-4">
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-emerald-bright/35 to-transparent"
+        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-glow/35 to-transparent"
       />
 
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
@@ -61,7 +61,7 @@ export function OrdersFilterBar({
             onChange={(e) => onQuery(e.target.value)}
             placeholder="Search orders…"
             aria-label="Search orders"
-            className="h-11 w-full rounded-full border border-white/[0.08] bg-white/[0.03] pl-10 pr-4 text-sm text-fg-hi outline-none transition-colors placeholder:text-fg-soft focus:border-emerald-bright/40 focus:bg-white/[0.05]"
+            className="h-11 w-full rounded-full border border-ink/[0.08] bg-ink/[0.03] pl-10 pr-4 text-sm text-fg-hi outline-none transition-colors placeholder:text-fg-soft focus:border-glow/40 focus:bg-ink/[0.05]"
           />
         </label>
 
@@ -102,10 +102,10 @@ function GlassSelect<T extends string>({
         aria-label={ariaLabel}
         value={value}
         onChange={(e) => onChange(e.target.value as T)}
-        className="h-11 w-full cursor-pointer appearance-none rounded-full border border-white/[0.08] bg-white/[0.03] pl-4 pr-10 text-sm text-fg-hi outline-none transition-colors hover:border-white/[0.14] focus:border-emerald-bright/40"
+        className="h-11 w-full cursor-pointer appearance-none rounded-full border border-ink/[0.08] bg-ink/[0.03] pl-4 pr-10 text-sm text-fg-hi outline-none transition-colors hover:border-ink/[0.14] focus:border-glow/40"
       >
         {options.map((o) => (
-          <option key={o.value} value={o.value} className="bg-[#0c1813] text-fg-hi">
+          <option key={o.value} value={o.value} className="bg-panel text-fg-hi">
             {o.label}
           </option>
         ))}

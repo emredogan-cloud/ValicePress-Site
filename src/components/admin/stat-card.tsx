@@ -39,14 +39,14 @@ export function StatCard<T>({
         stat.state === "error"
           ? "border-[#ff7a7a]/30 bg-[#ff7a7a]/[0.05]"
           : accent && stat.state === "ok"
-            ? "border-emerald-bright/30 bg-emerald-bright/[0.06]"
-            : "border-white/[0.06] bg-white/[0.02]"
+            ? "border-glow/30 bg-glow/[0.06]"
+            : "border-ink/[0.06] bg-ink/[0.02]"
       }`}
     >
       <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-fg-soft">{label}</p>
       {stat.state === "ok" ? (
         <>
-          <p className={`mt-2 font-serif text-[30px] leading-tight tabular-nums ${accent ? "text-emerald-bright" : "text-fg-hi"}`}>{value(stat.value)}</p>
+          <p className={`mt-2 font-serif text-[30px] leading-tight tabular-nums ${accent ? "text-glow" : "text-fg-hi"}`}>{value(stat.value)}</p>
           {sub && <p className="mt-1 text-[12px] text-fg-mid">{sub(stat.value)}</p>}
         </>
       ) : stat.state === "unavailable" ? (

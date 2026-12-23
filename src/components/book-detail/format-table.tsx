@@ -107,7 +107,7 @@ export function FormatTable({
         <div className={`grid ${hasPrint ? "lg:grid-cols-[minmax(0,_1fr)_minmax(0,_260px)]" : ""}`}>
           <div className="p-5 sm:p-8">
             <header className="flex items-start gap-4">
-              <span aria-hidden className="mt-1 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/[0.08] bg-white/[0.03] text-emerald-bright">
+              <span aria-hidden className="mt-1 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-ink/[0.08] bg-ink/[0.03] text-glow">
                 <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M12 3 3 8l9 5 9-5-9-5zM3 12.5l9 5 9-5M3 17l9 5 9-5" />
                 </svg>
@@ -120,7 +120,7 @@ export function FormatTable({
               </div>
             </header>
 
-            <ul className="mt-6 divide-y divide-white/[0.06] border-t border-white/[0.06]">
+            <ul className="mt-6 divide-y divide-ink/[0.06] border-t border-ink/[0.06]">
               {formats.map((f) => {
                 const href = amazonHref(f);
                 const buyable = f.availability === "available";
@@ -134,7 +134,7 @@ export function FormatTable({
                     key={`${f.format}-${f.fulfillment}`}
                     className="flex flex-wrap items-center gap-x-5 gap-y-3 py-5"
                   >
-                    <span aria-hidden className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-white/[0.08] bg-white/[0.03] text-fg-mid">
+                    <span aria-hidden className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-ink/[0.08] bg-ink/[0.03] text-fg-mid">
                       <FormatGlyph format={f.format} />
                     </span>
 
@@ -196,7 +196,7 @@ export function FormatTable({
           {hasPrint && (
             // A note, not a landmark: it sits inside the editions section, and a complementary landmark
             // nested in another landmark is what screen-reader landmark lists get wrong.
-            <div role="note" className="flex gap-3 border-t border-white/[0.06] p-5 text-[13px] leading-relaxed text-fg-mid sm:p-8 lg:border-l lg:border-t-0">
+            <div role="note" className="flex gap-3 border-t border-ink/[0.06] p-5 text-[13px] leading-relaxed text-fg-mid sm:p-8 lg:border-l lg:border-t-0">
               <svg aria-hidden viewBox="0 0 24 24" className="mt-0.5 h-5 w-5 shrink-0 text-fg-soft" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z" />
                 <circle cx="7" cy="17.5" r="1.6" />

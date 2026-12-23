@@ -69,10 +69,10 @@ export function AnalyticsExclusionCard() {
     <article className="home-glass relative overflow-hidden rounded-[28px] p-6 sm:p-8">
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-emerald-bright/40 to-transparent"
+        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-glow/40 to-transparent"
       />
       <header className="flex items-start gap-4">
-        <span className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl border border-emerald-deep/30 bg-emerald-deep/10 text-emerald-bright">
+        <span className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl border border-glow-deep/30 bg-glow-deep/10 text-glow">
           <EyeOff aria-hidden className="h-5 w-5" strokeWidth={1.8} />
         </span>
         <div className="min-w-0 flex-1">

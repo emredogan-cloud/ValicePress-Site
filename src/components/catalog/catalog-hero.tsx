@@ -49,7 +49,7 @@ export function CatalogHero({
         className="pointer-events-none absolute left-1/2 top-1/2 -z-10 h-[480px] w-[920px] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-90"
         style={{
           background:
-            "radial-gradient(ellipse at center, rgba(22, 199, 132, 0.18) 0%, rgba(22, 199, 132, 0.06) 40%, transparent 70%)",
+            "radial-gradient(ellipse at center, rgb(var(--vp-glow-deep) / 0.18) 0%, rgb(var(--vp-glow-deep) / 0.06) 40%, transparent 70%)",
         }}
       />
 
@@ -61,13 +61,13 @@ export function CatalogHero({
         {dust.map((d, i) => (
           <span
             key={i}
-            className="catalog-dust absolute bottom-0 block h-[3px] w-[3px] rounded-full bg-[#33f0aa]"
+            className="catalog-dust absolute bottom-0 block h-[3px] w-[3px] rounded-full bg-glow"
             style={
               {
                 left: d.left,
                 animationDelay: `${d.delay}s`,
                 ["--dust-x" as string]: d.xDrift,
-                boxShadow: "0 0 6px rgba(51, 240, 170, 0.7)",
+                boxShadow: "0 0 6px rgb(var(--vp-glow) / 0.7)",
                 opacity: 0,
               } as React.CSSProperties
             }
@@ -77,7 +77,7 @@ export function CatalogHero({
 
       <div className="mx-auto max-w-3xl">
         {/* Eyebrow */}
-        <p className="text-[12px] lg:text-[11px] font-semibold uppercase tracking-[0.3em] text-emerald-bright">
+        <p className="text-[12px] lg:text-[11px] font-semibold uppercase tracking-[0.3em] text-glow">
           Catalog
         </p>
 
@@ -88,12 +88,12 @@ export function CatalogHero({
             className="absolute h-6 w-6 rounded-full opacity-60"
             style={{
               background:
-                "radial-gradient(circle, rgba(51, 240, 170, 0.7) 0%, transparent 70%)",
+                "radial-gradient(circle, rgb(var(--vp-glow) / 0.7) 0%, transparent 70%)",
             }}
           />
           <span
             aria-hidden
-            className="catalog-diamond block h-2 w-2 rounded-[1px] bg-[#33f0aa]"
+            className="catalog-diamond block h-2 w-2 rounded-[1px] bg-glow"
             style={{ transform: "rotate(45deg)" }}
           />
         </div>

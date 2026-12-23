@@ -11,7 +11,7 @@ import { BookOpen, ShoppingCart } from "lucide-react";
  * primary "Browse the catalog" CTA with book icon + arrow.
  *
  * Pure Server Component; the breathing glow on the ring uses the
- * existing `home-hero-pedestal` keyframe family for consistency.
+ * shared `breathing-aura`.
  */
 export function EmptyCartCard() {
   return (
@@ -20,7 +20,7 @@ export function EmptyCartCard() {
         {/* Top emerald edge line */}
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#33f0aa]/45 to-transparent"
+          className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-glow/45 to-transparent"
         />
 
         {/* Card-internal radial bloom backdrop */}
@@ -29,7 +29,7 @@ export function EmptyCartCard() {
           className="pointer-events-none absolute left-1/2 top-1/2 -z-10 h-[420px] w-[520px] -translate-x-1/2 -translate-y-1/2 rounded-full"
           style={{
             background:
-              "radial-gradient(circle, rgba(22, 199, 132, 0.12) 0%, transparent 60%)",
+              "radial-gradient(circle, rgb(var(--vp-glow-deep) / 0.12) 0%, transparent 60%)",
           }}
         />
 
@@ -38,19 +38,19 @@ export function EmptyCartCard() {
           {/* Outer pulsing aura */}
           <div
             aria-hidden
-            className="home-hero-aura absolute left-1/2 top-1/2 h-[140px] w-[140px] rounded-full"
+            className="breathing-aura absolute left-1/2 top-1/2 h-[140px] w-[140px] rounded-full"
             style={{
               background:
-                "radial-gradient(circle, rgba(51, 240, 170, 0.45) 0%, transparent 65%)",
+                "radial-gradient(circle, rgb(var(--vp-glow) / 0.45) 0%, transparent 65%)",
             }}
           />
           {/* The thin glass ring */}
           <div
-            className="relative flex h-[88px] w-[88px] items-center justify-center rounded-full border border-emerald-bright/30 bg-white/[0.025] backdrop-blur-sm shadow-[inset_0_1px_0_rgba(255,255,255,0.05),0_0_24px_-6px_rgba(51,240,170,0.4)]"
+            className="relative flex h-[88px] w-[88px] items-center justify-center rounded-full border border-glow/30 bg-ink/[0.025] backdrop-blur-sm shadow-[inset_0_1px_0_rgba(255,255,255,0.05),0_0_24px_-6px_rgb(var(--vp-glow)/0.4)]"
           >
             <ShoppingCart
               aria-hidden
-              className="h-9 w-9 text-emerald-bright"
+              className="h-9 w-9 text-glow"
               strokeWidth={1.4}
             />
           </div>

@@ -1,34 +1,55 @@
 import { SITE_DESCRIPTION } from "@/lib/seo";
+import { DEFAULT_OG_IMAGE } from "@/lib/metadata";
 import { TWITTER_SITE } from "@/lib/social";
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono, Fraunces } from "next/font/google";
+import { Alegreya_Sans, Geist, Geist_Mono, Texturina } from "next/font/google";
 import { ClerkProvider } from "@clerk/nextjs";
 
 import { AnalyticsGate } from "@/components/analytics/analytics-gate";
 import { AssistantLauncher } from "@/components/assistant/assistant-launcher";
 import { CampaignRibbon } from "@/components/campaign/campaign-ribbon";
 import { WelcomePromoCard } from "@/components/campaign/welcome-promo-card";
+import { LightKeeper } from "@/components/light/light-keeper";
 import { NavigationPending } from "@/components/navigation/navigation-pending";
 import { NewsletterPopup } from "@/components/newsletter/newsletter-popup";
+import { CLERK_APPEARANCE } from "@/lib/clerk-appearance";
+import { LIGHT_SCRIPT } from "@/lib/light";
 import { getSiteUrl } from "@/lib/site-url";
 
 import "./globals.css";
 
+/*
+ * THE TYPE. Texturina for headings: a blackletter that learned to read, cut by a
+ * pen and drawn with an optical size, so it is sturdy in a menu and sharp at 80px.
+ * Alegreya Sans, a humanist face from the same calligraphic hand, for text.
+ *
+ * Geist is what the pages not yet rebuilt are set in. It is not preloaded: a page
+ * that uses it fetches it, and the pages that do not never pay for it.
+ */
+const texturina = Texturina({
+  variable: "--font-serif",
+  subsets: ["latin"],
+  axes: ["opsz"],
+  display: "swap",
+});
+
+const alegreyaSans = Alegreya_Sans({
+  variable: "--font-text",
+  subsets: ["latin"],
+  weight: ["400", "700"],
+  display: "swap",
+});
+
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
+  preload: false,
 });
 
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
-});
-
-// Serif display face for headings — typography-forward, calm-literary (Roadmap §7)
-const fraunces = Fraunces({
-  variable: "--font-serif",
-  subsets: ["latin"],
-  display: "swap",
+  preload: false,
 });
 
 // `metadataBase` absolutizes every relative URL emitted by per-page
@@ -46,12 +67,12 @@ const fraunces = Fraunces({
  *     was therefore a no-op.
  *   - No `theme-color`, so Chrome's address bar stayed light above a near-black
  *     page.
- *   - See globals.css for the third (`color-scheme`) and for the document
- *     background that fixes white overscroll.
+ *   - See globals.css and light.css for the third (`color-scheme`) and for the
+ *     document background that fixes white overscroll.
  *
- * `#050705` is `--home-bg`, the cinematic ground the whole site sits on. Every
- * route renders inside `.cinematic-root`, so there is no light variant to
- * switch between and a single value is correct.
+ * `themeColor` is the night ground. The page's real ground depends on the clock
+ * and on the page, which a static tag cannot say: `<LightKeeper>` reads the
+ * painted colour and rewrites the tag. A browser without JavaScript keeps this.
  *
  * `maximumScale` and `userScalable` are deliberately NOT set. Suppressing
  * pinch-zoom fails WCAG 2.2 SC 1.4.4; one of the reference sites surveyed for
@@ -62,7 +83,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#050705",
+  themeColor: "#141c2a",
 };
 
 export const metadata: Metadata = {
@@ -83,6 +104,7 @@ export const metadata: Metadata = {
     siteName: "Valice Press",
     type: "website",
     locale: "en_US",
+    images: [DEFAULT_OG_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
@@ -121,8 +143,12 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${geistSans.variable} ${geistMono.variable} ${fraunces.variable} h-full antialiased`}
+      className={`${texturina.variable} ${alegreyaSans.variable} ${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
+      <head>
+        {/* Day or night, decided before the first paint. See `@/lib/light`. */}
+        <script dangerouslySetInnerHTML={{ __html: LIGHT_SCRIPT }} />
+      </head>
       <body className="min-h-full flex flex-col">
         {/*
           THE APP ROOT. Everything the visitor sees and can use lives in here,
@@ -147,7 +173,7 @@ export default function RootLayout({
              1x1 it is meant to be — invisible, but a real element in every
              layout snapshot. Focus-only padding keeps it a true zero-footprint
              control until a keyboard user reaches it. */
-          className="sr-only z-[100] rounded-full border border-emerald-bright/40 bg-[#0a1410] text-sm font-medium text-fg-hi focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:px-5 focus:py-3"
+          className="chrome sr-only z-[100] rounded-[3px_3px_14px_3px] bg-ink font-text text-[1.0625rem] font-bold text-on-ink focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:px-5 focus:py-3"
         >
           Skip to content
         </a>
@@ -158,6 +184,7 @@ export default function RootLayout({
           <style>{`[data-reveal],[data-reveal-stagger]>*{opacity:1!important;transform:none!important}`}</style>
         </noscript>
         {children}
+        <LightKeeper />
         {/* A thin line while a page the visitor asked for is on its way. Book pages have no
             loading screen (that would make a missing book answer 200, not 404), so this is
             their "your tap was heard". See <NavigationPending>. */}
@@ -197,6 +224,8 @@ export default function RootLayout({
   if (!publishableKey) return tree;
 
   return (
-    <ClerkProvider publishableKey={publishableKey}>{tree}</ClerkProvider>
+    <ClerkProvider publishableKey={publishableKey} appearance={CLERK_APPEARANCE}>
+      {tree}
+    </ClerkProvider>
   );
 }

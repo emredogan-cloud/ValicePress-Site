@@ -41,17 +41,17 @@ export default async function AdminLayout({ children }: { children: React.ReactN
     <div className="cinematic-root min-h-screen">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-emerald-bright focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-[#032015]"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-glow focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-on-glow"
       >
         Skip to content
       </a>
 
-      <header className="border-b border-white/[0.06]">
+      <header className="border-b border-ink/[0.06]">
         <div className="mx-auto flex max-w-[1320px] items-center justify-between gap-4 px-4 py-3 sm:px-6">
-          <Link href="/admin" prefetch={false} className="flex min-h-11 items-center gap-3 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-bright/60">
+          <Link href="/admin" prefetch={false} className="flex min-h-11 items-center gap-3 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-glow/60">
             <BrandMark size={32} priority />
             <span className="hidden font-serif text-[17px] text-fg-hi sm:inline">Valice Press</span>
-            <span className="rounded-full border border-emerald-bright/30 px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-emerald-bright">Admin</span>
+            <span className="rounded-full border border-glow/30 px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-glow">Admin</span>
           </Link>
           <div className="flex items-center gap-4 text-[13px]">
             {ctx.ok && <span className="hidden text-fg-soft sm:inline">Signed in as <span className="text-fg-hi">{ctx.email}</span></span>}

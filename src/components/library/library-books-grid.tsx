@@ -122,12 +122,12 @@ function ReadingProgressBar({
   return (
     <div className="px-1 pb-0.5">
       <div
-        className="h-[3px] w-full overflow-hidden rounded-full bg-white/[0.09]"
+        className="h-[3px] w-full overflow-hidden rounded-full bg-ink/[0.09]"
         role="img"
         aria-label={`${percent}% read, last on page ${progress.page}`}
       >
         <div
-          className="h-full rounded-full bg-[#16c784]"
+          className="h-full rounded-full bg-glow-deep"
           style={{ width: `${percent}%` }}
         />
       </div>
@@ -151,7 +151,7 @@ function LibraryTile({ entry }: { entry: LibraryEntry }) {
 
       <Link
         href={`/books/${entry.book.slug}`}
-        className="relative block aspect-[2/3] overflow-hidden rounded-[14px] border border-white/[0.08] bg-[#0a1410] shadow-[0_18px_36px_-14px_rgba(0,0,0,0.7)]"
+        className="relative block aspect-[2/3] overflow-hidden rounded-[14px] border border-ink/[0.08] bg-surface shadow-[0_18px_36px_-14px_rgba(0,0,0,0.7)]"
       >
         <CoverArt
           src={entry.book.coverSrc}
@@ -162,7 +162,7 @@ function LibraryTile({ entry }: { entry: LibraryEntry }) {
       </Link>
 
       <div className="mt-4 flex flex-1 flex-col gap-1 px-1 pb-1">
-        <h3 className="line-clamp-2 font-serif text-[14px] font-medium leading-snug text-fg-hi transition-colors group-hover:text-emerald-bright">
+        <h3 className="line-clamp-2 font-serif text-[14px] font-medium leading-snug text-fg-hi transition-colors group-hover:text-glow">
           {entry.book.title}
         </h3>
         {entry.book.subtitle && (
@@ -201,7 +201,7 @@ function LibraryTile({ entry }: { entry: LibraryEntry }) {
             <p className="inline-flex items-center gap-2 text-xs text-fg-mid">
               <span
                 aria-hidden
-                className="inline-block h-2 w-2 animate-pulse rounded-full bg-[#33f0aa] shadow-[0_0_6px_#33f0aa]"
+                className="inline-block h-2 w-2 animate-pulse rounded-full bg-glow shadow-[0_0_6px_rgb(var(--vp-glow))]"
               />
               Preparing your copy…
             </p>
@@ -219,13 +219,13 @@ function LibraryListRow({ entry }: { entry: LibraryEntry }) {
     <article className="home-glass relative flex items-center gap-4 overflow-hidden rounded-[16px] p-3 sm:gap-5 sm:p-4">
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#33f0aa]/25 to-transparent"
+        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-glow/25 to-transparent"
       />
 
       {/* Mini cover — w-14 keeps it row-height friendly */}
       <Link
         href={`/books/${entry.book.slug}`}
-        className="relative h-20 w-14 flex-shrink-0 overflow-hidden rounded-md border border-white/[0.08] bg-[#0a1410]"
+        className="relative h-20 w-14 flex-shrink-0 overflow-hidden rounded-md border border-ink/[0.08] bg-surface"
       >
         <CoverArt
           src={entry.book.coverSrc}
@@ -239,7 +239,7 @@ function LibraryListRow({ entry }: { entry: LibraryEntry }) {
       <div className="min-w-0 flex-1">
         <Link
           href={`/books/${entry.book.slug}`}
-          className="block font-serif text-base font-medium leading-tight text-fg-hi transition-colors hover:text-emerald-bright"
+          className="block font-serif text-base font-medium leading-tight text-fg-hi transition-colors hover:text-glow"
         >
           {entry.book.title}
         </Link>
@@ -290,7 +290,7 @@ function LibraryListRow({ entry }: { entry: LibraryEntry }) {
           <span className="inline-flex items-center gap-1.5 text-xs text-fg-mid">
             <span
               aria-hidden
-              className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#33f0aa]"
+              className="h-1.5 w-1.5 animate-pulse rounded-full bg-glow"
             />
             Preparing…
           </span>

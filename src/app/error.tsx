@@ -68,7 +68,7 @@ export default function GlobalError({
           </p>
 
           {process.env.NODE_ENV !== "production" && error.message && (
-            <pre className="mt-8 w-full max-w-lg overflow-x-auto rounded-[14px] border border-dashed border-white/[0.1] bg-white/[0.02] p-4 text-left font-mono text-xs text-fg-mid">
+            <pre className="mt-8 w-full max-w-lg overflow-x-auto rounded-[14px] border border-dashed border-ink/[0.1] bg-ink/[0.02] p-4 text-left font-mono text-xs text-fg-mid">
               {error.message}
             </pre>
           )}

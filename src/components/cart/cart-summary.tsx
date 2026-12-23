@@ -70,7 +70,7 @@ export function CartSummary({
       {/* Top emerald edge line */}
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#33f0aa]/45 to-transparent"
+        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-glow/45 to-transparent"
       />
 
       <h2 id="order-summary-heading" className="text-[12px] lg:text-[11px] font-semibold uppercase tracking-[0.2em] text-fg-soft">
@@ -85,7 +85,7 @@ export function CartSummary({
       ) : (
         <>
           {/* Line items count */}
-          <div className="mt-6 flex items-baseline justify-between border-b border-white/[0.06] pb-4 text-sm">
+          <div className="mt-6 flex items-baseline justify-between border-b border-ink/[0.06] pb-4 text-sm">
             <span className="text-fg-mid" data-summary-count={itemCount}>
               {itemCount} {itemCount === 1 ? "book" : "books"}
             </span>
@@ -98,9 +98,9 @@ export function CartSummary({
               line so the reader can see WHY the total is lower than the books
               added up, and what it is called. */}
           {bundleName && bundleDiscountCents > 0 && (
-            <div className="mt-4 flex items-baseline justify-between border-b border-emerald-bright/20 pb-4 text-sm">
-              <span className="text-emerald-bright">{bundleName}</span>
-              <span className="tabular-nums text-emerald-bright">
+            <div className="mt-4 flex items-baseline justify-between border-b border-glow/20 pb-4 text-sm">
+              <span className="text-glow">{bundleName}</span>
+              <span className="tabular-nums text-glow">
                 −{formatPrice(bundleDiscountCents, currency)}
               </span>
             </div>
@@ -137,7 +137,7 @@ export function CartSummary({
           {/* How buying works here. Stated plainly, because the reader arriving
               from a cart expects one button and will not find one. */}
           {itemCount > 1 && (
-            <p className="mt-7 rounded-xl border border-white/[0.08] bg-white/[0.02] px-4 py-3 text-xs leading-relaxed text-fg-soft">
+            <p className="mt-7 rounded-xl border border-ink/[0.08] bg-ink/[0.02] px-4 py-3 text-xs leading-relaxed text-fg-soft">
               Digital editions are bought one at a time — use the{" "}
               <span className="text-fg-hi">Buy</span> button on each book above.
               Each purchase is its own receipt and appears in your library straight
@@ -170,7 +170,7 @@ export function CartSummary({
       </div>
 
       {/* Trust microcopy — each claim stays whole when the line wraps */}
-      <div className="mt-7 border-t border-white/[0.06] pt-5">
+      <div className="mt-7 border-t border-ink/[0.06] pt-5">
         <p className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-center text-[12px] uppercase tracking-[0.2em] text-fg-fade lg:text-[11px]">
           <span className="whitespace-nowrap">✓ Lemon Squeezy · MoR</span>
           <span className="whitespace-nowrap">✓ Watermarked PDF</span>

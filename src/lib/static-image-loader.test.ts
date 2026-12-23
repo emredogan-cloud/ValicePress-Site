@@ -36,7 +36,7 @@ describe("staticImageLoader", () => {
   });
 
   it("never sends a request to the optimiser, whose monthly allowance can run out", () => {
-    for (const src of [cover, "/images/homepage/hero-featured-3344.webp", "/images/books/back/kwaidan.webp"]) {
+    for (const src of [cover, "/images/home/ledge/day.webp", "/images/books/back/kwaidan.webp"]) {
       for (const width of [16, 96, 256, 384, 640, 1080, 3840]) {
         expect(staticImageLoader({ src, width })).not.toContain("/_next/image");
       }
@@ -44,7 +44,7 @@ describe("staticImageLoader", () => {
   });
 
   it("changes the URL with the width, as next/image expects of a loader", () => {
-    for (const src of [cover, "/images/homepage/hero-featured-3344.webp"]) {
+    for (const src of [cover, "/images/home/ledge/day.webp"]) {
       expect(staticImageLoader({ src, width: 400 })).not.toBe(src);
     }
   });

@@ -33,7 +33,7 @@ export interface CinematicHeroProps {
   /** Small uppercase label above the headline (e.g. "BLOG CATEGORY"). */
   eyebrow: string;
 
-  /** Show the rotating-emerald diamond ornament under the eyebrow. */
+  /** Show the rotating-glow-mid diamond ornament under the eyebrow. */
   diamond?: boolean;
 
   /** Show drifting dust particles in the headline column background. */
@@ -150,7 +150,7 @@ export function CinematicHero({
     align ?? (variant === "with-panel" ? "left" : "center");
 
   const headlineClasses = [
-    "font-serif font-medium leading-[1.05] tracking-[-0.025em] text-[var(--home-text-hi,#e6e6e0)]",
+    "font-serif font-medium leading-[1.05] tracking-[-0.025em] text-[var(--home-text-hi,rgb(var(--vp-ink)))]",
     HEADLINE_SIZE_CLASSES[size],
   ].join(" ");
 
@@ -160,7 +160,7 @@ export function CinematicHero({
   const contentBlock = (
     <div className={`relative flex flex-col ${alignClasses}`}>
       {/* Eyebrow */}
-      <p className="text-[12px] lg:text-[11px] font-semibold uppercase tracking-[0.3em] text-emerald-bright">
+      <p className="text-[12px] lg:text-[11px] font-semibold uppercase tracking-[0.3em] text-glow">
         {eyebrow}
       </p>
 
@@ -176,12 +176,12 @@ export function CinematicHero({
             className="absolute h-6 w-6 rounded-full opacity-60"
             style={{
               background:
-                "radial-gradient(circle, rgba(51, 240, 170, 0.7) 0%, transparent 70%)",
+                "radial-gradient(circle, rgb(var(--vp-glow) / 0.7) 0%, transparent 70%)",
             }}
           />
           <span
             aria-hidden
-            className="catalog-diamond block h-2 w-2 rounded-[1px] bg-[#33f0aa]"
+            className="catalog-diamond block h-2 w-2 rounded-[1px] bg-glow"
             style={{ transform: "rotate(45deg)" }}
           />
         </div>
@@ -216,12 +216,12 @@ export function CinematicHero({
           {DUST_PARTICLES.map((p, i) => (
             <span
               key={i}
-              className="catalog-dust absolute h-1 w-1 rounded-full bg-[#33f0aa]"
+              className="catalog-dust absolute h-1 w-1 rounded-full bg-glow"
               style={{
                 left: p.left,
                 bottom: p.bottom,
                 animationDelay: p.delay,
-                boxShadow: "0 0 6px rgba(51, 240, 170, 0.7)",
+                boxShadow: "0 0 6px rgb(var(--vp-glow) / 0.7)",
                 ["--dust-x" as string]: p.dustX,
               }}
             />
@@ -252,7 +252,7 @@ export function CinematicHero({
       {/* Top emerald edge line — same accent every hero panel uses */}
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-x-0 top-0 z-20 h-px bg-gradient-to-r from-transparent via-[#33f0aa]/40 to-transparent"
+        className="pointer-events-none absolute inset-x-0 top-0 z-20 h-px bg-gradient-to-r from-transparent via-glow/40 to-transparent"
       />
       {panel}
     </div>

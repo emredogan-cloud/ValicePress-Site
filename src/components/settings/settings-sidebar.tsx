@@ -93,7 +93,7 @@ export function SettingsSidebar({
       >
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-emerald-bright/40 to-transparent"
+          className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-glow/40 to-transparent"
         />
 
         <p className="mb-3 px-3 pt-2 text-[12px] lg:text-[10px] font-semibold uppercase tracking-[0.3em] text-fg-soft">
@@ -138,7 +138,7 @@ function SidebarItem({ item }: { item: NavItem }) {
         className="flex w-full cursor-not-allowed items-center gap-3 rounded-[14px] px-3 py-2.5 text-sm text-fg-fade"
       >
         {inner}
-        <span className="rounded-full border border-white/[0.08] bg-white/[0.03] px-2 py-0.5 text-[12px] lg:text-[9px] font-semibold uppercase tracking-[0.18em] text-fg-soft">
+        <span className="rounded-full border border-ink/[0.08] bg-ink/[0.03] px-2 py-0.5 text-[12px] lg:text-[9px] font-semibold uppercase tracking-[0.18em] text-fg-soft">
           Soon
         </span>
       </button>
@@ -148,8 +148,8 @@ function SidebarItem({ item }: { item: NavItem }) {
   const isActive = item.active === true;
   const className = `flex w-full items-center gap-3 rounded-[14px] px-3 py-2.5 text-sm transition-all ${
     isActive
-      ? "bg-gradient-to-b from-[#0e3a28] to-[#0a2c1f] text-emerald-bright shadow-[inset_0_1px_0_rgba(51,240,170,0.15),0_0_14px_-2px_rgba(51,240,170,0.35)]"
-      : "text-fg-mid hover:bg-white/[0.03] hover:text-fg-hi"
+      ? "bg-gradient-to-b from-panel-hi to-panel-hi text-glow shadow-[inset_0_1px_0_rgb(var(--vp-glow)/0.15),0_0_14px_-2px_rgb(var(--vp-glow)/0.35)]"
+      : "text-fg-mid hover:bg-ink/[0.03] hover:text-fg-hi"
   }`;
 
   // `aria-current` only on the active LINK (not anchor jumps).
@@ -171,7 +171,7 @@ function MemberCard({ memberSince }: { memberSince: Date | null }) {
     <div className="home-glass relative overflow-hidden rounded-[28px] p-5">
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-emerald-bright/40 to-transparent"
+        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-glow/40 to-transparent"
       />
 
       {/* Bloom backdrop — emerald aura around the crown */}
@@ -180,14 +180,14 @@ function MemberCard({ memberSince }: { memberSince: Date | null }) {
         className="absolute -right-6 -top-6 h-24 w-24 rounded-full opacity-60"
         style={{
           background:
-            "radial-gradient(circle, rgba(51,240,170,0.35) 0%, transparent 70%)",
+            "radial-gradient(circle, rgb(var(--vp-glow)/0.35) 0%, transparent 70%)",
         }}
       />
 
       <div className="relative">
         <Crown
           aria-hidden
-          className="h-5 w-5 text-emerald-bright"
+          className="h-5 w-5 text-glow"
           strokeWidth={1.6}
         />
         <p className="mt-3 font-serif text-[18px] font-medium leading-tight text-fg-hi">

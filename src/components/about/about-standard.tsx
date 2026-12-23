@@ -11,7 +11,7 @@ export function AboutStandard() {
   return (
     <section aria-labelledby="standard-heading">
       <header className="max-w-2xl">
-        <p className="text-[12px] font-semibold uppercase tracking-[0.3em] text-emerald-bright lg:text-[11px]">The standard</p>
+        <p className="text-[12px] font-semibold uppercase tracking-[0.3em] text-glow lg:text-[11px]">The standard</p>
         <h2 id="standard-heading" className="mt-3 font-serif text-[32px] font-medium leading-tight tracking-[-0.02em] text-fg-hi sm:text-[40px]">
           Books that show their evidence
         </h2>
@@ -26,8 +26,8 @@ export function AboutStandard() {
             <span aria-hidden className="font-serif text-sm text-fg-fade">0{i + 1}</span>
             <h3 className="mt-4 font-serif text-[22px] font-medium leading-tight text-fg-hi">{s.title}</h3>
             <p className="mt-3 flex-1 text-[14.5px] leading-relaxed text-fg-mid">{s.body}</p>
-            <p className="mt-5 border-t border-white/[0.07] pt-4 text-[13px] leading-snug text-fg-soft">
-              <Link href={`/books/${s.example.slug}`} className="font-medium text-emerald-bright underline decoration-emerald-bright/30 underline-offset-4 hover:decoration-emerald-bright">
+            <p className="mt-5 border-t border-ink/[0.07] pt-4 text-[13px] leading-snug text-fg-soft">
+              <Link href={`/books/${s.example.slug}`} className="font-medium text-glow underline decoration-glow/30 underline-offset-4 hover:decoration-glow">
                 {s.example.label}
               </Link>
             </p>

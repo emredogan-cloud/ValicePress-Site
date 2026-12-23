@@ -17,7 +17,7 @@ export function OrderActionBar() {
     >
       <Link
         href="/account/library"
-        className="inline-flex h-11 items-center justify-center rounded-full border border-white/[0.1] bg-white/[0.03] px-6 text-sm font-medium tracking-tight text-fg-hi transition-all hover:-translate-y-0.5 hover:border-emerald-bright/40 hover:bg-emerald-bright/8 hover:shadow-[0_8px_18px_-6px_rgba(51,240,170,0.3)]"
+        className="inline-flex h-11 items-center justify-center rounded-full border border-ink/[0.1] bg-ink/[0.03] px-6 text-sm font-medium tracking-tight text-fg-hi transition-all hover:-translate-y-0.5 hover:border-glow/40 hover:bg-glow/8 hover:shadow-[0_8px_18px_-6px_rgb(var(--vp-glow)/0.3)]"
       >
         Back to library
       </Link>

@@ -35,7 +35,7 @@ export function Breadcrumbs({
               {crumb.href && !isLast ? (
                 <Link
                   href={crumb.href}
-                  className="transition-colors hover:text-emerald-bright"
+                  className="transition-colors hover:text-glow"
                 >
                   {crumb.name}
                 </Link>
@@ -48,7 +48,7 @@ export function Breadcrumbs({
                 </span>
               )}
               {!isLast && (
-                <span aria-hidden className="text-emerald-bright">
+                <span aria-hidden className="text-glow">
                   /
                 </span>
               )}

@@ -21,7 +21,7 @@ export function DeskScene() {
         className="absolute inset-0"
         style={{
           background:
-            "radial-gradient(ellipse at 70% 60%, #0e2419 0%, #07110b 60%, #050a08 100%)",
+            "radial-gradient(ellipse at 70% 60%, rgb(var(--vp-panel-hi)) 0%, rgb(var(--vp-surface-low)) 60%, rgb(var(--vp-ground-deep)) 100%)",
         }}
       />
 
@@ -31,7 +31,7 @@ export function DeskScene() {
         className="absolute right-[20%] top-[15%] h-[280px] w-[280px] rounded-full"
         style={{
           background:
-            "radial-gradient(circle, rgba(51, 240, 170, 0.45) 0%, rgba(22, 199, 132, 0.18) 35%, transparent 70%)",
+            "radial-gradient(circle, rgb(var(--vp-glow) / 0.45) 0%, rgb(var(--vp-glow-deep) / 0.18) 35%, transparent 70%)",
           filter: "blur(4px)",
         }}
       />
@@ -42,7 +42,7 @@ export function DeskScene() {
         className="absolute right-[10%] top-[40%] h-[420px] w-[460px] rounded-full"
         style={{
           background:
-            "radial-gradient(ellipse, rgba(255, 195, 110, 0.10) 0%, rgba(22, 199, 132, 0.06) 50%, transparent 75%)",
+            "radial-gradient(ellipse, rgba(255, 195, 110, 0.10) 0%, rgb(var(--vp-glow-deep) / 0.06) 50%, transparent 75%)",
           filter: "blur(12px)",
         }}
       />
@@ -57,13 +57,13 @@ export function DeskScene() {
       >
         <defs>
           <linearGradient id="crystalFace" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="rgba(51, 240, 170, 0.85)" />
-            <stop offset="55%" stopColor="rgba(22, 199, 132, 0.6)" />
-            <stop offset="100%" stopColor="rgba(7, 17, 11, 0.9)" />
+            <stop offset="0%" stopColor="rgb(var(--vp-glow) / 0.85)" />
+            <stop offset="55%" stopColor="rgb(var(--vp-glow-deep) / 0.6)" />
+            <stop offset="100%" stopColor="rgb(var(--vp-surface-low) / 0.9)" />
           </linearGradient>
           <linearGradient id="crystalEdge" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0%" stopColor="rgba(255, 255, 255, 0.7)" />
-            <stop offset="100%" stopColor="rgba(51, 240, 170, 0.2)" />
+            <stop offset="100%" stopColor="rgb(var(--vp-glow) / 0.2)" />
           </linearGradient>
         </defs>
 
@@ -101,7 +101,7 @@ export function DeskScene() {
         className="absolute right-[28%] top-0 h-[35%] w-[10%]"
         style={{
           background:
-            "linear-gradient(180deg, rgba(51, 240, 170, 0.18) 0%, transparent 100%)",
+            "linear-gradient(180deg, rgb(var(--vp-glow) / 0.18) 0%, transparent 100%)",
           filter: "blur(8px)",
           maskImage:
             "linear-gradient(180deg, rgba(0,0,0,0.8) 0%, transparent 100%)",
@@ -136,7 +136,7 @@ export function DeskScene() {
         className="pointer-events-none absolute inset-y-0 left-0 w-[20%]"
         style={{
           background:
-            "linear-gradient(90deg, rgba(7, 17, 11, 0.8) 0%, transparent 100%)",
+            "linear-gradient(90deg, rgb(var(--vp-surface-low) / 0.8) 0%, transparent 100%)",
         }}
       />
 
@@ -145,13 +145,13 @@ export function DeskScene() {
         <span
           key={i}
           aria-hidden
-          className="catalog-dust absolute h-[2px] w-[2px] rounded-full bg-emerald-bright"
+          className="catalog-dust absolute h-[2px] w-[2px] rounded-full bg-glow"
           style={
             {
               left: s.left,
               top: s.top,
               animationDelay: `${s.delay}s`,
-              boxShadow: "0 0 5px rgba(51, 240, 170, 0.9)",
+              boxShadow: "0 0 5px rgb(var(--vp-glow) / 0.9)",
               ["--dust-x" as string]: s.dustX,
             } as React.CSSProperties
           }

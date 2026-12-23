@@ -57,8 +57,8 @@ export function Field({
         id,
         "aria-invalid": Boolean(error),
         "aria-describedby": describedBy,
-        className: `w-full rounded-lg border bg-white/[0.02] px-3 text-sm text-fg-hi placeholder:text-fg-fade focus:outline-none focus:ring-2 focus:ring-emerald-bright/20 ${
-          error ? "border-[#ff7a7a]/60 focus:border-[#ff7a7a]" : "border-white/[0.1] focus:border-emerald-bright/40"
+        className: `w-full rounded-lg border bg-ink/[0.02] px-3 text-sm text-fg-hi placeholder:text-fg-fade focus:outline-none focus:ring-2 focus:ring-glow/20 ${
+          error ? "border-[#ff7a7a]/60 focus:border-[#ff7a7a]" : "border-ink/[0.1] focus:border-glow/40"
         }`,
       })}
       {hint && (
@@ -80,7 +80,7 @@ export function FormMessage({ state }: { state: EmailActionState }) {
   if (state.status === "idle") return null;
   if (state.status === "ok") {
     return (
-      <p role="status" className="rounded-lg border border-emerald-bright/30 bg-emerald-bright/[0.07] px-3 py-2 text-[13px] text-emerald-bright">
+      <p role="status" className="rounded-lg border border-glow/30 bg-glow/[0.07] px-3 py-2 text-[13px] text-glow">
         {state.message}
       </p>
     );
@@ -93,9 +93,9 @@ export function FormMessage({ state }: { state: EmailActionState }) {
 }
 
 export const primaryButton =
-  "inline-flex h-11 items-center justify-center rounded-lg bg-emerald-bright px-5 text-[13px] font-semibold text-[#03281b] transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-bright/60 disabled:cursor-not-allowed disabled:opacity-60";
+  "inline-flex h-11 items-center justify-center rounded-lg bg-glow px-5 text-[13px] font-semibold text-on-glow transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-glow/60 disabled:cursor-not-allowed disabled:opacity-60";
 export const secondaryButton =
-  "inline-flex h-11 items-center justify-center rounded-lg border border-white/[0.14] px-5 text-[13px] font-medium text-fg-hi transition-colors hover:border-emerald-bright/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-bright/60 disabled:cursor-not-allowed disabled:opacity-60";
+  "inline-flex h-11 items-center justify-center rounded-lg border border-ink/[0.14] px-5 text-[13px] font-medium text-fg-hi transition-colors hover:border-glow/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-glow/60 disabled:cursor-not-allowed disabled:opacity-60";
 export const dangerButton =
   "inline-flex h-11 items-center justify-center rounded-lg border border-[#ff7a7a]/40 px-5 text-[13px] font-semibold text-[#ff9b9b] transition-colors hover:bg-[#ff7a7a]/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff7a7a]/50 disabled:cursor-not-allowed disabled:opacity-60";
 export const inputHeight = "h-11";

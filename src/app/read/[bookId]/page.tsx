@@ -97,7 +97,7 @@ export default async function ReadBookPage({ params }: { params: Params }) {
               this one is still in the press.{" "}
               <Link
                 href="/account/library"
-                className="text-emerald-bright underline-offset-4 hover:underline"
+                className="text-glow underline-offset-4 hover:underline"
               >
                 Your library
               </Link>{" "}
@@ -170,7 +170,7 @@ function ReaderFallback({
         className="relative z-10 mx-auto max-w-2xl px-4 py-14 sm:py-24 sm:px-6"
       >
         <div className="flex flex-col items-center text-center">
-          <p className="text-[12px] lg:text-[11px] font-semibold uppercase tracking-[0.3em] text-emerald-bright">
+          <p className="text-[12px] lg:text-[11px] font-semibold uppercase tracking-[0.3em] text-glow">
             {eyebrow}
           </p>
 
@@ -180,12 +180,12 @@ function ReaderFallback({
               className="absolute h-6 w-6 rounded-full opacity-60"
               style={{
                 background:
-                  "radial-gradient(circle, rgba(51,240,170,0.7) 0%, transparent 70%)",
+                  "radial-gradient(circle, rgb(var(--vp-glow)/0.7) 0%, transparent 70%)",
               }}
             />
             <span
               aria-hidden
-              className="catalog-diamond block h-2 w-2 rounded-[1px] bg-[#33f0aa]"
+              className="catalog-diamond block h-2 w-2 rounded-[1px] bg-glow"
               style={{ transform: "rotate(45deg)" }}
             />
           </div>

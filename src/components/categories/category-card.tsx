@@ -33,7 +33,7 @@ export function CategoryCard({ item }: { item: CategoryCardData }) {
   return (
     <Link
       href={item.href}
-      className="group block rounded-[24px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-bright/60"
+      className="group block rounded-[24px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-glow/60"
     >
       {/*
         `@container`: the info row below adapts to the CARD's width, not the
@@ -48,7 +48,7 @@ export function CategoryCard({ item }: { item: CategoryCardData }) {
       <article className="home-card-hover home-glass @container relative aspect-[5/4] overflow-hidden rounded-[24px]">
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-x-0 top-0 z-20 h-px bg-gradient-to-r from-transparent via-emerald-bright/40 to-transparent"
+          className="pointer-events-none absolute inset-x-0 top-0 z-20 h-px bg-gradient-to-r from-transparent via-glow/40 to-transparent"
         />
 
         {/* Artwork — slow zoom on hover */}
@@ -76,7 +76,7 @@ export function CategoryCard({ item }: { item: CategoryCardData }) {
           className="pointer-events-none absolute inset-x-0 bottom-0 h-2/3"
           style={{
             background:
-              "linear-gradient(0deg, rgba(5,7,5,0.92) 0%, rgba(5,7,5,0.5) 42%, transparent 100%)",
+              "linear-gradient(0deg, rgb(var(--vp-ground)/0.92) 0%, rgb(var(--vp-ground)/0.5) 42%, transparent 100%)",
           }}
         />
 
@@ -86,7 +86,7 @@ export function CategoryCard({ item }: { item: CategoryCardData }) {
             desktop column from 1280px — the original single row is restored
             unchanged. */}
         <div className="absolute inset-x-0 bottom-0 z-10 flex flex-wrap items-end gap-2 p-4 @min-[228px]:flex-nowrap @min-[228px]:gap-3 sm:p-5">
-          <span className="order-2 flex h-9 w-9 flex-shrink-0 @min-[228px]:order-none items-center justify-center rounded-xl border border-emerald-deep/30 bg-emerald-deep/10 text-emerald-bright shadow-[0_0_12px_-2px_rgba(51,240,170,0.45)] backdrop-blur-sm transition-all duration-300 group-hover:border-emerald-bright/50 group-hover:bg-emerald-deep/20 group-hover:shadow-[0_0_18px_-2px_rgba(51,240,170,0.6)]">
+          <span className="order-2 flex h-9 w-9 flex-shrink-0 @min-[228px]:order-none items-center justify-center rounded-xl border border-glow-deep/30 bg-glow-deep/10 text-glow shadow-[0_0_12px_-2px_rgb(var(--vp-glow)/0.45)] backdrop-blur-sm transition-all duration-300 group-hover:border-glow/50 group-hover:bg-glow-deep/20 group-hover:shadow-[0_0_18px_-2px_rgb(var(--vp-glow)/0.6)]">
             <Icon aria-hidden className="h-[18px] w-[18px]" strokeWidth={1.8} />
           </span>
 
@@ -98,7 +98,7 @@ export function CategoryCard({ item }: { item: CategoryCardData }) {
                 hyphenation is also what a book would do. */}
             <h2
               lang="en"
-              className="font-serif text-[18px] font-medium leading-tight text-white transition-colors [overflow-wrap:anywhere] hyphens-auto group-hover:text-emerald-bright sm:text-[20px]"
+              className="font-serif text-[18px] font-medium leading-tight text-white transition-colors [overflow-wrap:anywhere] hyphens-auto group-hover:text-glow sm:text-[20px]"
             >
               {item.name}
             </h2>
@@ -109,7 +109,7 @@ export function CategoryCard({ item }: { item: CategoryCardData }) {
 
           <span
             aria-hidden
-            className="order-3 ml-auto flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full border border-white/[0.12] @min-[228px]:ml-0 bg-white/[0.04] text-white/70 backdrop-blur-sm transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:border-emerald-bright/50 group-hover:bg-emerald-bright/10 group-hover:text-emerald-bright"
+            className="order-3 ml-auto flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full border border-ink/[0.12] @min-[228px]:ml-0 bg-ink/[0.04] text-white/70 backdrop-blur-sm transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:border-glow/50 group-hover:bg-glow/10 group-hover:text-glow"
           >
             <ArrowUpRight className="h-4 w-4" strokeWidth={2} />
           </span>

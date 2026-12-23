@@ -14,7 +14,7 @@ export function SupportCard() {
     <article className="home-glass relative overflow-hidden rounded-[24px] p-6">
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-emerald-bright/40 to-transparent"
+        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-glow/40 to-transparent"
       />
 
       <header className="flex items-center gap-2.5">
@@ -33,7 +33,7 @@ export function SupportCard() {
 
       <a
         href="mailto:emre30283@gmail.com"
-        className="group mt-6 inline-flex items-center gap-2 rounded-full border border-white/[0.1] bg-white/[0.03] px-4 py-2 text-sm font-medium tracking-tight text-fg-hi transition-all hover:-translate-y-0.5 hover:border-emerald-bright/40 hover:bg-emerald-bright/8 hover:text-emerald-bright hover:shadow-[0_8px_18px_-6px_rgba(51,240,170,0.3)]"
+        className="group mt-6 inline-flex items-center gap-2 rounded-full border border-ink/[0.1] bg-ink/[0.03] px-4 py-2 text-sm font-medium tracking-tight text-fg-hi transition-all hover:-translate-y-0.5 hover:border-glow/40 hover:bg-glow/8 hover:text-glow hover:shadow-[0_8px_18px_-6px_rgb(var(--vp-glow)/0.3)]"
       >
         Contact support
         <ArrowUpRight

@@ -20,12 +20,12 @@ export function DiscoveryStrip() {
           className="absolute inset-x-0 top-1/2 h-px -translate-y-1/2"
           style={{
             background:
-              "linear-gradient(90deg, transparent, rgba(51,240,170,0.45), transparent)",
+              "linear-gradient(90deg, transparent, rgb(var(--vp-glow)/0.45), transparent)",
           }}
         />
         <div className="absolute inset-0 flex items-center justify-center">
           <span
-            className="catalog-diamond block h-2 w-2 rounded-[1px] bg-emerald-bright"
+            className="catalog-diamond block h-2 w-2 rounded-[1px] bg-glow"
             style={{ transform: "rotate(45deg)" }}
           />
         </div>

@@ -65,7 +65,7 @@ export function BlogShell({
                 {/* Soft glow divider between rows — fades out at the last item */}
                 <div
                   aria-hidden
-                  className="pointer-events-none absolute -bottom-12 left-1/2 h-px w-3/4 -translate-x-1/2 bg-gradient-to-r from-transparent via-white/[0.06] to-transparent last:hidden"
+                  className="pointer-events-none absolute -bottom-12 left-1/2 h-px w-3/4 -translate-x-1/2 bg-gradient-to-r from-transparent via-ink/[0.06] to-transparent last:hidden"
                 />
               </div>
             ))}
@@ -90,7 +90,7 @@ function EmptyResults({
   return (
     <div className="home-glass mx-auto max-w-md rounded-2xl px-8 py-12 text-center">
       <p className="font-serif text-lg text-fg-hi">
-        No posts in <span className="text-emerald-bright">{categoryName}</span> yet.
+        No posts in <span className="text-glow">{categoryName}</span> yet.
       </p>
       <p className="mt-2 text-sm text-fg-soft">
         New essays land when something is worth saying.

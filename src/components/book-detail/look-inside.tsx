@@ -71,7 +71,7 @@ export function LookInside({
     <section id="preview" aria-labelledby="look-inside-heading" className="mx-auto mt-10 max-w-[1180px] scroll-mt-36 px-4 sm:mt-14 sm:px-6">
       <div className="home-glass overflow-hidden rounded-[22px] p-5 sm:p-8 lg:grid lg:grid-cols-[minmax(0,_250px)_minmax(0,_1fr)] lg:items-center lg:gap-10">
         <div>
-          <p className="text-[12px] font-semibold uppercase tracking-[0.3em] text-emerald-bright lg:text-[11px]">Preview</p>
+          <p className="text-[12px] font-semibold uppercase tracking-[0.3em] text-glow lg:text-[11px]">Preview</p>
           <h2 id="look-inside-heading" className="mt-3 font-serif text-[34px] font-medium leading-tight text-fg-hi sm:text-[42px]">
             Look inside
           </h2>
@@ -84,7 +84,7 @@ export function LookInside({
           <button
             type="button"
             onClick={() => openAt(all[0].id)}
-            className="mt-6 inline-flex h-11 items-center gap-2 rounded-full border border-[#33f0aa]/45 px-6 text-[14px] font-medium text-emerald-bright transition-colors hover:bg-[#33f0aa]/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-bright"
+            className="mt-6 inline-flex h-11 items-center gap-2 rounded-full border border-glow/45 px-6 text-[14px] font-medium text-glow transition-colors hover:bg-glow/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-glow"
           >
             Read preview
             <span aria-hidden>→</span>
@@ -109,7 +109,7 @@ export function LookInside({
                   type="button"
                   onClick={() => openAt(t.id)}
                   aria-label={`Open: ${t.alt}`}
-                  className={`group relative block overflow-hidden rounded-[12px] border border-white/[0.08] bg-[#0a1410] transition-transform duration-300 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-bright sm:h-[290px] sm:w-auto ${
+                  className={`group relative block overflow-hidden rounded-[12px] border border-ink/[0.08] bg-surface transition-transform duration-300 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-glow sm:h-[290px] sm:w-auto ${
                     wide ? "w-[min(calc(100vw_-_128px),440px)]" : "h-[230px]"
                   }`}
                   style={{ aspectRatio: `${t.width} / ${t.height}` }}
@@ -168,7 +168,7 @@ function Viewer({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange} labelledBy="look-inside-viewer-title" size="xl">
-      <div className="flex items-center justify-between gap-3 border-b border-white/[0.07] px-4 py-2 sm:px-6">
+      <div className="flex items-center justify-between gap-3 border-b border-ink/[0.07] px-4 py-2 sm:px-6">
         <div className="min-w-0">
           <h2 id="look-inside-viewer-title" className="truncate font-serif text-[17px] text-fg-hi sm:text-[19px]">
             Look inside · {title}
@@ -215,7 +215,7 @@ function Viewer({
                 onClick={() => step(-1)}
                 disabled={index === 0}
                 aria-label="Previous picture"
-                className="absolute left-1 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-black/60 text-fg-hi backdrop-blur transition-opacity hover:bg-black/75 focus-visible:outline-2 focus-visible:outline-emerald-bright disabled:pointer-events-none disabled:opacity-0"
+                className="absolute left-1 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-black/60 text-fg-hi backdrop-blur transition-opacity hover:bg-black/75 focus-visible:outline-2 focus-visible:outline-glow disabled:pointer-events-none disabled:opacity-0"
               >
                 <ChevronLeft aria-hidden className="h-5 w-5" />
               </button>
@@ -224,7 +224,7 @@ function Viewer({
                 onClick={() => step(1)}
                 disabled={index === last}
                 aria-label="Next picture"
-                className="absolute right-1 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-black/60 text-fg-hi backdrop-blur transition-opacity hover:bg-black/75 focus-visible:outline-2 focus-visible:outline-emerald-bright disabled:pointer-events-none disabled:opacity-0"
+                className="absolute right-1 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-black/60 text-fg-hi backdrop-blur transition-opacity hover:bg-black/75 focus-visible:outline-2 focus-visible:outline-glow disabled:pointer-events-none disabled:opacity-0"
               >
                 <ChevronRight aria-hidden className="h-5 w-5" />
               </button>
@@ -241,8 +241,8 @@ function Viewer({
                 onClick={() => setIndex(i)}
                 aria-label={`Show picture ${i + 1}: ${t.caption || t.kind}`}
                 aria-current={i === index ? "true" : undefined}
-                className={`relative h-14 shrink-0 overflow-hidden rounded-md border transition-colors focus-visible:outline-2 focus-visible:outline-emerald-bright ${
-                  i === index ? "border-[#33f0aa]" : "border-white/[0.1] opacity-70 hover:opacity-100"
+                className={`relative h-14 shrink-0 overflow-hidden rounded-md border transition-colors focus-visible:outline-2 focus-visible:outline-glow ${
+                  i === index ? "border-glow" : "border-ink/[0.1] opacity-70 hover:opacity-100"
                 }`}
                 style={{ aspectRatio: `${t.width} / ${t.height}` }}
               >

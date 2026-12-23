@@ -48,14 +48,14 @@ export function ArticleRow({ post }: { post: BlogPostMeta }) {
             >
               {formatMetaDate(post.date)}
             </time>
-            <span aria-hidden className="text-emerald-bright">
+            <span aria-hidden className="text-glow">
               •
             </span>
-            <span className="text-emerald-bright">{post.category}</span>
+            <span className="text-glow">{post.category}</span>
           </p>
 
           {/* Title */}
-          <h2 className="mt-4 font-serif text-[28px] font-medium leading-[1.15] tracking-[-0.015em] text-fg-hi transition-colors group-hover:text-emerald-bright sm:text-[32px] lg:text-[36px]">
+          <h2 className="mt-4 font-serif text-[28px] font-medium leading-[1.15] tracking-[-0.015em] text-fg-hi transition-colors group-hover:text-glow sm:text-[32px] lg:text-[36px]">
             {post.title}
           </h2>
 
@@ -65,7 +65,7 @@ export function ArticleRow({ post }: { post: BlogPostMeta }) {
           </p>
 
           {/* Read more */}
-          <span className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-emerald-bright">
+          <span className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-glow">
             <span>Read more</span>
             <span
               aria-hidden

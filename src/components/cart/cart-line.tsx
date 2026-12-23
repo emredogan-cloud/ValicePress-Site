@@ -149,7 +149,7 @@ export function CartLine({
         href={`/books/${book.slug}`}
         aria-hidden
         tabIndex={-1}
-        className="relative h-24 w-16 flex-shrink-0 overflow-hidden rounded-md bg-[#0a1410] shadow-[0_8px_16px_-6px_rgba(0,0,0,0.6)]"
+        className="relative h-24 w-16 flex-shrink-0 overflow-hidden rounded-md bg-surface shadow-[0_8px_16px_-6px_rgba(0,0,0,0.6)]"
       >
         <CoverArt
           src={book.coverSrc}
@@ -163,7 +163,7 @@ export function CartLine({
       <div className="min-w-0 flex-1">
         <Link
           href={`/books/${book.slug}`}
-          className="block font-serif text-base font-medium leading-tight text-fg-hi transition-colors hover:text-emerald-bright"
+          className="block font-serif text-base font-medium leading-tight text-fg-hi transition-colors hover:text-glow"
         >
           {book.title}
         </Link>
@@ -187,7 +187,7 @@ export function CartLine({
         ) : !sellable ? (
           <p className="mt-2 text-xs leading-relaxed text-fg-soft">
             This book is no longer sold on this site, so it can&apos;t be bought from your cart. Remove it, or{" "}
-            <Link href={`/books/${book.slug}`} className="text-emerald-bright underline-offset-2 hover:underline">
+            <Link href={`/books/${book.slug}`} className="text-glow underline-offset-2 hover:underline">
               see where it is sold
             </Link>
             .
@@ -220,7 +220,7 @@ export function CartLine({
         onClick={onRemove}
         disabled={pending || busy}
         aria-label={`Remove ${book.title} from cart`}
-        className="flex h-11 w-11 flex-shrink-0 sm:h-9 sm:w-9 items-center justify-center rounded-full border border-white/[0.08] bg-white/[0.02] text-fg-soft transition-all hover:border-[#ff7a7a]/40 hover:bg-[#ff7a7a]/10 hover:text-[#ff9b9b] disabled:cursor-not-allowed disabled:opacity-50"
+        className="flex h-11 w-11 flex-shrink-0 sm:h-9 sm:w-9 items-center justify-center rounded-full border border-ink/[0.08] bg-ink/[0.02] text-fg-soft transition-all hover:border-[#ff7a7a]/40 hover:bg-[#ff7a7a]/10 hover:text-[#ff9b9b] disabled:cursor-not-allowed disabled:opacity-50"
       >
         <X aria-hidden className="h-4 w-4" />
       </button>

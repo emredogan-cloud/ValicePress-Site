@@ -18,7 +18,7 @@ export function LanternScene() {
         className="absolute inset-0"
         style={{
           background:
-            "radial-gradient(ellipse at 60% 55%, #0d2419 0%, #061410 60%, #050a08 100%)",
+            "radial-gradient(ellipse at 60% 55%, #0d2419 0%, #061410 60%, rgb(var(--vp-ground-deep)) 100%)",
         }}
       />
 
@@ -53,7 +53,7 @@ export function LanternScene() {
         className="absolute right-[25%] top-[40%] h-[400px] w-[440px] rounded-full"
         style={{
           background:
-            "radial-gradient(ellipse, rgba(51, 240, 170, 0.10) 0%, rgba(255, 195, 110, 0.06) 50%, transparent 75%)",
+            "radial-gradient(ellipse, rgb(var(--vp-glow) / 0.10) 0%, rgba(255, 195, 110, 0.06) 50%, transparent 75%)",
           filter: "blur(12px)",
         }}
       />
@@ -157,9 +157,9 @@ export function LanternScene() {
       >
         <defs>
           <linearGradient id="crystalGem" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="rgba(51, 240, 170, 0.8)" />
-            <stop offset="60%" stopColor="rgba(22, 199, 132, 0.55)" />
-            <stop offset="100%" stopColor="rgba(7, 17, 11, 0.85)" />
+            <stop offset="0%" stopColor="rgb(var(--vp-glow) / 0.8)" />
+            <stop offset="60%" stopColor="rgb(var(--vp-glow-deep) / 0.55)" />
+            <stop offset="100%" stopColor="rgb(var(--vp-surface-low) / 0.85)" />
           </linearGradient>
         </defs>
         <polygon
@@ -198,7 +198,7 @@ export function LanternScene() {
         className="pointer-events-none absolute inset-y-0 left-0 w-[18%]"
         style={{
           background:
-            "linear-gradient(90deg, rgba(7,17,11,0.75) 0%, transparent 100%)",
+            "linear-gradient(90deg, rgb(var(--vp-surface-low)/0.75) 0%, transparent 100%)",
         }}
       />
 
@@ -213,10 +213,10 @@ export function LanternScene() {
               left: s.left,
               top: s.top,
               animationDelay: `${s.delay}s`,
-              background: s.warm ? "#ffce8c" : "#33f0aa",
+              background: s.warm ? "#ffce8c" : "rgb(var(--vp-glow))",
               boxShadow: s.warm
                 ? "0 0 5px rgba(255, 206, 140, 0.85)"
-                : "0 0 5px rgba(51, 240, 170, 0.85)",
+                : "0 0 5px rgb(var(--vp-glow) / 0.85)",
               ["--dust-x" as string]: s.dustX,
             } as React.CSSProperties
           }

@@ -68,10 +68,10 @@ export function LargeSearchInput({
       role="search"
     >
       <div
-        className={`relative flex items-center rounded-full border bg-white/[0.03] backdrop-blur-md transition-all duration-300 ${
+        className={`relative flex items-center rounded-full border bg-ink/[0.03] backdrop-blur-md transition-all duration-300 ${
           focused
-            ? "border-emerald-bright/50 shadow-[0_0_0_4px_rgba(51,240,170,0.08),0_0_32px_-4px_rgba(51,240,170,0.5)]"
-            : "border-white/[0.08] shadow-[0_0_18px_-6px_rgba(51,240,170,0.2)]"
+            ? "border-glow/50 shadow-[0_0_0_4px_rgb(var(--vp-glow)/0.08),0_0_32px_-4px_rgb(var(--vp-glow)/0.5)]"
+            : "border-ink/[0.08] shadow-[0_0_18px_-6px_rgb(var(--vp-glow)/0.2)]"
         }`}
       >
         {/* Search icon */}
@@ -125,7 +125,7 @@ export function LargeSearchInput({
         {/* ⌘K shortcut chip — right */}
         <kbd
           aria-hidden
-          className="pointer-events-none absolute right-4 top-1/2 hidden -translate-y-1/2 items-center gap-1 rounded-md border border-white/[0.12] bg-white/[0.04] px-2 py-1 font-mono text-[12px] lg:text-[11px] font-medium text-fg-mid backdrop-blur-md sm:inline-flex"
+          className="pointer-events-none absolute right-4 top-1/2 hidden -translate-y-1/2 items-center gap-1 rounded-md border border-ink/[0.12] bg-ink/[0.04] px-2 py-1 font-mono text-[12px] lg:text-[11px] font-medium text-fg-mid backdrop-blur-md sm:inline-flex"
         >
           <span className="text-[12px] leading-none">⌘</span>
           <span>K</span>
