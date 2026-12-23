@@ -183,7 +183,10 @@ function AccountSlot() {
   return CLERK_CONFIGURED ? <ClerkAccount /> : <AccountLink />;
 }
 
-/** Without Clerk (local development): straight to the reader's own books. */
+/**
+ * Straight to the reader's own books, which asks a visitor to sign in. It stands here
+ * until Clerk has loaded, and stays when it never does (blocked, or no key).
+ */
 function AccountLink() {
   return (
     <Link href="/account/library" prefetch={false} aria-label="My library" className={CONTROL}>
@@ -195,7 +198,7 @@ function AccountLink() {
 function ClerkAccount() {
   const { isLoaded, isSignedIn } = useAuth();
 
-  if (!isLoaded) return <span aria-hidden className="h-11 w-11" />;
+  if (!isLoaded) return <AccountLink />;
 
   if (isSignedIn) {
     // "My library" (`/account/library`, what a reader has bought) opens the menu,
