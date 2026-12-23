@@ -1,5 +1,6 @@
 "use client";
 
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import Image, { type ImageLoaderProps } from "next/image";
 import { type KeyboardEvent, type MouseEvent, useCallback, useEffect, useRef, useState } from "react";
 
@@ -113,11 +114,11 @@ function Strip({
   const count = shelf.books.length;
   const name = shelf.category.name;
   return (
-    <section id={`shelf-${shelf.category.slug}`} aria-labelledby={headingId} className="scroll-mt-32 py-5 sm:py-7">
-      <div className="flex items-end justify-between gap-4 px-4 sm:px-6">
-        <h2 id={headingId} className="flex items-baseline gap-3 font-serif text-[20px] leading-tight text-[var(--lib-gold)] sm:text-[22px]">
+    <section id={`shelf-${shelf.category.slug}`} aria-labelledby={headingId} className="scroll-mt-36 py-6 sm:py-8">
+      <div className="flex items-end justify-between gap-4 px-[var(--gutter)]">
+        <h2 id={headingId} className="flex flex-wrap items-baseline gap-x-3 font-serif text-[clamp(1.5rem,2.2vw,2.1rem)] font-semibold leading-tight tracking-[-0.01em]">
           {name}
-          <span className="font-sans text-[12px] tabular-nums text-fg-soft">
+          <span className="font-text text-[1.0625rem] font-normal tracking-normal text-fg-mid">
             {count} {count === 1 ? "book" : "books"}
           </span>
         </h2>
@@ -130,9 +131,9 @@ function Strip({
               onClick={() => page(direction)}
               disabled={direction === -1 ? ends.start : ends.end}
               aria-label={direction === -1 ? `Earlier books on ${name}` : `Later books on ${name}`}
-              className="flex h-9 w-9 items-center justify-center rounded-full border border-white/[0.12] text-[var(--lib-gold)] transition-colors hover:bg-white/[0.06] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--lib-gold)] disabled:opacity-30"
+              className="flex h-11 w-11 items-center justify-center rounded-[2px_2px_12px_2px] shadow-[inset_0_0_0_2px_rgb(var(--vp-ink)/0.45)] transition-colors hover:bg-ink hover:text-on-ink disabled:pointer-events-none disabled:opacity-35"
             >
-              <span aria-hidden>{direction === -1 ? "←" : "→"}</span>
+              {direction === -1 ? <ChevronLeft aria-hidden className="h-5 w-5" /> : <ChevronRight aria-hidden className="h-5 w-5" />}
             </button>
           ))}
         </div>
@@ -142,7 +143,7 @@ function Strip({
         aria-labelledby={headingId}
         // `relative`: the strip is the containing block of its links' visually hidden text (`sr-only` is absolute), so
         // the strip clips it. Without it that text, at the far end of a long strip, widened the whole page on a phone.
-        className="relative mt-4 flex snap-x snap-mandatory gap-3 overflow-x-auto overscroll-x-contain scroll-px-4 px-4 pb-3 [scrollbar-width:none] sm:gap-4 sm:scroll-px-6 sm:px-6 [&::-webkit-scrollbar]:hidden"
+        className="relative mt-4 flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain scroll-px-[var(--gutter)] px-[var(--gutter)] pb-4 [scrollbar-width:none] sm:gap-6 [&::-webkit-scrollbar]:hidden"
       >
         {shelf.books.map((b) => (
           <li key={b.key} className={`${ITEM} shrink-0 snap-start`}>
@@ -151,10 +152,10 @@ function Strip({
               data-opens-in-place=""
               onClick={(e) => intercept(e, b.key, onOpen)}
               onKeyDown={arrows}
-              className="group block rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--lib-gold)]"
+              className="group block"
             >
               <span
-                className="relative block overflow-hidden rounded-[4px] bg-[#3d3024] shadow-[0_8px_24px_rgba(0,0,0,0.45)]"
+                className="relative block overflow-hidden rounded-[2px_3px_3px_2px] bg-ground-deep shadow-[0_10px_22px_-8px_rgb(0_0_0/0.6)]"
                 style={{ aspectRatio: `1 / ${b.aspect}` }}
               >
                 {b.item.coverSrc ? (
@@ -168,8 +169,8 @@ function Strip({
                   />
                 ) : null}
               </span>
-              <span className="mt-2 line-clamp-2 block text-[12.5px] leading-snug text-fg-hi">{b.item.title}</span>
-              <span className="block truncate text-[11.5px] text-fg-soft">
+              <span className="mt-3 line-clamp-2 block font-bold leading-snug group-hover:underline group-hover:underline-offset-[0.2em]">{b.item.title}</span>
+              <span className="block truncate text-fg-mid">
                 {b.item.author}
                 <span className="sr-only">. {offerLine(b)}.</span>
               </span>
@@ -190,7 +191,7 @@ export function LibraryStrips({
   onOpen: (key: string, via: OpenVia) => void;
 }) {
   return (
-    <div className="mx-auto max-w-[1440px] pb-6" data-library-strips="">
+    <div className="pb-[clamp(1.5rem,4vw,3.5rem)] pt-2" data-library-strips="">
       {shelves.map((shelf) => (
         <Strip key={shelf.category.slug} shelf={shelf} headingId={`shelf-${shelf.category.slug}-title`} onOpen={onOpen} />
       ))}

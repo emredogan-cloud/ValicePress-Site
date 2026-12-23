@@ -11,7 +11,20 @@ import { preload } from "react-dom";
  * the same request travels with every link to the page, and the home page fetched the
  * studio's opening pictures for people who never went there.
  */
-export function EarlyPicture({ src, type, srcSet, sizes }: { src: string; type: string; srcSet?: string; sizes?: string }) {
-  preload(src, { as: "image", type, imageSrcSet: srcSet, imageSizes: sizes, fetchPriority: "high" });
+export function EarlyPicture({
+  src,
+  type,
+  srcSet,
+  sizes,
+  media,
+}: {
+  src: string;
+  type: string;
+  srcSet?: string;
+  sizes?: string;
+  /** Where one of two pictures is shown: only the one this screen needs is asked for. */
+  media?: string;
+}) {
+  preload(src, { as: "image", type, imageSrcSet: srcSet, imageSizes: sizes, media, fetchPriority: "high" });
   return null;
 }

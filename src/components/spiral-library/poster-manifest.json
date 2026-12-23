@@ -1,6 +1,6 @@
 {
-  "capturedAt": "2026-12-22T06:34:02.506Z",
-  "source": "/library on a local build of this branch, its shelves read from scripts/catalog/valice-catalog.mjs (the books the database is loaded from); GPU",
+  "capturedAt": "2026-12-23T10:45:45.328Z",
+  "source": "http://localhost:3306/library",
   "shelves": [
     {
       "slug": "new",
@@ -33,6 +33,20 @@
         "black-ridge-the-far-side",
         "black-ridge-what-mercy-owes",
         "black-ridge-hold-the-end"
+      ]
+    },
+    {
+      "slug": "series-breaking-protocol",
+      "name": "Breaking Protocol",
+      "books": [
+        "second-opinion",
+        "motion-to-compel",
+        "hold-short",
+        "opposition-research",
+        "load-bearing",
+        "back-of-house",
+        "return-to-play",
+        "closed-set"
       ]
     }
   ]

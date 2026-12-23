@@ -30,11 +30,11 @@
  */
 import { connectionIsExpensive } from "@/lib/connection";
 
-import { type LibraryView, type ViewReason, canCreateWebGL2, chooseRenderMode, openingView } from "./render-mode";
+import { type LibraryView, type ViewReason, chooseRenderMode, openingView, probeWebGL2 } from "./render-mode";
 
 /** Where the reader's choice of view is kept: "3d" or "2d" (an older "list" reads as "2d"). */
 export const VIEW_KEY = "vp-library-view";
-/** A phone, held either way: a narrow screen, or a finger on a short one. Kept in step with `globals.css`. */
+/** A phone, held either way: a narrow screen, or a finger on a short one. Kept in step with `library.module.css`. */
 export const PHONE_QUERY = "(max-width: 767px), (pointer: coarse) and (max-height: 599px)";
 const REDUCED_MOTION = "(prefers-reduced-motion: reduce)";
 const COARSE_POINTER = "(pointer: coarse)";
@@ -111,7 +111,7 @@ export function probeDevice() {
   if (opening) return;
   const nav = navigator as Navigator & { deviceMemory?: number };
   const env = {
-    webgl2: canCreateWebGL2(document),
+    ...probeWebGL2(document),
     prefersReducedMotion: false, // motion is read live, in `readMode`
     saveData: connectionIsExpensive(),
     deviceMemoryGb: typeof nav.deviceMemory === "number" ? nav.deviceMemory : null,
@@ -185,7 +185,7 @@ export function failScene(reason: string) {
  */
 export function retryScene() {
   if (opening === null) return;
-  const webgl2 = canCreateWebGL2(document);
+  const { webgl2 } = probeWebGL2(document);
   opening = { ...opening, webgl2 };
   if (!webgl2) {
     retryFailed = true;

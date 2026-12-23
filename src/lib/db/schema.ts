@@ -869,7 +869,7 @@ export const libraryEvents = pgTable(
     event: text("event").notNull(),
     /** "3d" or "2d": the library the event happened in, where it is known. */
     view: text("view"),
-    /** library_mode: why that view (default, phone, chosen, no-webgl, save-data, low-memory, failed). */
+    /** library_mode: why that view (default, phone, chosen, no-webgl, no-gpu, save-data, low-memory, failed). */
     because: text("because"),
     /** library_mode, library_retry: why the 3D scene failed (context-lost, render-error, …). */
     reason: text("reason"),

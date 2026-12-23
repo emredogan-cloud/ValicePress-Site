@@ -151,6 +151,67 @@ export function cameraAt(p: number, frame: CameraFrame): { x: number; y: number;
   };
 }
 
+/* --------------------------------------------------------- the way in */
+
+/**
+ * THE WALK. The tower stands in a round hall at the end of a nave, and the page opens at
+ * the nave's door. Progress is −1 at the door and 0 at the top shelf; the reader walks
+ * straight down the middle, at the height of the eye that later looks at the shelf.
+ */
+
+/** From the tower's axis to the reader at the door. */
+export const DOOR_DISTANCE = 41;
+/** At the door the reader looks a little up, into the vault. */
+const DOOR_PITCH = (3.4 * Math.PI) / 180;
+
+/**
+ * The still picture of the first view (`library-poster.tsx`) is laid over the stage as
+ * `object-fit: cover`. The lens at the door does the same sum, so the live scene takes
+ * the picture's place without a jump: `aspect` and `fov` are the picture's own.
+ */
+export const DOOR_VIEW = {
+  wide: { aspect: 1920 / 920, fov: 41 },
+  tall: { aspect: 824 / 1240, fov: 58 },
+} as const;
+
+/** The lens at the door for a stage of that shape, in degrees. `tall`: the window is shown the tall picture. */
+export function doorLens(aspect: number, tall: boolean): number {
+  const view = tall ? DOOR_VIEW.tall : DOOR_VIEW.wide;
+  return (360 / Math.PI) * Math.atan(Math.tan((view.fov * Math.PI) / 360) * Math.min(1, view.aspect / aspect));
+}
+
+/** Where the reader stands and looks, and through which lens. */
+export interface Eye {
+  x: number;
+  y: number;
+  z: number;
+  /** Radians above the horizon. */
+  pitch: number;
+  /** Round the tower's axis: 0 looks down the nave at it. */
+  azimuth: number;
+  /** Vertical, in degrees. */
+  fov: number;
+}
+
+/** The reader at any progress, from the door (−1) to the last shelf (n − 1). `door`: the lens there. */
+export function eyeAt(p: number, frame: CameraFrame, door: number): Eye {
+  const at = cameraAt(Math.max(0, p), frame);
+  const pitch = Math.atan((at.lookY - at.y) / frame.distance);
+  if (p >= 0) return { x: at.x, y: at.y, z: at.z, pitch, azimuth: p * SPIRAL_STEP, fov: frame.fov };
+  // Quick at first, then slower and slower: the tower grows evenly to the eye, and the reader comes to rest before it.
+  const t = 1 - Math.min(1, -p);
+  const along = 1 - (1 - t) ** 1.7;
+  const eased = t * t * (3 - 2 * t);
+  return {
+    x: 0,
+    y: at.y,
+    z: lerp(DOOR_DISTANCE, frame.distance, along),
+    pitch: lerp(DOOR_PITCH, pitch, eased),
+    azimuth: 0,
+    fov: lerp(door, frame.fov, eased),
+  };
+}
+
 /* ------------------------------------------------------- turning a shelf */
 
 /** The steepest angle at which a cover still reads as a cover rather than a sliver. */
@@ -211,20 +272,38 @@ export function centreShowing(count: number, capacity: number, centre: number, j
 
 /* ---------------------------------------------------------------- scroll */
 
+/** The scroll a stage's track is made of, in CSS px: first the walk from the door, then a stretch per shelf. */
+export interface Track {
+  walk: number;
+  segment: number;
+}
+
 /**
- * Scroll progress through the shelves: 0 while the top shelf is in front, 1 at
- * the next, up to `shelfCount − 1`. `scrollTop` is how far the stage's track
- * has scrolled under the sticky top (CSS px); `segment` is the scroll a reader
- * spends per shelf.
+ * Scroll progress: −1 at the door, 0 when the top shelf is in front, 1 at the next, up
+ * to `shelfCount − 1`. `scrollTop` is how far the track has scrolled under the sticky top.
  */
-export function progressAt(scrollTop: number, segment: number, shelfCount: number): number {
+export function progressAt(scrollTop: number, { walk, segment }: Track, shelfCount: number): number {
+  if (scrollTop < walk) return Math.max(0, scrollTop) / walk - 1;
   if (shelfCount <= 1 || segment <= 0) return 0;
-  return clamp(scrollTop / segment, 0, shelfCount - 1);
+  return clamp((scrollTop - walk) / segment, 0, shelfCount - 1);
 }
 
 /** The scroll offset into the track at which shelf `index` is in front. */
-export function stopFor(index: number, segment: number): number {
-  return Math.max(0, index) * segment;
+export function stopFor(index: number, { walk, segment }: Track): number {
+  return walk + Math.max(0, index) * segment;
+}
+
+/**
+ * Where a scroll that has come to rest settles: the nearest shelf, also from the last
+ * steps of the walk. Anywhere else on the walk the reader may stand and look: null.
+ */
+export function restingShelf(p: number): number | null {
+  return p < -0.12 ? null : Math.max(0, Math.round(p));
+}
+
+/** Without motion there is no walking: the door until half the way is scrolled, then the nearest shelf. */
+export function cutTo(p: number): number {
+  return Math.round(p) + 0; // never −0
 }
 
 /*
@@ -248,16 +327,23 @@ export function stopFor(index: number, segment: number): number {
 
 /** The scroll a reader spends per shelf, as CSS, and its bounds. */
 export const SHELF_SCROLL_CSS = "clamp(6rem, 14svh, 10rem)";
-/** The stage: the viewport less the site header. */
-export const STAGE_HEIGHT_CSS = "100svh - 4rem";
+/** The stage: the viewport less the site's header and the line under it. */
+export const STAGE_HEIGHT_CSS = "100svh - 4.5rem - 1px";
+const HEADER_PX = 73;
 /** After the last scroll event, how long before the camera — and the page — settle on the nearest shelf. */
 export const SETTLE_MS = 160;
 
-/** The track's height, as CSS: the stage, plus the descent — a share of a screen per shelf, at most one more stage. */
+/** The scroll from the door to the top shelf, as CSS: a little more than a screen. */
+export const WALK_CSS = "clamp(38rem, 125svh, 76rem)";
+
+/**
+ * The track's height, as CSS: the stage, the walk, and the descent — a share of a screen
+ * per shelf, at most one more stage.
+ */
 export function trackHeightCss(shelfCount: number): string {
   const steps = Math.max(0, shelfCount - 1);
-  if (steps === 0) return `calc(${STAGE_HEIGHT_CSS})`;
-  return `calc(${STAGE_HEIGHT_CSS} + min(${STAGE_HEIGHT_CSS}, ${steps} * ${SHELF_SCROLL_CSS}))`;
+  const descent = steps === 0 ? "" : ` + min(${STAGE_HEIGHT_CSS}, ${steps} * ${SHELF_SCROLL_CSS})`;
+  return `calc(${STAGE_HEIGHT_CSS} + ${WALK_CSS}${descent})`;
 }
 
 /**
@@ -265,7 +351,12 @@ export function trackHeightCss(shelfCount: number): string {
  * — what `trackHeightCss` resolves to, for the tests and for reasoning about it.
  */
 export function trackHeightPx(shelfCount: number, viewportHeight: number): number {
-  const stage = viewportHeight - 64;
+  const stage = viewportHeight - HEADER_PX;
   const perShelf = clamp(0.14 * viewportHeight, 96, 160);
-  return stage + Math.min(stage, Math.max(0, shelfCount - 1) * perShelf);
+  return stage + walkPx(viewportHeight) + Math.min(stage, Math.max(0, shelfCount - 1) * perShelf);
+}
+
+/** `WALK_CSS` in pixels. */
+export function walkPx(viewportHeight: number): number {
+  return clamp(1.25 * viewportHeight, 608, 1216);
 }

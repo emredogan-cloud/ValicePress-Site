@@ -239,15 +239,16 @@ describe("SpiralLibrary — the poster, then the scene", () => {
   });
 });
 
-describe("SpiralLibrary — a scroll that comes to rest between two shelves", () => {
-  // A laid-out page, which jsdom does not have: a 2000px track whose 800px
-  // stage is pinned at the top, so the descent from one shelf to the next (of
-  // two) is 1200px; and a window that can be scrolled.
+describe("SpiralLibrary — the walk up the nave, and a scroll that comes to rest between two shelves", () => {
+  // A laid-out page, which jsdom does not have: a 3000px track whose 800px stage is
+  // pinned at the top. The walk from the door takes 1000px of its scroll, and the
+  // descent from one shelf to the next (of two) the 1200px that are left; and a
+  // window that can be scrolled.
   let y = 0;
   const scrollTo = vi.fn((options: ScrollToOptions) => {
     y = options.top ?? y;
   });
-  const measured = (el: HTMLElement) => (el.classList.contains("sticky") ? 800 : el.style.height ? 2000 : 0);
+  const measured = (el: HTMLElement) => ("libraryTrack" in el.dataset ? 3000 : "place" in el.dataset ? 800 : "libraryWalk" in el.dataset ? 1000 : 0);
 
   beforeAll(() => {
     vi.spyOn(HTMLElement.prototype, "offsetHeight", "get").mockImplementation(function (this: HTMLElement) {
@@ -287,27 +288,63 @@ describe("SpiralLibrary — a scroll that comes to rest between two shelves", ()
     vi.useRealTimers();
   });
 
+  const place = () => document.querySelector("[data-place]")?.getAttribute("data-place");
+  const front = () => document.querySelector('nav[aria-label="Shelves"] a[aria-current="location"]')?.textContent;
+
+  it("opens at the door, where no shelf is in front, and walks the still picture nearer until the scene is there", () => {
+    visit();
+    expect(scene.props?.progress.current).toBe(-1);
+    expect(place()).toBe("door");
+    expect(front()).toBeUndefined();
+    const picture = document.querySelector<HTMLElement>("[data-library-poster] img")!;
+    expect(picture.style.transform).toBe("scale(1.000)");
+    scrollBy(500);
+    expect(scene.props?.progress.current).toBe(-0.5);
+    expect(place()).toBe("way");
+    expect(picture.style.transform).toBe("scale(1.500)");
+  });
+
+  it("lets the reader stand in the nave, and takes the last steps for them", () => {
+    visit();
+    scrollBy(500);
+    rest();
+    expect(scene.props?.progress.current).toBe(-0.5);
+    expect(scrollTo).not.toHaveBeenCalled();
+    scrollBy(930);
+    expect(place()).toBe("shelves");
+    expect(front()).toContain("Romance");
+    rest();
+    expect(scene.props?.progress.current).toBe(0);
+    expect(scrollTo).toHaveBeenCalledWith({ top: 1000, behavior: "instant" });
+  });
+
+  it("walks to the shelves on the button, by scrolling the page", () => {
+    visit();
+    fireEvent.click(screen.getByRole("button", { name: "Walk to the shelves" }));
+    expect(scrollTo).toHaveBeenCalledWith({ top: 1000, behavior: "smooth" });
+  });
+
   it("settles the camera on the nearer shelf, and puts the page on that shelf's stop", () => {
     visit();
-    scrollBy(700);
+    scrollBy(1700);
     expect(scene.props?.progress.current).toBeCloseTo(700 / 1200);
     expect(scrollTo).not.toHaveBeenCalled(); // not while the scroll is moving
     rest();
     expect(scene.props?.progress.current).toBe(1);
-    expect(scrollTo).toHaveBeenCalledWith({ top: 1200, behavior: "instant" });
+    expect(scrollTo).toHaveBeenCalledWith({ top: 2200, behavior: "instant" });
   });
 
   it("leaves the page where a finger holds it — the camera still settles", () => {
     visit();
     act(() => window.dispatchEvent(new Event("touchstart")));
-    scrollBy(400);
+    scrollBy(1400);
     rest();
     expect(scene.props?.progress.current).toBe(0);
     expect(scrollTo).not.toHaveBeenCalled();
     // Lifted, a scroll that comes to rest is put on its stop again.
     act(() => window.dispatchEvent(Object.assign(new Event("touchend"), { touches: [] })));
-    scrollBy(500);
+    scrollBy(1500);
     rest();
-    expect(scrollTo).toHaveBeenCalledWith({ top: 0, behavior: "instant" });
+    expect(scrollTo).toHaveBeenCalledWith({ top: 1000, behavior: "instant" });
   });
 });

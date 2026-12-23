@@ -1778,6 +1778,78 @@
       "entity": "companion/og-default"
     },
     {
+      "path": "/images/library/hall-27728ea5/floor.webp",
+      "width": 768,
+      "height": 768,
+      "bytes": 9712,
+      "slot": "page-atmosphere",
+      "entity": "library/hall-27728ea5/floor"
+    },
+    {
+      "path": "/images/library/hall-27728ea5/glass.webp",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 99310,
+      "slot": "page-atmosphere",
+      "entity": "library/hall-27728ea5/glass"
+    },
+    {
+      "path": "/images/library/hall-27728ea5/light-hall-1024.webp",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 15542,
+      "slot": "page-atmosphere",
+      "entity": "library/hall-27728ea5/light-hall-1024"
+    },
+    {
+      "path": "/images/library/hall-27728ea5/light-hall.webp",
+      "width": 2048,
+      "height": 2048,
+      "bytes": 34920,
+      "slot": "page-atmosphere",
+      "entity": "library/hall-27728ea5/light-hall"
+    },
+    {
+      "path": "/images/library/hall-27728ea5/light-left-1024.webp",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 19394,
+      "slot": "page-atmosphere",
+      "entity": "library/hall-27728ea5/light-left-1024"
+    },
+    {
+      "path": "/images/library/hall-27728ea5/light-left.webp",
+      "width": 2048,
+      "height": 2048,
+      "bytes": 42380,
+      "slot": "page-atmosphere",
+      "entity": "library/hall-27728ea5/light-left"
+    },
+    {
+      "path": "/images/library/hall-27728ea5/light-right-1024.webp",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 26472,
+      "slot": "page-atmosphere",
+      "entity": "library/hall-27728ea5/light-right-1024"
+    },
+    {
+      "path": "/images/library/hall-27728ea5/light-right.webp",
+      "width": 2048,
+      "height": 2048,
+      "bytes": 55956,
+      "slot": "page-atmosphere",
+      "entity": "library/hall-27728ea5/light-right"
+    },
+    {
+      "path": "/images/library/hall-27728ea5/stone.webp",
+      "width": 1024,
+      "height": 512,
+      "bytes": 19934,
+      "slot": "page-atmosphere",
+      "entity": "library/hall-27728ea5/stone"
+    },
+    {
       "path": "/images/library/library_atmosphere.webp",
       "width": 1915,
       "height": 821,
@@ -1794,20 +1866,68 @@
       "entity": "library/library_empty_scene"
     },
     {
-      "path": "/images/library/poster-tall.webp",
-      "width": 824,
-      "height": 1472,
-      "bytes": 66732,
+      "path": "/images/library/nave-tall-540.avif",
+      "width": 540,
+      "height": 813,
+      "bytes": 20032,
       "slot": "page-atmosphere",
-      "entity": "library/poster-tall"
+      "entity": "library/nave-tall-540"
     },
     {
-      "path": "/images/library/poster-wide.webp",
+      "path": "/images/library/nave-tall-824.avif",
+      "width": 824,
+      "height": 1240,
+      "bytes": 37560,
+      "slot": "page-atmosphere",
+      "entity": "library/nave-tall-824"
+    },
+    {
+      "path": "/images/library/nave-tall.webp",
+      "width": 540,
+      "height": 813,
+      "bytes": 33468,
+      "slot": "page-atmosphere",
+      "entity": "library/nave-tall"
+    },
+    {
+      "path": "/images/library/nave-wide-1440.avif",
+      "width": 1440,
+      "height": 690,
+      "bytes": 51335,
+      "slot": "page-atmosphere",
+      "entity": "library/nave-wide-1440"
+    },
+    {
+      "path": "/images/library/nave-wide-1920.avif",
       "width": 1920,
       "height": 920,
-      "bytes": 71198,
+      "bytes": 75177,
       "slot": "page-atmosphere",
-      "entity": "library/poster-wide"
+      "entity": "library/nave-wide-1920"
+    },
+    {
+      "path": "/images/library/nave-wide-960.avif",
+      "width": 960,
+      "height": 460,
+      "bytes": 28505,
+      "slot": "page-atmosphere",
+      "entity": "library/nave-wide-960"
+    },
+    {
+      "path": "/images/library/nave-wide.webp",
+      "width": 1440,
+      "height": 690,
+      "bytes": 75564,
+      "slot": "page-atmosphere",
+      "entity": "library/nave-wide"
+    },
+    {
+      "path": "/images/library/share.jpg",
+      "width": 1200,
+      "height": 630,
+      "bytes": 86917,
+      "slot": "page-atmosphere",
+      "entity": "library/share"
     },
     {
       "path": "/images/lookinside/all-the-quiet-places/aplus-1.webp",

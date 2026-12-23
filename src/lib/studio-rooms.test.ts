@@ -9,6 +9,8 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 
 import { webpSize } from "../../scripts/studio/studio-records.mjs";
+import { HALL_MODEL } from "@/components/spiral-library/scene/hall-files";
+
 import { META_DESCRIPTION_MAX } from "./meta-text";
 import { STUDIO } from "./studio";
 import { STUDIO_MODELS } from "./studio-models";
@@ -169,6 +171,7 @@ describe("the pictures and meshes", () => {
       ...Object.values(STUDIO_MODELS).flatMap((model) => model!.parts.map((part) => part.mesh)),
       ...Object.values(SHIRT_LOOKS).flatMap((look) => Object.values(look!.sides).flatMap((side) => side.art ?? [])),
       SHIRT_MESH,
+      HALL_MODEL,
     ]);
     const left = (dir: string): string[] =>
       readdirSync(dir, { withFileTypes: true }).flatMap((e) => {

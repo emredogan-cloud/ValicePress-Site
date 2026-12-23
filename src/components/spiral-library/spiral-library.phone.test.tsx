@@ -92,17 +92,19 @@ describe("SpiralLibrary — on a phone", () => {
     expect(vi.mocked(trackEvent)).toHaveBeenCalledWith("library_mode", expect.objectContaining({ renderer: "list", because: "phone" }));
   });
 
-  it("loads the tower when asked — the poster first, the tall one, now fetched — and remembers the choice", () => {
+  it("loads the tower when asked, behind the same still picture, and remembers the choice", () => {
     render(<SpiralLibrary library={library} />);
+    // The entrance is there in 2D too: the picture, the page's one heading, and no way to walk where there is no tower.
+    expect(document.querySelectorAll("h1")).toHaveLength(1);
+    expect(document.querySelector("[data-library-poster] img")).not.toBeNull();
     const threeD = screen.getByRole("button", { name: "3D view" }) as HTMLButtonElement;
     expect(threeD.disabled, "this phone can draw the tower").toBe(false);
     fireEvent.click(threeD);
     expect(section()?.getAttribute("data-library")).toBe("loading");
     expect(standIn()).not.toBeNull();
-    const poster = document.querySelector("[data-library-poster]");
-    expect(poster?.querySelector("source")?.getAttribute("srcset"), "no blank source for a phone that asked").toBe(
-      "/images/library/poster-tall.webp",
-    );
+    expect(document.querySelector("[data-library-poster]")?.className).toContain("opacity-100");
+    expect(document.querySelectorAll("h1")).toHaveLength(1);
+    expect(document.querySelector("[data-library-flat]"), "the rows of covers leave with the 2D view").toBeNull();
     expect(window.localStorage.getItem("vp-library-view")).toBe("3d");
     act(() => scene.props?.onReady());
     act(() => scene.props?.onCoversReady());

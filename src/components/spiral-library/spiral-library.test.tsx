@@ -71,17 +71,15 @@ describe("SpiralLibrary — the server's HTML (what a crawler and a reader witho
   const html = renderToString(<SpiralLibrary library={library} />);
   const doc = new DOMParser().parseFromString(html, "text/html");
 
-  it("holds the page's <h1> — one in each copy of the library, of which a screen shows one — and marks itself as holding the newsletter popup", () => {
-    // Before the page knows its device it sends both views: the 2D shelves a phone opens on, and the tower's stage
-    // for anything wider. A media query in globals.css shows one and hides the other (`display: none`, so the hidden
-    // heading is not read either).
+  it("holds the page's one <h1>, over the entrance both views share, and marks itself as holding the newsletter popup", () => {
+    // Before the page knows its device it sends both views under one entrance: `library.module.css` shows a phone the
+    // rows of covers and anything wider the walk to the tower.
     const headings = [...doc.querySelectorAll("h1")];
-    expect(headings.map((h) => h.textContent)).toEqual(["The library", "The library"]);
-    expect(headings.map((h) => (h.closest(".library-pending-phone") ? "phone" : h.closest(".library-pending-wide") ? "wide" : "both"))).toEqual([
-      "phone",
-      "wide",
-    ]);
-    expect(doc.getElementById("library-title")?.closest(".library-pending-wide")).not.toBeNull();
+    expect(headings.map((h) => h.textContent)).toEqual(["The library"]);
+    expect(headings[0].id).toBe("library-title");
+    expect(headings[0].closest("[data-library-track]")?.getAttribute("data-view")).toBe("pending");
+    expect(doc.querySelector("[data-library-flat]")?.getAttribute("data-view")).toBe("pending");
+    expect(doc.body.textContent).toContain(`${published.length} books stand on ${library.shelves.length} shelves`);
     const section = doc.querySelector("section");
     expect(section?.getAttribute("aria-labelledby")).toBe("library-title");
     expect(section?.hasAttribute("data-holds-popup")).toBe(true);
@@ -89,7 +87,7 @@ describe("SpiralLibrary — the server's HTML (what a crawler and a reader witho
   });
 
   it("sends a phone the 2D shelves: a strip of covers per shelf, every published book a link", () => {
-    const strips = doc.querySelector(".library-pending-phone [data-library-strips]");
+    const strips = doc.querySelector("[data-library-flat] [data-library-strips]");
     const links = [...(strips?.querySelectorAll<HTMLAnchorElement>('a[href^="/books/"]') ?? [])].map((a) => a.getAttribute("href"));
     expect(new Set(links).size).toBe(published.length);
     for (const shelf of library.shelves) {
@@ -111,13 +109,14 @@ describe("SpiralLibrary — the server's HTML (what a crawler and a reader witho
     expect(new Set(ids).size).toBe(ids.length);
   });
 
-  it("names the shelves in a rail, and offers the cross-shelf collection as a toggle, not a shelf", () => {
-    const rail = doc.querySelector('.library-pending-wide nav[aria-label="Shelves"]');
+  it("names the shelves in a rail, and offers the cross-shelf collection as a page of its own, not a shelf", () => {
+    const rail = doc.querySelector('[data-library-flat] nav[aria-label="Shelves"]');
     const shelfLinks = [...(rail?.querySelectorAll('a[href^="#shelf-"]') ?? [])].map((a) => a.getAttribute("href"));
     expect(shelfLinks).toEqual(library.shelves.map((s) => `#shelf-${s.category.slug}`));
     for (const c of library.crossShelfCategories) {
       expect(rail?.textContent).toContain(c.name);
       expect(shelfLinks).not.toContain(`#shelf-${c.slug}`);
+      expect(rail?.querySelector(`a[href="/categories/${c.slug}"]`)?.textContent).toContain(c.name);
     }
   });
 
@@ -125,19 +124,23 @@ describe("SpiralLibrary — the server's HTML (what a crawler and a reader witho
     expect(doc.querySelector("canvas")).toBeNull();
   });
 
-  it("sends the poster: the tower as a photograph, wide and tall, fetched before any script runs", () => {
+  it("sends the first view as a photograph, wide and tall, each asked for in the head of the page by the screen it is for", () => {
     const poster = doc.querySelector("[data-library-poster]");
     expect(poster?.getAttribute("aria-hidden")).toBe("true");
     const img = poster?.querySelector("img");
-    expect(img?.getAttribute("src")).toBe("/images/library/poster-wide.webp");
-    // …except to a phone, which opens on the 2D shelves: a blank source, so it fetches nothing.
-    expect(poster?.querySelector("source")?.getAttribute("media")).toBe("(max-width: 767px), (pointer: coarse) and (max-height: 599px)");
-    expect(poster?.querySelector("source")?.getAttribute("srcset")).toMatch(/^data:image\/gif/);
+    expect(img?.getAttribute("src")).toBe("/images/library/nave-wide.webp");
     expect(img?.getAttribute("alt")).toBe("");
     expect(img?.getAttribute("fetchpriority")).toBe("high");
-    expect(poster?.querySelector('source[media="(max-aspect-ratio: 1/1)"]')?.getAttribute("srcset")).toBe(
-      "/images/library/poster-tall.webp",
-    );
+    const [tall, wide] = [...(poster?.querySelectorAll('source[type="image/avif"]') ?? [])];
+    expect(tall.getAttribute("media")).toBe("(max-aspect-ratio: 1/1)");
+    expect(tall.getAttribute("srcset")).toBe("/images/library/nave-tall-540.avif 540w, /images/library/nave-tall-824.avif 824w");
+    expect(wide.getAttribute("media")).toBeNull();
+    expect(wide.getAttribute("srcset")).toContain("/images/library/nave-wide-1920.avif 1920w");
+    // The hints ask for exactly what the picture will: the same cuts at the same sizes, never both framings on one screen.
+    const hints = [...doc.querySelectorAll('link[rel="preload"][as="image"]')];
+    const said = hints.map((l) => [l.getAttribute("imagesrcset"), l.getAttribute("imagesizes"), l.getAttribute("media")]);
+    expect(said).toContainEqual([tall.getAttribute("srcset"), tall.getAttribute("sizes"), "(max-aspect-ratio: 1/1)"]);
+    expect(said).toContainEqual([wide.getAttribute("srcset"), wide.getAttribute("sizes"), "(min-aspect-ratio: 1001/1000)"]);
   });
 });
 

@@ -13,23 +13,27 @@
  * the catalogue itself — names, links, the way to buy — is the HTML around it.
  */
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
-import { memo, useEffect, useMemo, useRef, useState } from "react";
+import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { BoxGeometry, Float32BufferAttribute, MeshLambertMaterial, PlaneGeometry, setConsoleFunction } from "three";
 
 import {
   BOOK_STEP,
   RADIUS,
   clampCentre,
+  doorLens,
   frameFor,
+  restingShelf,
 } from "./library-geometry";
+import { isTall } from "./library-poster";
 import type { LibraryShelf } from "./library-shelves";
 import { LIBRARY_PALETTE } from "./palette";
 import { CameraRig } from "./scene/camera-rig";
 import { watchContextLoss } from "./scene/context-loss";
 import { FrameMonitor } from "./scene/frame-monitor";
+import { Hall } from "./scene/hall";
 import { type CoverHandle, SceneContext, type SceneShared, useScene } from "./scene/scene-context";
 import { CoverShading, HoverBox, type Pointer, ShelfBooks, type StageRect } from "./scene/shelf-books";
-import { Structure } from "./scene/structure";
+import { Structure, floorY } from "./scene/structure";
 
 export type { Pointer, StageRect };
 
@@ -37,7 +41,7 @@ export interface LibraryCanvasProps {
   shelves: readonly LibraryShelf[];
   quality: "high" | "low";
   motion: "full" | "reduced";
-  /** The scroll's progress through the shelves, written by the page on every scroll event. */
+  /** The scroll's progress, −1 at the nave's door and then through the shelves, written by the page on every scroll event. */
   progress: { current: number };
   /** The book each shelf has in front. */
   centres: readonly number[];
@@ -123,7 +127,8 @@ function DragToTurn({
 
     const down = (e: PointerEvent) => {
       if (!e.isPrimary || e.button !== 0) return;
-      const shelf = Math.round(progress.current);
+      const shelf = restingShelf(progress.current);
+      if (shelf === null) return;
       const count = shelves[shelf]?.books.length ?? 0;
       if (count <= capacity) return;
       start = { x: e.clientX, y: e.clientY, id: e.pointerId, shelf, centre: centresRef.current[shelf] ?? 0 };
@@ -175,11 +180,11 @@ function DragToTurn({
   return null;
 }
 
-/** Tells the page when the first frame has been drawn. */
-function FirstFrame({ onReady }: { onReady: () => void }) {
+/** Tells the page when the first frame with the building in it (or known to be missing) has been drawn. */
+function FirstFrame({ built, onReady }: { built: boolean; onReady: () => void }) {
   const done = useRef(false);
   useFrame(() => {
-    if (done.current) return;
+    if (done.current || !built) return;
     done.current = true;
     requestAnimationFrame(() => onReady());
   });
@@ -194,12 +199,12 @@ function FirstFrame({ onReady }: { onReady: () => void }) {
  * worse picture than the one they had; this is the frame worth handing over to.
  * Checked as frames are drawn, and a cover's arrival asks for one.
  */
-function FrontCovers({ capacity, onCoversReady }: { capacity: number; onCoversReady: () => void }) {
+function FrontCovers({ built, capacity, onCoversReady }: { built: boolean; capacity: number; onCoversReady: () => void }) {
   const { coversRef, progressRef, centresRef } = useScene();
   const done = useRef(false);
   useFrame(() => {
-    if (done.current) return;
-    const shelf = Math.round(progressRef.current);
+    if (done.current || !built) return;
+    const shelf = Math.max(0, Math.round(progressRef.current));
     const centre = centresRef.current[shelf];
     if (centre === undefined) return;
     const reach = (capacity - 1) / 2 + 0.5;
@@ -222,6 +227,10 @@ function Scene(props: LibraryCanvasProps) {
   const gl = useThree((s) => s.gl);
   const invalidate = useThree((s) => s.invalidate);
   const frame = useMemo(() => frameFor(size.width, size.height), [size.width, size.height]);
+  const door = useMemo(
+    () => doorLens(size.width / Math.max(1, size.height), isTall(window.innerWidth, window.innerHeight)),
+    [size.width, size.height],
+  );
 
   // A context lost on the page that does not come back hands the page to the
   // list. Watched from inside the scene, so the watch ends when the scene
@@ -238,7 +247,7 @@ function Scene(props: LibraryCanvasProps) {
 
   const anisotropy = quality === "high" ? Math.min(4, gl.capabilities.getMaxAnisotropy()) : 1;
 
-  const progress = useRef(0);
+  const progress = useRef(-1);
   const centres = useRef<number[]>([]);
   const covers = useRef(new Map<string, CoverHandle>());
   const drag = useRef<{ shelf: number; centre: number } | null>(null);
@@ -295,6 +304,17 @@ function Scene(props: LibraryCanvasProps) {
   }, []);
 
   const names = useMemo(() => shelves.map((s) => s.category.name), [shelves]);
+  const bottom = floorY(shelves.length);
+  /** Null until the building stands (true) or is known not to come (false). */
+  const [housed, setHoused] = useState<boolean | null>(null);
+  const onSettled = useCallback(
+    (standing: boolean) => {
+      setHoused(standing);
+      invalidate();
+    },
+    [invalidate],
+  );
+  const [leans] = useState(() => quality === "high" && window.matchMedia("(hover: hover) and (pointer: fine)").matches);
   const coverStats = () => {
     let bytes = 0;
     let loaded = 0;
@@ -309,9 +329,10 @@ function Scene(props: LibraryCanvasProps) {
 
   return (
     <SceneContext.Provider value={shared}>
-      <fog attach="fog" args={["#16110c", frame.distance - 0.5, frame.distance + 11]} />
-      <CameraRig target={props.progress} frame={frame} motion={motion} />
-      <Structure names={names} quality={quality} fontFamily={fontFamily} anisotropy={anisotropy} />
+      <fog attach="fog" args={["#0a2226", frame.distance - 0.5, frame.distance + 11]} />
+      <CameraRig target={props.progress} frame={frame} door={door} motion={motion} leans={leans} />
+      <Hall quality={quality} anisotropy={anisotropy} bottom={bottom} onSettled={onSettled} />
+      <Structure names={names} quality={quality} fontFamily={fontFamily} anisotropy={anisotropy} housed={housed === true} />
       {shelves.map((shelf, i) => (
         <ShelfBooks
           key={shelf.category.slug}
@@ -328,8 +349,8 @@ function Scene(props: LibraryCanvasProps) {
       <CoverShading motion={motion} />
       <HoverBox onRect={props.onHoverRect} />
       <DragToTurn shelves={shelves} capacity={props.capacity} progress={props.progress} onTurn={props.onTurn} />
-      <FirstFrame onReady={props.onReady} />
-      <FrontCovers capacity={props.capacity} onCoversReady={props.onCoversReady} />
+      <FirstFrame built={housed !== null} onReady={props.onReady} />
+      <FrontCovers built={housed !== null} capacity={props.capacity} onCoversReady={props.onCoversReady} />
       <FrameMonitor
         budgetMs={quality === "high" ? 20 : 34}
         minDpr={1}
@@ -355,7 +376,7 @@ export default memo(function LibraryCanvas(props: LibraryCanvasProps) {
       flat
       dpr={quality === "high" ? [1, 2] : [1, 1.5]}
       gl={{ alpha: true, antialias: quality === "high", powerPreference: "high-performance", stencil: false }}
-      camera={{ fov: 30, near: 1, far: 60, position: [0, 0, 12] }}
+      camera={{ fov: 30, near: 0.3, far: 75, position: [0, 0, 41] }}
       // Pointer events are placed by their offset in the canvas, so fiber need not re-measure it on every scroll.
       resize={{ scroll: false }}
       style={{ touchAction: "pan-y", cursor: props.hovered ? "pointer" : "default" }}

@@ -1,0 +1,108 @@
+/*
+  The library's two views and the moment before the page knows which it shows.
+
+  3D: a tall track with the stage pinned in it; the scroll walks the reader through.
+  2D: the entrance is a picture, and the shelves follow it as rows of covers.
+
+  `pending` is the server's HTML. It holds both, and shows a wide screen the first and a
+  phone the second. The phone's query is `PHONE_QUERY` in `library-mode.ts`: keep the two
+  in step.
+*/
+.track {
+  /* The site's header, with the line under it: `STAGE_HEIGHT_CSS` in `library-geometry.ts`. */
+  --under-header: calc(4.5rem + 1px);
+  position: relative;
+}
+.stage {
+  position: relative;
+  overflow: hidden;
+  height: clamp(25rem, 72svh, 46rem);
+  background-color: rgb(6 27 31);
+  color: rgb(247 239 221);
+}
+.track[data-view="3d"] {
+  height: var(--track);
+}
+.track[data-view="3d"] > .stage {
+  position: sticky;
+  top: var(--under-header);
+  height: calc(100svh - var(--under-header));
+  user-select: none;
+}
+.track:not([data-view="3d"]) .walking,
+.flat[data-view="3d"] {
+  display: none;
+}
+@media (min-width: 768px) and (pointer: fine), (min-width: 768px) and (min-height: 600px) {
+  .track[data-view="pending"] {
+    height: var(--track);
+  }
+  .track[data-view="pending"] > .stage {
+    position: sticky;
+    top: var(--under-header);
+    height: calc(100svh - var(--under-header));
+  }
+  .track[data-view="pending"] .walking {
+    display: block;
+  }
+  .flat[data-view="pending"] {
+    display: none;
+  }
+}
+
+/* The title stands on the nave's floor, in the shade of the first pier. */
+.shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: linear-gradient(to top, rgb(5 24 28 / 0.9), rgb(5 24 28 / 0.62) 22%, rgb(5 24 28 / 0) 56%);
+}
+@media (min-width: 768px) {
+  .shade {
+    background-image: radial-gradient(
+      96% 88% at 0% 100%,
+      rgb(5 24 28 / 0.93),
+      rgb(5 24 28 / 0.72) 34%,
+      rgb(5 24 28 / 0.24) 58%,
+      rgb(5 24 28 / 0) 74%
+    );
+  }
+}
+
+/*
+  What belongs to the door leaves as the reader sets off; what belongs to the shelves comes as they arrive. The keyboard
+  may reach the list of shelves from the door: then the list shows itself and the title makes way, never one on the other.
+  The title leaves the picture only: a screen reader finds it wherever the reader stands. Its button does go.
+*/
+.stage[data-place="way"] .atDoor,
+.stage[data-place="shelves"] .atDoor,
+.stage:has(.atShelves :focus-visible) .atDoor {
+  opacity: 0;
+}
+.stage[data-place="way"] .walking,
+.stage[data-place="shelves"] .walking {
+  visibility: hidden;
+}
+.stage[data-place="door"] .atShelves:not(:has(:focus-visible)),
+.stage[data-place="way"] .atShelves:not(:has(:focus-visible)) {
+  opacity: 0;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .atDoor,
+  .atShelves {
+    transition: opacity 0.4s ease-out;
+  }
+  .stage[data-place="way"] .walking,
+  .stage[data-place="shelves"] .walking {
+    transition: visibility 0s 0.4s;
+  }
+}
+
+/* The list of shelves stands on the hall's wall, windows and all: it brings its own dark. */
+.railGround {
+  background-image: linear-gradient(to right, rgb(5 24 28 / 0.92), rgb(5 24 28 / 0.88) 80%, rgb(5 24 28 / 0));
+}
+.chipsGround {
+  background-image: linear-gradient(to bottom, rgb(5 24 28 / 0.86), rgb(5 24 28 / 0));
+}
