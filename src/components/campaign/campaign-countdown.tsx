@@ -9,8 +9,7 @@ import { CAMPAIGN_HEADLINE, CAMPAIGN_REASON, splitDuration, spokenRemaining } fr
 import { useCampaign, useHydrated, usePrefersReducedMotion } from "./use-campaign";
 
 /**
- * The campaign banner — the large, real-time countdown for `/`, `/books`
- * and `/ebooks`.
+ * The campaign banner — the large, real-time countdown for `/` and `/books`.
  *
  * It renders nothing at all outside the window. Not a greyed-out box, not
  * "offer ended" — nothing. An expired promotion left on the page is a worse
@@ -106,7 +105,7 @@ export function CampaignCountdown() {
             <p className="mt-2 text-sm leading-relaxed text-fg-mid">
               {CAMPAIGN_REASON}{" "}
               <Link
-                href="/ebooks"
+                href="/books?fmt=ebook"
                 className="underline decoration-dotted underline-offset-4 hover:text-fg-hi"
               >
                 Browse the ebooks

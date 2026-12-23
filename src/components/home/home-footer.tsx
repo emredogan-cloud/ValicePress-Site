@@ -10,9 +10,7 @@ const COLUMNS = [
     title: "Books",
     links: [
       { label: "All books", href: "/books" },
-      { label: "Ebooks", href: "/ebooks" },
-      { label: "New releases", href: "/books?sort=newest" },
-      { label: "Categories", href: "/categories" },
+      { label: "Ebooks", href: "/books?fmt=ebook" },
       { label: "Authors", href: "/authors" },
       { label: "Bonus scenes", href: "/bonus" },
     ],

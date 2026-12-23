@@ -131,7 +131,7 @@ export function AssistantPanel({
             role: "assistant",
             content:
               "Sorry — I couldn't answer that one. Everything we publish is at /books, " +
-              "and the free-ebook offer is on every ebook page at /ebooks.",
+              "and the free-ebook offer is on every ebook’s own page.",
           },
         ]);
       } finally {

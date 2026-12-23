@@ -26,7 +26,7 @@ const run = promisify(execFile);
 const AXE = fs.readFileSync(path.join(process.cwd(), "node_modules/axe-core/axe.min.js"), "utf8");
 
 /** Pages a visitor lands on, one of each kind. Dynamic ones are read from the sitemap, not named here. */
-const STATIC_PAGES = ["/", "/books", "/ebooks", "/authors", "/categories", "/about", "/cart", "/search?q=moon", "/blog", "/terms", "/weather-permitting-bonus"];
+const STATIC_PAGES = ["/", "/books", "/authors", "/about", "/cart", "/search?q=moon", "/blog", "/terms", "/weather-permitting-bonus"];
 
 async function sitemapPaths(page: Page): Promise<string[]> {
   const res = await page.request.get("/sitemap.xml");

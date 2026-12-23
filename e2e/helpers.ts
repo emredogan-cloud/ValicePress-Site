@@ -48,12 +48,11 @@ export async function expectTouchTarget(locator: Locator, what: string, min = 44
   expect(b.height, `${what} is ${Math.round(b.height)}px tall`).toBeGreaterThanOrEqual(min - 0.5);
 }
 
-/**
- * The first book card on /books or /ebooks (a real link, intercepted on a plain press). Scoped to the
- * catalogue's own grid, so nothing else on the page that links a book (a campaign strip, Quick View) is taken for it.
- */
-export function firstBookCard(page: Page): Locator {
-  return page.locator('[data-catalog-grid] a[href^="/books/"]').first();
+/** The books standing on the shelves of /books and of a kind's page: real links, which a plain press opens in place. */
+export const STANDING_BOOK = 'main section a[data-opens-in-place][href^="/books/"]';
+
+export function firstBook(page: Page): Locator {
+  return page.locator(STANDING_BOOK).first();
 }
 
 /** Has the page left the "html/body locked" state? */

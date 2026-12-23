@@ -21,7 +21,6 @@ import type { BookCardData } from "@/components/book-card";
 import { bookCoverSrc } from "@/lib/asset-map";
 import { withKindleEditions } from "@/lib/kindle-editions";
 import { byPinnedRank } from "@/lib/pinned-books";
-import { hasObtainableEbook } from "@/lib/ebook-shelf";
 import { byNewest } from "@/lib/shelf-order";
 
 import { db } from "@/lib/db";
@@ -112,7 +111,7 @@ async function readPublishedBooks(): Promise<BookCardData[]> {
   /* PHASE 9 — `publishedAt` alone is not a total order.
      Several books share a publication timestamp (they were provisioned in
      one batch), and Postgres is free to return tied rows in any order it
-     likes. Measured: two adjacent cards on /books and /ebooks swapped
+     likes. Measured: two adjacent cards on /books swapped
      places between two builds of identical code, at unchanged geometry —
      452px and 473px tall exchanged positions — which makes the rendered
      page irreproducible and any visual regression gate permanently flaky.
@@ -251,7 +250,7 @@ const _getFeaturedBooksFromDb = unstable_cache(
     /* PHASE 9 — `publishedAt` alone is not a total order.
        Several books share a publication timestamp (they were provisioned in
        one batch), and Postgres is free to return tied rows in any order it
-       likes. Measured: two adjacent cards on /books and /ebooks swapped
+       likes. Measured: two adjacent cards on /books swapped
        places between two builds of identical code, at unchanged geometry —
        452px and 473px tall exchanged positions — which makes the rendered
        page irreproducible and any visual regression gate permanently flaky.
@@ -324,89 +323,6 @@ export async function getFeaturedBooks(limit: number): Promise<BookCardData[]> {
   return safeQuery(
     "getFeaturedBooks",
     () => _getFeaturedBooksFromDb(limit),
-    [],
-  );
-}
-
-/**
- * Published books that have an **ebook edition a reader can obtain** — sold
- * here as a watermarked PDF, or a Kindle edition with a verified Amazon page
- * (see `@/lib/ebook-shelf` for why the shelf widened on 2026-10-07).
- *
- * `available` is the gate, not merely the existence of an ebook row: a
- * `coming_soon` ebook is an intention, not stock. Each card still says whether
- * its ebook is bought here or on Amazon; `buyableHere` and the edition rows
- * carry that, untouched.
- */
-export async function listEbooks(): Promise<BookCardData[]> {
-  return safeQuery(
-    "listEbooks",
-    async () => {
-      const rows = await db.query.books.findMany({
-        where: (b, { eq }) => eq(b.status, "published"),
-      /* PHASE 9 — `publishedAt` alone is not a total order.
-         Several books share a publication timestamp (they were provisioned in
-         one batch), and Postgres is free to return tied rows in any order it
-         likes. Measured: two adjacent cards on /books and /ebooks swapped
-         places between two builds of identical code, at unchanged geometry —
-         452px and 473px tall exchanged positions — which makes the rendered
-         page irreproducible and any visual regression gate permanently flaky.
-         `id` is the primary key, so it breaks every tie deterministically. */
-        orderBy: (b, { asc, sql }) => [sql`${b.publishedAt} desc nulls last`, asc(b.slug)],
-        columns: {
-          id: true,
-          slug: true,
-          title: true,
-          subtitle: true,
-          coverKey: true,
-          priceCents: true,
-          masterFileKey: true,
-          epubFileKey: true,
-          pageCount: true,
-          providerPriceId: true,
-          currency: true,
-        },
-        with: {
-          bookAuthors: {
-            orderBy: (ba, { asc }) => asc(ba.position),
-            with: { author: { columns: { slug: true, name: true } } },
-          },
-          bookCategories: { with: { category: { columns: { name: true } } } },
-          formats: true,
-        },
-      });
-
-      // Pinned first among the ebooks this shelf holds. A pin only ORDERS:
-      // a pinned book with no obtainable ebook is still not pulled in.
-      return rows
-        .sort(byPinnedRank)
-        .filter((b) => hasObtainableEbook(b.formats))
-        .map((b) => {
-          const ebook = b.formats.find((f) => f.format === "ebook");
-          const collections = collectionNames(b.bookCategories);
-          return {
-            id: b.id,
-            slug: b.slug,
-            title: b.title,
-            subtitle: b.subtitle,
-            coverKey: b.coverKey,
-            coverSrc: bookCoverSrc(b.slug),
-            // Show the ebook's own price, not the book's canonical one —
-            // this page is specifically about the ebook edition.
-            priceCents: ebook?.priceCents ?? b.priceCents,
-            currency: ebook?.currency ?? b.currency,
-            deliverableFree: Boolean(b.masterFileKey),
-            buyableHere: Boolean(b.providerPriceId),
-            hasEpub: Boolean(b.epubFileKey),
-            pageCount: b.pageCount,
-            editions: toEditions(b.formats),
-            authors: b.bookAuthors.map((ba) => ba.author),
-            primaryCategory: collections[0] ?? null,
-            // /ebooks has the same filter as /books: every collection counts.
-            categories: collections,
-          };
-        });
-    },
     [],
   );
 }

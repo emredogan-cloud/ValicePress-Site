@@ -112,20 +112,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "weekly",
       priority: 0.7,
     },
-    // The only shelf a reader can buy from — it was missing from the sitemap
-    // entirely until 2026-09-02.
-    {
-      url: `${baseUrl}/ebooks`,
-      lastModified: catalogLastMod,
-      changeFrequency: "weekly",
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/categories`,
-      lastModified: catalogLastMod,
-      changeFrequency: "weekly",
-      priority: 0.5,
-    },
     {
       url: `${baseUrl}/authors`,
       lastModified: catalogLastMod,

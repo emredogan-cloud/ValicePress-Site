@@ -23,7 +23,7 @@ export function AboutReaders({ directCount }: { directCount: number }) {
       icon: <Tablet className="h-5 w-5" strokeWidth={1.7} />,
       title: "On Kindle",
       body: "Some titles — the romance novels among them — have Kindle editions, also sold by Amazon and linked from the book's page.",
-      href: "/ebooks",
+      href: "/books?fmt=ebook",
       cta: "See the ebooks",
     },
     {
@@ -33,7 +33,7 @@ export function AboutReaders({ directCount }: { directCount: number }) {
         directCount > 0
           ? `${directCount} titles are also sold here as DRM-free PDFs: buy once, download as often as you like, read it in your browser or on any device. Checkout is handled by Lemon Squeezy, our merchant of record, so we never see your card. Each file carries a small licence line in its footer — that is the only mark on it.`
           : "Direct downloads are not on sale at the moment. Print and Kindle editions are available from Amazon, and each book's page says which.",
-      href: "/ebooks",
+      href: "/books?fmt=ebook",
       cta: "Ebooks",
     },
     {

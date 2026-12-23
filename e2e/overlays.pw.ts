@@ -4,7 +4,7 @@ import {
   boxOf,
   expectFullyInViewport,
   expectTouchTarget,
-  firstBookCard,
+  firstBook,
   horizontalOverflow,
   isMobileProject,
   lockState,
@@ -16,7 +16,7 @@ import {
 /**
  * PHASE 1 — the shared overlay layer and the mobile header.
  *
- * The bug being pinned: on a phone, tapping a book on /books or /ebooks opened a
+ * The bug being pinned: on a phone, tapping a book on /books opened a
  * quick view whose Close and Buy buttons were in a clipped second grid row, with
  * nothing scrollable, while the page behind it was locked — the reader could
  * neither act nor leave. Every assertion below is geometry or state measured in
@@ -81,7 +81,7 @@ test.describe("quick view — the popup that used to freeze phones", () => {
       test.skip(!isMobileProject(testInfo), "mobile project only");
       await page.setViewportSize({ width: w, height: h });
       await page.goto("/books");
-      const card = firstBookCard(page);
+      const card = firstBook(page);
       await card.waitFor();
 
       await press(card, testInfo);
@@ -128,8 +128,8 @@ test.describe("quick view — the popup that used to freeze phones", () => {
   test("Android Back closes it, and the reader stays on /books", async ({ page }, testInfo) => {
     test.skip(!isMobileProject(testInfo), "mobile project only");
     await page.goto("/books");
-    await firstBookCard(page).waitFor();
-    await press(firstBookCard(page), testInfo);
+    await firstBook(page).waitFor();
+    await press(firstBook(page), testInfo);
     const dialog = page.getByRole("dialog");
     await expect(dialog).toBeVisible();
 
@@ -139,7 +139,7 @@ test.describe("quick view — the popup that used to freeze phones", () => {
     expect(await lockState(page)).toEqual(UNLOCKED);
 
     // And it can be opened again afterwards: no history entry was left dead.
-    await press(firstBookCard(page), testInfo);
+    await press(firstBook(page), testInfo);
     await expect(dialog).toBeVisible();
     await page.keyboard.press("Escape");
     await expect(dialog).toBeHidden();
@@ -149,14 +149,14 @@ test.describe("quick view — the popup that used to freeze phones", () => {
   test("a wheel/touch scroll over the open dialog does not move the page behind it", async ({ page }, testInfo) => {
     test.skip(!isMobileProject(testInfo), "mobile project only");
     await page.goto("/books");
-    // The grid opens the page (the 3D library moved to /library on 2026-12-22): scroll a little first, so the page has
+    // Scroll a little first, so the page has
     // a position to lose, then bring the card into view BEFORE noting where the page is, so the press itself has nothing
     // to scroll and every movement measured below is the dialog's doing.
     await page.evaluate(() => window.scrollTo({ top: 240, behavior: "instant" }));
-    await firstBookCard(page).scrollIntoViewIfNeeded();
+    await firstBook(page).scrollIntoViewIfNeeded();
     const before = await page.evaluate(() => window.scrollY);
     expect(before).toBeGreaterThan(0);
-    await press(firstBookCard(page), testInfo);
+    await press(firstBook(page), testInfo);
     await expect(page.getByRole("dialog")).toBeVisible();
     expect(await page.evaluate(() => window.scrollY)).toBe(before);
 
@@ -174,7 +174,7 @@ test.describe("quick view — desktop", () => {
   test("Escape, the Close button and the backdrop each close it and restore the page", async ({ page }, testInfo) => {
     test.skip(isMobileProject(testInfo), "desktop projects only");
     await page.goto("/books");
-    const card = firstBookCard(page);
+    const card = firstBook(page);
     await card.waitFor();
     const dialog = page.getByRole("dialog");
 
@@ -195,7 +195,7 @@ test.describe("quick view — desktop", () => {
   test("focus moves into the dialog and returns to the card", async ({ page }, testInfo) => {
     test.skip(isMobileProject(testInfo), "desktop projects only");
     await page.goto("/books");
-    const card = firstBookCard(page);
+    const card = firstBook(page);
     await card.waitFor();
     await card.focus();
     await page.keyboard.press("Enter");
@@ -225,7 +225,7 @@ test.describe("the newsletter popup stays out of the reader's way", () => {
   test("opens on an ordinary page, defers while another dialog is open, then appears", async ({ page }, testInfo) => {
     await page.clock.install();
     await page.goto("/books");
-    const card = firstBookCard(page);
+    const card = firstBook(page);
     await card.waitFor();
 
     // Open a quick view and let the popup's 10 s timer expire underneath it.

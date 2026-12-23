@@ -588,8 +588,9 @@ function SuccessPanel({
         >
           Keep browsing
         </button>
+        {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- a full page load on purpose: this dialog opens on /books too, and has to be gone when the shelves are asked for */}
         <a
-          href="/ebooks"
+          href="/books?fmt=ebook"
           className="valice-cta valice-cta-gold-ghost px-5 py-2.5 text-[13px]"
         >
           See every ebook

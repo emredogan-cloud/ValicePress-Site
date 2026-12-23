@@ -53,7 +53,7 @@ const STEPS: ReadonlyArray<NextStep> = [
     icon: <LayoutGrid className="h-[18px] w-[18px]" strokeWidth={1.7} />,
     label: "Browse by shelf",
     desc: "Myth, games, romance…",
-    href: "/categories",
+    href: "/library",
   },
   {
     icon: <Users className="h-[18px] w-[18px]" strokeWidth={1.7} />,
@@ -71,7 +71,7 @@ const STEPS: ReadonlyArray<NextStep> = [
     icon: <Tablet className="h-[18px] w-[18px]" strokeWidth={1.7} />,
     label: "Ebooks",
     desc: "Kindle & PDF editions",
-    href: "/ebooks",
+    href: "/books?fmt=ebook",
   },
   {
     icon: <Newspaper className="h-[18px] w-[18px]" strokeWidth={1.7} />,

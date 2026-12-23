@@ -44,10 +44,14 @@ const IMAGE_RE = /\.(webp|png|jpe?g|svg|avif)$/i;
 //
 // public/images/home/ is the home page's own scene and cut-outs, named by src/components/home/ledge
 // (made by scripts/home/build-ledge-media.mjs); `ledge.test.tsx` checks that every one exists.
+//
+// public/images/books/cut/ holds the covers and sample pages in the sizes the bookshelves show them, named by
+// src/content/book-cuts.json (made by scripts/books/build-wall-media.mjs); `book-wall.test.ts` checks them.
 const UNLISTED_DIRS = new Set([
   join(IMAGES_DIR, "home"),
   join(IMAGES_DIR, "books", "w128"),
   join(IMAGES_DIR, "books", "w256"),
+  join(IMAGES_DIR, "books", "cut"),
   join(IMAGES_DIR, "studio"),
 ]);
 
