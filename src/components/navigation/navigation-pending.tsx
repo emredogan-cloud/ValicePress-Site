@@ -9,16 +9,16 @@ import { LIBRARY_PALETTE } from "@/components/spiral-library/palette";
  * NavigationPending — a thin brass line along the top of the window while a
  * page the visitor asked for is on its way.
  *
- * WHY THIS EXISTS
- * `app/books/loading.tsx` used to wrap the book pages too, so a tap on a book
- * over a slow connection showed "Loading…" at once (2026-12-20). But a
- * `loading.js` makes the page stream, and a streamed page cannot change its
- * status once it has started: every missing or draft book answered 200 with a
- * "Book not found" body instead of 404 (Next's own docs, loading.js § Status
- * Codes). The loading screen now covers /books alone — it sits in the
- * `(index)` route group — so a missing book is a real 404 again, and this line
- * gives every internal link, the book pages included, the "your tap was heard"
- * signal the loading screen gave.
+ * WHY THIS EXISTS, AND NO `loading.tsx`
+ * A tap that waits on a slow connection has to be seen to have been heard. A
+ * loading screen did that for the books (2026-12-20) and cost more than it gave:
+ *  - it makes the page stream, and a streamed page cannot change its status once
+ *    it has started: every missing or draft book answered 200 with a "Book not
+ *    found" body instead of 404 (Next's own docs, loading.js § Status Codes);
+ *  - on a long page it is in the HTML, before the page. React then shows the
+ *    waiting screen to everyone who opens the address, and puts the page in its
+ *    place 300 ms or more later, header and all (/books, 2026-12-23).
+ * This line gives every internal link the same signal, and no page is held back.
  *
  * HOW IT KNOWS A TAP IS A NAVIGATION
  * It listens on the window, so it hears a click after React's own handlers on

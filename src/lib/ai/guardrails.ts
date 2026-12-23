@@ -23,8 +23,6 @@ import type { AiBookDetail } from "./catalog-context";
 const SITE_PATHS = [
   "/",
   "/books",
-  "/ebooks",
-  "/categories",
   "/authors",
   "/search",
   "/blog",
@@ -234,7 +232,7 @@ export const EXTRACTION_REFUSAL =
 /** Shown when the model provider is unreachable or unconfigured. */
 export const PROVIDER_FALLBACK =
   "I'm having trouble answering right now. You can browse everything directly at /books, " +
-  "and the free-ebook offer is on every ebook's page at /ebooks.";
+  "and the free-ebook offer is on every ebook's own page.";
 
 /** How much of one conversation reaches the model. */
 export const MAX_MESSAGE_CHARS = 1_000;

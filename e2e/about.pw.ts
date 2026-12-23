@@ -163,7 +163,7 @@ test.describe("/about — link audit", () => {
     }
 
     // the routes the brief names are all linked from this page
-    for (const must of ["/books", "/authors", "/bonus", "/ebooks", "/terms", "/privacy", "/refund", "/kvkk", "/categories"]) {
+    for (const must of ["/books", "/books?fmt=ebook", "/library", "/authors", "/bonus", "/terms", "/privacy", "/refund", "/kvkk"]) {
       expect(internal.has(must), `/about does not link to ${must}`).toBe(true);
     }
     // Amazon: none on this page, but if one is ever added it must be a catalogue URL

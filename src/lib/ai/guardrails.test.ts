@@ -161,14 +161,14 @@ describe("buildSystemPrompt", () => {
   });
 
   it("forbids review-gating in the words the promotion depends on", () => {
-    const p = buildSystemPrompt({ path: "/ebooks" });
+    const p = buildSystemPrompt({ path: "/library" });
     expect(p).toMatch(/never say or imply that a review/i);
     expect(p).toMatch(/entirely optional/i);
   });
 
   it("lists the site's real index pages and warns off the invented ones", () => {
     const p = buildSystemPrompt({ path: "/" });
-    for (const real of ["/books", "/ebooks", "/categories", "/authors", "/search"]) {
+    for (const real of ["/books", "/authors", "/search"]) {
       expect(p).toContain(real);
     }
     // The exact hallucination that prompted the rule.

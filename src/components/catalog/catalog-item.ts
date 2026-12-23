@@ -1,6 +1,5 @@
 /**
- * The shape the catalog UI renders, plus the facet-count helpers the filter
- * sidebar derives from a book list.
+ * The shape the catalogue's surfaces render.
  *
  * This module used to double as a *fallback catalog*: it shipped eleven
  * hard-coded bestsellers (The Midnight Library, Atomic Habits, Dune, 1984,
@@ -29,7 +28,7 @@ import { type FormatKey, formatKeys } from "@/lib/format-badges";
  * Richer than the raw `BookCardData` DB row because the catalog UI needs
  * presentation dimensions (facet category, formats, cover treatment) that
  * the query layer does not expose. `mapRealBooksToShell()` in
- * `app/books/(index)/page.tsx` performs the DB row → this shape mapping.
+ * `app/books/page.tsx` performs the DB row → this shape mapping.
  */
 export interface CatalogItem {
   id: string;
@@ -45,18 +44,8 @@ export interface CatalogItem {
   deliverableFree?: boolean;
   /** 0 when the title has no reviews yet. Never invent a rating. */
   rating: number;
-  /** Primary category name, as stored on the book (first by name) — the one a card or a list row shows. */
+  /** Primary category name, as stored on the book (first by name). */
   category: string;
-  /**
-   * EVERY collection the book is in, by name (`book_categories`). The filter
-   * counts and matches on these, not on `category`: most Valice Classics
-   * reprints are in two collections, and filtering on the alphabetically
-   * first one put every myth reprint under "Classics & Philosophy" and none
-   * under "Myth & Folklore" (the filter said 5 myths while the library's
-   * shelf held 14). Read it through `collectionsOf`, which falls back to
-   * `category` for a row that does not carry the list.
-   */
-  categories?: readonly string[];
   /**
    * The editions this book exists in, from `book_formats`. The card's badges
    * and Quick View's format buttons both read this; neither may assume.
@@ -72,8 +61,9 @@ export interface CatalogItem {
    * The gallery Quick View shows, in order: front cover, back cover, up to two
    * typeset passages and — only when fewer than four of those exist — the book's
    * own interior pages. Assembled in `@/lib/book-media`; only files that exist.
+   * A page with many books leaves them out and fetches them (`@/lib/book-look`).
    */
-  panels: readonly PreviewPanel[];
+  panels?: readonly PreviewPanel[];
   /** One-line subtitle, for Quick View's summary. */
   subtitle: string | null;
   /**
@@ -92,98 +82,6 @@ export interface CatalogItem {
    * the page; the gradient/typographic cover renders when null.
    */
   coverSrc?: string | null;
-}
-
-/**
- * The format vocabulary the filter offers, in the order it reads.
- *
- * MOBI is gone: this press has never produced one, and a filter row for a
- * format that does not exist is a promise of a shelf that is empty. The print
- * formats are here because the catalogue genuinely contains them — they are
- * bought on Amazon rather than here, which the Quick View says plainly.
- */
-export const FORMATS = [
-  "Digital",
-  "PDF",
-  "EPUB",
-  "Kindle",
-  "Paperback",
-  "Hardcover",
-  "Large Print",
-] as const;
-
-/**
- * The collections a book is filed in, by name: its full list when the row
- * carried one, else its primary category, else none.
- */
-export function collectionsOf(book: Pick<CatalogItem, "category" | "categories">): readonly string[] {
-  if (book.categories && book.categories.length > 0) return book.categories;
-  return book.category ? [book.category] : [];
-}
-
-/**
- * Facet counts for the filter sidebar.
- *
- * Categories are derived from the books actually present rather than from a
- * fixed vocabulary. A hard-coded list produces "Science Fiction (0)" rows
- * for genres the press does not publish — filters that promise a shelf and
- * deliver an empty one.
- *
- * A book counts once in EVERY collection it is in — the number beside a
- * collection is how many books choosing it shows (`catalog-shell.tsx` matches
- * the same way), which is also what the collection's own page lists.
- */
-export function getCategoryCounts(books: CatalogItem[]): Array<{
-  name: string;
-  count: number;
-}> {
-  const counts = new Map<string, number>();
-  for (const book of books) {
-    for (const name of new Set(collectionsOf(book))) {
-      counts.set(name, (counts.get(name) ?? 0) + 1);
-    }
-  }
-  return [...counts.entries()]
-    .map(([name, count]) => ({ name, count }))
-    .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
-}
-
-/** Same for formats — fixed vocabulary, since the three we sell are fixed. */
-export function getFormatCounts(books: CatalogItem[]): Array<{
-  name: string;
-  count: number;
-}> {
-  const counts = new Map<string, number>();
-  for (const book of books) {
-    for (const fmt of book.formats) {
-      counts.set(fmt, (counts.get(fmt) ?? 0) + 1);
-    }
-  }
-  // Only formats this catalog actually contains. A filter is a promise that
-  // something is behind it, so a format with no books never gets a row.
-  return FORMATS.filter((name) => (counts.get(name) ?? 0) > 0).map((name) => ({
-    name,
-    count: counts.get(name) as number,
-  }));
-}
-
-/**
- * Per-rating-floor counts: 5★ = exactly 5; 4★ = 4.0..4.9; etc.
- *
- * Books with `rating === 0` (no reviews yet) fall into no bucket, so an
- * unreviewed catalog shows every rating filter at zero rather than
- * manufacturing a 1★ shelf out of missing data.
- */
-export function getRatingCounts(books: CatalogItem[]): Array<{
-  stars: number;
-  count: number;
-}> {
-  return [5, 4, 3, 2, 1].map((stars) => ({
-    stars,
-    count: books.filter(
-      (b) => b.rating > 0 && Math.floor(b.rating) === stars,
-    ).length,
-  }));
 }
 
 /** Cover palette — cycles so adjacent cards differ when no real cover exists. */
@@ -211,8 +109,6 @@ export interface CatalogRow {
   currency: string;
   authors: ReadonlyArray<{ name: string }>;
   primaryCategory?: string | null;
-  /** Every collection the book is in, by name. Rows that leave it out fall back to `primaryCategory`. */
-  categories?: readonly string[] | null;
   coverSrc?: string | null;
 }
 
@@ -238,7 +134,6 @@ export function toCatalogItems(rows: readonly CatalogRow[]): CatalogItem[] {
     buyableHere: Boolean(row.buyableHere),
     rating: 0,
     category: row.primaryCategory ?? "",
-    categories: row.categories?.length ? [...row.categories] : row.primaryCategory ? [row.primaryCategory] : [],
     editions,
     hasEpub,
     pageCount: row.pageCount ?? null,

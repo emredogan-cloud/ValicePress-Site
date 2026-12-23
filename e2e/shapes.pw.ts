@@ -24,7 +24,7 @@ const COVER = 2 / 3;
 const COVER_TOLERANCE = 0.03;
 
 test.describe("shape — a cover is drawn as a cover", () => {
-  for (const route of ["/about", "/categories"]) {
+  for (const route of ["/about"]) {
     test(`${route}: every cover fanned on a shelf card keeps the shape of a cover and stays inside its frame`, async ({ page }, testInfo) => {
       test.setTimeout(90_000);
       const widths = isMobileProject(testInfo) ? [320, 360, 393, 412] : [1024, 1440];

@@ -240,7 +240,7 @@ export function campaign(): AiCampaign {
     offerOpen: state === "active" || state === "expiring",
     endsAtIso: new Date(campaignEndMs()).toISOString(),
     howToRequest:
-      "Open any ebook's page or the /ebooks shelf, press the gold FREE gift box beside the " +
+      "Open any ebook's page or the shelves at /books, press the gold FREE gift box beside the " +
       "price, enter an email address and optionally a short message, and submit. The request " +
       "joins a queue and the PDF is emailed within 24 hours. No review, rating or purchase is " +
       "required at any point.",

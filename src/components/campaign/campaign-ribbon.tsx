@@ -11,7 +11,7 @@ import { useCampaign } from "./use-campaign";
 
 /**
  * The small campaign indicator carried by every page that is not `/`,
- * `/books` or `/ebooks` (brief §21).
+ * `/books` (brief §21).
  *
  * Constraints it is built to respect:
  *   - **It must not obscure navigation or content.** It sits bottom-left,
@@ -22,7 +22,7 @@ import { useCampaign } from "./use-campaign";
  *     remembered for the rest of the campaign in `localStorage`, keyed to the
  *     campaign's end timestamp so the next promotion starts fresh without
  *     anyone having to remember to clear a key.
- *   - **It must link to the offer**, which is `/ebooks` — the shelf a visitor
+ *   - **It must link to the offer**, which is `/books?fmt=ebook` — the shelf a visitor
  *     can actually take a book from.
  *
  * It renders nothing outside the campaign window, and it renders nothing until
@@ -30,14 +30,14 @@ import { useCampaign } from "./use-campaign";
  * disappears on a stale page looks broken, so it simply waits the extra beat.
  *
  * WHERE IT DOES NOT GO
- * `/`, `/books` and `/ebooks` already carry the full countdown banner — a
+ * `/` and `/books` already carry the full countdown banner — a
  * floating pill repeating it in the corner is the same message twice. It also
  * stays off `/admin` (the operator is not the audience) and off checkout and
  * the reader, where a floating advert over someone's payment or their book is
  * simply rude. It is mounted once in the root layout and decides for itself,
  * because the alternative is remembering to add it to every new page.
  */
-const SILENT_PREFIXES = ["/books", "/ebooks", "/admin", "/cart", "/order", "/read", "/account"];
+const SILENT_PREFIXES = ["/admin", "/cart", "/order", "/read", "/account"];
 
 function isSilent(pathname: string): boolean {
   if (pathname === "/") return true;
@@ -45,10 +45,8 @@ function isSilent(pathname: string): boolean {
   // the reminder, so the shelf is matched exactly while the rest match by
   // prefix. Getting this backwards hides the offer on every book page, which
   // is the one place a reader is closest to wanting it.
-  if (pathname === "/books" || pathname === "/ebooks") return true;
-  return SILENT_PREFIXES.filter((p) => p !== "/books" && p !== "/ebooks").some(
-    (p) => pathname === p || pathname.startsWith(`${p}/`),
-  );
+  if (pathname === "/books") return true;
+  return SILENT_PREFIXES.some((p) => pathname === p || pathname.startsWith(`${p}/`));
 }
 
 const DISMISS_KEY = "valice.campaign.ribbon.dismissed";
@@ -130,7 +128,7 @@ export function CampaignRibbon() {
         }}
       >
         <Link
-          href="/ebooks"
+          href="/books?fmt=ebook"
           className="flex items-center gap-2 text-[12px] font-medium text-fg-hi hover:text-[#f0dfae] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d6b266]/60 rounded-full"
         >
           <Gift aria-hidden className="h-4 w-4" style={{ color: "#d6b266" }} />

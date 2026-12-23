@@ -164,14 +164,16 @@ const nextConfig: NextConfig = {
       {
         // `/genres` was a discovery page built on eight hard-coded genres
         // with invented book counts (~44,000 titles against a catalog of
-        // eight). It has been removed rather than rebuilt, because
-        // `/categories` already lists the real, database-backed shelves and
-        // two browse-by-subject pages was one too many. Permanent, so the
-        // link equity and any existing bookmark land on the real page.
+        // eight). It was removed rather than rebuilt; the shelves are real.
         source: "/genres",
-        destination: "/categories",
+        destination: "/books",
         permanent: true,
       },
+      // Two more ways into the same catalogue, pages of their own until 23 December 2026.
+      // The bookshelves answer both: a choice of format, and a link to every kind of book.
+      // `/categories/<slug>` is still a page.
+      { source: "/ebooks", destination: "/books?fmt=ebook", permanent: true },
+      { source: "/categories", destination: "/books", permanent: true },
       // The admin area used to be five separate pages. It is one shell now
       // (`/admin`, with tabs), and the old addresses lead into it rather than
       // 404 on an operator's bookmark. Temporary (307), so a browser never

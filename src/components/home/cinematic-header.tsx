@@ -35,9 +35,7 @@ const CLERK_CONFIGURED = Boolean(process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY);
 export type ActiveNavSection =
   | "home"
   | "books"
-  | "ebooks"
   | "authors"
-  | "genres"
   | "blog"
   | "library"
   | "search"
@@ -59,9 +57,7 @@ const NAV_ITEMS: readonly NavItem[] = [
     label: "Books",
     href: "/books",
     within: [
-      { key: "ebooks", label: "Ebooks", href: "/ebooks" },
       { key: "authors", label: "Authors", href: "/authors" },
-      { key: "genres", label: "Categories", href: "/categories" },
       { key: "blog", label: "Blog", href: "/blog" },
     ],
   },

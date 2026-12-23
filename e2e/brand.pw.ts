@@ -110,7 +110,7 @@ test.describe("social profiles", () => {
   });
 
   test("no page carries the earlier personal handle or a code-host link", async ({ request }) => {
-    for (const path of ["/", "/about", "/books", "/ebooks", "/authors", "/categories", "/blog"]) {
+    for (const path of ["/", "/about", "/books", "/authors", "/categories/romance", "/blog"]) {
       const res = await request.get(path);
       expect(res.status(), path).toBe(200);
       const html = (await res.text()).toLowerCase();

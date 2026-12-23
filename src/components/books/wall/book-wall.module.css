@@ -1,0 +1,554 @@
+/*
+  THE BOOKSHELVES. The studio's stone wall and ledges, with books on them. One length
+  rules it, as there: `--mm`, a millimetre, so a pocket paperback and a large workbook
+  stand here as they would at home. `MM` in standing-book.tsx repeats its four sizes for
+  the browser's choice of file, and `SHELF_MM`, `WORDS_MM` and `GAP_MM` in book-wall.tsx
+  the measures by which books are put on shelves.
+
+  A shelf is a grid of two rows: the books on the wall, and the ledge's front with their
+  names. Below 1200 px a shelf is a row to swipe.
+*/
+.wall {
+  --mm: 0.27vw;
+  --gap: 16;
+  --deep: 22;
+  --stone: 178 182 171;
+  --ledge-top: 199 203 191;
+  --ledge-front: 157 163 149;
+  position: relative;
+  overflow-x: clip;
+}
+:root[data-light="night"] .wall {
+  --stone: 20 28 42;
+  --ledge-top: 27 37 54;
+  --ledge-front: 15 21 33;
+}
+@media (min-width: 520px) {
+  .wall {
+    --mm: 1.4px;
+  }
+}
+@media (min-width: 1200px) {
+  .wall {
+    --mm: 0.085vw;
+  }
+}
+@media (min-width: 2100px) {
+  .wall {
+    --mm: 1.785px;
+  }
+}
+
+/* ---- the opening, on the same stone ---- */
+.opening {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem 3rem;
+  padding: clamp(1.6rem, 3.2vw, 3.4rem) var(--gutter) clamp(0.4rem, 1.2vw, 1.2rem);
+  background: rgb(var(--stone)) url("/images/studio/wall/stone.webp") 62% 100% / calc(1160 * var(--mm)) auto;
+  background-blend-mode: soft-light;
+}
+.opening h1 {
+  max-width: 14ch;
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: clamp(2.5rem, 5.1vw, 5.4rem);
+  font-weight: 580;
+  line-height: 1.02;
+  letter-spacing: -0.026em;
+  text-wrap: balance;
+}
+.say {
+  max-width: 46ch;
+  font-size: 1.1875rem;
+  line-height: 1.46;
+}
+.say a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.24em;
+}
+.say a:hover {
+  text-decoration-thickness: 2px;
+}
+.kinds ul {
+  display: flex;
+  gap: 0 1.35rem;
+  margin: 0 calc(-1 * var(--gutter));
+  padding: 0 var(--gutter);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  list-style: none;
+}
+.kinds ul::-webkit-scrollbar {
+  display: none;
+}
+.kinds a {
+  display: block;
+  padding: 0.6rem 0;
+  white-space: nowrap;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+}
+.kinds a:hover {
+  text-decoration-thickness: 2px;
+}
+.kinds a[aria-current] {
+  font-weight: 700;
+  text-decoration-thickness: 3px;
+  text-decoration-color: rgb(var(--vp-glow));
+}
+.kinds a:focus-visible {
+  outline-offset: -2px;
+}
+.ask {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1.6rem;
+}
+.ask label {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.ask :is(select, input) {
+  min-height: 2.75rem;
+  border: 0;
+  border-radius: 3px 3px 12px 3px;
+  background: rgb(var(--vp-panel) / 0.62);
+  box-shadow: inset 0 0 0 1px rgb(var(--vp-ink) / 0.42);
+  color: inherit;
+  font: inherit;
+}
+.ask select {
+  padding: 0 0.5rem;
+}
+.ask input {
+  width: 13rem;
+  padding: 0 0.8rem;
+}
+.ask select option {
+  background: rgb(var(--vp-panel));
+  color: rgb(var(--vp-ink));
+}
+.count {
+  font-weight: 700;
+}
+@media (min-width: 960px) {
+  .opening {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    align-items: end;
+  }
+  .kinds ul {
+    flex-wrap: wrap;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+  }
+  .ask {
+    justify-self: end;
+  }
+}
+@media (min-width: 1360px) {
+  .opening {
+    grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+  }
+}
+@media (max-width: 519.98px) {
+  .ask {
+    align-items: end;
+    gap: 0.6rem 1rem;
+  }
+  .ask label:nth-of-type(2) {
+    flex: 1;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.15rem;
+    min-width: 0;
+  }
+  .ask input {
+    width: 100%;
+    min-width: 0;
+  }
+}
+
+/* ---- a room and its shelves ---- */
+.room {
+  position: relative;
+  scroll-margin-top: 4.5rem;
+}
+.shelf {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  padding-top: calc(34 * var(--mm));
+  background: rgb(var(--stone)) url("/images/studio/wall/stone.webp") 0 100% / calc(1160 * var(--mm)) auto;
+  background-blend-mode: soft-light;
+}
+.ledge {
+  grid-area: 2 / 1;
+  position: relative;
+  z-index: 0;
+  background:
+    linear-gradient(rgb(0 0 0 / 0.16), rgb(0 0 0 / 0) 34%, rgb(0 0 0 / 0.1)),
+    rgb(var(--ledge-front)) url("/images/studio/wall/slab.webp") 0 0 / calc(1160 * var(--mm)) auto;
+  background-blend-mode: normal, soft-light;
+}
+/* The top of the ledge, as deep as it looks from here. */
+.ledge::before {
+  content: "";
+  position: absolute;
+  inset: auto 0 100%;
+  height: calc(var(--deep) * var(--mm));
+  background: linear-gradient(rgb(var(--ledge-front) / 0.9), rgb(var(--ledge-top)) 26%);
+}
+/* The shadow it throws on the wall below. */
+.ledge::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 100% 0 auto;
+  height: calc(40 * var(--mm));
+  background: linear-gradient(rgb(4 28 32 / 0.3), rgb(4 28 32 / 0));
+  pointer-events: none;
+}
+.books {
+  grid-area: 1 / 1 / 3 / 2;
+  z-index: 2;
+  display: grid;
+  grid-template-rows: subgrid;
+  grid-auto-flow: column;
+  justify-content: start;
+  gap: 0 calc(var(--gap) * var(--mm));
+  margin: 0;
+  padding: 0 var(--gutter);
+  list-style: none;
+}
+.thing,
+.thing > a {
+  display: grid;
+  grid-row: 1 / 3;
+  grid-template-rows: subgrid;
+}
+.thing {
+  position: relative;
+  width: calc((var(--w) + var(--edge)) * var(--mm));
+}
+.thing > a:focus-visible {
+  outline-offset: 6px;
+}
+
+/* ---- a book ---- */
+.book {
+  position: relative;
+  align-self: end;
+  width: calc(var(--w) * var(--mm));
+  height: calc(var(--h) * var(--mm));
+  margin-bottom: calc(5 * var(--mm));
+  perspective: calc(760 * var(--mm));
+  perspective-origin: 70% 40%;
+  transition: filter 0.5s;
+}
+/* Where it stands on the ledge, and what it keeps from the light. */
+.book::before {
+  content: "";
+  position: absolute;
+  inset: auto calc((var(--edge) + 9) * var(--mm) * -1) calc(-3.4 * var(--mm)) calc(-2 * var(--mm));
+  height: calc(8 * var(--mm));
+  background: radial-gradient(closest-side, rgb(4 22 26 / 0.62), rgb(4 22 26 / 0));
+}
+/* The block of leaves: seen beside the cover, wider for a thicker book. */
+.leaves {
+  position: absolute;
+  inset: calc(1.6 * var(--mm)) calc(var(--edge) * var(--mm) * -1) 0 calc(2 * var(--mm));
+  background:
+    linear-gradient(90deg, rgb(60 48 30 / 0) calc(100% - var(--edge) * var(--mm)), rgb(60 48 30 / 0.5) calc(100% - var(--edge) * var(--mm)), rgb(60 48 30 / 0.12) 100%),
+    repeating-linear-gradient(90deg, #efe8d8 0 1px, #d9cfb9 1px 2px);
+  box-shadow: calc(5 * var(--mm)) calc(1 * var(--mm)) calc(9 * var(--mm)) rgb(4 24 28 / 0.42);
+  clip-path: polygon(-20% -20%, 130% -20%, 130% 101.5%, -20% 101.5%);
+}
+/* The page it opens on: its picture is asked for when the cover lifts. */
+.page {
+  position: absolute;
+  inset: calc(1.6 * var(--mm)) calc(1 * var(--mm)) calc(1 * var(--mm)) calc(2 * var(--mm));
+  background: #f6f2e8 0 0 / 100% 100% no-repeat;
+}
+.page::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgb(20 26 24 / 0.5), rgb(20 26 24 / 0.12) 42%, rgb(20 26 24 / 0) 70%);
+}
+.cover {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 1px calc(1.6 * var(--mm)) calc(1.6 * var(--mm)) 1px;
+  background: rgb(var(--vp-ground-deep));
+  transform-origin: 0 50%;
+}
+.cover img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+/* The joint along the spine, and the light that falls off to the right. */
+.cover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgb(255 255 255 / 0.2), rgb(0 0 0 / 0.2) 1.4%, rgb(255 255 255 / 0.16) 3.4%, rgb(0 0 0 / 0.16) 5%, rgb(0 0 0 / 0) 8.5%),
+    linear-gradient(100deg, rgb(255 246 226 / 0.1), rgb(255 246 226 / 0) 46%, rgb(4 24 28 / 0.16));
+  box-shadow: inset 0 0 0 0.5px rgb(0 0 0 / 0.28);
+}
+/* A book we have no picture of. */
+.plain {
+  display: grid;
+  height: 100%;
+  padding: 12% 9% 9% 12%;
+  align-content: center;
+  background: rgb(var(--vp-glow));
+  color: rgb(var(--vp-on-glow));
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: calc(13 * var(--mm));
+  line-height: 1.1;
+}
+
+/* ---- the ledge's front: its place in the series, its name, its author ---- */
+.front {
+  padding: 0.7rem 0 1.5rem;
+  line-height: 1.3;
+}
+.front:has(> .number) {
+  display: grid;
+  grid-template: auto 1fr / auto minmax(0, 1fr);
+  column-gap: 0.6rem;
+}
+.front h3 {
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: 1.1875rem;
+  font-weight: 620;
+  line-height: 1.16;
+  letter-spacing: -0.006em;
+  text-wrap: balance;
+}
+.front p {
+  margin-top: 0.22rem;
+  text-wrap: pretty;
+}
+/* Cut into the stone: dark above, the light on its lower edge. */
+.number {
+  grid-row: 1 / 3;
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: 2.9rem;
+  font-variant-numeric: lining-nums;
+  font-weight: 640;
+  line-height: 0.98;
+  color: rgb(var(--vp-ink) / 0.62);
+  text-shadow: 0 1px 0 rgb(255 255 255 / 0.42);
+}
+:root[data-light="night"] .number {
+  color: rgb(var(--vp-ink) / 0.7);
+  text-shadow: 0 -1px 0 rgb(0 0 0 / 0.7);
+}
+.thing > a:hover h3 {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+.gift {
+  position: absolute;
+  z-index: 4;
+  top: 0.4rem;
+  right: 0.4rem;
+}
+
+/* ---- reach for it, and it opens ---- */
+@media (hover: hover) {
+  .thing > a:hover .page {
+    background-image: var(--page);
+  }
+}
+.thing > a:is(:focus-visible, [data-open]) .page {
+  background-image: var(--page);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cover {
+    transition: transform 0.6s cubic-bezier(0.3, 0.7, 0.2, 1);
+  }
+  @media (hover: hover) {
+    .thing > a:hover .cover {
+      transform: rotateY(-58deg);
+    }
+  }
+  .thing > a:is(:focus-visible, [data-open]) .cover {
+    transform: rotateY(-58deg);
+  }
+  .thing:has(> a:is(:hover, :focus-visible, [data-open])) {
+    z-index: 3;
+  }
+}
+
+/* ---- the words of a room ---- */
+.heading {
+  padding: clamp(2.2rem, 9vw, 3.4rem) var(--gutter) 0.8rem;
+  background: rgb(var(--stone)) url("/images/studio/wall/stone.webp") 30% 0 / calc(1160 * var(--mm)) auto;
+  background-blend-mode: soft-light;
+}
+.heading h2 {
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: clamp(1.9rem, 7.4vw, 2.4rem);
+  font-weight: 580;
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.heading p {
+  max-width: 44ch;
+  margin-top: 0.6rem;
+  font-size: 1.125rem;
+  line-height: 1.42;
+}
+
+/* ---- the window's light ---- */
+.beam {
+  grid-area: 1 / 1;
+  position: relative;
+  z-index: 3;
+  overflow: hidden;
+  margin-top: calc(-34 * var(--mm));
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+.beam span {
+  position: absolute;
+  right: 3%;
+  bottom: calc(-70 * var(--mm));
+  width: calc(430 * var(--mm));
+  aspect-ratio: 1;
+  background-color: #fff0d4;
+  background-size: cover;
+  background-blend-mode: multiply;
+  filter: blur(calc(1.6 * var(--mm)));
+  mask: radial-gradient(closest-side, #000 60%, #0000);
+  opacity: 0.42;
+  transform: skewY(17deg);
+}
+:root[data-light="night"] .beam span {
+  background-color: #86aaec;
+  opacity: 0.5;
+}
+
+/* ---- night: books wait in the dark, and light up when one looks at them ---- */
+:root[data-light="night"] .book {
+  filter: brightness(0.7) saturate(0.92);
+}
+:root[data-light="night"] .thing > a:is(:hover, :focus-visible, [data-open]) .book {
+  filter: none;
+}
+@media (hover: none) {
+  :root[data-light="night"] .book {
+    filter: brightness(0.84) saturate(0.95);
+  }
+}
+
+/* ---- nothing fits ---- */
+.none {
+  display: grid;
+  justify-items: start;
+  gap: 1rem;
+  padding: clamp(2rem, 6vw, 5rem) var(--gutter) clamp(4rem, 10vw, 9rem);
+  background: rgb(var(--stone)) url("/images/studio/wall/stone.webp") 30% 0 / calc(1160 * var(--mm)) auto;
+  background-blend-mode: soft-light;
+  font-size: 1.25rem;
+}
+.none button {
+  min-height: 2.75rem;
+  padding: 0 1.1rem;
+  border-radius: 3px 3px 14px 3px;
+  background: rgb(var(--vp-ink));
+  color: rgb(var(--vp-on-ink));
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* ---- wide: the first shelf of a room keeps 212 mm for the words ---- */
+@media (min-width: 1200px) {
+  .heading {
+    position: absolute;
+    z-index: 4;
+    left: var(--gutter);
+    top: calc(40 * var(--mm));
+    width: calc(188 * var(--mm));
+    padding: 0;
+    background: none;
+  }
+  .heading h2 {
+    font-size: clamp(1.7rem, 2.4vw, 3.1rem);
+  }
+  .heading p {
+    margin-top: 0.55em;
+    font-size: clamp(1.0625rem, 1.18vw, 1.4375rem);
+  }
+  .shelf[data-first] {
+    min-height: calc(330 * var(--mm));
+  }
+  .shelf[data-first] .books {
+    padding-left: calc(var(--gutter) + 212 * var(--mm));
+  }
+}
+
+/* ---- narrow: a shelf to swipe ---- */
+@media (max-width: 1199.98px) {
+  .shelf {
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    scroll-padding-inline: var(--gutter);
+    scrollbar-width: none;
+  }
+  .shelf::-webkit-scrollbar {
+    display: none;
+  }
+  .thing {
+    scroll-snap-align: start;
+  }
+  .books {
+    width: max-content;
+    min-width: 100%;
+  }
+  /* The books fill the row here, and the light would lie on their covers. */
+  .beam {
+    z-index: 1;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* The sun moves on while one walks along the wall. */
+  @supports (animation-timeline: view()) {
+    .beam span {
+      animation: cross linear both;
+      animation-timeline: --room;
+    }
+    .shelf {
+      view-timeline: --room block;
+    }
+    @keyframes cross {
+      from {
+        transform: translateX(calc(60 * var(--mm))) skewY(17deg);
+      }
+      to {
+        transform: translateX(calc(-260 * var(--mm))) skewY(17deg);
+      }
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .book {
+    transition: none;
+  }
+}

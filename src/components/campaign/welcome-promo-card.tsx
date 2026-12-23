@@ -24,7 +24,7 @@ import { useCampaign, useHydrated, usePrefersReducedMotion } from "./use-campaig
  * having to remember to clear a key.
  *
  * WHERE IT DOES NOT GO
- *   - `/books` and `/ebooks`: a visitor there is already looking at the full
+ *   - `/books`: a visitor there is already looking at the full
  *     countdown banner and a gold FREE box on every card. A card repeating it
  *     is noise, not information.
  *   - `/admin`, `/cart`, `/order`, `/read`, `/account`: an advert over
@@ -44,7 +44,7 @@ const AUTO_CLOSE_MS = 3800;
 const SILENT_PREFIXES = ["/admin", "/cart", "/order", "/read", "/account"];
 
 function isSilent(pathname: string): boolean {
-  if (pathname === "/books" || pathname === "/ebooks") return true;
+  if (pathname === "/books") return true;
   return SILENT_PREFIXES.some((p) => pathname === p || pathname.startsWith(`${p}/`));
 }
 
@@ -188,7 +188,7 @@ export function WelcomePromoCard() {
             Every ebook is free to request for a limited time.
           </p>
           <Link
-            href="/ebooks"
+            href="/books?fmt=ebook"
             onClick={() => setLeaving(true)}
             className="mt-2.5 inline-flex items-center gap-1 text-[13px] font-semibold transition-colors hover:text-[#f0dfae] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d6b266]/60"
             style={{ color: "#e2c074" }}

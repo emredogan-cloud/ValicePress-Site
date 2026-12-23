@@ -6,6 +6,8 @@ import { useEffect, useRef, useState } from "react";
 
 import { Dialog, DialogBody, DialogClose, DialogFooter } from "@/components/ui/dialog";
 import { type EventProps, trackEvent } from "@/lib/analytics";
+import type { BookLook } from "@/lib/book-look";
+import { byline } from "@/lib/byline";
 import { editionLabel } from "@/lib/format-badges";
 import { formatCatalogPrice } from "@/lib/format";
 
@@ -13,58 +15,34 @@ import type { CatalogItem } from "./catalog-item";
 import type { BookEdition } from "@/components/book-card";
 
 /**
- * Quick View — where the price first appears.
+ * The quick look at a book: its covers and pages, its editions, and its price, which is
+ * shown here for the first time. The shelves carry none.
  *
- * THE POINT OF THE REDESIGN IS THIS COMPONENT. Cards no longer carry a price,
- * so a visitor browsing the catalogue is reading a shelf rather than a price
- * list. The price is not hidden — it is deferred to the moment a reader has
- * shown interest in one particular book, which is here, one click in, beside
- * the interior pages and the facts that make a price mean something.
+ * Every number on it is read from the book's own `book_formats` rows: the editions, the
+ * price on each, the address on Amazon. There is no price written in this file, and there
+ * must never be one.
  *
- * EVERY NUMBER ON THIS PANEL IS READ, NOT WRITTEN. The format buttons come
- * from the book's own `book_formats` rows; the price on each button is that
- * row's own `price_cents`; the Amazon link is that row's own `amazon_url`.
- * There is no `$4.99` anywhere in this file, and there must never be: a
- * hard-coded price in a modal is a price that stops being true the first time
- * anybody changes one and nothing fails.
+ * The pictures are the book's own, in a fixed order: front, back, up to two passages set
+ * in type, and its inside pages when fewer than four of those exist (`@/lib/book-media`).
  *
- * THE GALLERY IS THE BOOK'S OWN, IN A FIXED ORDER: front cover, back cover, up to
- * two passages set in type from the manuscript, and — only when fewer than four
- * of those exist — its own interior pages (see `@/lib/book-media`). A book with
- * three panels shows three. Padding the gallery out to a tidy four with another
- * book's art, or with a repeat, would turn a sample into a claim.
+ * The panel has three parts that never overlap, because an earlier one clipped its way out
+ * on a phone: a header with the title and Close, which does not scroll; a body, the one
+ * scroller (two of them side by side from `md`); a footer with the price and the way to
+ * buy, always in sight.
  *
- * A CARD IS STILL A LINK. The grid keeps a real `<a href>` to the book page —
- * crawlers follow it, middle-click and ⌘-click open it, and a visitor with no
- * JavaScript gets the page rather than nothing. Only a plain left click is
- * intercepted, and the modal it opens is the shared `Dialog`.
- *
- * WHY THE LAYOUT IS WHAT IT IS (this used to freeze phones). The panel is a
- * flex column of three parts that never overlap:
- *
- *   HEADER   title + Close. `flex: none`, so the way out is on screen on every
- *            phone, in portrait and landscape, whatever the content's height.
- *   BODY     the one scroller: the pages, then the facts and editions. On a
- *            phone it is a single column; from `md` it is two columns that
- *            scroll independently.
- *   FOOTER   the price and the buy buttons. Pinned, so the thing the visitor
- *            came here to do cannot be scrolled — or clipped — out of reach.
- *
- * The previous version was a CSS grid with `overflow: hidden` and only a
- * `max-height`. On a phone its two rows did not fit; nothing could scroll; the
- * Buy and Close buttons were in the clipped second row; and the page behind it
- * was locked.
+ * It takes the light of the page: stone by day on /books, night in the 3D library.
  */
 
 export interface QuickViewProps {
   book: CatalogItem | null;
+  /** Its pictures and its one line, where the page did not carry them. Until they are here the cover stands alone. */
+  look?: BookLook;
   onClose: () => void;
   /**
    * `"amazon"`: open on the book's first Amazon edition, so the first way to buy
    * on the panel is "Buy on Amazon" — the spiral library's purchase path. A book
    * with no Amazon edition opens on its own edition, as always, and says it is
-   * not on Amazon. Unset (the catalogue grid, /ebooks): the first edition in
-   * display order, exactly as before.
+   * not on Amazon. Unset (the shelves of /books): the first edition in display order.
    */
   prefer?: "amazon";
   /** Where the panel was opened from, carried on its analytics events. */
@@ -95,10 +73,12 @@ function unpricedLabel(e: BookEdition): string {
   return e.fulfillment === "amazon" ? "Price on Amazon" : "Not priced yet";
 }
 
-const CTA_BASE =
-  "inline-flex min-h-11 items-center justify-center rounded-full px-5 text-[13px] font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2";
+const BUTTON = "inline-flex min-h-12 items-center justify-center rounded-[3px_3px_14px_3px] px-6 text-[1.0625rem] font-bold transition-colors";
+const MAIN = `${BUTTON} bg-ink text-on-ink hover:bg-ink-mid`;
+const STEP =
+  "absolute top-1/2 flex h-11 w-11 -translate-y-1/2 cursor-pointer items-center justify-center rounded-[3px_3px_12px_3px] bg-ground/85 text-ink transition-opacity hover:bg-ink hover:text-on-ink disabled:pointer-events-none disabled:opacity-0";
 
-export function QuickView({ book, onClose, prefer, source }: QuickViewProps) {
+export function QuickView({ book, look, onClose, prefer, source }: QuickViewProps) {
   return (
     <Dialog
       open={book !== null}
@@ -107,8 +87,9 @@ export function QuickView({ book, onClose, prefer, source }: QuickViewProps) {
       }}
       labelledBy={book ? `quick-view-${book.slug}` : undefined}
       size="xl"
+      panelClassName="chrome !rounded-[4px_4px_0_0] sm:!rounded-[4px_4px_26px_4px] !border-0 !bg-ground font-text text-[1.0625rem] leading-normal text-ink"
     >
-      {book ? <QuickViewContent book={book} prefer={prefer} source={source} /> : null}
+      {book ? <QuickViewContent book={book} look={look} prefer={prefer} source={source} /> : null}
     </Dialog>
   );
 }
@@ -120,10 +101,12 @@ function onAmazon(e: BookEdition): boolean {
 
 function QuickViewContent({
   book,
+  look,
   prefer,
   source,
 }: {
   book: CatalogItem;
+  look?: BookLook;
   prefer?: "amazon";
   source?: "library";
 }) {
@@ -170,7 +153,9 @@ function QuickViewContent({
     }
   }, [book, opening, source]);
 
-  const panels = book.panels ?? [];
+  const panels =
+    book.panels ?? look?.panels ?? (book.coverSrc ? [{ kind: "front" as const, src: book.coverSrc, alt: `Front cover of ${book.title}`, caption: "Front cover" }] : []);
+  const promise = look?.promise;
   const hasPanels = panels.length > 0;
   const safeIndex = Math.min(previewIndex, Math.max(panels.length - 1, 0));
   const heading = `quick-view-${book.slug}`;
@@ -215,78 +200,47 @@ function QuickViewContent({
 
   return (
     <>
-      {/* ------------------------------ header -------------------------------
-          Never scrolls. The Close button lives here, not in the offer column,
-          so it cannot be clipped, scrolled away or hidden behind the content. */}
-      <div className="flex flex-none items-start gap-3 border-b border-ink/[0.06] py-3 pl-4 pr-2 sm:py-4 sm:pl-6 sm:pr-4">
+      <div className="flex flex-none items-start gap-3 py-3 pl-5 pr-2 sm:py-5 sm:pl-8 sm:pr-4">
         <div className="min-w-0 flex-1">
-          {book.category && (
-            <p className="text-[10px] font-medium uppercase tracking-[0.28em] text-glow/80">
-              {book.category}
-            </p>
-          )}
-          <h2
-            id={heading}
-            className="mt-1.5 line-clamp-2 font-serif text-[20px] font-medium leading-tight text-fg-hi sm:text-[26px]"
-          >
+          <h2 id={heading} className="line-clamp-2 pb-[0.14em] font-serif text-[1.5rem] font-semibold leading-[1.12] tracking-[-0.012em] text-balance sm:text-[2.1rem]">
             {book.title}
           </h2>
-          <p className="mt-1 truncate text-[12.5px] text-fg-soft">{book.author}</p>
+          <p className="mt-0.5 truncate text-ink-mid">{byline(book)}</p>
         </div>
-        <DialogClose aria-label="Close quick view" />
+        <DialogClose aria-label="Close quick view" className="!rounded-[3px_3px_12px_3px] !text-ink hover:!bg-ink hover:!text-on-ink" />
       </div>
 
-      {/* -------------------------------- body --------------------------------
-          One column that scrolls on a phone; two independent scrollers from md. */}
       <DialogBody className="md:grid md:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] md:grid-rows-[minmax(0,1fr)] md:overflow-hidden">
-        {/* ----------------------- the book's own pages --------------------- */}
         <section
           aria-label="Preview"
-          className="bg-black/25 p-4 sm:p-6 md:min-h-0 md:overflow-y-auto"
+          className="bg-ground-deep px-5 pb-4 pt-5 sm:px-8 sm:pb-6 sm:pt-7 md:flex md:min-h-0 md:flex-col"
           onTouchStart={onTouchStart}
           onTouchEnd={onTouchEnd}
         >
           {hasPanels ? (
             <>
-              {/* The panel is shown whole: covers are 2:3 and so are the passage
-                  cards, so `object-contain` inside a bounded height never crops a
-                  title or an author line. */}
-              <div className="relative flex justify-center overflow-hidden rounded-[10px] border border-ink/[0.07]">
-                {/* eslint-disable-next-line @next/next/no-img-element -- a
-                    WebP served straight from /public at the size it renders;
-                    next/image would add a loader hop for bytes that are
-                    already right, inside a modal that must open now. */}
+              {/* Beside the editions the picture takes the room that is left, so its row of views is never cut off. */}
+              <div className="relative flex justify-center md:min-h-0 md:flex-1 md:items-center">
+                {/* eslint-disable-next-line @next/next/no-img-element -- one file from /public at the size it is shown */}
                 <img
                   src={panels[safeIndex].src}
                   alt={panels[safeIndex].alt}
-                  className="block h-auto max-h-[min(38dvh,380px)] w-auto max-w-full object-contain sm:max-h-[min(54dvh,520px)]"
+                  className="block h-auto max-h-[min(38dvh,380px)] w-auto max-w-full object-contain shadow-[10px_8px_24px_-6px_rgb(4_24_28/0.55)] sm:max-h-[min(54dvh,500px)] md:max-h-full"
                   decoding="async"
                 />
                 {panels.length > 1 && (
                   <>
-                    <button
-                      type="button"
-                      onClick={() => step(-1)}
-                      disabled={safeIndex === 0}
-                      aria-label="Previous view"
-                      className="absolute left-1.5 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-black/55 text-fg-hi backdrop-blur transition-opacity hover:bg-black/70 focus-visible:outline-2 focus-visible:outline-glow disabled:pointer-events-none disabled:opacity-0"
-                    >
+                    <button type="button" onClick={() => step(-1)} disabled={safeIndex === 0} aria-label="Previous view" className={`${STEP} left-0`}>
                       <ChevronLeft aria-hidden className="h-5 w-5" />
                     </button>
-                    <button
-                      type="button"
-                      onClick={() => step(1)}
-                      disabled={safeIndex === panels.length - 1}
-                      aria-label="Next view"
-                      className="absolute right-1.5 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-black/55 text-fg-hi backdrop-blur transition-opacity hover:bg-black/70 focus-visible:outline-2 focus-visible:outline-glow disabled:pointer-events-none disabled:opacity-0"
-                    >
+                    <button type="button" onClick={() => step(1)} disabled={safeIndex === panels.length - 1} aria-label="Next view" className={`${STEP} right-0`}>
                       <ChevronRight aria-hidden className="h-5 w-5" />
                     </button>
                   </>
                 )}
               </div>
               {panels.length > 1 && (
-                <div className="mt-3 flex items-center gap-2" role="group" aria-label="Views of the book">
+                <div className="mt-5 flex flex-none items-center gap-2.5" role="group" aria-label="Views of the book">
                   {panels.map((panel, i) => (
                     <button
                       key={panel.src}
@@ -294,59 +248,39 @@ function QuickViewContent({
                       onClick={() => setPreviewIndex(i)}
                       aria-label={`Show ${panel.caption.toLowerCase()}`}
                       aria-current={i === safeIndex || undefined}
-                      className={`relative h-14 w-10 overflow-hidden rounded-[5px] border transition-colors ${
-                        i === safeIndex
-                          ? "border-glow/70"
-                          : "border-ink/[0.08] hover:border-ink/[0.25]"
+                      className={`relative h-16 w-11 cursor-pointer overflow-hidden outline-offset-2 ${
+                        i === safeIndex ? "shadow-[0_0_0_3px_rgb(var(--vp-glow))]" : "shadow-[0_0_0_1px_rgb(var(--vp-ink)/0.35)] hover:shadow-[0_0_0_2px_rgb(var(--vp-ink))]"
                       }`}
                     >
                       {/* eslint-disable-next-line @next/next/no-img-element -- as above */}
-                      <img
-                        src={panel.src}
-                        alt=""
-                        aria-hidden
-                        className="h-full w-full object-cover object-top"
-                        decoding="async"
-                      />
+                      <img src={panel.src} alt="" aria-hidden className="h-full w-full object-cover object-top" decoding="async" />
                     </button>
                   ))}
-                  <span className="ml-auto text-[11px] tabular-nums text-fg-fade" aria-live="polite">
+                  <span className="ml-auto tabular-nums text-ink-mid" aria-live="polite">
                     {safeIndex + 1} / {panels.length}
                   </span>
                 </div>
               )}
-              <p className="mt-3 text-[11px] leading-relaxed text-fg-fade" aria-live="polite">
+              <p className="mt-3 flex-none text-ink-mid" aria-live="polite">
                 {panels[safeIndex].caption}
               </p>
             </>
           ) : (
             // No cover and no preview exist for this title. Say so; a stock image
             // would be a claim about a book's look that nothing backs.
-            <div className="flex items-center justify-center py-2">
-              <p className="text-sm text-fg-fade">No preview available yet.</p>
-            </div>
+            <p className="py-6 text-center text-ink-mid">No preview available yet.</p>
           )}
         </section>
 
-        {/* ---------------------------- the offer -------------------------- */}
-        <section aria-label="Editions" className="p-4 sm:p-7 md:min-h-0 md:overflow-y-auto">
-          {book.subtitle && (
-            <p className="text-[13.5px] leading-relaxed text-fg-mid">{book.subtitle}</p>
-          )}
-
-          {/* The facts. Only ones the database actually holds. */}
-          <dl className="mt-4 flex flex-wrap gap-x-7 gap-y-3 border-y border-ink/[0.06] py-4">
-            {book.pageCount ? <Fact label="Pages" value={String(book.pageCount)} /> : null}
-            <Fact label="Editions" value={String(editions.length || "—")} />
-            {book.hasEpub ? <Fact label="Digital" value="PDF + EPUB" /> : null}
-          </dl>
+        <section aria-label="Editions" className="px-5 pb-6 pt-5 sm:px-8 sm:pt-7 md:min-h-0 md:overflow-y-auto">
+          {promise && <p className="text-[1.1875rem] leading-[1.45] text-pretty">{promise}</p>}
+          {book.subtitle && <p className={`text-ink-mid text-pretty ${promise ? "mt-3" : ""}`}>{book.subtitle}</p>}
+          {book.pageCount ? <p className="mt-3 text-ink-mid">{book.pageCount} pages</p> : null}
 
           {editions.length > 0 ? (
             <>
-              <h3 className="mt-5 text-[11px] font-semibold uppercase tracking-[0.2em] text-fg-soft">
-                Choose an edition
-              </h3>
-              <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label="Editions">
+              <h3 className="mt-6 font-bold">Choose an edition</h3>
+              <div className="mt-2 grid" role="group" aria-label="Editions">
                 {editions.map((e, i) => {
                   const active = i === selected;
                   return (
@@ -355,21 +289,15 @@ function QuickViewContent({
                       type="button"
                       onClick={() => selectEdition(i)}
                       aria-pressed={active}
-                      className={`min-h-11 rounded-lg border px-3.5 py-2 text-left transition-colors ${
-                        active
-                          ? "border-glow/60 bg-glow/[0.09]"
-                          : "border-ink/[0.09] bg-ink/[0.02] hover:border-ink/[0.22]"
-                      }`}
+                      className={`flex min-h-12 cursor-pointer items-center gap-3 border-b border-ink/20 px-1 py-2 text-left transition-colors first:border-t hover:bg-ink/[0.07] ${active ? "font-bold" : ""}`}
                     >
-                      <span className="block text-[12.5px] font-medium text-fg-hi">
-                        {editionLabel(e, Boolean(book.hasEpub))}
-                      </span>
-                      <span className="mt-0.5 block text-[11.5px] tabular-nums text-fg-soft">
-                        {e.priceCents && e.priceCents > 0
-                          ? formatCatalogPrice(e.priceCents, e.currency)
-                          : e.fulfillment === "amazon"
-                            ? "on Amazon"
-                            : "—"}
+                      <span
+                        aria-hidden
+                        className={`h-4 w-4 flex-none rounded-full ${active ? "shadow-[inset_0_0_0_5px_rgb(var(--vp-glow))]" : "shadow-[inset_0_0_0_1.5px_rgb(var(--vp-ink)/0.6)]"}`}
+                      />
+                      <span className="flex-1">{editionLabel(e, Boolean(book.hasEpub))}</span>
+                      <span className="tabular-nums">
+                        {e.priceCents && e.priceCents > 0 ? formatCatalogPrice(e.priceCents, e.currency) : e.fulfillment === "amazon" ? "on Amazon" : ""}
                       </span>
                     </button>
                   );
@@ -379,65 +307,47 @@ function QuickViewContent({
               {/* Asked for Amazon, a book that is not there says so, rather
                   than leave the reader looking for a button that cannot exist. */}
               {prefer === "amazon" && !hasAmazon && (
-                <p className="mt-4 text-[12px] leading-relaxed text-fg-soft">
-                  Not sold on Amazon{book.buyableHere ? " — it is sold here, as a DRM-free digital edition." : "."}
-                </p>
+                <p className="mt-4 text-ink-mid">Not sold on Amazon{book.buyableHere ? ". It is sold here, as a digital edition without DRM." : "."}</p>
               )}
 
               {current?.fulfillment === "direct" && !book.buyableHere && (
-                <p className="mt-4 text-[12px] leading-relaxed text-fg-soft">
-                  This edition isn’t on sale through this site at the moment.
-                  The book page lists every place it can be bought.
-                </p>
+                <p className="mt-4 text-ink-mid">This edition isn’t on sale through this site at the moment. The book’s page lists every place it can be bought.</p>
               )}
             </>
           ) : (
-            <p className="mt-5 text-[13px] leading-relaxed text-fg-mid">
-              No edition of this book is on sale right now.
-            </p>
+            <p className="mt-5 text-ink-mid">No edition of this book is on sale right now.</p>
           )}
         </section>
       </DialogBody>
 
-      {/* ------------------------------ footer --------------------------------
-          Pinned: the price and the way to buy are never scrolled out of reach. */}
-      <DialogFooter className="border-t border-ink/[0.07] bg-[#0a0f0c]">
-        <div className="flex flex-col gap-3 px-4 pb-4 pt-3 sm:flex-row sm:items-center sm:justify-between sm:px-7">
+      <DialogFooter className="border-t border-ink/20 bg-ground">
+        <div className="flex flex-col gap-3 px-5 pb-4 pt-3 sm:flex-row sm:items-center sm:justify-between sm:px-8 sm:py-4">
           {current ? (
-            <p className="text-[13px] text-fg-mid">
-              <span className="font-serif text-[24px] tabular-nums text-fg-hi sm:text-[26px]">
-                {current.priceCents && current.priceCents > 0
-                  ? formatCatalogPrice(current.priceCents, current.currency)
-                  : unpricedLabel(current)}
+            <p className="flex flex-wrap items-baseline gap-x-3 leading-tight text-ink-mid">
+              <span className="font-serif text-[1.75rem] font-semibold tabular-nums text-ink">
+                {current.priceCents && current.priceCents > 0 ? formatCatalogPrice(current.priceCents, current.currency) : unpricedLabel(current)}
               </span>
-              <span className="ml-2 text-[12.5px] text-fg-soft">
+              <span>
                 {current.fulfillment === "direct"
-                  ? "· download here, DRM-free"
+                  ? "to download here, without DRM"
                   : current.format === "ebook"
-                    ? // Nothing is shipped: the same wording the editions
-                      // table uses for this row.
-                      "· Kindle edition, sold by Amazon"
-                    : "· sold and shipped by Amazon"}
+                    ? // Nothing is shipped: the same wording the editions table uses for this row.
+                      "Kindle edition, sold by Amazon"
+                    : "sold and shipped by Amazon"}
               </span>
             </p>
           ) : (
             <span />
           )}
 
-          <div className="flex flex-col gap-2.5 sm:flex-row sm:flex-wrap">
+          <div className="flex flex-col gap-2.5 sm:flex-row">
             {current?.fulfillment === "amazon" && current.amazonUrl ? (
               <a
                 href={current.amazonUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                onClick={() =>
-                  trackEvent("amazon_click", {
-                    slug: book.slug,
-                    format: current.format,
-                    ...tag,
-                  })
-                }
-                className={`${CTA_BASE} w-full bg-[#c9a24a] text-panel hover:bg-[#d7b05b] focus-visible:outline-[#c9a24a] sm:w-auto`}
+                onClick={() => trackEvent("amazon_click", { slug: book.slug, format: current.format, ...tag })}
+                className={MAIN}
               >
                 Buy on Amazon
                 <span className="sr-only">
@@ -446,25 +356,17 @@ function QuickViewContent({
               </a>
             ) : null}
 
-            {/* A direct edition only gets a buy route when it is wired to a
-                live checkout. `buyableHere` is `provider_price_id is not null`
-                — between retiring one payment provider and provisioning the
-                next, a book is priced, deliverable and unbuyable all at once,
-                and a button that cannot take money is the defect this
-                catalogue exists to prevent. */}
+            {/* A direct edition has a way to buy only when it is wired to a live checkout
+                (`provider_price_id`). A button that cannot take money is worse than none. */}
             {current?.fulfillment === "direct" && book.buyableHere ? (
-              <Link
-                href={`/books/${book.slug}`}
-                onClick={() => trackEvent("direct_checkout_click", { slug: book.slug, ...tag })}
-                className={`${CTA_BASE} w-full bg-glow text-on-glow hover:brightness-110 focus-visible:outline-glow sm:w-auto`}
-              >
+              <Link href={`/books/${book.slug}`} onClick={() => trackEvent("direct_checkout_click", { slug: book.slug, ...tag })} className={MAIN}>
                 Buy the digital edition
               </Link>
             ) : null}
 
             <Link
               href={`/books/${book.slug}`}
-              className={`${CTA_BASE} w-full border border-ink/[0.14] font-medium text-fg-hi hover:border-ink/[0.3] focus-visible:outline-glow sm:w-auto`}
+              className={`${BUTTON} shadow-[inset_0_0_0_2px_rgb(var(--vp-ink)/0.55)] hover:bg-ink/10 hover:shadow-[inset_0_0_0_2px_rgb(var(--vp-ink))]`}
             >
               Full details
             </Link>
@@ -472,14 +374,5 @@ function QuickViewContent({
         </div>
       </DialogFooter>
     </>
-  );
-}
-
-function Fact({ label, value }: { label: string; value: string }) {
-  return (
-    <div>
-      <dt className="text-[10px] uppercase tracking-[0.2em] text-fg-fade">{label}</dt>
-      <dd className="mt-1 text-[14px] tabular-nums text-fg-hi">{value}</dd>
-    </div>
   );
 }
