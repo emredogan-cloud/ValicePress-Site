@@ -5,10 +5,9 @@ import { useSearchParams } from "next/navigation";
 import { Suspense, useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type MouseEvent, type ReactNode } from "react";
 
 import type { CatalogItem } from "@/components/catalog/catalog-item";
+import { useBookLooks } from "@/components/books/use-book-looks";
 import { QuickView } from "@/components/catalog/quick-view";
-import { BOOK_LOOKS, type BookLooks } from "@/lib/book-look";
 import type { BookKind, BookRoom, WallBook } from "@/lib/book-wall";
-import { wantsLessData, whenQuiet } from "@/lib/when-quiet";
 
 import { FORMAT_CHOICES, NO_FILTER, passes, readFilter, writeFilter, type BookFilter, type FormatChoice } from "./book-filter";
 import styles from "./book-wall.module.css";
@@ -64,21 +63,7 @@ export function BookWall({
   const [filter, setFilter] = useState<BookFilter>(NO_FILTER);
   const [opened, setOpened] = useState<CatalogItem | null>(null);
 
-  /** The pictures of the quick look: asked for once the page has settled, at the latest with the first book opened. */
-  const [looks, setLooks] = useState<BookLooks>();
-  const asked = useRef(false);
-  const fetchLooks = useCallback(() => {
-    if (asked.current) return;
-    asked.current = true;
-    fetch(BOOK_LOOKS)
-      .then((res) => (res.ok ? (res.json() as Promise<BookLooks>) : Promise.reject(new Error(`${res.status}`))))
-      .then(setLooks)
-      // Without them the look has the cover, the editions and the way to buy. The next book asks again.
-      .catch(() => {
-        asked.current = false;
-      });
-  }, []);
-  useEffect(() => whenQuiet(() => !wantsLessData() && fetchLooks()), [fetchLooks]);
+  const { looks, fetchLooks } = useBookLooks();
 
   /** The query the address holds, as far as we know. */
   const written = useRef("");

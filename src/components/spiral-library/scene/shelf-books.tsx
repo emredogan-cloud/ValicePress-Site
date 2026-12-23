@@ -21,6 +21,7 @@ import {
   SLOT_WIDTH,
   SPIRAL_STEP,
   TIER_PITCH,
+  restingShelf,
   shelfAzimuth,
   shelfY,
 } from "../library-geometry";
@@ -60,7 +61,7 @@ interface CoverProps extends BookEvents {
 }
 
 function Cover({ book, shelf, index, anisotropy, quality, onHover, onOpen }: CoverProps) {
-  const { coversRef, dragRef, plane, targetRef } = useScene();
+  const { coversRef, dragRef, plane, progressRef, targetRef } = useScene();
   const invalidate = useThree((s) => s.invalidate);
   const gl = useThree((s) => s.gl);
   const mesh = useRef<Mesh>(null);
@@ -98,7 +99,7 @@ function Cover({ book, shelf, index, anisotropy, quality, onHover, onOpen }: Cov
       invalidate();
     };
     // Shared: a book on the New shelf and on its home shelf hold one texture.
-    const cover = acquireCover(src, Math.abs(shelf - Math.round(targetRef.current)));
+    const cover = acquireCover(src, Math.abs(shelf - Math.max(0, Math.round(targetRef.current))));
     cover.value
       .then((t) => {
         if (!live) return;
@@ -132,7 +133,7 @@ function Cover({ book, shelf, index, anisotropy, quality, onHover, onOpen }: Cov
         scale={[width, 1, 1]}
         onPointerOver={(e) => {
           e.stopPropagation();
-          onHover(slug, pointerOf(e));
+          if (restingShelf(progressRef.current) !== null) onHover(slug, pointerOf(e));
         }}
         onPointerOut={(e) => {
           e.stopPropagation();
@@ -142,6 +143,8 @@ function Cover({ book, shelf, index, anisotropy, quality, onHover, onOpen }: Cov
           e.stopPropagation();
           // A drag that ended over a cover is a turn of the shelf, not a choice.
           if (e.delta > 8 || dragRef.current) return;
+          // From down the nave a cover is a speck: nobody chooses a book there.
+          if (restingShelf(progressRef.current) === null) return;
           onOpen(slug, pointerOf(e));
         }}
       >

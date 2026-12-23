@@ -55,14 +55,16 @@ export interface StructureProps {
   /** The site's serif (`--font-serif`), loaded; null until it is, so a band is never painted in a stand-in face. */
   fontFamily: string | null;
   anisotropy: number;
+  /** The hall stands round the tower: a spire on its top, a floor under its foot. Without it the column runs up into the dark. */
+  housed: boolean;
 }
 
-export function Structure({ names, quality, fontFamily, anisotropy }: StructureProps) {
+export function Structure({ names, quality, fontFamily, anisotropy, housed }: StructureProps) {
   const shelfCount = names.length;
   const segments = quality === "high" ? 160 : 96;
 
   const parts = useMemo(() => {
-    const top = bandY(0) + BAND_HEIGHT / 2 + CORE_ABOVE;
+    const top = bandY(0) + BAND_HEIGHT / 2 + (housed ? 0 : CORE_ABOVE);
     const bottom = floorY(shelfCount);
     const coreHeight = top - bottom;
 
@@ -132,7 +134,7 @@ export function Structure({ names, quality, fontFamily, anisotropy }: StructureP
     const marble = new MeshBasicMaterial({ map: floorTexture(quality, FLOOR_RADIUS), side: DoubleSide });
 
     return { core, bands, boards, soffits, strips, plinth, floor, wood, board, cove, strip, stone, marble };
-  }, [names, shelfCount, quality, segments]);
+  }, [names, shelfCount, quality, segments, housed]);
 
   // The bands' material waits for the serif; until then they are plain wood.
   const bandMaterial = useMemo(
@@ -170,7 +172,7 @@ export function Structure({ names, quality, fontFamily, anisotropy }: StructureP
       <mesh geometry={parts.soffits} material={parts.cove} />
       <mesh geometry={parts.strips} material={parts.strip} />
       <mesh geometry={parts.plinth} material={parts.stone} />
-      <mesh geometry={parts.floor} material={parts.marble} />
+      {housed ? null : <mesh geometry={parts.floor} material={parts.marble} />}
     </group>
   );
 }

@@ -131,22 +131,58 @@ async function openLibrary(page: Page, path = "/library", view: "3d" | "default"
   return (await section(page).getAttribute("data-library")) as "ready" | "list";
 }
 
-/** Scroll the page itself to shelf `i`'s stop, as a reader's scroll would. */
+/** Scroll the page itself to shelf `i`'s stop, as a reader's scroll would; −1 is the nave's door, −0.5 half way up it. */
 async function scrollToShelf(page: Page, i: number) {
   await page.evaluate((index) => {
-    const track = document.querySelector<HTMLElement>("section[data-library] > div.relative")!;
-    const stage = track.firstElementChild as HTMLElement;
+    const track = document.querySelector<HTMLElement>("[data-library-track]")!;
+    const stage = track.querySelector<HTMLElement>("[data-place]")!;
+    const walk = track.querySelector<HTMLElement>("[data-library-walk]")!.offsetHeight;
     const shelves = document.querySelectorAll("section[data-library] .library-index h2").length;
-    const segment = (track.offsetHeight - stage.offsetHeight) / Math.max(1, shelves - 1);
+    const segment = (track.offsetHeight - stage.offsetHeight - walk) / Math.max(1, shelves - 1);
     const top = track.getBoundingClientRect().top + window.scrollY - parseFloat(getComputedStyle(stage).top);
-    window.scrollTo({ top: top + index * segment, behavior: "instant" });
+    window.scrollTo({ top: top + (index < 0 ? (1 + index) * walk : walk + index * segment), behavior: "instant" });
   }, i);
 }
+/** Where the reader is: at the nave's door, on the way, or at the shelves. */
+const place = (page: Page) => page.locator("[data-library-track] > [data-place]");
 
 const railCurrent = (page: Page) =>
   page.locator('nav[aria-label="Shelves"]:visible a[aria-current="location"]').first();
 
 test.describe("the spiral library on /library", () => {
+  test("opens at the nave's door, and a button or the scroll walks to the shelves and back", async ({ page }, testInfo) => {
+    const mode = await openLibrary(page);
+    test.skip(mode !== "ready", "no tower to walk to in this browser");
+    const title = page.getByRole("heading", { level: 1, name: "The library" });
+    await expect(place(page)).toHaveAttribute("data-place", "door");
+    await expect(title).toBeVisible();
+    await expect(railCurrent(page), "no shelf is in front yet").toHaveCount(0);
+
+    await press(page.getByRole("button", { name: "Walk to the shelves" }), testInfo);
+    await expect(place(page)).toHaveAttribute("data-place", "shelves");
+    await expect(railCurrent(page)).toContainText(SHELVES[0].name);
+    const panel = title.locator("..");
+    await expect(panel, "the title stays at the door").toHaveCSS("opacity", "0");
+    await expect(page.getByRole("button", { name: "Walk to the shelves" })).toBeHidden();
+    await expect(place(page), "the focus came along").toBeFocused();
+    await page.keyboard.press("Tab");
+    await expect(railCurrent(page), "and the next Tab is at the shelves' list").toBeFocused();
+
+    // In the nave a reader may stand where they stop: nothing pulls them on.
+    await scrollToShelf(page, -0.5);
+    await expect(place(page)).toHaveAttribute("data-place", "way");
+    const stood = await page.evaluate(() => window.scrollY);
+    await page.waitForTimeout(400);
+    expect(await page.evaluate(() => window.scrollY)).toBe(stood);
+    await scrollToShelf(page, -1);
+    await expect(place(page)).toHaveAttribute("data-place", "door");
+    // The keyboard is still in the list: it shows itself here too, and the title makes way for it.
+    await expect(panel).toHaveCSS("opacity", "0");
+    await page.evaluate(() => (document.activeElement as HTMLElement).blur());
+    await expect(panel).toHaveCSS("opacity", "1");
+    await expect(page.getByRole("button", { name: "Walk to the shelves" })).toBeVisible();
+  });
+
   test("stands every published book on its shelf, in shelf order, each linked once", async ({ page }) => {
     await openLibrary(page);
     await expect(page.locator("h1")).toHaveCount(1);
@@ -203,6 +239,8 @@ test.describe("the spiral library on /library", () => {
   test("a press on a cover opens that book, and Back or Escape gives the page back unlocked", async ({ page }, testInfo) => {
     const mode = await openLibrary(page);
     test.skip(mode !== "ready", "no WebGL in this browser: the list is the library (tested below)");
+    await scrollToShelf(page, 0);
+    await expect(place(page)).toHaveAttribute("data-place", "shelves");
     const box = (await page.locator("section[data-library] canvas").boundingBox())!;
     const inFront = published.filter((b) => SHELVES[0].books.includes(b.slug)).map((b) => b.title);
     // The shelf in front stands 40–46 % down the stage; the stage's centre column is its front books.

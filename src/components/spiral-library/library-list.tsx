@@ -94,16 +94,14 @@ export function LibraryList({ shelves, onOpen, onFocusBook, onBlurBook }: ListPr
                       onFocusBook?.(i, j, b.key, e.currentTarget.matches(":focus-visible"))
                     }
                     onBlur={() => onBlurBook?.()}
-                    className="absolute bottom-[5.5rem] left-1/2 z-30 flex max-w-[min(30rem,calc(100%-2rem))] -translate-x-1/2 flex-col items-center gap-0.5 rounded-2xl border border-[rgba(201,162,92,0.5)] bg-[rgba(16,15,13,0.94)] px-5 py-2.5 text-center [clip-path:inset(50%)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--lib-gold)] focus-visible:[clip-path:none]"
+                    className="absolute bottom-[5.5rem] left-1/2 z-30 flex max-w-[min(32rem,calc(100%-2rem))] -translate-x-1/2 flex-col items-center gap-1 rounded-[3px_3px_16px_3px] bg-[rgb(5_24_28/0.94)] px-6 py-3 text-center [clip-path:inset(50%)] focus-visible:[clip-path:none]"
                   >
-                    <span className="font-serif text-[16px] leading-snug text-[var(--lib-gold)]">{b.item.title}</span>
-                    <span className="text-[12px] text-fg-mid">
+                    <span className="font-serif text-[1.25rem] font-semibold leading-snug">{b.item.title}</span>
+                    <span>
                       by {b.item.author}
                       <span className="sr-only">. {offerLine(b)}. </span>
                     </span>
-                    <span aria-hidden className="text-[11px] text-fg-soft">
-                      Enter for details · ← → along the shelf
-                    </span>
+                    <span aria-hidden>Enter opens it, the arrow keys go along the shelf</span>
                   </a>
                 </li>
               ))}

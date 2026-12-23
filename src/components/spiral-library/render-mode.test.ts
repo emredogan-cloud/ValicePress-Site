@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { type RenderEnvironment, canCreateWebGL2, chooseRenderMode, openingView } from "./render-mode";
+import { type RenderEnvironment, chooseRenderMode, openingView, probeWebGL2 } from "./render-mode";
 
 /** A capable desktop browser. Each test changes one fact about it. */
 const desktop: RenderEnvironment = {
@@ -80,39 +80,51 @@ describe("openingView", () => {
     expect(openingView({ ...wide, webgl2: false }, "3d")).toEqual({ view: "2d", because: "no-webgl" });
   });
 
+  it("opens on the 2D shelves where the processor has to draw, and leaves the tower to whoever asks for it", () => {
+    expect(openingView({ ...wide, software: true }, null)).toEqual({ view: "2d", because: "no-gpu" });
+    expect(openingView({ ...wide, software: true }, "3d")).toEqual({ view: "3d", because: "chosen" });
+  });
+
   it("opens on the 2D shelves for a visitor saving data, or a device under 2 GB, and says why", () => {
     expect(openingView({ ...wide, saveData: true }, null)).toEqual({ view: "2d", because: "save-data" });
     expect(openingView({ ...wide, deviceMemoryGb: 1 }, null)).toEqual({ view: "2d", because: "low-memory" });
   });
 });
 
-describe("canCreateWebGL2", () => {
-  const documentWith = (getContext: () => unknown, canvas: { width?: number; height?: number } = {}) =>
-    ({ createElement: () => Object.assign(canvas, { getContext }) }) as unknown as Pick<Document, "createElement">;
+describe("probeWebGL2", () => {
+  type Ask = (options?: { failIfMajorPerformanceCaveat?: boolean }) => unknown;
+  const documentWith = (getContext: Ask, canvas: { width?: number; height?: number } = {}) =>
+    ({ createElement: () => Object.assign(canvas, { getContext: (_: string, options?: object) => getContext(options) }) }) as unknown as Pick<
+      Document,
+      "createElement"
+    >;
 
-  it("says yes from a one-pixel canvas, and never loses the context (Firefox reports that as a warning)", () => {
+  it("asks a one-pixel canvas, once, and does not lose the context it is given (Firefox reports a lost one)", () => {
+    let asked = 0;
     let lost = false;
     const canvas: { width?: number; height?: number } = {};
-    const doc = documentWith(
-      () => ({ getExtension: () => ({ loseContext: () => (lost = true) }) }),
-      canvas,
-    );
-    expect(canCreateWebGL2(doc)).toBe(true);
+    const doc = documentWith(() => {
+      asked++;
+      return { getExtension: () => ({ loseContext: () => (lost = true) }) };
+    }, canvas);
+    expect(probeWebGL2(doc)).toEqual({ webgl2: true, software: false });
     expect(canvas).toMatchObject({ width: 1, height: 1 });
+    expect(asked).toBe(1);
     expect(lost).toBe(false);
   });
 
-  it("says no when the browser has no WebGL 2", () => {
-    expect(canCreateWebGL2(documentWith(() => null))).toBe(false);
+  it("tells a browser that would draw without a graphics card from one that cannot draw at all", () => {
+    expect(probeWebGL2(documentWith((options) => (options?.failIfMajorPerformanceCaveat ? null : {})))).toEqual({ webgl2: true, software: true });
+    expect(probeWebGL2(documentWith(() => null))).toEqual({ webgl2: false, software: false });
   });
 
   it("says no, rather than throwing, when the canvas refuses", () => {
     expect(
-      canCreateWebGL2(
+      probeWebGL2(
         documentWith(() => {
           throw new Error("blocked");
         }),
       ),
-    ).toBe(false);
+    ).toEqual({ webgl2: false, software: false });
   });
 });

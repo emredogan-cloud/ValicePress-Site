@@ -3,6 +3,8 @@ import { describe, expect, it } from "vitest";
 import {
   BAND_HEIGHT,
   BOOK_STEP,
+  DOOR_DISTANCE,
+  DOOR_VIEW,
   RADIUS,
   SLOT_WIDTH,
   TIER_PITCH,
@@ -11,21 +13,26 @@ import {
   cameraAt,
   centreRange,
   centreShowing,
+  cutTo,
+  doorLens,
+  eyeAt,
   frameFor,
   frontWindow,
   initialCentre,
   progressAt,
+  restingShelf,
   shelfCapacity,
   shelfY,
   stopFor,
   trackHeightCss,
   trackHeightPx,
   turnedCentre,
+  walkPx,
 } from "./library-geometry";
 
-/** A wide desktop stage (1440 × 900 less the 64 px header) and a phone held upright (the Redmi's 393 × 851 less it). */
-const DESKTOP = { width: 1440, height: 836 };
-const PHONE = { width: 393, height: 787 };
+/** A wide desktop stage (1440 × 900 less the 73 px header) and a phone held upright (the Redmi's 393 × 851 less it). */
+const DESKTOP = { width: 1440, height: 827 };
+const PHONE = { width: 393, height: 778 };
 
 /**
  * The share of the stage's width the column's outline takes, found the long
@@ -176,16 +183,80 @@ describe("cameraAt — where the shelf in front stands on the stage", () => {
   });
 });
 
-describe("scroll", () => {
-  it("reads progress back from a stop, and clamps past both ends", () => {
-    for (let i = 0; i < 6; i++) expect(progressAt(stopFor(i, 610), 610, 6)).toBe(i);
-    expect(progressAt(-200, 610, 6)).toBe(0);
-    expect(progressAt(99999, 610, 6)).toBe(5);
-    expect(progressAt(300, 610, 1)).toBe(0);
+describe("the walk up the nave", () => {
+  for (const [label, size, tall] of [["wide desktop", DESKTOP, false], ["phone", PHONE, true]] as const) {
+    const frame = frameFor(size.width, size.height);
+    const door = doorLens(size.width / size.height, tall);
+
+    it(`starts at the door and ends where the camera stands for the top shelf, on a ${label}`, () => {
+      expect(eyeAt(-1, frame, door)).toMatchObject({ x: 0, z: DOOR_DISTANCE, azimuth: 0, fov: door });
+      const [before, there, top] = [eyeAt(-1e-7, frame, door), eyeAt(0, frame, door), cameraAt(0, frame)];
+      expect(there).toMatchObject({ x: top.x, y: top.y, z: top.z, fov: frame.fov });
+      for (const key of ["x", "y", "z", "pitch", "azimuth", "fov"] as const) expect(before[key], key).toBeCloseTo(there[key], 4);
+    });
+
+    it(`only ever comes nearer, down the middle and at one height, and slows as it arrives, on a ${label}`, () => {
+      const steps = Array.from({ length: 21 }, (_, i) => eyeAt(-1 + i / 20, frame, door));
+      const strides = steps.slice(1).map((s, i) => steps[i].z - s.z);
+      for (const [i, stride] of strides.entries()) {
+        expect(stride, String(i)).toBeGreaterThan(0);
+        if (i > 0) expect(stride, String(i)).toBeLessThan(strides[i - 1]);
+      }
+      for (const s of steps) expect([s.x, s.azimuth, s.y]).toEqual([0, 0, steps[0].y]);
+    });
+  }
+
+  /**
+   * The still picture covers the stage (`object-fit: cover`); the lens at the door must cut the
+   * same piece out of the live view. A direction `a` above the horizon of the picture's middle
+   * has to fall on the same pixel in both.
+   */
+  it.each([
+    [1440, 827, false],
+    [1920, 1007, false],
+    [2560, 1367, false],
+    [1280, 520, false],
+    [1100, 1027, false],
+    [412, 842, true],
+    [360, 567, true],
+    [768, 951, true],
+    [820, 830, true],
+  ])("shows at the door what the still picture shows, on a %i × %i stage", (width, height, tall) => {
+    const view = tall ? DOOR_VIEW.tall : DOOR_VIEW.wide;
+    const picture = Math.max(height, width / view.aspect); // the height the picture is drawn at
+    const lens = doorLens(width / height, tall);
+    for (const a of [0.05, 0.2]) {
+      const inPicture = (picture / 2) * (Math.tan(a) / Math.tan((view.fov * Math.PI) / 360));
+      const live = (height / 2) * (Math.tan(a) / Math.tan((lens * Math.PI) / 360));
+      expect(live).toBeCloseTo(inPicture, 6);
+    }
   });
 });
 
-describe("the track: one and a half to two screens, however many shelves", () => {
+describe("scroll", () => {
+  const track = { walk: 1100, segment: 610 };
+
+  it("reads progress back from a stop, and clamps past both ends", () => {
+    for (let i = 0; i < 6; i++) expect(progressAt(stopFor(i, track), track, 6)).toBe(i);
+    expect(progressAt(0, track, 6)).toBe(-1);
+    expect(progressAt(550, track, 6)).toBe(-0.5);
+    expect(progressAt(-200, track, 6)).toBe(-1);
+    expect(progressAt(99999, track, 6)).toBe(5);
+    expect(progressAt(1400, track, 1)).toBe(0);
+  });
+
+  it("lets the reader stand anywhere in the nave, and rests at a shelf from the last steps on", () => {
+    expect([-1, -0.5, -0.13].map(restingShelf)).toEqual([null, null, null]);
+    expect([-0.1, 0, 0.4, 0.6, 3.2].map(restingShelf)).toEqual([0, 0, 0, 1, 3]);
+  });
+
+  it("without motion, cuts from the door to the top shelf half way, and never to minus nothing", () => {
+    expect([-1, -0.7, -0.4, 0.3, 1.6].map(cutTo)).toEqual([-1, -1, 0, 0, 2]);
+    expect(Object.is(cutTo(-0.4), 0)).toBe(true);
+  });
+});
+
+describe("the track: the walk, and then a descent of at most one more screen, however many shelves", () => {
   it.each([
     [900, 6],
     [900, 12],
@@ -193,23 +264,27 @@ describe("the track: one and a half to two screens, however many shelves", () =>
     [1080, 12],
     [800, 6],
     [851, 12],
-  ])("a %ipx-tall window with %i shelves: never more than two screens, never less than the stage", (vh, shelves) => {
-    const height = trackHeightPx(shelves, vh);
-    const stage = vh - 64;
-    expect(height).toBeGreaterThanOrEqual(stage);
-    expect(height / vh).toBeLessThanOrEqual(2);
+  ])("a %ipx-tall window with %i shelves", (vh, shelves) => {
+    const shelvesPart = trackHeightPx(shelves, vh) - walkPx(vh);
+    expect(shelvesPart).toBeGreaterThanOrEqual(vh - 73);
+    expect(shelvesPart / vh).toBeLessThanOrEqual(2);
+    // A little more than a screen from the door to the tower: a few turns of the wheel.
+    expect(walkPx(vh) / vh).toBeGreaterThan(1.1);
+    expect(walkPx(vh) / vh).toBeLessThan(1.3);
   });
 
-  it("gives a library of a handful of shelves about one and a half screens, and each shelf at least 6rem of scroll", () => {
-    const height = trackHeightPx(6, 900);
+  it("gives each shelf at least 6rem of scroll in a library of a handful of them", () => {
+    const height = trackHeightPx(6, 900) - walkPx(900);
     expect(height / 900).toBeGreaterThan(1.4);
     expect(height / 900).toBeLessThan(1.8);
-    expect((height - (900 - 64)) / 5).toBeGreaterThanOrEqual(96);
+    expect((height - (900 - 73)) / 5).toBeGreaterThanOrEqual(96);
   });
 
-  it("is a single stage for a single shelf, and says the same in CSS", () => {
-    expect(trackHeightPx(1, 900)).toBe(836);
-    expect(trackHeightCss(1)).toBe("calc(100svh - 4rem)");
-    expect(trackHeightCss(7)).toBe("calc(100svh - 4rem + min(100svh - 4rem, 6 * clamp(6rem, 14svh, 10rem)))");
+  it("is a stage and the walk for a single shelf, and says the same in CSS", () => {
+    expect(trackHeightPx(1, 900)).toBe(827 + 1125);
+    expect(trackHeightCss(1)).toBe("calc(100svh - 4.5rem - 1px + clamp(38rem, 125svh, 76rem))");
+    expect(trackHeightCss(7)).toBe(
+      "calc(100svh - 4.5rem - 1px + clamp(38rem, 125svh, 76rem) + min(100svh - 4.5rem - 1px, 6 * clamp(6rem, 14svh, 10rem)))",
+    );
   });
 });
