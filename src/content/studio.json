@@ -649,6 +649,12 @@
           "height": 1200
         }
       ],
+      "video": {
+        "src": "/video/studio/gothic-gallery-frames.mp4",
+        "poster": "/images/studio/gothic-gallery-frames/loop-poster.webp",
+        "width": 640,
+        "height": 480
+      },
       "links": [
         {
           "platform": "etsy",
