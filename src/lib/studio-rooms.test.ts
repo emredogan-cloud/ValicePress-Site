@@ -20,6 +20,19 @@ const PUBLIC = join(process.cwd(), "public");
 const file = (path: string) => readFileSync(join(PUBLIC, path));
 const PICTURES = join(PUBLIC, "images", "studio");
 
+/** The files `CutPicture` can ask for: every width as AVIF, and the last but one as WebP. */
+const cutsOf = ({ src, widths }: { src: string; widths: readonly number[] }) => [
+  ...widths.map((width) => ({ path: `${src}-${width}.avif`, width })),
+  { path: `${src}-${widths[widths.length - 2]}.webp`, width: widths[widths.length - 2] },
+];
+const everyCut = () => [
+  ...Object.values(STUDIO_SETS).flatMap((set) => cutsOf(set!)),
+  ...Object.values(STUDIO_MODELS).flatMap((model) => model!.parts.flatMap((part) => cutsOf(part.still))),
+  ...Object.values(SHIRT_LOOKS).flatMap((look) =>
+    Object.values(look!.sides).flatMap((side) => Object.values(side.still).flatMap((src) => cutsOf({ src, widths: look!.widths }))),
+  ),
+];
+
 describe("the rooms", () => {
   const placed = STUDIO_ROOMS.flatMap((r) => r.shelves.flat());
 
@@ -82,14 +95,29 @@ describe("what a product's page says to a search engine", () => {
 });
 
 describe("the pictures and meshes", () => {
-  it("show every product as a whole set, in three widths, inside its own frame", () => {
+  it("are there in every width a page can ask for, and as wide as their names say", () => {
+    for (const { path, width } of everyCut()) {
+      const size = path.endsWith(".avif") ? avifSize(file(path)) : webpSize(file(path))!;
+      expect(size.width, path).toBe(width);
+    }
+  });
+
+  it("are light where a page opens with one: under 40 KB on a phone", () => {
+    const first = [
+      STUDIO_SETS[STUDIO_ROOMS[0].shelves[0][0]]!,
+      ...STUDIO.products.map(({ slug }) => STUDIO_MODELS[slug]?.parts[0].still ?? STUDIO_SETS[slug]!),
+      ...STUDIO.capsule.designs.map(({ slug }) => ({ src: SHIRT_LOOKS[slug]!.sides.back!.still[SHIRT_LOOKS[slug]!.cloth], widths: SHIRT_LOOKS[slug]!.widths })),
+    ];
+    for (const { src, widths } of first) expect(file(`${src}-${widths[1]}.avif`).length, src).toBeLessThan(40 * 1024);
+  });
+
+  it("show every product as a whole set, inside its own frame", () => {
     for (const { slug } of STUDIO.products) {
       const set = STUDIO_SETS[slug]!;
       expect(set, slug).toBeTruthy();
-      expect(set.widths).toHaveLength(3);
+      expect(set.widths).toHaveLength(4);
       for (const w of set.widths) {
-        const size = webpSize(file(`${set.src}-${w}.webp`))!;
-        expect(size.width, `${slug} ${w}`).toBe(w);
+        const size = avifSize(file(`${set.src}-${w}.avif`));
         expect(size.height / size.width, `${slug} ${w}`).toBeCloseTo(set.height / set.width, 1);
       }
       expect(set.from, slug).toBeGreaterThanOrEqual(0);
@@ -114,7 +142,6 @@ describe("the pictures and meshes", () => {
           expect([...bands].sort((a, b) => a[0] - b[0]), "from the bed upwards").toEqual(bands);
           expect(bands.at(-1)![0], "no change above the part").toBeLessThan(part.size[1]);
         }
-        for (const w of part.still.widths) expect(webpSize(file(`${part.still.src}-${w}.webp`))!.width).toBe(w);
       }
     }
   });
@@ -129,10 +156,7 @@ describe("the pictures and meshes", () => {
       expect(Object.keys(look.sides).sort(), slug).toEqual(two ? ["back", "front"] : ["front"]);
       for (const side of Object.values(look.sides)) {
         expect(Object.keys(side.still).sort(), slug).toEqual(two ? [...colours].sort() : [look.cloth]);
-        for (const [cloth, path] of Object.entries(side.still)) {
-          expect(SHIRT_CLOTH[cloth], cloth).toMatch(/^#[0-9a-f]{6}$/);
-          for (const w of look.widths) expect(webpSize(file(`${path}-${w}.webp`))!.width, path).toBe(w);
-        }
+        for (const cloth of Object.keys(side.still)) expect(SHIRT_CLOTH[cloth], cloth).toMatch(/^#[0-9a-f]{6}$/);
         if (two) expect(file(side.art!).length, slug).toBeLessThan(220 * 1024);
       }
       if (two) expect(look.inks!.length, slug).toBeGreaterThan(1);
@@ -140,14 +164,19 @@ describe("the pictures and meshes", () => {
   });
 
   it("leave no file behind that no page asks for", () => {
-    const words = [STUDIO_MODELS, STUDIO_SETS, SHIRT_LOOKS, { SHIRT_MESH }].map((d) => JSON.stringify(d)).join("\n");
+    const wanted = new Set([
+      ...everyCut().map((cut) => cut.path),
+      ...Object.values(STUDIO_MODELS).flatMap((model) => model!.parts.map((part) => part.mesh)),
+      ...Object.values(SHIRT_LOOKS).flatMap((look) => Object.values(look!.sides).flatMap((side) => side.art ?? [])),
+      SHIRT_MESH,
+    ]);
     const left = (dir: string): string[] =>
       readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
         if (e.isDirectory()) return left(join(dir, e.name));
         const path = join(dir, e.name).slice(PUBLIC.length);
         // `set-`, `part-` and the shirts' stills are named by their content; the others are the listings' own pictures.
-        if (!/-[0-9a-f]{8}(-\d+)?\.(webp|bin)$/.test(path)) return [];
-        return words.includes(path.replace(/-\d+\.webp$/, "")) ? [] : [path];
+        if (!/-[0-9a-f]{8}(-\d+)?\.(avif|webp|bin)$/.test(path)) return [];
+        return wanted.has(path) ? [] : [path];
       });
     expect([...left(PICTURES), ...left(join(PUBLIC, "models"))]).toEqual([]);
   });
@@ -159,6 +188,13 @@ describe("the pictures and meshes", () => {
     }
   });
 });
+
+/** Width and height from an AVIF's `ispe` box. */
+function avifSize(b: Buffer): { width: number; height: number } {
+  const at = b.indexOf("ispe");
+  if (b.toString("ascii", 4, 12) !== "ftypavif" || at < 0) throw new Error("not an AVIF");
+  return { width: b.readUInt32BE(at + 8), height: b.readUInt32BE(at + 12) };
+}
 
 /** Width and height from a JPEG's frame header. */
 function jpegSize(b: Buffer): [number, number] {

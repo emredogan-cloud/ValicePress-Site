@@ -3,6 +3,7 @@ import Link from "next/link";
 
 import { CinematicHeader } from "@/components/home/cinematic-header";
 import { HomeFooter } from "@/components/home/home-footer";
+import { EarlyPicture } from "@/components/media/early-picture";
 import { StudioBundles } from "@/components/studio/studio-bundles";
 import { ShirtRail } from "@/components/studio/shirt-rail";
 import { StudioWall } from "@/components/studio/wall/studio-wall";
@@ -41,6 +42,7 @@ export default function StudioPage() {
       <CinematicHeader active="studio" />
 
       <main id="main-content">
+        <EarlyPicture src="/images/studio/wall/stone.webp" type="image/webp" />
         <StudioWall>
           <h1>Gothic things for your 3D printer</h1>
           <p>

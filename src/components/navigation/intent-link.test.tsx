@@ -33,4 +33,16 @@ describe("IntentLink", () => {
     reach(link());
     expect(link().dataset.prefetch).toBe("auto");
   });
+
+  it("does what its page wants it to do as well", () => {
+    const own = vi.fn();
+    render(
+      <IntentLink href="/studio/crown-collection" onFocus={own}>
+        Crown Collection
+      </IntentLink>,
+    );
+    fireEvent.focus(link());
+    expect(own).toHaveBeenCalledOnce();
+    expect(link().dataset.prefetch).toBe("auto");
+  });
 });

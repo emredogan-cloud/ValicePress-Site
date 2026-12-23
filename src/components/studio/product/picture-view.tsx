@@ -1,11 +1,11 @@
 import type { CSSProperties, ReactNode } from "react";
 
+import { CutPicture, bringAlong, sizesOf } from "@/components/studio/cut-picture";
 import styles from "@/components/studio/layers/layer-view.module.css";
-import { Carried } from "@/components/studio/layers/carried";
 import { Letters } from "@/components/studio/layers/letters";
 import type { StudioProduct } from "@/lib/studio";
 import { studioPage } from "@/lib/studio-rooms";
-import { STUDIO_SETS } from "@/lib/studio-sets";
+import { STUDIO_SETS, setCuts } from "@/lib/studio-sets";
 
 /**
  * The first screen of a product that is not printed layer by layer: art files, posters,
@@ -15,6 +15,9 @@ import { STUDIO_SETS } from "@/lib/studio-sets";
 export function PictureView({ product, title, children }: { product: StudioProduct; title: ReactNode; children: ReactNode }) {
   const set = STUDIO_SETS[product.slug];
   const { letters, kind } = studioPage(product);
+  const shape = set ? (set.width / set.height).toFixed(3) : "1";
+  const sizes = sizesOf([["(min-width: 900px)", `min(50vw, 74svh * ${shape})`], ["", `min(90vw, 40svh * ${shape})`]]);
+  if (set) bringAlong(setCuts(set), sizes);
   const poster = product.links.some((l) => l.label === "Poster");
   return (
     <section className={styles.hero} data-plain aria-labelledby="product-title">
@@ -22,21 +25,15 @@ export function PictureView({ product, title, children }: { product: StudioProdu
       <div className={styles.title}>{title}</div>
       {set && (
         <div className={styles.stage}>
-          <Carried name={product.slug}>
-            {/* eslint-disable-next-line @next/next/no-img-element -- three fixed cuts with transparency, made by scripts/studio */}
-            <img
-              src={`${set.src}-${set.widths[1]}.webp`}
-              srcSet={set.widths.map((w) => `${set.src}-${w}.webp ${w}w`).join(", ")}
-              sizes={`(min-width: 900px) min(50vw, calc(74svh * ${(set.width / set.height).toFixed(2)})), min(90vw, calc(40svh * ${(set.width / set.height).toFixed(2)}))`}
-              alt={`${product.name}: ${kind.toLowerCase()}, digital mockup`}
-              width={set.widths[2]}
-              height={Math.round((set.widths[2] * set.height) / set.width)}
-              fetchPriority="high"
-              decoding="async"
-              className={styles.whole}
-              style={{ "--shape": (set.width / set.height).toFixed(3) } as CSSProperties}
-            />
-          </Carried>
+          <CutPicture
+            cuts={setCuts(set)}
+            sizes={sizes}
+            alt={`${product.name}: ${kind.toLowerCase()}, digital mockup`}
+            first
+            name={product.slug}
+            className={styles.whole}
+            style={{ "--shape": shape } as CSSProperties}
+          />
         </div>
       )}
       <div className={styles.rest}>{children}</div>

@@ -22,7 +22,7 @@ export interface ShirtLook {
   widths: number[];
   /** The inks of a two-sided drawing, most of it first. */
   inks?: ShirtInk[];
-  /** `still`: by cloth, the path without `-<width>.webp`. `art`: the drawing alone, for the turning shirt. */
+  /** `still`: by cloth, the path without `-<width>.avif`. `art`: the drawing alone, for the turning shirt. */
   sides: Partial<Record<ShirtSide, { still: Record<string, string>; art?: string }>>;
 }
 

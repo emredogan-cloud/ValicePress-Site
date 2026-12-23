@@ -18,26 +18,53 @@
  * repository root rather than in `src/`, so `register()` never ran either.
  * Both halves were wired, neither was loaded, and nothing said so.
  *
+ * ⚠ THE LIBRARY COMES LATE, ON PURPOSE. It is 60 KB, and it used to come before
+ * the page's own code on every page: a third of a second of a slow phone's line,
+ * taken from the picture the visitor came for. It is fetched when the page is
+ * loaded and idle, or at once when something goes wrong. Until it is here this
+ * file keeps every uncaught error itself and hands them over, so an error on the
+ * first screen is reported as before.
+ *
  * Graceful degradation is kept exactly as it was: no `NEXT_PUBLIC_SENTRY_DSN`,
- * no `init`, and every SDK call becomes a silent no-op. A local checkout with
- * no DSN behaves as it always did.
+ * no `init` — and now nothing is fetched either.
  */
-
-import * as Sentry from "@sentry/nextjs";
+import { whenQuiet } from "@/lib/when-quiet";
 
 const dsn = process.env.NEXT_PUBLIC_SENTRY_DSN;
 
+/** A page that fails in a loop does not fill the memory. */
+const MOST = 20;
+
+type Started = ReturnType<typeof import("@/lib/sentry-browser").startSentry>;
+let started: Started | undefined;
+
 if (dsn) {
-  Sentry.init({
-    dsn,
-    // Sample 10% of transactions; raise temporarily when chasing a specific
-    // regression. Free-tier-friendly, and the same figure the server uses.
-    tracesSampleRate: 0.1,
-    // Never ship form values or other personal data by default — the same PII
-    // discipline as everywhere else in this codebase.
-    sendDefaultPii: false,
-    environment: process.env.NODE_ENV,
-  });
+  const early: unknown[] = [];
+  let asked = false;
+
+  const start = () => {
+    if (asked) return;
+    asked = true;
+    import("@/lib/sentry-browser")
+      .then(({ startSentry }) => {
+        window.removeEventListener("error", onError);
+        window.removeEventListener("unhandledrejection", onRejection);
+        started = startSentry(dsn, early);
+      })
+      // A blocked or lost library is no reason to trouble the page.
+      .catch(() => {});
+  };
+  const keep = (error: unknown) => {
+    if (early.length < MOST) early.push(error);
+    start();
+  };
+  // Without an `error` the event comes from a picture that did not load, or from a script of another origin.
+  const onError = (event: ErrorEvent) => event.error && keep(event.error);
+  const onRejection = (event: PromiseRejectionEvent) => keep(event.reason);
+
+  window.addEventListener("error", onError);
+  window.addEventListener("unhandledrejection", onRejection);
+  whenQuiet(start);
 }
 
 /**
@@ -45,4 +72,6 @@ if (dsn) {
  * invisible to Sentry's performance data and an error after a soft navigation
  * is attributed to the page the visitor first landed on.
  */
-export const onRouterTransitionStart = Sentry.captureRouterTransitionStart;
+export function onRouterTransitionStart(href: string, kind: string) {
+  started?.captureRouterTransitionStart(href, kind);
+}

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { CinematicHeader } from "@/components/home/cinematic-header";
 import { HomeFooter } from "@/components/home/home-footer";
 import { Letter } from "@/components/home/letter";
+import { EarlyPicture } from "@/components/media/early-picture";
 import { Capsule, type TurningShirt } from "@/components/shirts/capsule";
 import { Rack } from "@/components/shirts/rack";
 import type { ShirtScale } from "@/components/shirts/shirt-still";
@@ -72,6 +73,7 @@ export default function ShirtsPage() {
       <CinematicHeader active="shirts" />
 
       <main id="main-content">
+        <EarlyPicture src="/images/studio/wall/stone.webp" type="image/webp" />
         <div className={styles.wall}>
           <div className={styles.opening}>
             <h1>Gothic drawings to wear</h1>

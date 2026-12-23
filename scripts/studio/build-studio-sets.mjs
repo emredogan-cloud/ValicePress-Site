@@ -7,11 +7,11 @@
  *   --sheet <file.png>   nothing is written; one sheet to look at instead
  *   --records <dir>      as in build-studio-models.mjs
  *
- *   public/images/studio/<slug>/set-<hash>-<width>.webp
+ *   public/images/studio/<slug>/set-<hash>-<width>.avif, and one .webp
  *   src/content/studio-sets.json
  */
 import { createHash } from "node:crypto";
-import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { createServer } from "node:http";
 import { join } from "node:path";
 
@@ -19,6 +19,7 @@ import { build } from "esbuild";
 import { chromium } from "playwright";
 import sharp from "sharp";
 
+import { clearCuts, writeCuts } from "./models/cuts.mjs";
 import { setPieces } from "./models/set-pieces.mjs";
 import { SETS } from "./models/sets.mjs";
 import { PUBLIC_DIR, REPO_ROOT, recordsRoot } from "./studio-sources.mjs";
@@ -31,8 +32,8 @@ const write = argv.includes("--write");
 const root = recordsRoot(argv);
 const DATA = join(REPO_ROOT, "src/content/studio-sets.json");
 const SCENE = join(REPO_ROOT, "scripts/studio/models/set-scene.ts");
-/** Pixels to a millimetre in the three cuts of a picture. */
-const SCALES = [1.7, 2.9, 4.4];
+/** Pixels to a millimetre in the cuts of a picture. The second is the phone's. */
+const SCALES = [1.7, 2.3, 2.9, 4.4];
 
 const slugs = Object.keys(SETS).filter((s) => !only || only.includes(s));
 /** Read again just before writing: another run may have written its own sets meanwhile. */
@@ -60,7 +61,7 @@ for (const slug of slugs) {
   const read = ((Date.now() - from) / 1000).toFixed(1);
   // One block of bytes: for each piece its corners, its points, its sky.
   load = Buffer.concat(pieces.flatMap((q) => [q.mesh.i, q.mesh.p, q.sky, q.on].filter(Boolean).map((x) => Buffer.from(x.buffer, x.byteOffset, x.byteLength))));
-  const px = SCALES[2];
+  const px = SCALES[SCALES.length - 1];
   const drawn = await page.evaluate(
     async ({ list, px }) => {
       const bytes = await (await fetch("/set.bin")).arrayBuffer();
@@ -104,18 +105,11 @@ for (const slug of slugs) {
   const dir = join(PUBLIC_DIR, "images/studio", slug);
   mkdirSync(dir, { recursive: true });
   const mark = createHash("sha256").update(cut).digest("hex").slice(0, 8);
-  for (const f of readdirSync(dir)) if (/^set-[0-9a-f]{8}-\d+\.webp$/.test(f)) rmSync(join(dir, f));
-  const widths = [];
-  const kb = [];
-  for (const scale of SCALES) {
-    const width = Math.min(x1 - x0, Math.round(it.width * scale));
-    const webp = await sharp(cut).resize({ width }).webp({ quality: 80, alphaQuality: 78, effort: 6 }).toBuffer();
-    writeFileSync(join(dir, `set-${mark}-${width}.webp`), webp);
-    widths.push(width);
-    kb.push(Math.round(webp.length / 1024));
-  }
+  clearCuts(dir, "set");
+  const widths = SCALES.map((scale) => Math.min(x1 - x0, Math.round(it.width * scale)));
+  const kb = await writeCuts(cut, dir, `set-${mark}`, widths);
   made[slug] = { src: `/images/studio/${slug}/set-${mark}`, widths, ...it };
-  console.log(`${line}, ${widths.join("/")} px, ${kb.join("/")} KB`);
+  console.log(`${line}, ${widths.join("/")} px, ${kb} KB`);
 }
 await browser.close();
 server.close();

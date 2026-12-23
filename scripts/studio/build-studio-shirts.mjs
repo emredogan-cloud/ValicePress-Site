@@ -8,7 +8,7 @@
  *   --records <dir>      as in build-studio-models.mjs
  *
  *   public/models/shirt-<hash>.bin                             the shirt (`models/shirt.mjs`)
- *   public/images/studio/shirts/<slug>/<side>-<cloth>-<hash>-<w>.webp   the still, on a clear ground
+ *   public/images/studio/shirts/<slug>/<side>-<cloth>-<hash>-<w>.avif   the still, on a clear ground, and one .webp
  *   public/images/studio/shirts/<slug>/<side>-art-<hash>.webp   the drawing alone, for the turning shirt
  *   src/content/studio-shirts.json
  *
@@ -24,6 +24,7 @@ import { build } from "esbuild";
 import { chromium } from "playwright";
 import sharp from "sharp";
 
+import { writeCuts } from "./models/cuts.mjs";
 import { packShirt } from "./models/shirt.mjs";
 import { PUBLIC_DIR, REPO_ROOT, readCapsule, readMerch, recordsRoot } from "./studio-sources.mjs";
 
@@ -53,7 +54,7 @@ const INKS = {
   "#EFE6D0": "Cream", "#C9A45C": "Ochre", "#DDBB78": "Light ochre", "#C94055": "Rose red", "#D0404F": "Apple red", "#6FA58A": "Green", "#DE6E7D": "Light rose",
   "#2D7076": "Deep teal", "#468D8F": "Teal", "#97507C": "Plum", "#C03A4A": "Ribbon red", "#7E9E6B": "Ivy green", "#688A5C": "Moss green",
 };
-const WIDTHS = { capsule: [440, 760, 1180], apparel: [300, 520, 860] };
+const WIDTHS = { capsule: [440, 760, 960, 1180], apparel: [300, 520, 860] };
 
 const folder = (dir, slug, inside) => {
   const name = readdirSync(join(MERCH, dir)).find((d) => existsSync(join(MERCH, dir, d, inside(slug))));
@@ -180,11 +181,7 @@ for (const job of jobs) {
       continue;
     }
     const name = `${side}-${cloth.toLowerCase().replaceAll(" ", "-")}-${hash(png)}`;
-    for (const width of WIDTHS[job.kind]) {
-      const webp = await sharp(png).resize({ width }).webp({ quality: 80, alphaQuality: 78, effort: 6 }).toBuffer();
-      writeFileSync(join(dir, `${name}-${width}.webp`), webp);
-      kb.push(Math.round(webp.length / 1024));
-    }
+    kb.push(await writeCuts(png, dir, name, WIDTHS[job.kind]));
     (sides[side] ??= { still: {} }).still[cloth] = `/images/studio/shirts/${job.slug}/${name}`;
     if (job.kind === "capsule" && !sides[side].art) {
       const name = `${side}-art-${hash(art[side])}.webp`;
@@ -195,7 +192,7 @@ for (const job of jobs) {
   }
   if (sheet) continue;
   made[job.slug] = { cloth, widths: WIDTHS[job.kind], ...(job.kind === "capsule" ? { inks: (await inksOf(Object.values(job.sides))).map(({ name, colour }) => ({ name, colour })) } : {}), sides };
-  console.log(`  ${job.slug}: ${cloth}, ${made[job.slug].inks?.map((i) => i.name).join(", ") ?? "front only"}, ${kb.join("/")} KB`);
+  console.log(`  ${job.slug}: ${cloth}, ${made[job.slug].inks?.map((i) => i.name).join(", ") ?? "front only"}, ${kb.join(", ")} KB`);
 }
 await browser.close();
 server.close();

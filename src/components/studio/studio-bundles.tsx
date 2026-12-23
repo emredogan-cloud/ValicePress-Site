@@ -1,10 +1,11 @@
 import type { CSSProperties } from "react";
 
 import { IntentLink } from "@/components/navigation/intent-link";
+import { CutPicture, sizesOf } from "@/components/studio/cut-picture";
 import { StudioOutboundLink } from "@/components/studio/studio-outbound-link";
 import { PLATFORM_NAME, STUDIO, bundleMembers, studioProduct, type StudioBundle, type StudioProduct } from "@/lib/studio";
 import { studioPath } from "@/lib/studio-rooms";
-import { STUDIO_SETS } from "@/lib/studio-sets";
+import { STUDIO_SETS, setCuts } from "@/lib/studio-sets";
 
 /** "A, B and C" */
 export function listNames(names: readonly string[]): string {
@@ -83,14 +84,10 @@ function Bundle({ bundle }: { bundle: StudioBundle }) {
                   className="relative block shrink-0 night:brightness-75"
                   style={{ width: `calc(${set.to - set.from} * var(--mm))`, height: `calc(${set.high - Math.max(0, Math.min(40, set.above))} * var(--mm))` }}
                 >
-                  {/* eslint-disable-next-line @next/next/no-img-element -- the smallest cut of the picture on the wall above */}
-                  <img
-                    src={`${set.src}-${set.widths[0]}.webp`}
+                  <CutPicture
+                    cuts={setCuts(set)}
+                    sizes={sizesOf([["", "0.5px"]], set.width)}
                     alt=""
-                    width={set.widths[0]}
-                    height={Math.round((set.widths[0] * set.height) / set.width)}
-                    loading="lazy"
-                    decoding="async"
                     className="absolute bottom-0 h-auto max-w-none"
                     style={{ width: `calc(${set.width} * var(--mm))`, left: `calc(${-set.from} * var(--mm))` }}
                   />

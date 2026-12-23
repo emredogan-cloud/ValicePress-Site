@@ -7,7 +7,7 @@
 import sets from "@/content/studio-sets.json";
 
 export interface StudioSet {
-  /** The path without `-<width>.webp`. */
+  /** The path without `-<width>.avif`. */
   src: string;
   /** Pixels across, narrow to wide. */
   widths: number[];
@@ -26,3 +26,8 @@ export interface StudioSet {
 /** How deep the ledge looks from where we stand. */
 export const LEDGE_MM: number = sets.ledge;
 export const STUDIO_SETS = sets.sets as unknown as Record<string, StudioSet | undefined>;
+
+/** Its picture for `CutPicture`. */
+export function setCuts({ src, widths, width, height }: StudioSet) {
+  return { src, widths, height: Math.round((widths[widths.length - 1] * height) / width) };
+}

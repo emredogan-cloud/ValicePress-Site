@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 
 import { InlineScript } from "@/components/light/inline-script";
 import { useLight } from "@/components/light/use-light";
+import { IntentLink } from "@/components/navigation/intent-link";
 import { chooseLight, FIRST_HOUR, formatHour, LAST_HOUR, lightAt, showHour } from "@/lib/light";
 import { wantsLessData, whenQuiet } from "@/lib/when-quiet";
 
@@ -142,7 +143,7 @@ export function Ledge({ routes }: { routes: Record<Room, { main: LedgeRoute; als
         <ul className={styles.names} aria-label="On the ledge">
           {(stage === "still" ? LEDGE_ROOMS.find((r) => r.key === FIRST_ROOM)! : shown).things.map((thing) => (
             <li key={thing.href} style={{ "--x": thing.x / 9.2 + 0.5, "--y": NAMES_AT } as React.CSSProperties}>
-              <Link
+              <IntentLink
                 href={thing.href}
                 onMouseEnter={() => hold(thing)}
                 onMouseLeave={() => hold(null)}
@@ -151,7 +152,7 @@ export function Ledge({ routes }: { routes: Record<Room, { main: LedgeRoute; als
               >
                 {thing.name}
                 <small>{thing.note}</small>
-              </Link>
+              </IntentLink>
             </li>
           ))}
         </ul>

@@ -79,8 +79,8 @@ function Shelf({
         </p>
       )}
       <ul className={styles.things}>
-        {things.map((product) => (
-          <Thing key={product.slug} product={product} first={first} here={product.slug === current} anchor={!current} />
+        {things.map((product, k) => (
+          <Thing key={product.slug} product={product} first={first && k === 0} here={product.slug === current} anchor={!current} />
         ))}
       </ul>
       {light && (

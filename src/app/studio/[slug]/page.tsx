@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { preload } from "react-dom";
 
 import { CinematicHeader } from "@/components/home/cinematic-header";
 import { HomeFooter } from "@/components/home/home-footer";
+import { bringAlong } from "@/components/studio/cut-picture";
 import { LayerView } from "@/components/studio/layers/layer-view";
 import { LAYER_SQUARE, stillSizes } from "@/components/studio/layers/still-picture";
 import { ProductDetails } from "@/components/studio/product/product-details";
@@ -13,7 +13,7 @@ import { ProductShops } from "@/components/studio/product/product-shops";
 import { buildPageMetadata } from "@/lib/metadata";
 import { buildBreadcrumbJsonLd, getBaseUrl } from "@/lib/seo";
 import { STUDIO, studioProduct } from "@/lib/studio";
-import { STUDIO_MODELS, stillSources } from "@/lib/studio-models";
+import { STUDIO_MODELS } from "@/lib/studio-models";
 import { studioPage, studioPath } from "@/lib/studio-rooms";
 
 /**
@@ -54,11 +54,7 @@ export default async function StudioProductPage({ params }: Params) {
   const page = studioPage(product);
   const base = getBaseUrl();
 
-  if (model) {
-    const still = model.parts[0].still;
-    const { src, srcSet } = stillSources(still);
-    preload(src, { as: "image", imageSrcSet: srcSet, imageSizes: stillSizes(still, LAYER_SQUARE), fetchPriority: "high" });
-  }
+  if (model) bringAlong(model.parts[0].still, stillSizes(model.parts[0].still, LAYER_SQUARE));
 
   const title = (
     <>

@@ -111,7 +111,7 @@ test("the wall: every set stands with its picture on the ledge, and opens its ow
       if (!img) continue;
       img.loading = "eager";
       await img.decode().catch(() => {});
-      const stand = img.parentElement!.getBoundingClientRect();
+      const stand = img.closest("picture")!.parentElement!.getBoundingClientRect();
       const name = li.querySelector("h3")!.getBoundingClientRect();
       out.push({ id: li.id, loaded: img.naturalWidth > 20, foot: name.top - stand.bottom });
     }

@@ -9,7 +9,7 @@ import models from "@/content/studio-models.json";
 export type StudioBand = [from: number, colour: string];
 
 export interface StudioStill {
-  /** The path without `-<width>.webp`. */
+  /** The path without `-<width>.avif`. */
   src: string;
   widths: number[];
   /** Height in pixels of the widest cut. */
@@ -54,16 +54,6 @@ export interface StudioModel {
 }
 
 export const STUDIO_MODELS = models as unknown as Record<string, StudioModel | undefined>;
-
-export function stillSources(still: StudioStill) {
-  const last = still.widths[still.widths.length - 1];
-  return {
-    src: `${still.src}-${still.widths[1] ?? last}.webp`,
-    srcSet: still.widths.map((w) => `${still.src}-${w}.webp ${w}w`).join(", "),
-    width: last,
-    height: still.height,
-  };
-}
 
 const COLOUR_NAME: Record<string, string> = { "#efe5d0": "ivory", "#c8973b": "gold", "#a51c26": "red", "#7f9474": "sage" };
 

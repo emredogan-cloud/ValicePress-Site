@@ -10,8 +10,9 @@
  *
  * For every part in `models/parts.mjs`:
  *   public/models/studio/<slug>/<part>-<hash>.bin          the thinned mesh (`models/mesh.mjs`)
- *   public/images/studio/<slug>/part-<part>-<hash>-<n>.webp  the still a page shows first, on a clear ground,
- *                                                          drawn by the page's own scene in a headless browser
+ *   public/images/studio/<slug>/part-<part>-<hash>-<n>.avif  the still a page shows first, on a clear ground,
+ *                                                          drawn by the page's own scene in a headless browser;
+ *                                                          one of the widths as .webp too (`models/cuts.mjs`)
  *   src/content/studio-models.json                         names, sizes, colour heights, layers, weights, times
  *
  * Sizes are measured in the STL. Layers are the height at 0.2 mm. Weights and times come
@@ -27,6 +28,7 @@ import { build } from "esbuild";
 import { chromium } from "playwright";
 import sharp from "sharp";
 
+import { clearCuts, writeCuts } from "./models/cuts.mjs";
 import { box, pack, readStl, skySeen, splitLong, thin } from "./models/mesh.mjs";
 import { FILAMENT, MODELS, VERSION_NAME } from "./models/parts.mjs";
 import { PUBLIC_DIR, REPO_ROOT, recordsRoot } from "./studio-sources.mjs";
@@ -208,16 +210,9 @@ for (const job of jobs) {
   const dir = join(PUBLIC_DIR, "images/studio", job.slug);
   mkdirSync(dir, { recursive: true });
   const mark = hash(cut);
-  for (const f of readdirSync(dir)) if (new RegExp(`^part-${job.id}-[0-9a-f]{8}-\\d+\\.webp$`).test(f)) rmSync(join(dir, f));
-  const widths = [];
-  const kb = [];
-  for (const side of SIDES) {
-    const width = Math.round(((x1 - x0) * side) / SIDE);
-    const webp = await sharp(cut).resize({ width }).webp({ quality: 82, alphaQuality: 80, effort: 6 }).toBuffer();
-    writeFileSync(join(dir, `part-${job.id}-${mark}-${width}.webp`), webp);
-    widths.push(width);
-    kb.push(Math.round(webp.length / 1024));
-  }
+  clearCuts(dir, `part-${job.id}`);
+  const widths = SIDES.map((side) => Math.round(((x1 - x0) * side) / SIDE));
+  const kb = await writeCuts(cut, dir, `part-${job.id}-${mark}`, widths);
   const share = (v) => Math.round(v * 1e4) / 1e4;
   it.still = {
     src: `/images/studio/${job.slug}/part-${job.id}-${mark}`,
@@ -228,7 +223,7 @@ for (const job of jobs) {
   };
   // The same corners for the part alone, the ground under its axis, and the millimetres along the square's side.
   it.stands = stands(drawn.measured);
-  console.log(`  ${job.where}: ${widths.join("/")} px, ${kb.join("/")} KB`);
+  console.log(`  ${job.where}: ${widths.join("/")} px, ${kb} KB`);
 }
 /** `measure()` speaks in shares of the whole canvas; the page needs shares of the square. */
 function stands(m) {
