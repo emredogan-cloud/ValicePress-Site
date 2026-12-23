@@ -478,6 +478,8 @@ test.describe("admin (stub-auth build)", () => {
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Site data");
     await expect(page.getByRole("link", { name: "Last 30 days" })).toHaveAttribute("aria-current", "true");
     await expect(page.locator('[data-stat="Page views"]')).toHaveAttribute("data-state", "unavailable");
+    // which product sent people to which shop: a table, or the plain words that nobody went
+    await expect(page.locator('[data-stat="Sent to a shop"]')).toHaveAttribute("data-state", "ok");
   });
 
   // -------------------------------------------------------------------------
