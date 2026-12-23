@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 
 import { InlineScript } from "@/components/light/inline-script";
 import { useLight } from "@/components/light/use-light";
-import { chooseLight, FIRST_HOUR, formatHour, LAST_HOUR, LIGHT_SCRIPT, lightAt, showHour } from "@/lib/light";
+import { chooseLight, FIRST_HOUR, formatHour, LAST_HOUR, lightAt, showHour } from "@/lib/light";
 
 import { FIRST_ROOM, LEDGE_FILES, LEDGE_ROOMS, NAMES_AT, PHONE, roomPictures, TALL, type LedgeThing } from "./ledge-rooms";
 import type { Room, Scene } from "./ledge-scene";
@@ -27,12 +27,6 @@ import styles from "./ledge.module.css";
  */
 
 const DATA_SAVER = "(prefers-reduced-data: reduce)";
-
-/**
- * Asks for the right one of the four stills as soon as the page's first bytes are here, a second before the style
- * sheet is on a slow phone. It runs before the head's own script (which waits for the styles), so it finds the light itself.
- */
-const PRELOAD = `${LIGHT_SCRIPT};(function(){try{var d=document,l=d.createElement("link");l.rel="preload";l.as="image";l.fetchPriority="high";l.href="${LEDGE_FILES}/"+(d.documentElement.getAttribute("data-light")==="night"?"night":"day")+(matchMedia("${TALL}").matches?"-tall":"")+".webp";d.head.appendChild(l)}catch(e){}})()`;
 
 /** The clock's hour in the slider before React arrives; the same rule as `@/lib/light`. */
 const CLOCK = `(function(){try{var h=10.4,c=null;try{c=localStorage.getItem("valice-light")}catch(e){}if(c==="night")h=20.6;else if(c!=="day"){var n=new Date;h=n.getHours()+n.getMinutes()/60;h=h<5?22:Math.min(22,Math.max(7,h))}var i=document.getElementById("ledge-hour"),o=document.getElementById("ledge-hour-shown"),m=Math.round(h*60);if(i)i.value=h;if(o)o.textContent=Math.floor(m/60)+":"+("0"+m%60).slice(-2)}catch(e){}})()`;
@@ -147,13 +141,12 @@ export function Ledge({ routes }: { routes: Record<Room, { main: LedgeRoute; als
 
   return (
     <section ref={root} className={styles.ledge} data-room={room} data-stage={stage} aria-labelledby="ledge-title" data-holds-popup>
-      <InlineScript html={PRELOAD} early />
       <noscript>
         <style>{`.${styles.panel}{grid-template-rows:1fr!important}.${styles.panel}>div{visibility:visible!important}.${styles.clock}{display:none!important}`}</style>
       </noscript>
 
       <div className={styles.view}>
-        {/* Four stills, one of which is ever fetched: a hidden lazy image is left alone. */}
+        {/* Four stills, one of which is ever fetched: a hidden lazy image is left alone. `early-still.ts` asks for it first. */}
         {(["day", "night"] as const).map((light) => (
           <picture key={light} className={styles.still} data-for={light}>
             <source media={TALL} srcSet={`${LEDGE_FILES}/${light}-tall.webp`} />
