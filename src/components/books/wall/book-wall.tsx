@@ -188,6 +188,17 @@ export function BookWall({
   );
 }
 
+/** One room of the wall by itself, on a book's own page: every book leads to its page. */
+export function BookShelf({ room, children }: { room: BookRoom; children?: ReactNode }) {
+  return (
+    <div className={`on-stone text-ink ${styles.wall}`}>
+      <Room room={room} first={false}>
+        {children}
+      </Room>
+    </div>
+  );
+}
+
 function AddressReader({ onQuery }: { onQuery: (query: string) => void }) {
   const query = useSearchParams()?.toString() ?? "";
   useEffect(() => onQuery(query), [query, onQuery]);
@@ -202,11 +213,14 @@ function Room({
   first,
   opened,
   onOpen,
+  children,
 }: {
   room: BookRoom;
   first: boolean;
-  opened: string | undefined;
-  onOpen: (event: MouseEvent, book: CatalogItem) => void;
+  opened?: string;
+  onOpen?: (event: MouseEvent, book: CatalogItem) => void;
+  /** Under the words of the room. */
+  children?: ReactNode;
 }) {
   const shelves = shelve(room.books);
   const glass = GLASS[[...room.key].reduce((sum, letter) => sum + letter.charCodeAt(0), 0) % GLASS.length]!;
@@ -215,6 +229,7 @@ function Room({
       <div className={styles.heading}>
         <h2 id={`${room.key}-heading`}>{room.heading}</h2>
         {room.text && <p>{room.text}</p>}
+        {children}
       </div>
       {shelves.map((books, s) => (
         <div key={books[0]!.item.slug} className={styles.shelf} data-first={s === 0 || undefined}>

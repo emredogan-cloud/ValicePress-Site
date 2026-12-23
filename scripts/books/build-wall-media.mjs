@@ -1,6 +1,7 @@
 /**
- * The pictures of the bookshelves (/books): every cover cut to the sizes it is shown at,
- * and the page a book opens at when somebody reaches for it.
+ * The pictures of the bookshelves (/books) and of the book that opens on its own page:
+ * every cover cut to the sizes it is shown at, the page a book opens at when somebody
+ * reaches for it on the shelf, and its other sample pages at one size.
  *
  *   node scripts/books/build-wall-media.mjs              says what is missing or out of date
  *   node scripts/books/build-wall-media.mjs --write      makes it   [--only <slug>]
@@ -27,6 +28,8 @@ const DATA = join(ROOT, "src/content/book-cuts.json");
 
 const COVER_WIDTHS = [220, 340, 520, 800];
 const PAGE_WIDTHS = [300, 480];
+/** As wide as a page is drawn in the open book. A large or a fine screen gets the sample page itself. */
+const LEAF_WIDTH = 480;
 
 /** Where the first sample page is the tail of something: the one that shows what the book is like. */
 const OPENS_AT = {
@@ -91,10 +94,13 @@ for (const slug of slugs) {
     if (!trim) throw new Error(`${slug}: a sample page of ${page.width} × ${page.height} px belongs to no known book size`);
     entry.page = { src: `/images/books/cut/${slug}-page-${hashOf(file)}`, widths: PAGE_WIDTHS, height: Math.round((PAGE_WIDTHS.at(-1) * page.height) / page.width) };
     entry.tall = Math.round(trim[1] * 25.4);
+    entry.leaves = Object.fromEntries(pages.map((n) => [n, n === at ? entry.page.src : `/images/books/cut/${slug}-p${n}-${hashOf(join(folder, `p${n}.webp`))}`]));
   }
   after[slug] = entry;
 
-  const same = JSON.stringify(before[slug]) === JSON.stringify(entry) && [entry.cover, entry.page].filter(Boolean).every((c) => c.widths.every((w) => existsSync(join(ROOT, "public", `${c.src}-${w}.avif`))));
+  const files = [entry.cover, entry.page].filter(Boolean).flatMap((c) => c.widths.map((w) => `${c.src}-${w}.avif`));
+  files.push(...Object.values(entry.leaves ?? {}).map((src) => `${src}-${LEAF_WIDTH}.avif`));
+  const same = JSON.stringify(before[slug]) === JSON.stringify(entry) && files.every((file) => existsSync(join(ROOT, "public", file)));
   if (same || (only && only !== slug)) {
     if (!same) after[slug] = before[slug];
     continue;
@@ -104,11 +110,24 @@ for (const slug of slugs) {
     console.log(`${slug}: to be cut`);
     continue;
   }
-  clearCuts(OUT, slug);
-  clearCuts(OUT, `${slug}-page`);
-  const kb = await writeCuts(cover, OUT, entry.cover.src.split("/").pop(), COVER_WIDTHS);
-  const pageKb = entry.page ? await writeCuts(join(folder, `p${at}.webp`), OUT, entry.page.src.split("/").pop(), PAGE_WIDTHS) : "none";
-  console.log(`${slug}: cover ${kb} KB, page ${at ?? "-"} ${pageKb} KB`);
+  const kept = (cuts) => cuts && cuts.widths.every((w) => existsSync(join(ROOT, "public", `${cuts.src}-${w}.avif`)));
+  let kb = "as it was";
+  if (!kept(entry.cover)) {
+    clearCuts(OUT, slug);
+    kb = await writeCuts(cover, OUT, entry.cover.src.split("/").pop(), COVER_WIDTHS);
+  }
+  let pageKb = entry.page ? "as it was" : "none";
+  if (entry.page && !kept(entry.page)) {
+    clearCuts(OUT, `${slug}-page`);
+    pageKb = await writeCuts(join(folder, `p${at}.webp`), OUT, entry.page.src.split("/").pop(), PAGE_WIDTHS);
+  }
+  const leaves = [];
+  for (const n of pages.filter((p) => p !== at)) {
+    clearCuts(OUT, `${slug}-p${n}`);
+    const { size } = await sharp(join(folder, `p${n}.webp`)).resize({ width: LEAF_WIDTH }).avif({ quality: 56, effort: 5 }).toFile(join(ROOT, "public", `${entry.leaves[n]}-${LEAF_WIDTH}.avif`));
+    leaves.push(`${n}: ${Math.round(size / 1024)}`);
+  }
+  console.log(`${slug}: cover ${kb}, page ${at ?? "-"} ${pageKb}, leaves ${leaves.join(", ") || "none"} KB`);
 }
 
 if (write) {

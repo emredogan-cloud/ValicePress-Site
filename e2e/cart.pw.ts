@@ -63,8 +63,8 @@ async function cartApi(page: Page): Promise<CartApi> {
   return (await res.json()) as CartApi;
 }
 
-/** The "In your cart — view cart" control a product page turns into once the server has the book. */
-const inCartLink = (page: Page) => page.getByRole("link", { name: /^In your cart — view cart/ }).first();
+/** The "In your cart: view it" control a product page turns into once the server has the book. */
+const inCartLink = (page: Page) => page.getByRole("link", { name: /^In your cart: view it/ }).first();
 
 /**
  * Press "Add digital edition" on a product page and wait until the SERVER's cart holds the book.
@@ -599,28 +599,18 @@ test("phone: no arrows, the strip is swiped, and it stops on a card", async ({ p
   expect(await horizontalOverflow(page)).toBeLessThanOrEqual(0);
 });
 
-test("product page: the related-books carousel scrolls both ways and never lists the book itself", async ({ page, request }, testInfo) => {
-  test.skip(isMobileProject(testInfo), "arrows are hidden on phones");
+test("product page: the shelf under it stands other books, each once, never the book itself", async ({ page, request }) => {
   const [slug] = await purchasable(request);
-  await page.setViewportSize({ width: 1000, height: 900 });
   await page.goto(`/books/${slug}`);
-  const region = page.getByRole("region", { name: "Related books" });
-  const track = region.locator("[data-carousel-track]");
-  const next = region.getByRole("button", { name: "More related books" });
-  const prev = region.getByRole("button", { name: "Previous related books" });
-  await expect(track).toBeVisible();
-  await expect(next).toBeVisible();
-  const hrefs = await track.locator("a[href^='/books/']").evaluateAll((as) => as.map((a) => a.getAttribute("href")));
+  const shelf = page.locator("section#beside");
+  await expect(shelf).toBeVisible();
+  const hrefs = await shelf.locator("a[href^='/books/']").evaluateAll((as) => as.map((a) => a.getAttribute("href")));
+  expect(hrefs.length).toBeGreaterThan(0);
   expect(hrefs).not.toContain(`/books/${slug}`);
   expect(new Set(hrefs).size, "no book twice").toBe(hrefs.length);
-  await expect(prev).toHaveAttribute("aria-disabled", "true");
-  await next.click();
-  const p1 = await settled(track);
-  expect(p1).toBeGreaterThan(0);
-  await prev.click();
-  expect(await settled(track)).toBe(0);
-  await next.click();
-  expect(await settled(track)).toBe(p1);
+  // A plain press follows the link here: there is no quick look on a book's own page.
+  await shelf.locator("a[href^='/books/']").first().click();
+  await page.waitForURL(`**${hrefs[0]}`);
 });
 
 // ---------------------------------------------------------------------------

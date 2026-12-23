@@ -66,13 +66,22 @@ export function bookHighlights(slug: string): Highlight[] {
 
 const PREFERRED: BookFormat["format"][] = ["ebook", "paperback", "hardcover", "large_print"];
 
-/** The Amazon edition the hero's primary button leads to: the first live one in reading-preference order. */
-export function primaryAmazonEdition(formats: BookFormat[]): { format: BookFormat["format"]; href: string; label: string } | null {
+/** An edition on Amazon, with Amazon's price for it where we know one. */
+export interface AmazonEdition {
+  format: BookFormat["format"];
+  href: string;
+  label: string;
+  priceCents: number | null;
+  currency: string;
+}
+
+/** The Amazon edition the page's main button leads to: the first live one in reading-preference order. */
+export function primaryAmazonEdition(formats: BookFormat[]): AmazonEdition | null {
   for (const f of PREFERRED) {
     const row = formats.find((x) => x.format === f && x.fulfillment === "amazon" && x.availability === "available");
     const href = row?.amazonUrl ?? (row?.amazonAsin ? `https://www.amazon.com/dp/${row.amazonAsin}` : null);
     if (row && href) {
-      return { format: row.format, href, label: row.format === "ebook" ? "Kindle edition" : row.format === "large_print" ? "Large print edition" : `${row.format[0].toUpperCase()}${row.format.slice(1)} edition` };
+      return { format: row.format, href, label: row.format === "ebook" ? "Kindle edition" : row.format === "large_print" ? "Large print edition" : `${row.format[0].toUpperCase()}${row.format.slice(1)} edition`, priceCents: row.priceCents, currency: row.currency };
     }
   }
   return null;

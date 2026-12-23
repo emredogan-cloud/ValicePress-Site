@@ -8,8 +8,10 @@ import { cartChanged, useInCart } from "@/components/cart/cart-store";
 import { trackEvent } from "@/lib/analytics";
 import { addToCartMessage } from "@/lib/cart-copy";
 
+import { MAIN_BUTTON, SECOND_BUTTON } from "./look";
+
 /**
- * Cinematic "Add to cart" button for `/books/[slug]`.
+ * The "Add to cart" button of a book's page.
  *
  * Cart-control contract:
  *   - Calls `addToCart(bookId)` (writes the cart cookie server-side)
@@ -24,10 +26,7 @@ import { addToCartMessage } from "@/lib/cart-copy";
  *   - A signed-in owner sees an "In your library" link instead
  *     (ownership resolved client-side via `/api/entitlement`)
  *
- * Chrome differences:
- *   - `.home-cta-primary` — emerald gradient pill, not warm shadcn Button
- *   - Full-width by default; the buy panel layout controls the width
- *   - Pending-state pulse uses an emerald dot instead of a spinner glyph
+ * As wide as the place it is put in.
  *
  * SSG-safe: this Client Component embedded inside an SSG page does not
  * promote the page to dynamic — only the button hydrates.
@@ -87,12 +86,8 @@ export function BookAddToCart({ bookId }: { bookId: string }) {
       <Link
         href="/account/library"
         prefetch={false}
-        className="home-cta-primary inline-flex h-12 w-full items-center justify-center gap-2 rounded-full text-sm font-semibold tracking-tight"
+        className={`${MAIN_BUTTON} w-full`}
       >
-        <span
-          aria-hidden
-          className="h-2 w-2 rounded-full bg-on-glow shadow-[0_0_6px_rgba(3,32,21,0.6)]"
-        />
         In your library
       </Link>
     );
@@ -105,14 +100,9 @@ export function BookAddToCart({ bookId }: { bookId: string }) {
         href="/cart"
         prefetch={false}
         data-cart-state="in-cart"
-        className="home-cta-secondary inline-flex h-12 w-full items-center justify-center gap-2 rounded-full text-sm font-semibold tracking-tight"
+        className={`${SECOND_BUTTON} w-full`}
       >
-        <span
-          aria-hidden
-          className="h-2 w-2 rounded-full bg-glow shadow-[0_0_6px_rgb(var(--vp-glow)/0.7)]"
-        />
-        In your cart — view cart
-        <span aria-hidden>→</span>
+        In your cart: view it
       </Link>
     );
   }
@@ -125,16 +115,10 @@ export function BookAddToCart({ bookId }: { bookId: string }) {
         disabled={pending}
         aria-busy={pending}
         data-cart-state={pending ? "pending" : failure ? "failed" : "idle"}
-        className="home-cta-primary inline-flex h-12 w-full items-center justify-center gap-2 rounded-full text-sm font-semibold tracking-tight disabled:cursor-not-allowed disabled:opacity-80"
+        className={`${MAIN_BUTTON} w-full cursor-pointer disabled:cursor-not-allowed disabled:opacity-80`}
       >
         {pending ? (
-          <>
-            <span
-              aria-hidden
-              className="h-2 w-2 animate-pulse rounded-full bg-on-glow"
-            />
-            Adding…
-          </>
+          <>Adding…</>
         ) : failure ? (
           <>Try again</>
         ) : (
@@ -150,7 +134,7 @@ export function BookAddToCart({ bookId }: { bookId: string }) {
         /* `role="alert"` so a screen reader hears it: the reader has just been
            told a purchase step worked when it did not, and silence here is the
            whole defect. */
-        <p role="alert" className="mt-3 text-center text-[12px] leading-relaxed text-fg-soft">
+        <p role="alert" className="mt-2.5 max-w-[34ch] leading-[1.45]">
           {failure}
         </p>
       )}

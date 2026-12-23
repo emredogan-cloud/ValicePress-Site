@@ -386,7 +386,7 @@ describe("<BookAddToCart>", () => {
       render(<BookAddToCart bookId={ID} />);
       await settle();
       fireEvent.click(screen.getByRole("button", { name: "Add digital edition" }));
-      const link = await screen.findByRole("link", { name: /In your cart — view cart/ });
+      const link = await screen.findByRole("link", { name: /In your cart: view it/ });
       expect(link.getAttribute("href")).toBe("/cart");
       expect(screen.queryByRole("button", { name: "Add digital edition" })).toBeNull();
       expect(trackEvent).toHaveBeenCalledWith("add_to_cart", { bookId: ID });
@@ -395,7 +395,7 @@ describe("<BookAddToCart>", () => {
       await act(async () => {
         await vi.advanceTimersByTimeAsync(10_000);
       });
-      expect(screen.getByRole("link", { name: /In your cart — view cart/ })).toBeTruthy();
+      expect(screen.getByRole("link", { name: /In your cart: view it/ })).toBeTruthy();
       expect(screen.queryByRole("button", { name: "Add digital edition" })).toBeNull();
       expect(addToCartMock).toHaveBeenCalledTimes(1);
     } finally {
@@ -428,7 +428,7 @@ describe("<BookAddToCart>", () => {
   it("already in the cart when the page loads → the link, straight away", async () => {
     serverIds = [ID];
     render(<BookAddToCart bookId={ID} />);
-    expect(await screen.findByRole("link", { name: /In your cart — view cart/ })).toBeTruthy();
+    expect(await screen.findByRole("link", { name: /In your cart: view it/ })).toBeTruthy();
   });
 
   it.each([

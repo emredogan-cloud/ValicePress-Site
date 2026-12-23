@@ -4,6 +4,7 @@ import { RotateCcw, RotateCw } from "lucide-react";
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import type { CSSProperties, PointerEvent, ReactNode } from "react";
 
+import pullStyles from "@/components/controls/pull.module.css";
 import { bandsInWords, type StudioBand, type StudioPart } from "@/lib/studio-models";
 import { wantsLessData, whenQuiet } from "@/lib/when-quiet";
 
@@ -299,7 +300,7 @@ export function LayerView({ slug, parts, title, children }: LayerViewProps) {
           </fieldset>
         )}
 
-        <div className={styles.pull}>
+        <div className={`${pullStyles.pull} mt-[0.35rem] flex-[1_0_100%]`} data-pull>
           <label htmlFor={`${uid}-pull`}>Pull it apart</label>
           <input
             ref={slider}

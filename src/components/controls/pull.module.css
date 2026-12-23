@@ -1,0 +1,56 @@
+/*
+  The slider that pulls something apart: the layers of a print (studio/layers), the pages
+  of a book (book-detail/open). A rule with marks and a brass grip; `--at`, from 0 to 1,
+  is how far it has been pulled.
+*/
+.pull label {
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+.pull p {
+  display: flex;
+  justify-content: space-between;
+  color: rgb(var(--vp-ink-mid));
+}
+.pull input {
+  --thumb: 1.5rem;
+  display: block;
+  width: 100%;
+  height: 2.75rem;
+  margin: 0;
+  background:
+    linear-gradient(rgb(var(--vp-glow)), rgb(var(--vp-glow))) calc(var(--thumb) / 2) 50% / calc((100% - var(--thumb)) * var(--at)) 3px no-repeat,
+    repeating-linear-gradient(90deg, rgb(var(--vp-ink) / 0.6) 0 2px, transparent 2px calc((100% - var(--thumb) - 2px) / 36)) calc(var(--thumb) / 2) 50% / calc(100% - var(--thumb)) 1.05rem no-repeat;
+  -webkit-appearance: none;
+  appearance: none;
+  cursor: ew-resize;
+}
+.pull input:focus-visible {
+  outline: 3px solid rgb(var(--vp-glow));
+  outline-offset: 2px;
+}
+.pull input::-webkit-slider-runnable-track {
+  height: 2.75rem;
+}
+.pull input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: var(--thumb);
+  height: 2.5rem;
+  margin-top: 0.125rem;
+  border: 3px solid rgb(var(--vp-ink));
+  border-radius: 4px;
+  background: #e9b04a;
+}
+.pull input::-moz-range-track {
+  height: 2.75rem;
+  background: none;
+}
+.pull input::-moz-range-thumb {
+  box-sizing: border-box;
+  width: var(--thumb);
+  height: 2.5rem;
+  border: 3px solid rgb(var(--vp-ink));
+  border-radius: 4px;
+  background: #e9b04a;
+}
