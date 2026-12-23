@@ -29,7 +29,7 @@ import {
 } from "three";
 
 import { DOWN, GOLD, ROOM, SHADE, SILK, daylight, eye, ground } from "./layer-light";
-import { readMesh, slabbed } from "./layer-mesh";
+import { readMesh, slabbed, type LayerMesh } from "./layer-mesh";
 
 /** A filament from a height upwards, in millimetres. The first starts at 0. */
 export type Band = readonly [from: number, colour: string];
@@ -57,7 +57,8 @@ export interface Mark {
 }
 
 export interface LayerScene {
-  show(part: LayerPart, bands: readonly Band[]): Promise<void>;
+  /** False if another part was asked for before this one arrived, or the scene is gone. */
+  show(part: LayerPart, bands: readonly Band[]): Promise<boolean>;
   paint(bands: readonly Band[]): void;
   /** 0 together, 1 apart. The scene follows with a little weight; `now` skips that. */
   apart(to: number, now?: boolean): void;
@@ -207,8 +208,14 @@ export function createLayerScene({ canvas, still = false, pixelRatio, keep = fal
   async function show(next: LayerPart, bands: readonly Band[]) {
     asked?.abort();
     const mine = (asked = new AbortController());
-    const mesh = await readMesh(next.mesh, mine.signal);
-    if (gone || mine.signal.aborted) return;
+    let mesh: LayerMesh;
+    try {
+      mesh = await readMesh(next.mesh, mine.signal);
+    } catch (error) {
+      if (gone || mine.signal.aborted) return false;
+      throw error;
+    }
+    if (gone || mine.signal.aborted) return false;
     part = next;
     tall = mesh.tall;
     count = next.lies === "upright" ? 9 : Math.max(4, Math.min(6, Math.round(mesh.tall / 0.02)));
@@ -242,6 +249,7 @@ export function createLayerScene({ canvas, still = false, pixelRatio, keep = fal
     speed = 0;
     setBands(bands);
     draw();
+    return true;
   }
 
   function setBands(bands: readonly Band[]) {
@@ -324,6 +332,7 @@ export function createLayerScene({ canvas, still = false, pixelRatio, keep = fal
 
   const lost = (event: Event) => {
     event.preventDefault();
+    gone = true;
     onLost?.();
   };
   canvas.addEventListener("webglcontextlost", lost);

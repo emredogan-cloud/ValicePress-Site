@@ -4,6 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { STUDIO_MODELS } from "@/lib/studio-models";
 
+import type { LayerScene } from "./layer-scene";
 import { LayerView } from "./layer-view";
 
 /**
@@ -16,7 +17,7 @@ vi.mock("./layer-scene", () => ({ createLayerScene }));
 const parts = STUDIO_MODELS["crown-collection"]!.parts;
 const view = <LayerView slug="crown-collection" parts={parts} title={<h1 id="product-title">Crown Collection</h1>}>shops</LayerView>;
 
-const scene = { show: vi.fn(async () => {}), paint: vi.fn(), apart: vi.fn(), turn: vi.fn(), resize: vi.fn(), rest: vi.fn(), destroy: vi.fn() };
+const scene = { show: vi.fn<LayerScene["show"]>(async () => true), paint: vi.fn(), apart: vi.fn(), turn: vi.fn(), resize: vi.fn(), rest: vi.fn(), destroy: vi.fn() };
 const media: Record<string, boolean> = {};
 const quiet = () => act(async () => void (await vi.advanceTimersByTimeAsync(3000)));
 const stage = () => document.querySelector("[data-stage]")!.getAttribute("data-stage");
@@ -125,9 +126,46 @@ describe("a product's first screen", () => {
     render(view);
     await quiet();
     expect(stage()).toBe("none");
-    expect(screen.getByText("This browser cannot draw the part in 3D, so here is its picture.")).toBeTruthy();
+    expect(screen.getByText("The part could not be drawn in 3D here, so this is its picture.")).toBeTruthy();
     fireEvent.click(screen.getByRole("radio", { name: "Chalice" }));
     expect(screen.getByAltText("Chalice, 3D render of its file")).toBeTruthy();
+  });
+
+  it("follows a visitor who chooses another piece while the first one is still on its way", async () => {
+    // The scene answers false for a part that was overtaken by another.
+    let overtaken!: (drawn: boolean) => void;
+    scene.show.mockImplementationOnce(() => new Promise((done) => (overtaken = done)));
+    render(view);
+    await quiet();
+    expect(stage()).toBe("waiting");
+    fireEvent.click(screen.getByRole("radio", { name: "Chalice" }));
+    await act(async () => overtaken(false));
+    expect(scene.show.mock.calls.map(([part]) => part)).toEqual([parts[0], parts.find((p) => p.name === "Chalice")]);
+    expect(stage()).toBe("drawn");
+    expect(scene.apart, "and nothing moves by itself any more").not.toHaveBeenCalled();
+  });
+
+  it("paints a colour that was chosen while the piece was still on its way", async () => {
+    let arrived!: (drawn: boolean) => void;
+    scene.show.mockImplementationOnce(() => new Promise((done) => (arrived = done)));
+    render(view);
+    await quiet();
+    fireEvent.click(screen.getByRole("radio", { name: "Ivory" }));
+    scene.paint.mockClear();
+    await act(async () => arrived(true));
+    expect(scene.paint).toHaveBeenLastCalledWith(parts[0].versions.find((v) => v.name === "Ivory")!.bands);
+  });
+
+  it("shows the picture of a piece that never arrived, and the next piece in 3D again", async () => {
+    render(view);
+    await quiet();
+    scene.show.mockRejectedValueOnce(new TypeError("offline"));
+    fireEvent.click(screen.getByRole("radio", { name: "Spire" }));
+    await act(async () => {});
+    expect(stage()).toBe("none");
+    fireEvent.click(screen.getByRole("radio", { name: "Rise" }));
+    await act(async () => {});
+    expect(stage()).toBe("drawn");
   });
 
   it("lets the graphics go when the visitor leaves", async () => {

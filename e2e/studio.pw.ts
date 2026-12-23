@@ -162,6 +162,28 @@ test("a product by keyboard: choose a piece, pull it apart, and the words follow
   await expect(slider).toHaveValue("50");
 });
 
+test("a product on a slow line: another piece chosen while the first is still coming is the one that is drawn", async ({ page }) => {
+  let letGo!: () => void;
+  const held = new Promise<void>((done) => (letGo = done));
+  let first = true;
+  await page.route(/\/models\/studio\/.*\.bin$/, async (route) => {
+    if (first) {
+      first = false;
+      await held;
+    }
+    await route.continue().catch(() => {}); // It was called off meanwhile.
+  });
+  await open(page, "/studio/crown-collection");
+  const stage = page.locator("[data-stage]");
+  await expect.poll(async () => (first ? await stage.getAttribute("data-stage") : "asked"), { timeout: 25_000 }).not.toBe("waiting");
+  if (first) return; // No WebGL here: no part is ever asked for.
+  await page.locator("label").filter({ hasText: /^Chalice$/ }).click();
+  await expect(stage).toHaveAttribute("data-stage", "drawn", { timeout: 15_000 });
+  letGo();
+  await expect(page.getByText("could not be drawn in 3D")).toHaveCount(0);
+  await expect(stage).toHaveAttribute("data-stage", "drawn");
+});
+
 test("the rows of shirts can be swiped with a finger that starts on a shirt", async ({ page, browserName }, info) => {
   test.skip(!isMobileProject(info) || browserName !== "chromium", "touch");
   await open(page, "/shirts");

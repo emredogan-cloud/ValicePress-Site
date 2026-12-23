@@ -85,6 +85,20 @@ export function LayerView({ slug, parts, title, children }: LayerViewProps) {
     input.style.setProperty("--at", String(value));
   }, []);
 
+  /**
+   * Draws the piece that is wanted now. If another was asked for before it arrived, the
+   * answer to that one decides; a colour chosen meanwhile is painted on.
+   */
+  const present = useCallback(
+    async (made: LayerScene) => {
+      const { piece: p, version: q } = wanted.current;
+      if (!(await made.show(parts[p], parts[p].versions[q].bands))) return;
+      if (wanted.current.version !== q) made.paint(parts[p].versions[wanted.current.version].bands);
+      setStage("drawn");
+    },
+    [parts],
+  );
+
   const load = useCallback(() => {
     loading.current ??= (async () => {
       try {
@@ -116,9 +130,6 @@ export function LayerView({ slug, parts, title, children }: LayerViewProps) {
           if (c.width && s.width) made.resize(c.width, c.height, { x: s.left - c.left + s.width / 2, y: s.top - c.top + s.height / 2, side: s.width });
         };
         fit();
-        const { piece: p, version: q } = wanted.current;
-        await made.show(parts[p], parts[p].versions[q].bands);
-        setStage("drawn");
         const sizes = new ResizeObserver(fit);
         sizes.observe(surface);
         const sight = new IntersectionObserver(([e]) => made.rest(!e.isIntersecting));
@@ -127,7 +138,8 @@ export function LayerView({ slug, parts, title, children }: LayerViewProps) {
           sizes.disconnect();
           sight.disconnect();
         };
-        if (calm || touched.current) return;
+        await present(made);
+        if (calm || touched.current || scene.current !== made) return;
         // Once, by itself: apart and together again.
         const began = performance.now() + SHOW.wait;
         const frame = (now: number) => {
@@ -146,7 +158,7 @@ export function LayerView({ slug, parts, title, children }: LayerViewProps) {
       }
     })();
     return loading.current;
-  }, [parts, setSlider]);
+  }, [present, setSlider]);
 
   const cleanup = useRef<(() => void) | null>(null);
   useEffect(() => {
@@ -176,11 +188,10 @@ export function LayerView({ slug, parts, title, children }: LayerViewProps) {
     wanted.current = { piece: next, version: 0 };
     setPiece(next);
     setVersion(0);
-    if (!scene.current) return void take();
+    const made = scene.current;
     void take();
-    scene.current.show(parts[next], parts[next].versions[0].bands).catch(() => {
-      // Another piece was chosen before this one arrived, or it never did. The words changed all the same.
-    });
+    // A scene that is still on its way starts with this piece.
+    if (made) present(made).catch(() => setStage("none"));
   };
   const chooseVersion = (next: number) => {
     wanted.current.version = next;
@@ -316,7 +327,7 @@ export function LayerView({ slug, parts, title, children }: LayerViewProps) {
         <p aria-live="polite">
           <b>{part.name}</b> {sizeInWords(part.size)}, {facts.join(", ")}. {bandsInWords(bands)}
         </p>
-        {stage === "none" && <p>This browser cannot draw the part in 3D, so here is its picture.</p>}
+        {stage === "none" && <p>The part could not be drawn in 3D here, so this is its picture.</p>}
       </div>
     </section>
   );
