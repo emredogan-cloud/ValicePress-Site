@@ -29,6 +29,8 @@ vi.mock("@/lib/blog", () => ({
   getAllCategories: async () => [],
 }));
 
+import { STUDIO } from "@/lib/studio";
+
 import robots from "./robots";
 import sitemap from "./sitemap";
 
@@ -66,9 +68,11 @@ describe("sitemap.xml", () => {
     expect(paths).not.toContain("/account/library");
   });
 
-  it("lists /studio and /contact, each with a real, past lastmod", async () => {
+  it("lists the studio's wall, a page for every product, the shirts and /contact, each with a real, past lastmod", async () => {
     const { list, paths } = await entries();
-    for (const p of ["/studio", "/contact"]) {
+    const products = STUDIO.products.map((p) => `/studio/${p.slug}`);
+    expect(products.length).toBeGreaterThan(20);
+    for (const p of ["/studio", ...products, "/shirts", "/contact"]) {
       expect(paths, p).toContain(p);
       const e = list.find((x) => new URL(x.url).pathname === p)!;
       const d = e.lastModified instanceof Date ? e.lastModified : new Date(String(e.lastModified));

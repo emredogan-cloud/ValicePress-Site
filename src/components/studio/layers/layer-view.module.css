@@ -1,0 +1,389 @@
+/*
+  The first screen of a product page. Behind everything the number of layers, in
+  letters a shade darker than the ground; in front of it the part itself.
+
+  On a wide window the words stand on the left, over the letters, and the part on the
+  right with its controls under it. On a phone it reads downwards: name, part,
+  controls, shops. The document has the phone's order.
+*/
+.hero {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "title" "stage" "controls" "rest" "facts";
+  row-gap: 0.7rem;
+  padding: 0.4rem var(--gutter) 2.6rem;
+  overflow: clip;
+}
+.title {
+  grid-area: title;
+  position: relative;
+  z-index: 2;
+}
+.rest {
+  grid-area: rest;
+  position: relative;
+  z-index: 2;
+}
+
+/* ---- the number ---- */
+.letters {
+  grid-area: stage;
+  z-index: 0;
+  align-self: start;
+  margin-left: -0.03em;
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: min(29vw, 17rem);
+  font-weight: 700;
+  line-height: 0.8;
+  letter-spacing: -0.025em;
+  color: rgb(var(--letters, var(--vp-ground-deep)));
+  user-select: none;
+  pointer-events: none;
+  transition: color 0.6s;
+}
+.letters span {
+  display: block;
+  font-variant-numeric: lining-nums;
+}
+.letters span::before {
+  content: attr(data-say);
+}
+/* By night the ground is as dark as glass gets: the number is a little lighter than it. */
+:root[data-light="night"] .hero {
+  --letters: 19 68 78;
+}
+
+/* ---- the part ---- */
+.stage {
+  grid-area: stage;
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  height: min(88vw, 40svh);
+  min-height: 15rem;
+  container-type: size;
+}
+.square {
+  position: relative;
+  width: min(100cqw, 100cqh);
+  aspect-ratio: 1;
+  /* A little to the right: the number begins on the left and should be read. */
+  translate: 9cqw 0;
+}
+.still {
+  transition: filter 0.6s;
+}
+/* A whole set instead of a part (`PictureView`). */
+.whole {
+  width: min(100cqw, 100cqh * var(--shape));
+  height: auto;
+  transition: filter 0.6s;
+}
+/* What flies out of the square when it opens still has to be inside the canvas. */
+.window {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(166%, 100cqw + 2 * var(--gutter));
+  height: 124%;
+  transform: translate(-50%, -50%);
+}
+.canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  visibility: hidden;
+  touch-action: pan-y;
+  cursor: grab;
+  transition: filter 0.6s;
+}
+.canvas:active {
+  cursor: grabbing;
+}
+.hero[data-stage="drawn"] .canvas {
+  visibility: visible;
+}
+.hero[data-stage="drawn"] .still {
+  visibility: hidden;
+}
+:root[data-light="night"] :is(.still, .canvas, .whole) {
+  filter: brightness(0.86) saturate(0.94);
+}
+
+.marks span {
+  position: absolute;
+  left: 0;
+  top: -0.7em;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-weight: 700;
+  line-height: 1.4;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+}
+.marks span::before {
+  content: "";
+  width: 1.7rem;
+  border-top: 2px solid currentColor;
+}
+
+.turns {
+  position: absolute;
+  z-index: 2;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  gap: 0.25rem;
+}
+.turns button {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 3px 3px 12px 3px;
+  color: rgb(var(--vp-ink));
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+.turns button:hover {
+  background: rgb(var(--vp-ink) / 0.14);
+}
+.turns svg {
+  width: 1.3rem;
+  height: 1.3rem;
+}
+
+/* ---- the controls ---- */
+.controls {
+  grid-area: controls;
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  column-gap: 2.5rem;
+  min-width: 0;
+}
+.controls legend {
+  float: left;
+  margin-right: 1.1rem;
+  line-height: 2.75rem;
+  color: rgb(var(--vp-ink-mid));
+}
+.pieces,
+.versions {
+  min-width: 0;
+}
+.pieces label,
+.versions label {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  margin-right: 1.15rem;
+  cursor: pointer;
+}
+.pieces input,
+.versions input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.pieces span,
+.versions label > span {
+  text-decoration: underline 2px transparent;
+  text-underline-offset: 0.42em;
+}
+.pieces label:hover span,
+.versions label:hover > span {
+  text-decoration-color: rgb(var(--vp-ink) / 0.5);
+}
+.pieces input:checked + span,
+.versions input:checked + span {
+  font-weight: 700;
+  text-decoration-color: rgb(var(--vp-glow));
+  text-decoration-thickness: 3px;
+}
+.pieces input:focus-visible + span,
+.versions input:focus-visible + span {
+  outline: 3px solid rgb(var(--vp-glow));
+  outline-offset: 5px;
+  border-radius: 2px;
+}
+.versions label > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+/* A little print of its own: the filaments at their true heights. */
+.versions i {
+  width: 0.95rem;
+  height: 1.75rem;
+  border-radius: 2px 2px 1px 1px;
+  box-shadow: 0 0 0 1px rgb(var(--vp-ink) / 0.35);
+}
+
+.pull {
+  flex: 1 0 100%;
+  margin-top: 0.35rem;
+}
+.pull label {
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+.pull p {
+  display: flex;
+  justify-content: space-between;
+  color: rgb(var(--vp-ink-mid));
+}
+.pull input {
+  --thumb: 1.5rem;
+  display: block;
+  width: 100%;
+  height: 2.75rem;
+  margin: 0;
+  background:
+    linear-gradient(rgb(var(--vp-glow)), rgb(var(--vp-glow))) calc(var(--thumb) / 2) 50% / calc((100% - var(--thumb)) * var(--at)) 3px no-repeat,
+    repeating-linear-gradient(90deg, rgb(var(--vp-ink) / 0.6) 0 2px, transparent 2px calc((100% - var(--thumb) - 2px) / 36)) calc(var(--thumb) / 2) 50% / calc(100% - var(--thumb)) 1.05rem no-repeat;
+  -webkit-appearance: none;
+  appearance: none;
+  cursor: ew-resize;
+}
+.pull input:focus-visible {
+  outline: 3px solid rgb(var(--vp-glow));
+  outline-offset: 2px;
+}
+.pull input::-webkit-slider-runnable-track {
+  height: 2.75rem;
+}
+.pull input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: var(--thumb);
+  height: 2.5rem;
+  margin-top: 0.125rem;
+  border: 3px solid rgb(var(--vp-ink));
+  border-radius: 4px;
+  background: #e9b04a;
+}
+.pull input::-moz-range-track {
+  height: 2.75rem;
+  background: none;
+}
+.pull input::-moz-range-thumb {
+  box-sizing: border-box;
+  width: var(--thumb);
+  height: 2.5rem;
+  border: 3px solid rgb(var(--vp-ink));
+  border-radius: 4px;
+  background: #e9b04a;
+}
+
+.facts {
+  grid-area: facts;
+  position: relative;
+  z-index: 2;
+  max-width: 64ch;
+  line-height: 1.45;
+  color: rgb(var(--vp-ink-mid));
+}
+.facts b {
+  color: rgb(var(--vp-ink));
+}
+
+/* Without a scene there is nothing to pull, paint or turn. */
+.hero[data-stage="none"] :is(.pull, .versions, .turns, .marks) {
+  display: none;
+}
+
+@media (max-width: 899px) {
+  /* The shops come first: they are what a small screen should not hide. */
+  .rest {
+    display: flex;
+    flex-direction: column;
+  }
+  .rest > p:first-child {
+    order: 1;
+    margin-top: 1.1rem;
+  }
+  /* The names say what they are; the words before them would cost a line. */
+  .pieces legend,
+  .versions legend {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .pieces,
+  .versions {
+    display: flex;
+    flex: 1 0 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+    white-space: nowrap;
+    /* Room for the focus ring, which the scrolling box would cut. */
+    margin: 0 -0.6rem;
+    padding: 0 0.6rem;
+  }
+}
+
+@media (min-width: 900px) {
+  .hero {
+    grid-template-columns: minmax(0, 0.72fr) minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto auto;
+    grid-template-areas: "title stage" "rest controls" "rest facts";
+    column-gap: clamp(2rem, 5vw, 6rem);
+    row-gap: 0.9rem;
+    min-height: clamp(37rem, 100svh - 4.5rem, 60rem);
+    padding: 1.4rem var(--gutter) 2.4rem;
+  }
+  .hero[data-plain] {
+    grid-template-areas: "title stage" "rest stage" "facts stage";
+  }
+  .hero[data-plain] .stage {
+    padding-block: 1rem;
+  }
+  .title {
+    align-self: end;
+  }
+  .stage {
+    height: auto;
+    min-height: 19rem;
+  }
+  .square {
+    translate: none;
+  }
+  .letters {
+    grid-area: 1 / 1 / -1 / -1;
+    margin-top: -0.19em;
+    font-size: min(19vw, 36svh);
+    line-height: 0.86;
+  }
+}
+/* A wide but low window, a laptop's or a phone's on its side. */
+@media (min-width: 900px) and (max-height: 700px) {
+  .hero {
+    min-height: 37rem;
+  }
+}
+@media (scripting: none) {
+  .hero :is(.pull, .versions, .turns, .marks, .pieces) {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .letters,
+  .still,
+  .canvas {
+    transition: none;
+  }
+}

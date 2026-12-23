@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { IntentLink } from "@/components/navigation/intent-link";
 
 import { LEDGE_FILES } from "./ledge-rooms";
 import styles from "./new-things.module.css";
@@ -11,7 +11,7 @@ export const NEW_THINGS = [
   {
     name: "Gothic Gallery Frames",
     text: "Three frames and a bud vase, as files for your printer.",
-    href: "/studio#gothic-gallery-frames",
+    href: "/studio/gothic-gallery-frames",
     picture: "gallery-frames",
     window: "objects",
   },
@@ -25,14 +25,14 @@ export const NEW_THINGS = [
   {
     name: "Crown Collection",
     text: "Four vases and a footed bowl, as files for your printer.",
-    href: "/studio#crown-collection",
+    href: "/studio/crown-collection",
     picture: "crown-collection",
     window: "objects",
   },
   {
     name: "The Crowned Rose",
     text: "A two-sided shirt from the first capsule. Not on sale yet.",
-    href: "/studio#the-crowned-rose-capsule",
+    href: "/shirts#the-crowned-rose-capsule",
     picture: "crowned-rose",
     window: "shirts",
   },
@@ -45,7 +45,7 @@ export function NewThings() {
       <ul className={styles.row}>
         {NEW_THINGS.map((thing) => (
           <li key={thing.href}>
-            <Link href={thing.href}>
+            <IntentLink href={thing.href}>
               <span className={styles.niche} style={{ "--glass": `url(${LEDGE_FILES}/${thing.window}-window-s.webp)` } as React.CSSProperties}>
                 {/* The name follows as text, so the picture has nothing to add for a screen reader. */}
                 {/* eslint-disable-next-line @next/next/no-img-element -- two fixed sizes with transparency, made by scripts/home */}
@@ -62,7 +62,7 @@ export function NewThings() {
               </span>
               <h3>{thing.name}</h3>
               <p>{thing.text}</p>
-            </Link>
+            </IntentLink>
           </li>
         ))}
       </ul>

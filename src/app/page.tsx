@@ -34,7 +34,7 @@ export default async function Home() {
   // stays away and the button loses its number.
   const [books, categories] = await Promise.all([listPublishedBooks(), listAllCategories()]);
   const designs = studioProducts("designs").length;
-  const shirts = STUDIO.capsule.designs.length;
+  const shirts = STUDIO.capsule.designs.length + STUDIO.apparel.length;
 
   return (
     <div className="light-page">
@@ -50,8 +50,8 @@ export default async function Home() {
               main: { label: books.length > 0 ? `See all ${books.length} books` : "See all books", href: "/books" },
               also: { label: "Walk through the 3D library", href: "/library" },
             },
-            objects: { main: { label: `See all ${designs} designs`, href: "/studio#designs" } },
-            shirts: { main: { label: `See the ${shirts} shirts`, href: "/studio#capsule" } },
+            objects: { main: { label: `See all ${designs} designs`, href: "/studio" } },
+            shirts: { main: { label: `See the ${shirts} shirts`, href: "/shirts" } },
           }}
         />
         <NewThings />

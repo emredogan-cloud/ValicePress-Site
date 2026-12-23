@@ -16,8 +16,9 @@ import { LEDGE_ROOMS, onPicture, roomPictures } from "./ledge-rooms";
 import { NEW_THINGS, NewThings } from "./new-things";
 
 vi.mock("next/link", () => ({
-  default: ({ href, children, ...rest }: { href: string; children: ReactNode }) => (
-    <a href={href} {...rest}>
+  // `prefetch` is a next/link prop, not an <a> attribute.
+  default: ({ href, children, prefetch, ...rest }: { href: string; children: ReactNode; prefetch?: boolean | null }) => (
+    <a href={href} data-prefetch={String(prefetch ?? "auto")} {...rest}>
       {children}
     </a>
   ),
@@ -29,8 +30,8 @@ const ROOT = path.resolve(__dirname, "../../../..");
 const PUBLIC = path.join(ROOT, "public");
 const ROUTES = {
   books: { main: { label: "See all 54 books", href: "/books" }, also: { label: "Walk through the 3D library", href: "/library" } },
-  objects: { main: { label: "See all 23 designs", href: "/studio#designs" } },
-  shirts: { main: { label: "See the 6 shirts", href: "/studio#capsule" } },
+  objects: { main: { label: "See all 23 designs", href: "/studio" } },
+  shirts: { main: { label: "See the 22 shirts", href: "/shirts" } },
 };
 
 // ---------------------------------------------------------------------------
@@ -46,12 +47,13 @@ describe("the ledge's words", () => {
   const products = new Map(STUDIO.products.map((p) => [p.slug, p]));
   const capsule = new Set(STUDIO.capsule.designs.map((d) => d.slug));
 
-  it("every thing on the ledge, and every new thing, links to a page or a place on the studio page that exists", () => {
+  it("every thing on the ledge, and every new thing, links to a page that exists, a shirt to its place on the shirts page", () => {
     const links = [...LEDGE_ROOMS.flatMap((r) => r.things), ...NEW_THINGS];
     expect(links.length).toBeGreaterThan(10);
     for (const { name, href } of links) {
       const [page, anchor] = href.split("#");
-      if (page === "/studio") expect(products.has(anchor) || capsule.has(anchor), `${name}: ${href}`).toBe(true);
+      if (page === "/shirts") expect(capsule.has(anchor), `${name}: ${href}`).toBe(true);
+      else if (page.startsWith("/studio/")) expect(products.has(page.replace("/studio/", "")), `${name}: ${href}`).toBe(true);
       else expect(book(page.replace("/books/", "")), `${name}: ${href}`).toMatch(/websiteStatus: "published"/);
     }
   });
@@ -137,7 +139,7 @@ describe("<Ledge>", () => {
     await quiet();
     expect(line("Objects to print").getAttribute("aria-expanded")).toBe("true");
     const names = () => within(screen.getByRole("list", { name: "On the ledge" })).getAllByRole("link").map((a) => a.getAttribute("href"));
-    expect(names()).toContain("/studio#crown-collection");
+    expect(names()).toContain("/studio/crown-collection");
 
     fireEvent.click(line("Books to read"));
     expect(["Books to read", "Objects to print", "Shirts to wear"].map((n) => line(n).getAttribute("aria-expanded"))).toEqual(["true", "false", "false"]);
@@ -221,7 +223,7 @@ describe("the first screen as the server sends it", () => {
   it("says everything without a script: one h1, three h2, all three ways on, the names", () => {
     expect(html.match(/<h1/g)).toHaveLength(1);
     expect(html.match(/<h2/g)).toHaveLength(3);
-    for (const href of ["/books", "/library", "/studio#designs", "/studio#capsule", "/studio#cathedral-light"]) expect(html).toContain(`href="${href}"`);
+    for (const href of ["/books", "/library", "/studio", "/shirts", "/studio/cathedral-light"]) expect(html).toContain(`href="${href}"`);
     expect(html, "without scripts every line is open and the slider is away").toMatch(/<noscript>.*grid-template-rows:1fr.*display:none/);
   });
 

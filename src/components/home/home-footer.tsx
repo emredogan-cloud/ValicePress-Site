@@ -20,8 +20,8 @@ const COLUMNS = [
   {
     title: "Studio",
     links: [
-      { label: "Objects to print", href: "/studio#designs" },
-      { label: "Shirts to wear", href: "/studio#capsule" },
+      { label: "Objects to print", href: "/studio" },
+      { label: "Shirts to wear", href: "/shirts" },
       { label: "3D library", href: "/library" },
     ],
   },

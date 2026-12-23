@@ -5,7 +5,9 @@ import { useEffect, useRef, useState } from "react";
 
 import { InlineScript } from "@/components/light/inline-script";
 import { useLight } from "@/components/light/use-light";
+import { IntentLink } from "@/components/navigation/intent-link";
 import { chooseLight, FIRST_HOUR, formatHour, LAST_HOUR, lightAt, showHour } from "@/lib/light";
+import { wantsLessData, whenQuiet } from "@/lib/when-quiet";
 
 import { FIRST_ROOM, LEDGE_FILES, LEDGE_ROOMS, NAMES_AT, PHONE, roomPictures, TALL, type LedgeThing } from "./ledge-rooms";
 import type { Room, Scene } from "./ledge-scene";
@@ -26,33 +28,8 @@ import styles from "./ledge.module.css";
  * stands on the ledge. The names under the things are links to them.
  */
 
-const DATA_SAVER = "(prefers-reduced-data: reduce)";
-
 /** The clock's hour in the slider before React arrives; the same rule as `@/lib/light`. */
 const CLOCK = `(function(){try{var h=10.4,c=null;try{c=localStorage.getItem("valice-light")}catch(e){}if(c==="night")h=20.6;else if(c!=="day"){var n=new Date;h=n.getHours()+n.getMinutes()/60;h=h<5?22:Math.min(22,Math.max(7,h))}var i=document.getElementById("ledge-hour"),o=document.getElementById("ledge-hour-shown"),m=Math.round(h*60);if(i)i.value=h;if(o)o.textContent=Math.floor(m/60)+":"+("0"+m%60).slice(-2)}catch(e){}})()`;
-
-type NavigatorWithData = Navigator & { connection?: { saveData?: boolean } };
-
-function wantsLessData() {
-  return Boolean((navigator as NavigatorWithData).connection?.saveData) || window.matchMedia(DATA_SAVER).matches;
-}
-
-/** After the page's own work: loaded, then idle. */
-function whenQuiet(run: () => void): () => void {
-  let idle = 0;
-  let timer = 0;
-  const wait = () => {
-    if ("requestIdleCallback" in window) idle = window.requestIdleCallback(run, { timeout: 2500 });
-    else timer = (window as Window).setTimeout(run, 400);
-  };
-  if (document.readyState === "complete") wait();
-  else window.addEventListener("load", wait, { once: true });
-  return () => {
-    window.removeEventListener("load", wait);
-    if (idle) window.cancelIdleCallback(idle);
-    clearTimeout(timer);
-  };
-}
 
 export interface LedgeRoute {
   label: string;
@@ -166,7 +143,7 @@ export function Ledge({ routes }: { routes: Record<Room, { main: LedgeRoute; als
         <ul className={styles.names} aria-label="On the ledge">
           {(stage === "still" ? LEDGE_ROOMS.find((r) => r.key === FIRST_ROOM)! : shown).things.map((thing) => (
             <li key={thing.href} style={{ "--x": thing.x / 9.2 + 0.5, "--y": NAMES_AT } as React.CSSProperties}>
-              <Link
+              <IntentLink
                 href={thing.href}
                 onMouseEnter={() => hold(thing)}
                 onMouseLeave={() => hold(null)}
@@ -175,7 +152,7 @@ export function Ledge({ routes }: { routes: Record<Room, { main: LedgeRoute; als
               >
                 {thing.name}
                 <small>{thing.note}</small>
-              </Link>
+              </IntentLink>
             </li>
           ))}
         </ul>

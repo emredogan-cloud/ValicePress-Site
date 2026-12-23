@@ -39,9 +39,9 @@ export const LEDGE_ROOMS: LedgeRoom[] = [
     heading: "Objects to print",
     text: "Vases, frames and lanterns as files for your own 3D printer. Buy once, print as often as you like.",
     things: [
-      { name: "Cathedral Light", note: "LED lantern", href: "/studio#cathedral-light", x: -0.1, y: 0.1 },
-      { name: "Crown Collection", note: "four vases and a bowl", href: "/studio#crown-collection", x: 1.46, y: 0 },
-      { name: "Gallery Frames", note: "three sizes", href: "/studio#gothic-gallery-frames", x: 3.46, y: 0.1 },
+      { name: "Cathedral Light", note: "LED lantern", href: "/studio/cathedral-light", x: -0.1, y: 0.1 },
+      { name: "Crown Collection", note: "four vases and a bowl", href: "/studio/crown-collection", x: 1.46, y: 0 },
+      { name: "Gallery Frames", note: "three sizes", href: "/studio/gothic-gallery-frames", x: 3.46, y: 0.1 },
     ],
   },
   {
@@ -49,8 +49,8 @@ export const LEDGE_ROOMS: LedgeRoom[] = [
     heading: "Shirts to wear",
     text: "Two-sided drawings that sit on the shoulders like vaulting. The designs are finished; they are not on sale yet.",
     things: [
-      { name: "The Vaulted Mushroom", note: "front", href: "/studio#the-vaulted-mushroom-capsule", x: 0.46, y: 0.3 },
-      { name: "The Cathedral Moth", note: "back", href: "/studio#the-cathedral-moth-capsule", x: 2.8, y: 0.3 },
+      { name: "The Vaulted Mushroom", note: "front", href: "/shirts#the-vaulted-mushroom-capsule", x: 0.46, y: 0.3 },
+      { name: "The Cathedral Moth", note: "back", href: "/shirts#the-cathedral-moth-capsule", x: 2.8, y: 0.3 },
     ],
   },
 ];

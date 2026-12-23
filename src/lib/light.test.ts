@@ -17,8 +17,17 @@ const at = (minute: number) => new Date(2026, 11, 23, Math.floor(minute / 60), m
 // ---------------------------------------------------------------------------
 
 const css = readFileSync(path.resolve(__dirname, "../app/light.css"), "utf8");
-const day = tokens(css.slice(css.indexOf(":root {"), css.indexOf(':root[data-light="night"]')));
-const night = { ...day, ...tokens(css.slice(css.indexOf(':root[data-light="night"]'), css.indexOf(".light-page {"))) };
+/** The first block after a selector that opens it. */
+const block = (sheet: string, selector: string) => {
+  const from = sheet.indexOf(selector);
+  expect(from, selector).toBeGreaterThanOrEqual(0);
+  return sheet.slice(from, sheet.indexOf("}", from));
+};
+const day = tokens(block(css, ":root,\n.on-stone {"));
+const night = { ...day, ...tokens(block(css, ':root[data-light="night"],\n')) };
+/** A product's own page: the glass of the window as the ground. */
+const glassDay = { ...day, ...tokens(block(css, ":root:has(.layer-page),\n")) };
+const glassNight = { ...glassDay, ...tokens(block(css, ':root[data-light="night"]:has(.layer-page),\n')) };
 
 function tokens(block: string): Record<string, Rgb> {
   return Object.fromEntries([...block.matchAll(/--vp-([a-z-]+): (\d+) (\d+) (\d+);/g)].map((m) => [m[1], [+m[2], +m[3], +m[4]] as Rgb]));
@@ -26,6 +35,7 @@ function tokens(block: string): Record<string, Rgb> {
 
 /** `color-mix(in srgb, ground, #000 n%)`: the footer. */
 const darker = (c: Rgb, by: number) => c.map((v) => v * (1 - by)) as Rgb;
+const mix = (a: Rgb, b: Rgb, share: number) => a.map((v, k) => v * (1 - share) + b[k] * share) as Rgb;
 
 describe("the palette can be read, by day and by night (WCAG AA, 4.5:1)", () => {
   for (const [name, t, plinth] of [["day", day, 0.09], ["night", night, 0.26]] as const) {
@@ -44,6 +54,33 @@ describe("the palette can be read, by day and by night (WCAG AA, 4.5:1)", () => 
       expect(contrast(t["on-glow"], t.glow), `${name}: on-glow on glow`).toBeGreaterThanOrEqual(4.5);
     });
   }
+
+  for (const [name, t] of [["day", glassDay], ["night", glassNight]] as const) {
+    it(`a product's page, ${name}: every text colour on the glass, on the band under it and on the footer`, () => {
+      expect(t.ground, "its own ground, not the stone's").not.toEqual(name === "day" ? day.ground : night.ground);
+      const grounds = { ground: t.ground, band: mix(t.ground, t["ground-deep"], 0.45), panel: t.panel, footer: darker(t.ground, 0.26) };
+      for (const [where, ground] of Object.entries(grounds)) {
+        for (const text of ["ink", "ink-mid", "ink-soft", "ink-faint"]) expect(contrast(t[text], ground), `${text} on ${where}`).toBeGreaterThanOrEqual(4.5);
+        // Lines, marks and the chosen name's underline: 3:1 is what they need.
+        expect(contrast(t.glow, ground), `glow on ${where}`).toBeGreaterThanOrEqual(3);
+      }
+      expect(contrast(t["on-ink"], t.ink), "the first shop button").toBeGreaterThanOrEqual(7);
+    });
+  }
+
+  it("the wall of /studio and /shirts: ink on the stone and on the ledge's front, by day and by night", () => {
+    const wall = readFileSync(path.resolve(__dirname, "../components/studio/wall/studio-wall.module.css"), "utf8");
+    const shirts = readFileSync(path.resolve(__dirname, "../components/shirts/shirts.module.css"), "utf8");
+    const stones = (sheet: string, selector: string) =>
+      Object.fromEntries([...block(sheet, selector).matchAll(/--(stone|ledge-front): (\d+) (\d+) (\d+);/g)].map((m) => [m[1], [+m[2], +m[3], +m[4]] as Rgb]));
+    for (const [t, by] of [[day, stones(wall, ".wall {")], [night, stones(wall, ':root[data-light="night"] .wall {')]] as const) {
+      // The texture takes the stone down to about two thirds of this at its deepest joint.
+      expect(contrast(t.ink, by.stone)).toBeGreaterThanOrEqual(7);
+      expect(contrast(t.ink, by["ledge-front"])).toBeGreaterThanOrEqual(6);
+    }
+    expect(stones(shirts, ".wall {").stone, "one wall, two pages").toEqual(stones(wall, ".wall {").stone);
+    expect(stones(shirts, ':root[data-light="night"] .wall {').stone).toEqual(stones(wall, ':root[data-light="night"] .wall {').stone);
+  });
 
   it("the ground the scene hands to the page keeps text readable at every hour, whatever the stone looks like", () => {
     // Read off the wall at several hours: bright noon, orange sunset, blue dusk.

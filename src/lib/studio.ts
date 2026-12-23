@@ -140,20 +140,10 @@ export interface StudioCapsule {
   designs: StudioCapsuleDesign[];
 }
 
-export interface StudioCutout {
-  slug: string;
-  alt: string;
-  src: string;
-  width: number;
-  height: number;
-}
-
 export interface StudioData {
   generatedBy: string;
   recordsCheckedOn: string;
   shops: { platform: StudioPlatform; url: string }[];
-  hero: { cutouts: StudioCutout[] };
-  og?: { src: string; width: number; height: number; alt: string };
   products: StudioProduct[];
   /** The formats of the printed goods ("Poster", "Tote bag", "Journal"), said once for the group. */
   printedFormats: { label: string; text: string }[];

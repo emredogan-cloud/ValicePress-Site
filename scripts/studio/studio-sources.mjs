@@ -70,11 +70,6 @@ export function loopFramesDir(root, loopCode) {
   return join(root, ".video_tmp", "kareler", loopCode);
 }
 
-/** The transparent cut-out render of a design. */
-export function cutoutSource(root, code) {
-  return join(productFolder(root, code), "ilan", "gorseller", "site_seffaf_1600.png");
-}
-
 /**
  * The web package of the Amazon Merch collection (Gothic Forms, Vol. 1):
  * `merch.json` and, beside it, `<slug>.webp` (the flat art) and

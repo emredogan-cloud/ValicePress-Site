@@ -1,0 +1,440 @@
+{
+  "ledge": 63.3,
+  "sets": {
+    "love-notes-reliquary": {
+      "src": "/images/studio/love-notes-reliquary/set-377ba40b",
+      "widths": [
+        611,
+        827,
+        1043,
+        1582
+      ],
+      "width": 359.5,
+      "height": 229.8,
+      "above": 11.9,
+      "from": 1.5,
+      "to": 319.6,
+      "high": 240.2
+    },
+    "crown-ring-box": {
+      "src": "/images/studio/crown-ring-box/set-8bd19a92",
+      "widths": [
+        541,
+        731,
+        922,
+        1399
+      ],
+      "width": 318,
+      "height": 194.1,
+      "above": 10.5,
+      "from": 1.5,
+      "to": 213.5,
+      "high": 203
+    },
+    "gothic-wedding-collection": {
+      "src": "/images/studio/gothic-wedding-collection/set-8d23a9ad",
+      "widths": [
+        969,
+        1311,
+        1654,
+        2509
+      ],
+      "width": 570.2,
+      "height": 305.5,
+      "above": 1.8,
+      "from": 1.5,
+      "to": 523.8,
+      "high": 305.7
+    },
+    "fleur-reliquary": {
+      "src": "/images/studio/fleur-reliquary/set-580bbedb",
+      "widths": [
+        512,
+        693,
+        874,
+        1326
+      ],
+      "width": 301.4,
+      "height": 210.9,
+      "above": 15.6,
+      "from": 1.5,
+      "to": 199.6,
+      "high": 225.2
+    },
+    "crown-collection": {
+      "src": "/images/studio/crown-collection/set-c847fe64",
+      "widths": [
+        985,
+        1333,
+        1681,
+        2550
+      ],
+      "width": 579.5,
+      "height": 281.1,
+      "above": 20.6,
+      "from": 1.5,
+      "to": 505.7,
+      "high": 300.2
+    },
+    "spire-crest": {
+      "src": "/images/studio/spire-crest/set-1cba81a0",
+      "widths": [
+        627,
+        849,
+        1070,
+        1624
+      ],
+      "width": 369.1,
+      "height": 183.9,
+      "above": 13.4,
+      "from": 1.5,
+      "to": 291.8,
+      "high": 195.7
+    },
+    "eternal-rose": {
+      "src": "/images/studio/eternal-rose/set-33ccb22b",
+      "widths": [
+        349,
+        471,
+        595,
+        902
+      ],
+      "width": 205,
+      "height": 283.2,
+      "above": 26.7,
+      "from": 1.5,
+      "to": 96.7,
+      "high": 308.4
+    },
+    "cathedral-light": {
+      "src": "/images/studio/cathedral-light/set-b573d58b",
+      "widths": [
+        777,
+        1052,
+        1326,
+        2012
+      ],
+      "width": 457.3,
+      "height": 311.1,
+      "above": 3.3,
+      "from": 1.5,
+      "to": 410,
+      "high": 312.8
+    },
+    "gothic-gallery-frames": {
+      "src": "/images/studio/gothic-gallery-frames/set-25804b07",
+      "widths": [
+        1132,
+        1532,
+        1932,
+        2931
+      ],
+      "width": 666.1,
+      "height": 279.8,
+      "above": 6.5,
+      "from": 1.5,
+      "to": 543.6,
+      "high": 284.7
+    },
+    "crown-desk-system": {
+      "src": "/images/studio/crown-desk-system/set-0b17cd30",
+      "widths": [
+        828,
+        1120,
+        1412,
+        2143
+      ],
+      "width": 487,
+      "height": 258.6,
+      "above": 20.4,
+      "from": 1.5,
+      "to": 378.7,
+      "high": 277.5
+    },
+    "cathedral-pair": {
+      "src": "/images/studio/cathedral-pair/set-f03dd41e",
+      "widths": [
+        783,
+        1059,
+        1335,
+        2026
+      ],
+      "width": 460.5,
+      "height": 255,
+      "above": 9.4,
+      "from": 1.5,
+      "to": 353.2,
+      "high": 262.9
+    },
+    "crown-reliquary": {
+      "src": "/images/studio/crown-reliquary/set-0d9f2d97",
+      "widths": [
+        401,
+        543,
+        685,
+        1039
+      ],
+      "width": 236.1,
+      "height": 183,
+      "above": 18.2,
+      "from": 1.5,
+      "to": 130.9,
+      "high": 199.6
+    },
+    "tidal-arch": {
+      "src": "/images/studio/tidal-arch/set-30403e4d",
+      "widths": [
+        426,
+        577,
+        727,
+        1103
+      ],
+      "width": 250.7,
+      "height": 193.9,
+      "above": 16.3,
+      "from": 1.5,
+      "to": 155.4,
+      "high": 208.6
+    },
+    "ridge-line": {
+      "src": "/images/studio/ridge-line/set-a0029c82",
+      "widths": [
+        418,
+        565,
+        713,
+        1081
+      ],
+      "width": 245.7,
+      "height": 195.7,
+      "above": 15.2,
+      "from": 1.5,
+      "to": 160.3,
+      "high": 209.3
+    },
+    "fluted-desk-organizer": {
+      "src": "/images/studio/fluted-desk-organizer/set-d785a13e",
+      "widths": [
+        406,
+        549,
+        692,
+        1050
+      ],
+      "width": 238.6,
+      "height": 192,
+      "above": 18.1,
+      "from": 1.5,
+      "to": 138.6,
+      "high": 208.6
+    },
+    "crown-atelier": {
+      "src": "/images/studio/crown-atelier/set-c6736947",
+      "widths": [
+        509,
+        689,
+        869,
+        1318
+      ],
+      "width": 299.5,
+      "height": 259.5,
+      "above": 20.7,
+      "from": 1.5,
+      "to": 201.8,
+      "high": 278.7
+    },
+    "rose-window-hearts": {
+      "src": "/images/studio/rose-window-hearts/set-b6536efa",
+      "widths": [
+        549,
+        742,
+        936,
+        1420
+      ],
+      "width": 322.7,
+      "height": 228.6,
+      "above": 18.7,
+      "from": 1.5,
+      "to": 221.5,
+      "high": 245.8
+    },
+    "spring-florals": {
+      "src": "/images/studio/spring-florals/set-a600aa93",
+      "widths": [
+        460,
+        623,
+        785,
+        1191
+      ],
+      "width": 270.7,
+      "height": 210.5,
+      "above": 20.2,
+      "from": 1.5,
+      "to": 187,
+      "high": 229.1
+    },
+    "heirloom-lockets": {
+      "src": "/images/studio/heirloom-lockets/set-79494bae",
+      "widths": [
+        549,
+        743,
+        937,
+        1422
+      ],
+      "width": 323.2,
+      "height": 267.3,
+      "above": 17.7,
+      "from": 1.5,
+      "to": 223.5,
+      "high": 283.5
+    },
+    "cathedral-clay-impressions": {
+      "src": "/images/studio/cathedral-clay-impressions/set-8bdc09cc",
+      "widths": [
+        556,
+        752,
+        948,
+        1438
+      ],
+      "width": 326.8,
+      "height": 192,
+      "above": 12,
+      "from": 1.5,
+      "to": 253.1,
+      "high": 202.5
+    },
+    "crown-patisserie": {
+      "src": "/images/studio/crown-patisserie/set-704a132d",
+      "widths": [
+        481,
+        651,
+        821,
+        1246
+      ],
+      "width": 283.2,
+      "height": 275.2,
+      "above": 12.4,
+      "from": 1.5,
+      "to": 184.5,
+      "high": 286
+    },
+    "crown-easter": {
+      "src": "/images/studio/crown-easter/set-12cc6afc",
+      "widths": [
+        439,
+        594,
+        749,
+        1137
+      ],
+      "width": 258.4,
+      "height": 247.7,
+      "above": 7.6,
+      "from": 1.5,
+      "to": 193.9,
+      "high": 253.8
+    },
+    "crown-pet-atelier": {
+      "src": "/images/studio/crown-pet-atelier/set-1e589d7c",
+      "widths": [
+        554,
+        750,
+        945,
+        1434
+      ],
+      "width": 325.9,
+      "height": 342.7,
+      "above": 12,
+      "from": 1.5,
+      "to": 268,
+      "high": 353.2
+    },
+    "lily-arch": {
+      "src": "/images/studio/lily-arch/set-0a7de3c4",
+      "widths": [
+        505,
+        683,
+        861,
+        1306
+      ],
+      "width": 296.8,
+      "height": 366.6,
+      "above": 60.9,
+      "from": 1.5,
+      "to": 284.8,
+      "high": 426
+    },
+    "rose-window": {
+      "src": "/images/studio/rose-window/set-6353f89f",
+      "widths": [
+        853,
+        1154,
+        1455,
+        2207
+      ],
+      "width": 501.6,
+      "height": 387.3,
+      "above": 40.2,
+      "from": 1.5,
+      "to": 438.3,
+      "high": 426
+    },
+    "cathedral-library": {
+      "src": "/images/studio/cathedral-library/set-c9d4ca59",
+      "widths": [
+        505,
+        683,
+        861,
+        1306
+      ],
+      "width": 296.8,
+      "height": 366.6,
+      "above": 60.9,
+      "from": 1.5,
+      "to": 284.8,
+      "high": 426
+    },
+    "crown-vase": {
+      "src": "/images/studio/crown-vase/set-7be4316c",
+      "widths": [
+        505,
+        683,
+        861,
+        1306
+      ],
+      "width": 296.8,
+      "height": 366.6,
+      "above": 60.9,
+      "from": 1.5,
+      "to": 284.8,
+      "high": 426
+    },
+    "cathedral-botanicals": {
+      "src": "/images/studio/cathedral-botanicals/set-cf557ea9",
+      "widths": [
+        410,
+        555,
+        699,
+        1061
+      ],
+      "width": 241.1,
+      "height": 219.5,
+      "above": 45.7,
+      "from": 1.5,
+      "to": 223.8,
+      "high": 263.7
+    },
+    "monogram-mug": {
+      "src": "/images/studio/monogram-mug/set-a655f478",
+      "widths": [
+        264,
+        358,
+        451,
+        684
+      ],
+      "width": 155.5,
+      "height": 112.7,
+      "above": 22.2,
+      "from": 1.5,
+      "to": 112.5,
+      "high": 133.3
+    }
+  }
+}

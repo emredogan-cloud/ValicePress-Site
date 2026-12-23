@@ -76,7 +76,7 @@ export type AnalyticsEvent =
   | "library_shelf_view"
   | "library_book_open"
   /*
-   * /studio: a click out to a marketplace listing (Etsy, Cults3D, Gumroad).
+   * /studio and its product pages: a click out to a marketplace listing (Etsy, Cults3D, Gumroad).
    * `product` is the studio slug ("shop" for a shop-front link), `platform`,
    * `group` (designs | art | printed | bundle | shop) and `kind` (digital |
    * printed). Not `slug`: that key fills the book column of the event table.

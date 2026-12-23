@@ -144,6 +144,12 @@ const nextConfig: NextConfig = {
         source: "/images/:path*",
         headers: [{ key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" }],
       },
+      {
+        // The parts the product pages turn. Their names carry a hash of what is in them
+        // (`scripts/studio/build-studio-models.mjs`), so a file never changes under its name.
+        source: "/models/:path*",
+        headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
+      },
     ];
   },
   async redirects() {

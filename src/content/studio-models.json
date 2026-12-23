@@ -1,0 +1,4292 @@
+{
+  "love-notes-reliquary": {
+    "parts": [
+      {
+        "id": "card-stand",
+        "name": "Card stand",
+        "lies": "upright",
+        "turn": -0.42,
+        "filament": "183 g",
+        "time": "14.7 h",
+        "versions": [
+          {
+            "name": "Gold crown",
+            "bands": [
+              [
+                0,
+                "#efe5d0"
+              ],
+              [
+                180.2,
+                "#c8973b"
+              ]
+            ]
+          },
+          {
+            "name": "Ivory",
+            "bands": [
+              [
+                0,
+                "#efe5d0"
+              ]
+            ]
+          }
+        ],
+        "mesh": "/models/studio/love-notes-reliquary/card-stand-2177f7ab.bin",
+        "size": [
+          140,
+          199.8,
+          60
+        ],
+        "layers": 999,
+        "still": {
+          "src": "/images/studio/love-notes-reliquary/part-card-stand-4f8f1f6a",
+          "widths": [
+            370,
+            663,
+            1049
+          ],
+          "height": 1188,
+          "box": [
+            0.2154,
+            0.0882,
+            0.9868,
+            0.9618
+          ]
+        },
+        "stands": {
+          "box": [
+            0.2205,
+            0.0926,
+            0.7873,
+            0.9567
+          ],
+          "foot": 0.8802,
+          "mm": 250
+        }
+      },
+      {
+        "id": "note-stand",
+        "name": "Note stand",
+        "lies": "upright",
+        "turn": -0.42,
+        "filament": "36 g",
+        "time": "3.1 h",
+        "versions": [
+          {
+            "name": "Ivory",
+            "bands": [
+              [
+                0,
+                "#efe5d0"
+              ]
+            ]
+          }
+        ],
+        "mesh": "/models/studio/love-notes-reliquary/note-stand-ec6a54ac.bin",
+        "size": [
+          70,
+          92,
+          40
+        ],
+        "layers": 460,
+        "still": {
+          "src": "/images/studio/love-notes-reliquary/part-note-stand-21479c42",
+          "widths": [
+            381,
+            683,
+            1080
+          ],
+          "height": 1198,
+          "box": [
+            0.1794,
+            0.0949,
+            0.9735,
+            0.9757
+          ]
+        },
+        "stands": {
+          "box": [
+            0.184,
+            0.0994,
+            0.8173,
+            0.9699
+          ],
+          "foot": 0.8746,
+          "mm": 116.9
+        }
+      },
+      {
+        "id": "heart-tag",
+        "name": "Heart tag",
+        "lies": "flat",
+        "turn": -0.42,
+        "filament": "3.6 g",
+        "time": "up to 27 min",
+        "versions": [
+          {
+            "name": "Ivory",
+            "bands": [
+              [
+                0,
+                "#efe5d0"
+              ]
+            ]
+          },
+          {
+            "name": "Gold relief",
+            "bands": [
+              [
+                0,
+                "#efe5d0"
+              ],
+              [
+                2,
+                "#c8973b"
+              ]
+            ]
+          }
+        ],
+        "mesh": "/models/studio/love-notes-reliquary/heart-tag-c39ad6e5.bin",
+        "size": [
+          45,
+          3,
+          43.4
+        ],
+        "layers": 15,
+        "still": {
+          "src": "/images/studio/love-notes-reliquary/part-heart-tag-781c8717",
+          "widths": [
+            467,
+            837,
+            1324
+          ],
+          "height": 1193,
+          "box": [
+            0.0956,
+            0.0574,
+            1.0691,
+            0.9346
+          ]
+        },
+        "stands": {
+          "box": [
+            0.1003,
+            0.0622,
+            0.9538,
+            0.9176
+          ],
+          "foot": 0.9227,
+          "mm": 50.4
+        }
+      }
+    ],
+    "pieces": [
+      {
+        "name": "Card Stand ×1",
+        "size": "140 × 60 × 200",
+        "notes": "Lancet arch with heart relief, hollow 8-point crown, 3.2 mm open-ended card slot (12° tilt), Ø14.6 × 97 mm bud-vase bore, rear V medallion",
+        "takes": "183 g, 14.7 h"
+      },
+      {
+        "name": "Note Stand ×2",
+        "size": "70 × 40 × 92",
+        "notes": "Pointed arch with heart-quatrefoil roundel, 3.2 mm open-ended note slot (12° tilt); print the same file twice",
+        "takes": "36 g, 3.1 h each"
+      },
+      {
+        "name": "Heart Tags ×6",
+        "size": "45 × 43 × 3",
+        "notes": "Lancet, Rose Window, Crowned, Fleur-de-lis, Quatrefoil and Thorned reliefs, Ø4 mm ribbon hole",
+        "takes": "3.6 g, ≤27 min each"
+      }
+    ]
+  },
+  "eternal-rose": {
+    "parts": [
+      {
+        "id": "full-rose",
+        "name": "Full rose",
+        "lies": "upright",
+        "turn": -0.35,
+        "filament": "38 g",
+        "time": "4.7 h",
+        "versions": [
+          {
+            "name": "Crimson",
+            "bands": [
+              [
+                0,
+                "#a51c26"
+              ]
+            ]
+          },
+          {
+            "name": "Crimson, gold tips",
+            "bands": [
+              [
+                0,
+                "#a51c26"
+              ],
+              [
+                42.6,
+                "#c8973b"
+              ]
+            ]
+          },
+          {
+            "name": "Ivory",
+            "bands": [
+              [
+                0,
+                "#efe5d0"
+              ]
+            ]
+          },
+          {
+            "name": "Ivory, gold tips",
+            "bands": [
+              [
+                0,
+                "#efe5d0"
+              ],
+              [
+                42.6,
+                "#c8973b"
+              ]
+            ]
+          }
+        ],
+        "mesh": "/models/studio/eternal-rose/full-rose-a9533450.bin",
+        "size": [
+          59.9,
+          47.4,
+          59.9
+        ],
+        "layers": 237,
+        "still": {
+          "src": "/images/studio/eternal-rose/part-full-rose-fd93f493",
+          "widths": [
+            508,
+            909,
+            1438
+          ],
+          "height": 986,
+          "box": [
+            0.0478,
+            0.1397,
+            1.1051,
+            0.8647
+          ]
+        },
+        "stands": {
+          "box": [
+            0.0524,
+            0.1441,
+            0.9568,
+            0.8574
+          ],
+          "foot": 0.826,
+          "mm": 69.5
+        }
+      },
+      {
+        "id": "tulip",
+        "name": "Tulip",
+        "lies": "upright",
+        "turn": -0.35,
+        "filament": "16 g",
+        "time": "2.0 h",
+        "versions": [
+          {
+            "name": "Crimson",
+            "bands": [
+              [
+                0,
+                "#a51c26"
+              ]
+            ]
+          },
+          {
+            "name": "Crimson, gold tips",
+            "bands": [
+              [
+                0,
+                "#a51c26"
+              ],
+              [
+                45,
+                "#c8973b"
+              ]
+            ]
+          },
+          {
+            "name": "Ivory",
+            "bands": [
+              [
+                0,
+                "#efe5d0"
+              ]
+            ]
+          },
+          {
+            "name": "Ivory, gold tips",
+            "bands": [
+              [
+                0,
+                "#efe5d0"
+              ],
+              [
+                45,
+                "#c8973b"
+              ]
+            ]
+          }
+        ],
+        "mesh": "/models/studio/eternal-rose/tulip-62c8c73c.bin",
+        "size": [
+          41.1,
+          52,
+          41.9
+        ],
+        "layers": 260,
+        "still": {
+          "src": "/images/studio/eternal-rose/part-tulip-8ec6a7ae",
+          "widths": [
+            399,
+            715,
+            1131
+          ],
+          "height": 1096,
+          "box": [
+            0.2015,
+            0.0934,
+            1.0331,
+            0.8993
+          ]
+        },
+        "stands": {
+          "box": [
+            0.2063,
+            0.0982,
+            0.8269,
+            0.8922
+          ],
+          "foot": 0.8719,
+          "mm": 66.6
+        }
+      },
+      {
+        "id": "lily",
+        "name": "Lily",
+        "lies": "upright",
+        "turn": -0.35,
+        "filament": "15 g",
+        "time": "2.4 h",
+        "versions": [
+          {
+            "name": "Crimson",
+            "bands": [
+              [
+                0,
+                "#a51c26"
+              ]
+            ]
+          },
+          {
+            "name": "Crimson, gold tips",
+            "bands": [
+              [
+                0,
+                "#a51c26"
+              ],
+              [
+                40.6,
+                "#c8973b"
+              ]
+            ]
+          },
+          {
+            "name": "Ivory",
+            "bands": [
+              [
+                0,
+                "#efe5d0"
+              ]
+            ]
+          },
+          {
+            "name": "Ivory, gold tips",
+            "bands": [
+              [
+                0,
+                "#efe5d0"
+              ],
+              [
+                40.6,
+                "#c8973b"
+              ]
+            ]
+          }
+        ],
+        "mesh": "/models/studio/eternal-rose/lily-6f9210b3.bin",
+        "size": [
+          57.4,
+          46.5,
+          62.9
+        ],
+        "layers": 233,
+        "still": {
+          "src": "/images/studio/eternal-rose/part-lily-cd0e9220",
+          "widths": [
+            526,
+            943,
+            1491
+          ],
+          "height": 937,
+          "box": [
+            0.0096,
+            0.1551,
+            1.1059,
+            0.8441
+          ]
+        },
+        "stands": {
+          "box": [
+            0.0145,
+            0.1602,
+            0.9069,
+            0.8374
+          ],
+          "foot": 0.8085,
+          "mm": 72.1
+        }
+      }
+    ],
+    "pieces": [
+      {
+        "name": "01 FullRose",
+        "size": "60 × 60 × 47",
+        "notes": "4-tier faceted rose; Ø5.4 × 13 mm socket; 5 mm brim",
+        "takes": "38 g, 4.7 h"
+      },
+      {
+        "name": "02 RoseBud",
+        "size": "35 × 35 × 50",
+        "notes": "Tight overlapping bud; Ø5.4 × 13 mm socket; 5 mm brim",
+        "takes": "15 g, 1.8 h"
+      },
+      {
+        "name": "03 Tulip",
+        "size": "41 × 42 × 52",
+        "notes": "6-petal gothic crown chalice; Ø5.4 × 13 mm socket; 5 mm brim",
+        "takes": "16 g, 2.0 h"
+      },
+      {
+        "name": "04 Lily",
+        "size": "57 × 63 × 47",
+        "notes": "6-star bloom + 3 faceted stamens; Ø5.4 × 13 mm socket; 5 mm brim",
+        "takes": "15 g, 2.4 h"
+      },
+      {
+        "name": "05 FleurDeLis",
+        "size": "52 × 30 × 56",
+        "notes": "Upward gothic wings & heraldic clasp; Ø5.4 × 13 mm socket; 5 mm brim",
+        "takes": "10 g, 1.4 h"
+      },
+      {
+        "name": "06–08 Stems (T / M / S)",
+        "size": "179 / 160 / 135 × Ø5",
+        "notes": "Flat-printed hex stems + 1 leaf each (print 1T + 2M + 2S); 4 mm brim",
+        "takes": "4–5 g, 0.3–0.4 h"
+      },
+      {
+        "name": "09 Tube_Adapter",
+        "size": "Ø14.2 × Ø5.4 × 25",
+        "notes": "Lancet-fluted sleeve + internal grip ribs + rear V (print 1–5); 5 mm brim",
+        "takes": "4 g, 0.6 h"
+      },
+      {
+        "name": "10 ToleranceTest",
+        "size": "54 × 21 × 16",
+        "notes": "0.2 (Ø5.4) / 0.3 (Ø5.6) / 0.4 (Ø5.8) mm fit gauge + rear V; no brim",
+        "takes": "9 g, 0.9 h"
+      }
+    ]
+  },
+  "crown-ring-box": {
+    "parts": [
+      {
+        "id": "chapel-dome-lid",
+        "name": "Chapel dome lid",
+        "lies": "upright",
+        "turn": -0.42,
+        "filament": "24 g",
+        "time": "2.5 h",
+        "versions": [
+          {
+            "name": "Gold crown",
+            "bands": [
+              [
+                0,
+                "#efe5d0"
+              ],
+              [
+                38,
+                "#c8973b"
+              ]
+            ]
+          },
+          {
+            "name": "Ivory",
+            "bands": [
+              [
+                0,
+                "#efe5d0"
+              ]
+            ]
+          }
+        ],
+        "mesh": "/models/studio/crown-ring-box/chapel-dome-lid-15871367.bin",
+        "size": [
+          54,
+          47.5,
+          54
+        ],
+        "layers": 238,
+        "still": {
+          "src": "/images/studio/crown-ring-box/part-chapel-dome-lid-8af8f1b2",
+          "widths": [
+            479,
+            857,
+            1356
+          ],
+          "height": 1253,
+          "box": [
+            0.0566,
+            0.1147,
+            1.0537,
+            1.036
+          ]
+        },
+        "stands": {
+          "box": [
+            0.0611,
+            0.1191,
+            0.9428,
+            1.0289
+          ],
+          "foot": 0.8528,
+          "mm": 64.2
+        }
+      },
+      {
+        "id": "trinket-tray",
+        "name": "Trinket tray",
+        "lies": "upright",
+        "turn": -0.59,
+        "filament": "90 g",
+        "time": "8.5 h",
+        "versions": [
+          {
+            "name": "Gold crown",
+            "bands": [
+              [
+                0,
+                "#efe5d0"
+              ],
+              [
+                99.2,
+                "#c8973b"
+              ]
+            ]
+          },
+          {
+            "name": "Ivory",
+            "bands": [
+              [
+                0,
+                "#efe5d0"
+              ]
+            ]
+          }
+        ],
+        "mesh": "/models/studio/crown-ring-box/trinket-tray-b4131789.bin",
+        "size": [
+          161.7,
+          108,
+          99.9
+        ],
+        "layers": 540,
+        "still": {
+          "src": "/images/studio/crown-ring-box/part-trinket-tray-f49c6b1c",
+          "widths": [
+            438,
+            784,
+            1240
+          ],
+          "height": 974,
+          "box": [
+            0.15,
+            0.186,
+            1.0618,
+            0.9022
+          ]
+        },
+        "stands": {
+          "box": [
+            0.1544,
+            0.191,
+            0.9252,
+            0.8974
+          ],
+          "foot": 0.7971,
+          "mm": 174.2
+        }
+      }
+    ],
+    "pieces": [
+      {
+        "name": "Ring Box Base",
+        "size": "60 × 60 × 36",
+        "notes": "Octagonal fluted body, 3.0 × 8.4 mm ring slot (fits bands up to 3 mm), rear V medallion, 4.8 mm inner lip",
+        "takes": "33 g, 2.8 h"
+      },
+      {
+        "name": "Chapel Dome Lid",
+        "size": "54 × 54 × 48",
+        "notes": "3-stepped lancet arches, 0.3 mm lip clearance, 52° pyramid interior, hollow 8-point crown (closed: 78.5 mm)",
+        "takes": "24 g, 2.5 h"
+      },
+      {
+        "name": "Lancet Trinket Tray",
+        "size": "162 × 100 × 108",
+        "notes": "18 mm stepped rim, 1.2 mm beveled tracery floor, 62 mm ring cone, 108 mm bud-vase spire (Ø14.6 × 95.6 mm bore)",
+        "takes": "90 g, 8.5 h"
+      },
+      {
+        "name": "Tolerance Fit Test",
+        "size": "111 × 126 × 7",
+        "notes": "Three full-scale octagonal lip rings (0.2 / 0.3 / 0.4 mm clearance) with raised numerals; test on Base lip",
+        "takes": "11 g, 0.9 h"
+      }
+    ]
+  },
+  "rose-window-hearts": {
+    "parts": [
+      {
+        "id": "display-stand",
+        "name": "Display stand",
+        "lies": "upright",
+        "turn": -0.42,
+        "filament": "313 g",
+        "time": "25.5 h",
+        "versions": [
+          {
+            "name": "Gold crown",
+            "bands": [
+              [
+                0,
+                "#efe5d0"
+              ],
+              [
+                162,
+                "#c8973b"
+              ]
+            ]
+          },
+          {
+            "name": "Ivory",
+            "bands": [
+              [
+                0,
+                "#efe5d0"
+              ]
+            ]
+          }
+        ],
+        "mesh": "/models/studio/rose-window-hearts/display-stand-06a77a9c.bin",
+        "size": [
+          216,
+          184,
+          58
+        ],
+        "layers": 920,
+        "still": {
+          "src": "/images/studio/rose-window-hearts/part-display-stand-c15fa30a",
+          "widths": [
+            490,
+            877,
+            1387
+          ],
+          "height": 1145,
+          "box": [
+            0.0831,
+            0.1176,
+            1.1029,
+            0.9596
+          ]
+        },
+        "stands": {
+          "box": [
+            0.0881,
+            0.1226,
+            0.9419,
+            0.9545
+          ],
+          "foot": 0.8535,
+          "mm": 248.2
+        }
+      },
+      {
+        "id": "rose-window-cutter",
+        "name": "Rose window cutter",
+        "lies": "flat",
+        "turn": -0.42,
+        "filament": "4.7 g",
+        "time": null,
+        "versions": [
+          {
+            "name": "Ivory",
+            "bands": [
+              [
+                0,
+                "#efe5d0"
+              ]
+            ]
+          }
+        ],
+        "mesh": "/models/studio/rose-window-hearts/rose-window-cutter-3c9e2cc6.bin",
+        "size": [
+          28,
+          15,
+          40.6
+        ],
+        "layers": 75,
+        "still": {
+          "src": "/images/studio/rose-window-hearts/part-rose-window-cutter-df99af94",
+          "widths": [
+            402,
+            720,
+            1138
+          ],
+          "height": 1283,
+          "box": [
+            0.1765,
+            0.0412,
+            1.0132,
+            0.9846
+          ]
+        },
+        "stands": {
+          "box": [
+            0.181,
+            0.0457,
+            0.8375,
+            0.9502
+          ],
+          "foot": 0.9227,
+          "mm": 45.5
+        }
+      }
+    ],
+    "pieces": [
+      {
+        "name": "Reliquary Display Stand",
+        "size": "216 × 58 × 184",
+        "notes": "Stepped fluted plinth, front & rear oval V medallions, 12 gothic hook pegs, Ø14.6 × 96 mm bore",
+        "takes": "313 g, 25.5 h"
+      },
+      {
+        "name": "01 / 07 Heart Tracery (L / S)",
+        "size": "29×39 / 22×32 × 15",
+        "notes": "24.0×23.5 / 17.0×16.5 mm clay cut; pointed-arch heart tracery, 0.72 mm edge",
+        "takes": "4.7 + 3.3 g, 1.3 h"
+      },
+      {
+        "name": "02 / 08 Lancet Heart (L / S)",
+        "size": "25×42 / 19×35 × 15",
+        "notes": "20.0×24.5 / 14.5×17.5 mm clay cut; heart in lancet arch & flame tracery",
+        "takes": "4.2 + 3.1 g, 0.9 h"
+      },
+      {
+        "name": "03 / 09 Rose Window (L / S)",
+        "size": "28×41 / 21×34 × 15",
+        "notes": "Ø23.5 / Ø16.5 mm clay cut; 4-heart quatrefoil rose window tracery",
+        "takes": "4.7 + 3.3 g, 1.3 h"
+      },
+      {
+        "name": "04 / 10 Crowned Heart (L / S)",
+        "size": "27×42 / 21×35 × 15",
+        "notes": "22.0×24.5 / 16.0×17.5 mm clay cut; royal 3-point crown & framed heart",
+        "takes": "4.5 + 3.3 g, 1.1 h"
+      },
+      {
+        "name": "05 / 11 Fleur Heart (L / S)",
+        "size": "27×40 / 21×33 × 15",
+        "notes": "22.5×24.0 / 16.5×17.0 mm clay cut; sculpted fleur-de-lis heart",
+        "takes": "4.1 + 3.0 g, 1.0 h"
+      },
+      {
+        "name": "06 / 12 Teardrop Heart (L / S)",
+        "size": "22×42 / 17×35 × 15",
+        "notes": "17.5×24.5 / 12.5×17.5 mm clay cut; long teardrop with heart window",
+        "takes": "3.7 + 2.8 g, 0.9 h"
+      },
+      {
+        "name": "Tolerance Fit Test",
+        "size": "50 × 30 × 17",
+        "notes": "0.2 / 0.3 / 0.4 mm peg clearance samples + Ø14.6 mm tube bore gauge",
+        "takes": "7.4 g, 0.6 h"
+      }
+    ]
+  },
+  "heirloom-lockets": {
+    "parts": [
+      {
+        "id": "display-stand",
+        "name": "Display stand",
+        "lies": "upright",
+        "turn": -0.42,
+        "filament": "366 g",
+        "time": "31.2 h",
+        "versions": [
+          {
+            "name": "Gold crown",
+            "bands": [
+              [
+                0,
+                "#efe5d0"
+              ],
+              [
+                183.5,
+                "#c8973b"
+              ]
+            ]
+          },
+          {
+            "name": "Ivory",
+            "bands": [
+              [
+                0,
+                "#efe5d0"
+              ]
+            ]
+          }
+        ],
+        "mesh": "/models/studio/heirloom-lockets/display-stand-d6f21818.bin",
+        "size": [
+          216,
+          205,
+          76.7
+        ],
+        "layers": 1025,
+        "still": {
+          "src": "/images/studio/heirloom-lockets/part-display-stand-0806bce7",
+          "widths": [
+            475,
+            851,
+            1346
+          ],
+          "height": 1163,
+          "box": [
+            0.1051,
+            0.1103,
+            1.0949,
+            0.9654
+          ]
+        },
+        "stands": {
+          "box": [
+            0.1096,
+            0.1147,
+            0.9072,
+            0.9609
+          ],
+          "foot": 0.8591,
+          "mm": 272
+        }
+      },
+      {
+        "id": "peony-cameo-cutter",
+        "name": "Peony cameo cutter",
+        "lies": "flat",
+        "turn": -0.42,
+        "filament": null,
+        "time": null,
+        "versions": [
+          {
+            "name": "Ivory",
+            "bands": [
+              [
+                0,
+                "#efe5d0"
+              ]
+            ]
+          }
+        ],
+        "mesh": "/models/studio/heirloom-lockets/peony-cameo-cutter-cb8c7bdd.bin",
+        "size": [
+          26.5,
+          15,
+          49.1
+        ],
+        "layers": 75,
+        "still": {
+          "src": "/images/studio/heirloom-lockets/part-peony-cameo-cutter-da4d0257",
+          "widths": [
+            351,
+            629,
+            995
+          ],
+          "height": 1266,
+          "box": [
+            0.2434,
+            0.0412,
+            0.975,
+            0.9721
+          ]
+        },
+        "stands": {
+          "box": [
+            0.2483,
+            0.0457,
+            0.767,
+            0.9441
+          ],
+          "foot": 0.9227,
+          "mm": 55
+        }
+      }
+    ],
+    "pieces": [
+      {
+        "name": "Reliquary Display Stand",
+        "size": "216 × 77 × 205",
+        "notes": "Jewelry-box facade, heart rose window, 3 crown rings, 12 hook pegs, Ø14.6 × 98 mm bore",
+        "takes": "366 g, 31.2 h"
+      },
+      {
+        "name": "01 / 07 Crowned Heart (L / S)",
+        "size": "28×49 / 21×39 × 15",
+        "notes": "24×32 / 16×22 mm clay cut; crowned heart with pearl border and jewel-band crown",
+        "takes": "9.5 g, 1.3 h"
+      },
+      {
+        "name": "02 / 08 Peony Cameo (L / S)",
+        "size": "26×49 / 20×39 × 15",
+        "notes": "22×32 / 15×22 mm clay cut; oval cameo with a cupped peony rose and two leaves",
+        "takes": "10.2 g, 1.1 h"
+      },
+      {
+        "name": "03 / 09 Rose Window Heart (L / S)",
+        "size": "32×48 / 24×38 × 15",
+        "notes": "28×31 / 19×21 mm clay cut; heart locket with quatrefoil rose-window tracery",
+        "takes": "11.4 g, 1.5 h"
+      },
+      {
+        "name": "04 / 10 Lancet Bouquet (L / S)",
+        "size": "22×49 / 17×39 × 15",
+        "notes": "18×32 / 12×22 mm clay cut; bow-tied bouquet inside a pointed lancet arch",
+        "takes": "10.1 g, 1.1 h"
+      },
+      {
+        "name": "05 / 11 Lace Heart (L / S)",
+        "size": "32×48 / 24×38 × 15",
+        "notes": "28×31 / 19×21 mm clay cut; scalloped lace heart with pearl border and center flower",
+        "takes": "11.1 g, 1.6 h"
+      },
+      {
+        "name": "06 / 12 Teardrop Rosebud (L / S)",
+        "size": "24×49 / 18×39 × 15",
+        "notes": "20×32 / 14×22 mm clay cut; teardrop with a rosebud, stem and leaves",
+        "takes": "9.0 g, 1.1 h"
+      },
+      {
+        "name": "Tolerance Fit Gauge",
+        "size": "50 × 30 × 17",
+        "notes": "0.2 / 0.3 / 0.4 mm peg clearance samples + Ø14.6 mm tube bore gauge",
+        "takes": "7.4 g, 0.6 h"
+      }
+    ]
+  },
+  "spring-florals": {
+    "parts": [
+      {
+        "id": "conservatory-stand",
+        "name": "Conservatory stand",
+        "lies": "upright",
+        "turn": -0.42,
+        "filament": "249 g",
+        "time": "23.1 h",
+        "versions": [
+          {
+            "name": "Gold crown",
+            "bands": [
+              [
+                0,
+                "#efe5d0"
+              ],
+              [
+                184.6,
+                "#c8973b"
+              ]
+            ]
+          },
+          {
+            "name": "Ivory",
+            "bands": [
+              [
+                0,
+                "#efe5d0"
+              ]
+            ]
+          }
+        ],
+        "mesh": "/models/studio/spring-florals/conservatory-stand-09d33236.bin",
+        "size": [
+          182,
+          202.5,
+          55
+        ],
+        "layers": 1013,
+        "still": {
+          "src": "/images/studio/spring-florals/part-conservatory-stand-67c5f395",
+          "widths": [
+            422,
+            757,
+            1197
+          ],
+          "height": 1155,
+          "box": [
+            0.1691,
+            0.1044,
+            1.0493,
+            0.9537
+          ]
+        },
+        "stands": {
+          "box": [
+            0.1737,
+            0.1089,
+            0.8559,
+            0.9487
+          ],
+          "foot": 0.8686,
+          "mm": 261.6
+        }
+      },
+      {
+        "id": "blossom-cutter",
+        "name": "Blossom cutter",
+        "lies": "flat",
+        "turn": -0.42,
+        "filament": "5.2 g",
+        "time": null,
+        "versions": [
+          {
+            "name": "Ivory",
+            "bands": [
+              [
+                0,
+                "#efe5d0"
+              ]
+            ]
+          }
+        ],
+        "mesh": "/models/studio/spring-florals/blossom-cutter-d2e3a070.bin",
+        "size": [
+          30.2,
+          15,
+          41.3
+        ],
+        "layers": 75,
+        "still": {
+          "src": "/images/studio/spring-florals/part-blossom-cutter-1582fb13",
+          "widths": [
+            418,
+            748,
+            1183
+          ],
+          "height": 1298,
+          "box": [
+            0.1596,
+            0.0412,
+            1.0294,
+            0.9956
+          ]
+        },
+        "stands": {
+          "box": [
+            0.1643,
+            0.0457,
+            0.8563,
+            0.9642
+          ],
+          "foot": 0.9227,
+          "mm": 46.3
+        }
+      }
+    ],
+    "pieces": [
+      {
+        "name": "Conservatory Stand",
+        "size": "182 × 55 × 202.5",
+        "notes": "Stepped pointed-arch conservatory facade, open 7-point crown, front V medallion, 12 gothic hook pegs, Ø14.6 × 97 mm bore",
+        "takes": "249 g, 23.1 h"
+      },
+      {
+        "name": "01 / 07 Tulip Arch (L / S)",
+        "size": "24×44 / 18×36 × 15",
+        "notes": "20.0×28.0 / 14.0×20.0 mm clay cut; tulip in a pointed lancet arch, 0.72 mm edge",
+        "takes": "6.1 + 4.1 g, 1.2 h"
+      },
+      {
+        "name": "02 / 08 Daisy Rose Window (L / S)",
+        "size": "30×41 / 22×34 × 15",
+        "notes": "Ø25.0 / Ø18.0 mm clay cut; daisy rose window, 12 / 10 petals, 0.72 mm edge",
+        "takes": "7.4 + 4.5 g, 1.8 h"
+      },
+      {
+        "name": "03 / 09 Lily of the Valley (L / S)",
+        "size": "24×44 / 18×36 × 15",
+        "notes": "20.0×27.8 / 14.0×19.8 mm clay cut; lily-of-the-valley sprig in a teardrop, 0.72 mm edge",
+        "takes": "5.4 + 3.7 g, 1.1 h"
+      },
+      {
+        "name": "04 / 10 Quatrefoil Blossom (L / S)",
+        "size": "30×41 / 23×34 × 15",
+        "notes": "25.7×25.0 / 18.5×18.0 mm clay cut; five-petal blossom with a quatrefoil heart, 0.72 mm edge",
+        "takes": "5.2 + 3.7 g, 1.3 h"
+      },
+      {
+        "name": "05 / 11 Bluebell Arch (L / S)",
+        "size": "24×44 / 18×36 × 15",
+        "notes": "20.0×28.0 / 14.0×20.0 mm clay cut; bluebell stem under a pointed arch, 0.72 mm edge",
+        "takes": "5.9 + 4.0 g, 1.1 h"
+      },
+      {
+        "name": "06 / 12 Leaf Sprig (L / S)",
+        "size": "21×44 / 16×36 × 15",
+        "notes": "16.5×27.4 / 12.0×19.4 mm clay cut; leaf sprig in a long teardrop, 0.72 mm edge",
+        "takes": "5.4 + 3.5 g, 1.2 h"
+      },
+      {
+        "name": "Tolerance Fit Test",
+        "size": "44 × 31 × 15",
+        "notes": "0.2 / 0.3 / 0.4 mm peg clearance samples + Ø14.6 mm tube bore gauge",
+        "takes": "4.6 g, 0.4 h"
+      }
+    ]
+  },
+  "cathedral-clay-impressions": {
+    "parts": [
+      {
+        "id": "reliquary-rack",
+        "name": "Reliquary rack",
+        "lies": "upright",
+        "turn": -0.52,
+        "filament": "395 g",
+        "time": "37.5 h",
+        "versions": [
+          {
+            "name": "Gold crown",
+            "bands": [
+              [
+                0,
+                "#efe5d0"
+              ],
+              [
+                108.2,
+                "#c8973b"
+              ]
+            ]
+          },
+          {
+            "name": "Ivory",
+            "bands": [
+              [
+                0,
+                "#efe5d0"
+              ]
+            ]
+          }
+        ],
+        "mesh": "/models/studio/cathedral-clay-impressions/reliquary-rack-bfc1d781.bin",
+        "size": [
+          238,
+          123,
+          108
+        ],
+        "layers": 615,
+        "still": {
+          "src": "/images/studio/cathedral-clay-impressions/part-reliquary-rack-8f159fa8",
+          "widths": [
+            499,
+            895,
+            1415
+          ],
+          "height": 800,
+          "box": [
+            0.0529,
+            0.2456,
+            1.0934,
+            0.8338
+          ]
+        },
+        "stands": {
+          "box": [
+            0.0577,
+            0.2501,
+            0.964,
+            0.8293
+          ],
+          "foot": 0.7134,
+          "mm": 278
+        }
+      },
+      {
+        "id": "rose-window-plate",
+        "name": "Rose window plate",
+        "lies": "flat",
+        "turn": -0.42,
+        "filament": "17–19 g",
+        "time": "1.9–2.3 h",
+        "versions": [
+          {
+            "name": "Ivory",
+            "bands": [
+              [
+                0,
+                "#efe5d0"
+              ]
+            ]
+          }
+        ],
+        "mesh": "/models/studio/cathedral-clay-impressions/rose-window-plate-bc8ad8af.bin",
+        "size": [
+          70,
+          5.5,
+          70
+        ],
+        "layers": 28,
+        "still": {
+          "src": "/images/studio/cathedral-clay-impressions/part-rose-window-plate-a4bc7ef7",
+          "widths": [
+            490,
+            878,
+            1388
+          ],
+          "height": 1309,
+          "box": [
+            0.0897,
+            0.0404,
+            1.1103,
+            1.0029
+          ]
+        },
+        "stands": {
+          "box": [
+            0.0945,
+            0.0455,
+            0.9626,
+            0.9949
+          ],
+          "foot": 0.9227,
+          "mm": 78.5
+        }
+      },
+      {
+        "id": "crown-handle",
+        "name": "Crown handle",
+        "lies": "upright",
+        "turn": -0.42,
+        "filament": "11 g",
+        "time": "1.2 h",
+        "versions": [
+          {
+            "name": "Gold crown",
+            "bands": [
+              [
+                0,
+                "#efe5d0"
+              ],
+              [
+                45.2,
+                "#c8973b"
+              ]
+            ]
+          },
+          {
+            "name": "Ivory",
+            "bands": [
+              [
+                0,
+                "#efe5d0"
+              ]
+            ]
+          }
+        ],
+        "mesh": "/models/studio/cathedral-clay-impressions/crown-handle-e639c9ca.bin",
+        "size": [
+          31.8,
+          56,
+          31.8
+        ],
+        "layers": 280,
+        "still": {
+          "src": "/images/studio/cathedral-clay-impressions/part-crown-handle-214b5097",
+          "widths": [
+            359,
+            643,
+            1017
+          ],
+          "height": 1137,
+          "box": [
+            0.2382,
+            0.0772,
+            0.986,
+            0.9132
+          ]
+        },
+        "stands": {
+          "box": [
+            0.2433,
+            0.0821,
+            0.7583,
+            0.9068
+          ],
+          "foot": 0.8879,
+          "mm": 68.6
+        }
+      }
+    ],
+    "pieces": [
+      {
+        "name": "Reliquary Rack",
+        "size": "238 × 108 × 123",
+        "notes": "12 plate slots, 6 stamp cradles, Ø14.6 × 98 mm bud-vase bore, 16 finials",
+        "takes": "395 g, 37.5 h"
+      },
+      {
+        "name": "12 Texture Plates",
+        "size": "70 × 70 × 5.5",
+        "notes": "1.5 mm drafted relief in a 3.2 mm frame; print pattern up",
+        "takes": "17–19 g, 1.9–2.3 h each"
+      },
+      {
+        "name": "6 Stamp Discs",
+        "size": "Ø30 × 5.4",
+        "notes": "1.4 mm relief; octagon socket on the back for the handle",
+        "takes": "3 g, 0.3 h each"
+      },
+      {
+        "name": "Crown Handle",
+        "size": "Ø32 × 56",
+        "notes": "8.0 mm octagon peg fits all 6 stamps; 5 mm brim built in",
+        "takes": "11 g, 1.2 h"
+      },
+      {
+        "name": "Fit Test",
+        "size": "56 × 18 × 4.9",
+        "notes": "0.2 / 0.3 / 0.4 mm sockets for the handle peg",
+        "takes": "3 g, 0.4 h"
+      }
+    ]
+  },
+  "gothic-wedding-collection": {
+    "parts": [
+      {
+        "id": "card-box-body",
+        "name": "Card box body",
+        "lies": "upright",
+        "turn": -0.49,
+        "filament": "490 g",
+        "time": "39.8 h",
+        "versions": [
+          {
+            "name": "Ivory",
+            "bands": [
+              [
+                0,
+                "#efe5d0"
+              ]
+            ]
+          }
+        ],
+        "mesh": "/models/studio/gothic-wedding-collection/card-box-body-9fe1aa3a.bin",
+        "size": [
+          200,
+          168,
+          200
+        ],
+        "layers": 840,
+        "still": {
+          "src": "/images/studio/gothic-wedding-collection/part-card-box-body-82d52539",
+          "widths": [
+            522,
+            935,
+            1478
+          ],
+          "height": 1112,
+          "box": [
+            0.0184,
+            0.1581,
+            1.1051,
+            0.9757
+          ]
+        },
+        "stands": {
+          "box": [
+            0.023,
+            0.1632,
+            0.9488,
+            0.9708
+          ],
+          "foot": 0.7991,
+          "mm": 269
+        }
+      },
+      {
+        "id": "table-number-arch",
+        "name": "Table number arch",
+        "lies": "upright",
+        "turn": -0.42,
+        "filament": "214 g",
+        "time": "17.6 h",
+        "versions": [
+          {
+            "name": "Gold crown",
+            "bands": [
+              [
+                0,
+                "#efe5d0"
+              ],
+              [
+                188.9,
+                "#c8973b"
+              ]
+            ]
+          },
+          {
+            "name": "Ivory",
+            "bands": [
+              [
+                0,
+                "#efe5d0"
+              ]
+            ]
+          }
+        ],
+        "mesh": "/models/studio/gothic-wedding-collection/table-number-arch-6a70838f.bin",
+        "size": [
+          148,
+          210,
+          66
+        ],
+        "layers": 1050,
+        "still": {
+          "src": "/images/studio/gothic-wedding-collection/part-table-number-arch-ae0496c3",
+          "widths": [
+            380,
+            682,
+            1078
+          ],
+          "height": 1189,
+          "box": [
+            0.2118,
+            0.089,
+            1.0044,
+            0.9632
+          ]
+        },
+        "stands": {
+          "box": [
+            0.2163,
+            0.0941,
+            0.7902,
+            0.9586
+          ],
+          "foot": 0.8796,
+          "mm": 263.2
+        }
+      },
+      {
+        "id": "pen-and-ring-stand",
+        "name": "Pen and ring stand",
+        "lies": "upright",
+        "turn": -0.42,
+        "filament": "52 g",
+        "time": "4.7 h",
+        "versions": [
+          {
+            "name": "Gold crown",
+            "bands": [
+              [
+                0,
+                "#efe5d0"
+              ],
+              [
+                106.4,
+                "#c8973b"
+              ]
+            ]
+          },
+          {
+            "name": "Ivory",
+            "bands": [
+              [
+                0,
+                "#efe5d0"
+              ]
+            ]
+          }
+        ],
+        "mesh": "/models/studio/gothic-wedding-collection/pen-and-ring-stand-c2c6a1f2.bin",
+        "size": [
+          90,
+          116,
+          55
+        ],
+        "layers": 580,
+        "still": {
+          "src": "/images/studio/gothic-wedding-collection/part-pen-and-ring-stand-2fac59f1",
+          "widths": [
+            382,
+            684,
+            1082
+          ],
+          "height": 1197,
+          "box": [
+            0.1765,
+            0.0978,
+            0.9721,
+            0.9779
+          ]
+        },
+        "stands": {
+          "box": [
+            0.181,
+            0.1022,
+            0.8216,
+            0.9732
+          ],
+          "foot": 0.8739,
+          "mm": 147.7
+        }
+      },
+      {
+        "id": "place-card-holder",
+        "name": "Place card holder",
+        "lies": "upright",
+        "turn": -0.42,
+        "filament": "14 g",
+        "time": "1.2 h",
+        "versions": [
+          {
+            "name": "Ivory",
+            "bands": [
+              [
+                0,
+                "#efe5d0"
+              ]
+            ]
+          }
+        ],
+        "mesh": "/models/studio/gothic-wedding-collection/place-card-holder-a75cc5ee.bin",
+        "size": [
+          50,
+          42,
+          34
+        ],
+        "layers": 210,
+        "still": {
+          "src": "/images/studio/gothic-wedding-collection/part-place-card-holder-e8ef7b8a",
+          "widths": [
+            479,
+            857,
+            1356
+          ],
+          "height": 1159,
+          "box": [
+            0.039,
+            0.1375,
+            1.036,
+            0.9897
+          ]
+        },
+        "stands": {
+          "box": [
+            0.0439,
+            0.1423,
+            0.9514,
+            0.9821
+          ],
+          "foot": 0.8358,
+          "mm": 59.7
+        }
+      }
+    ],
+    "pieces": [
+      {
+        "name": "Card Box Base",
+        "size": "224 × 224 × 32",
+        "notes": "3-step faceted plinth, 24 mm shelf, 8 mm inner lip (0.3 mm clearance)",
+        "takes": "231 g, 21.4 h"
+      },
+      {
+        "name": "Card Box Body",
+        "size": "200 × 200 × 168",
+        "notes": "Open body: 3-step lancet arches on all 4 faces and 4 corner faces, 3.4–4.4 mm relief, rear V medallion",
+        "takes": "490 g, 39.8 h"
+      },
+      {
+        "name": "Card Box Lid",
+        "size": "212 × 212 × 29.5",
+        "notes": "Prints upside down; 160 × 10 mm card slot with 50° chamfered mouth, crown groove",
+        "takes": "207 g, 19.3 h"
+      },
+      {
+        "name": "Crown Topper",
+        "size": "185 × 185 × 49",
+        "notes": "Hollow 2.8 mm crown ring with 24 faceted leaf tips; drops into the lid groove",
+        "takes": "58 g, 8.5 h"
+      },
+      {
+        "name": "Place Card Holder ×6",
+        "size": "50 × 34 × 42",
+        "notes": "Stepped lancet arch; 3.2 mm slot leaning 12° back, open sides for 3.5 × 2 in cards; single file + 6-up plate",
+        "takes": "14 g, 1.2 h each"
+      },
+      {
+        "name": "Table Number Arch",
+        "size": "148 × 66 × 210",
+        "notes": "4 × 6 in card (or 3 mm acrylic) in a 3.2 mm slot, leaning 7.5° back; twin pinnacles, hollow crown, rear V",
+        "takes": "214 g, 17.6 h"
+      },
+      {
+        "name": "Pen & Ring Stand",
+        "size": "90 × 55 × 116",
+        "notes": "Ø11 × 60 mm pen bore with 8-point crowned mouth; 12-sided ring cone (US 3–13); hollow crown",
+        "takes": "52 g, 4.7 h"
+      },
+      {
+        "name": "Tolerance Fit Test",
+        "size": "95 × 33 × 6",
+        "notes": "Snap-off plug and 0.2 / 0.3 / 0.4 mm sockets with raised numerals",
+        "takes": "7 g, 0.6 h"
+      }
+    ]
+  },
+  "gothic-gallery-frames": {
+    "parts": [
+      {
+        "id": "frame-for-5-x-7-in",
+        "name": "Frame for 5 × 7 in",
+        "lies": "flat",
+        "turn": -0.45,
+        "filament": "151 g",
+        "time": "4.4 h",
+        "versions": [
+          {
+            "name": "Gold crown",
+            "bands": [
+              [
+                0,
+                "#efe5d0"
+              ],
+              [
+                18.4,
+                "#c8973b"
+              ]
+            ]
+          },
+          {
+            "name": "Ivory",
+            "bands": [
+              [
+                0,
+                "#efe5d0"
+              ]
+            ]
+          }
+        ],
+        "mesh": "/models/studio/gothic-gallery-frames/frame-for-5-x-7-in-002d8618.bin",
+        "size": [
+          201,
+          25,
+          251.4
+        ],
+        "layers": 125,
+        "still": {
+          "src": "/images/studio/gothic-gallery-frames/part-frame-for-5-x-7-in-f52eeb6a",
+          "widths": [
+            420,
+            752,
+            1189
+          ],
+          "height": 1294,
+          "box": [
+            0.1824,
+            0.0412,
+            1.0566,
+            0.9926
+          ]
+        },
+        "stands": {
+          "box": [
+            0.1869,
+            0.0457,
+            0.8609,
+            0.9878
+          ],
+          "foot": 0.9227,
+          "mm": 281.8
+        }
+      },
+      {
+        "id": "bud-vase",
+        "name": "Bud vase",
+        "lies": "upright",
+        "turn": -0.42,
+        "filament": "64 g",
+        "time": "2.6 h",
+        "versions": [
+          {
+            "name": "Gold crown",
+            "bands": [
+              [
+                0,
+                "#efe5d0"
+              ],
+              [
+                139,
+                "#c8973b"
+              ]
+            ]
+          },
+          {
+            "name": "Ivory",
+            "bands": [
+              [
+                0,
+                "#efe5d0"
+              ]
+            ]
+          }
+        ],
+        "mesh": "/models/studio/gothic-gallery-frames/bud-vase-669cf331.bin",
+        "size": [
+          42,
+          158,
+          42
+        ],
+        "layers": 790,
+        "still": {
+          "src": "/images/studio/gothic-gallery-frames/part-bud-vase-5f90ce78",
+          "widths": [
+            267,
+            478,
+            756
+          ],
+          "height": 1225,
+          "box": [
+            0.3544,
+            0.0603,
+            0.9103,
+            0.961
+          ]
+        },
+        "stands": {
+          "box": [
+            0.3588,
+            0.0654,
+            0.6364,
+            0.9565
+          ],
+          "foot": 0.9052,
+          "mm": 185.1
+        }
+      }
+    ],
+    "pieces": [
+      {
+        "name": "Frame 4x6",
+        "size": "176 × 220 × 25",
+        "notes": "For 4 × 6 in (102 × 152 mm) prints, 85 % visible; 3-step lancet arch, fluted pilasters, gold crown & finials",
+        "takes": "129 g, 3.8 h"
+      },
+      {
+        "name": "Frame 5x7",
+        "size": "201 × 251 × 25",
+        "notes": "For 5 × 7 in (127 × 178 mm) prints, 85 % visible; needs a 256 × 256 mm bed (Bambu A1 / P1 / X1)",
+        "takes": "151 g, 4.4 h"
+      },
+      {
+        "name": "Frame 5x5",
+        "size": "201 × 201 × 25",
+        "notes": "For 5 × 5 in (127 × 127 mm) prints, 80 % visible (square print under a pointed arch)",
+        "takes": "130 g, 3.8 h"
+      },
+      {
+        "name": "Table backs (3)",
+        "size": "4x6 / 5x7 / 5x5",
+        "notes": "Slide-in back with fixed 14° stand, center web and oval V medallion; prints upright with 5 mm brim",
+        "takes": "95 / 125 / 92 g, 2.8 / 3.5 / 2.6 h"
+      },
+      {
+        "name": "Wall backs (3)",
+        "size": "4x6 / 5x7 / 5x5",
+        "notes": "Slide-in back with chamfered keyhole for one screw (head ≤ 9 mm); prints flat",
+        "takes": "60 / 81 / 61 g, 1.2 / 1.5 / 1.2 h"
+      },
+      {
+        "name": "Bud Vase",
+        "size": "42 × 42 × 158",
+        "notes": "Fluted pinnacle, Ø14.6 × 97 mm chamfered bore for a glass test tube, 8 faceted crown finials",
+        "takes": "64 g, 2.6 h"
+      },
+      {
+        "name": "Tolerance Test",
+        "size": "72 × 30 × 7",
+        "notes": "Dovetail slide samples at 0.2 / 0.3 / 0.4 mm + snap-off key; print first",
+        "takes": "7 g, 0.2 h"
+      },
+      {
+        "name": "Full set (11 pieces)",
+        "size": "",
+        "notes": "Every piece once; most people print one frame with one back",
+        "takes": "995 g, 27.6 h"
+      }
+    ]
+  },
+  "crown-patisserie": {
+    "parts": [
+      {
+        "id": "display-tower",
+        "name": "Display tower",
+        "lies": "upright",
+        "turn": -0.42,
+        "filament": "390 g",
+        "time": "33.4 h",
+        "versions": [
+          {
+            "name": "Gold crown",
+            "bands": [
+              [
+                0,
+                "#efe5d0"
+              ],
+              [
+                180,
+                "#c8973b"
+              ]
+            ]
+          },
+          {
+            "name": "Ivory",
+            "bands": [
+              [
+                0,
+                "#efe5d0"
+              ]
+            ]
+          }
+        ],
+        "mesh": "/models/studio/crown-patisserie/display-tower-c7b856a8.bin",
+        "size": [
+          184,
+          206,
+          102
+        ],
+        "layers": 1030,
+        "still": {
+          "src": "/images/studio/crown-patisserie/part-display-tower-9a495321",
+          "widths": [
+            443,
+            793,
+            1254
+          ],
+          "height": 1195,
+          "box": [
+            0.1426,
+            0.1007,
+            1.0647,
+            0.9794
+          ]
+        },
+        "stands": {
+          "box": [
+            0.1472,
+            0.1055,
+            0.8578,
+            0.9746
+          ],
+          "foot": 0.8673,
+          "mm": 267.1
+        }
+      },
+      {
+        "id": "rose-window-stamp",
+        "name": "Rose window stamp",
+        "lies": "flat",
+        "turn": -0.42,
+        "filament": "18 g",
+        "time": null,
+        "versions": [
+          {
+            "name": "Ivory",
+            "bands": [
+              [
+                0,
+                "#efe5d0"
+              ]
+            ]
+          }
+        ],
+        "mesh": "/models/studio/crown-patisserie/rose-window-stamp-b4c0508a.bin",
+        "size": [
+          62,
+          21,
+          62
+        ],
+        "layers": 105,
+        "still": {
+          "src": "/images/studio/crown-patisserie/part-rose-window-stamp-712410b4",
+          "widths": [
+            516,
+            925,
+            1462
+          ],
+          "height": 1280,
+          "box": [
+            0.0471,
+            0.0412,
+            1.1221,
+            0.9824
+          ]
+        },
+        "stands": {
+          "box": [
+            0.0518,
+            0.0456,
+            0.9169,
+            0.9681
+          ],
+          "foot": 0.9227,
+          "mm": 69.5
+        }
+      },
+      {
+        "id": "crown-cutter",
+        "name": "Crown cutter",
+        "lies": "upright",
+        "turn": -0.42,
+        "filament": "12 g",
+        "time": null,
+        "versions": [
+          {
+            "name": "Ivory",
+            "bands": [
+              [
+                0,
+                "#efe5d0"
+              ]
+            ]
+          }
+        ],
+        "mesh": "/models/studio/crown-patisserie/crown-cutter-71e3088b.bin",
+        "size": [
+          70,
+          18,
+          54
+        ],
+        "layers": 90,
+        "still": {
+          "src": "/images/studio/crown-patisserie/part-crown-cutter-8e7184ae",
+          "widths": [
+            495,
+            887,
+            1403
+          ],
+          "height": 532,
+          "box": [
+            0.0287,
+            0.3449,
+            1.0603,
+            0.736
+          ]
+        },
+        "stands": {
+          "box": [
+            0.0333,
+            0.3499,
+            0.9629,
+            0.7304
+          ],
+          "foot": 0.6096,
+          "mm": 79.9
+        }
+      }
+    ],
+    "pieces": [
+      {
+        "name": "Display & Vase Tower",
+        "size": "184 × 102 × 206",
+        "notes": "184 × 102 mm foot, 2 side chapels, open crown ring, 6 pegs, 3 stamp ledges, Ø14.6 × 98 mm bore",
+        "takes": "390 g, 33.4 h"
+      },
+      {
+        "name": "01 Heart Lancet (Cutter + Stamp)",
+        "size": "50×74×18 / 42×66×21",
+        "notes": "44 × 68 mm cut; heart & sunburst relief, 1.0 mm clearance",
+        "takes": "9 + 15 g, 1.9 h"
+      },
+      {
+        "name": "02 Cathedral Window (C + S)",
+        "size": "46×78×18 / 38×70×21",
+        "notes": "40 × 72 mm cut; twin arch & trefoil relief, 1.0 mm clearance",
+        "takes": "9 + 15 g, 1.9 h"
+      },
+      {
+        "name": "03 Five-Point Crown (C + S)",
+        "size": "70×54×18 / 62×46×21",
+        "notes": "64 × 48 mm cut; royal band & diamond relief, 1.0 mm clearance",
+        "takes": "12 + 13 g, 2.0 h"
+      },
+      {
+        "name": "04 Oval Medallion (C + S)",
+        "size": "46×74×18 / 38×66×21",
+        "notes": "40 × 68 mm cut; double frame & 4-point star, 1.0 mm clearance",
+        "takes": "8 + 14 g, 1.7 h"
+      },
+      {
+        "name": "05 Pointed Leaf (C + S)",
+        "size": "42×76×18 / 34×68×21",
+        "notes": "36 × 70 mm cut; herringbone veins relief, 1.0 mm clearance",
+        "takes": "7 + 12 g, 1.5 h"
+      },
+      {
+        "name": "06 Rose Window (C + S)",
+        "size": "70×70×18 / 62×62×21",
+        "notes": "Ø64 mm cut; 8-petal gothic rosette relief, 1.0 mm clearance",
+        "takes": "9 + 18 g, 2.2 h"
+      }
+    ]
+  },
+  "cathedral-light": {
+    "parts": [
+      {
+        "id": "lantern",
+        "name": "Lantern",
+        "lies": "upright",
+        "turn": -0.52,
+        "filament": "312 g",
+        "time": "27.1 h",
+        "versions": [
+          {
+            "name": "Gold crown",
+            "bands": [
+              [
+                0,
+                "#efe5d0"
+              ],
+              [
+                175,
+                "#c8973b"
+              ]
+            ]
+          },
+          {
+            "name": "Ivory",
+            "bands": [
+              [
+                0,
+                "#efe5d0"
+              ]
+            ]
+          }
+        ],
+        "mesh": "/models/studio/cathedral-light/lantern-34a8efb7.bin",
+        "size": [
+          112.4,
+          194,
+          112.4
+        ],
+        "layers": 970,
+        "still": {
+          "src": "/images/studio/cathedral-light/part-lantern-e1e79fe7",
+          "widths": [
+            380,
+            680,
+            1076
+          ],
+          "height": 1229,
+          "box": [
+            0.1912,
+            0.0912,
+            0.9824,
+            0.9949
+          ]
+        },
+        "stands": {
+          "box": [
+            0.1961,
+            0.0961,
+            0.7845,
+            0.9901
+          ],
+          "foot": 0.8774,
+          "mm": 244.6
+        }
+      },
+      {
+        "id": "taper-holder",
+        "name": "Taper holder",
+        "lies": "upright",
+        "turn": -0.42,
+        "filament": "90 g",
+        "time": "7.9 h",
+        "versions": [
+          {
+            "name": "Gold crown",
+            "bands": [
+              [
+                0,
+                "#efe5d0"
+              ],
+              [
+                125.5,
+                "#c8973b"
+              ]
+            ]
+          },
+          {
+            "name": "Ivory",
+            "bands": [
+              [
+                0,
+                "#efe5d0"
+              ]
+            ]
+          }
+        ],
+        "mesh": "/models/studio/cathedral-light/taper-holder-7aa64384.bin",
+        "size": [
+          72,
+          140,
+          72
+        ],
+        "layers": 700,
+        "still": {
+          "src": "/images/studio/cathedral-light/part-taper-holder-d7d62f96",
+          "widths": [
+            320,
+            573,
+            906
+          ],
+          "height": 1231,
+          "box": [
+            0.2728,
+            0.0757,
+            0.939,
+            0.9809
+          ]
+        },
+        "stands": {
+          "box": [
+            0.2777,
+            0.0803,
+            0.7234,
+            0.9756
+          ],
+          "foot": 0.8914,
+          "mm": 170
+        }
+      },
+      {
+        "id": "votive-cage",
+        "name": "Votive cage",
+        "lies": "upright",
+        "turn": -0.42,
+        "filament": "70 g",
+        "time": "9.2 h",
+        "versions": [
+          {
+            "name": "Gold crown",
+            "bands": [
+              [
+                0,
+                "#efe5d0"
+              ],
+              [
+                64,
+                "#c8973b"
+              ]
+            ]
+          },
+          {
+            "name": "Ivory",
+            "bands": [
+              [
+                0,
+                "#efe5d0"
+              ]
+            ]
+          }
+        ],
+        "mesh": "/models/studio/cathedral-light/votive-cage-d1593820.bin",
+        "size": [
+          70.8,
+          75,
+          70.8
+        ],
+        "layers": 375,
+        "still": {
+          "src": "/images/studio/cathedral-light/part-votive-cage-ab96a376",
+          "widths": [
+            461,
+            826,
+            1306
+          ],
+          "height": 1250,
+          "box": [
+            0.1184,
+            0.1,
+            1.0787,
+            1.0191
+          ]
+        },
+        "stands": {
+          "box": [
+            0.1228,
+            0.1046,
+            0.8788,
+            1.0122
+          ],
+          "foot": 0.8641,
+          "mm": 98.1
+        }
+      }
+    ],
+    "pieces": [
+      {
+        "name": "Lantern Body (×1)",
+        "size": "112 × 112 × 194",
+        "notes": "3 open lancet & rose windows, fluted rear V medallion, pointed inner roof (no flat ceiling)",
+        "takes": "312 g, 27.1 h"
+      },
+      {
+        "name": "Lantern Base + Bud Vase (×1)",
+        "size": "145 × 145 × 110",
+        "notes": "Stepped base, Ø40×3 mm LED well, 0.35 mm locating boss, Ø14.6×96 mm glass tube bore",
+        "takes": "110 g, 9.7 h"
+      },
+      {
+        "name": "Taper Holder (×2)",
+        "size": "72 × 72 × 140",
+        "notes": "Faceted foot, lancet relief, Ø22.8×20 mm socket for 22 mm LED tapers (tip angle > 18°)",
+        "takes": "90 g, 7.9 h ea"
+      },
+      {
+        "name": "Votive Cage (×3)",
+        "size": "71 × 71 × 75",
+        "notes": "8 open gothic arches, Ø40×2 mm LED tea-light well, sharp 8-tip crown rim",
+        "takes": "70 g, 9.2 h ea"
+      },
+      {
+        "name": "Fit Test Gauge + Plug (×1)",
+        "size": "72×28×8 / 18×18×10",
+        "notes": "Print first (~23 min on A1): 0.2 / 0.3 / 0.4 mm slots to verify lantern-to-base clearance",
+        "takes": "9 + 2 g, 1.0 h"
+      }
+    ]
+  },
+  "crown-collection": {
+    "parts": [
+      {
+        "id": "monument",
+        "name": "Monument",
+        "lies": "upright",
+        "turn": -0.35,
+        "filament": "310 g",
+        "time": "25.2 h",
+        "versions": [
+          {
+            "name": "Gold crown",
+            "bands": [
+              [
+                0,
+                "#efe5d0"
+              ],
+              [
+                144.4,
+                "#c8973b"
+              ]
+            ]
+          },
+          {
+            "name": "Gilded",
+            "bands": [
+              [
+                0,
+                "#c8973b"
+              ],
+              [
+                10,
+                "#efe5d0"
+              ],
+              [
+                144.4,
+                "#c8973b"
+              ]
+            ]
+          },
+          {
+            "name": "Ivory",
+            "bands": [
+              [
+                0,
+                "#efe5d0"
+              ]
+            ]
+          }
+        ],
+        "mesh": "/models/studio/crown-collection/monument-ae3d04ea.bin",
+        "size": [
+          124.4,
+          210,
+          124.2
+        ],
+        "layers": 1050,
+        "still": {
+          "src": "/images/studio/crown-collection/part-monument-9a3ce492",
+          "widths": [
+            353,
+            633,
+            1001
+          ],
+          "height": 1224,
+          "box": [
+            0.2515,
+            0.0787,
+            0.9875,
+            0.9787
+          ]
+        },
+        "stands": {
+          "box": [
+            0.2561,
+            0.0837,
+            0.7365,
+            0.9739
+          ],
+          "foot": 0.8881,
+          "mm": 257.3
+        }
+      },
+      {
+        "id": "spire",
+        "name": "Spire",
+        "lies": "upright",
+        "turn": -0.35,
+        "filament": "131 g",
+        "time": "10.0 h",
+        "versions": [
+          {
+            "name": "Gold crown",
+            "bands": [
+              [
+                0,
+                "#efe5d0"
+              ],
+              [
+                125.4,
+                "#c8973b"
+              ]
+            ]
+          },
+          {
+            "name": "Gilded",
+            "bands": [
+              [
+                0,
+                "#c8973b"
+              ],
+              [
+                8,
+                "#efe5d0"
+              ],
+              [
+                125.4,
+                "#c8973b"
+              ]
+            ]
+          },
+          {
+            "name": "Ivory",
+            "bands": [
+              [
+                0,
+                "#efe5d0"
+              ]
+            ]
+          }
+        ],
+        "mesh": "/models/studio/crown-collection/spire-573bce60.bin",
+        "size": [
+          63.1,
+          170,
+          64.7
+        ],
+        "layers": 850,
+        "still": {
+          "src": "/images/studio/crown-collection/part-spire-07a363b5",
+          "widths": [
+            297,
+            532,
+            841
+          ],
+          "height": 1229,
+          "box": [
+            0.3294,
+            0.0654,
+            0.9478,
+            0.9691
+          ]
+        },
+        "stands": {
+          "box": [
+            0.3338,
+            0.0703,
+            0.6626,
+            0.964
+          ],
+          "foot": 0.9011,
+          "mm": 201.3
+        }
+      },
+      {
+        "id": "rise",
+        "name": "Rise",
+        "lies": "upright",
+        "turn": -0.35,
+        "filament": "105 g",
+        "time": "8.1 h",
+        "versions": [
+          {
+            "name": "Gold crown",
+            "bands": [
+              [
+                0,
+                "#efe5d0"
+              ],
+              [
+                93,
+                "#c8973b"
+              ]
+            ]
+          },
+          {
+            "name": "Gilded",
+            "bands": [
+              [
+                0,
+                "#c8973b"
+              ],
+              [
+                7,
+                "#efe5d0"
+              ],
+              [
+                93,
+                "#c8973b"
+              ]
+            ]
+          },
+          {
+            "name": "Ivory",
+            "bands": [
+              [
+                0,
+                "#efe5d0"
+              ]
+            ]
+          }
+        ],
+        "mesh": "/models/studio/crown-collection/rise-c644f81a.bin",
+        "size": [
+          62.6,
+          135,
+          65.5
+        ],
+        "layers": 675,
+        "still": {
+          "src": "/images/studio/crown-collection/part-rise-dc9dff1c",
+          "widths": [
+            326,
+            585,
+            925
+          ],
+          "height": 1229,
+          "box": [
+            0.2904,
+            0.0728,
+            0.9706,
+            0.9765
+          ]
+        },
+        "stands": {
+          "box": [
+            0.2951,
+            0.0772,
+            0.6986,
+            0.9715
+          ],
+          "foot": 0.8948,
+          "mm": 162.5
+        }
+      },
+      {
+        "id": "seed",
+        "name": "Seed",
+        "lies": "upright",
+        "turn": -0.35,
+        "filament": "73 g",
+        "time": "5.8 h",
+        "versions": [
+          {
+            "name": "Gold crown",
+            "bands": [
+              [
+                0,
+                "#efe5d0"
+              ],
+              [
+                44.8,
+                "#c8973b"
+              ]
+            ]
+          },
+          {
+            "name": "Gilded",
+            "bands": [
+              [
+                0,
+                "#c8973b"
+              ],
+              [
+                7,
+                "#efe5d0"
+              ],
+              [
+                44.8,
+                "#c8973b"
+              ]
+            ]
+          },
+          {
+            "name": "Ivory",
+            "bands": [
+              [
+                0,
+                "#efe5d0"
+              ]
+            ]
+          }
+        ],
+        "mesh": "/models/studio/crown-collection/seed-947d8ec2.bin",
+        "size": [
+          67.5,
+          90,
+          70.4
+        ],
+        "layers": 450,
+        "still": {
+          "src": "/images/studio/crown-collection/part-seed-7320b8bc",
+          "widths": [
+            405,
+            725,
+            1147
+          ],
+          "height": 1222,
+          "box": [
+            0.1816,
+            0.0934,
+            1.025,
+            0.9919
+          ]
+        },
+        "stands": {
+          "box": [
+            0.1862,
+            0.098,
+            0.8046,
+            0.9858
+          ],
+          "foot": 0.8757,
+          "mm": 114
+        }
+      },
+      {
+        "id": "chalice",
+        "name": "Chalice",
+        "lies": "upright",
+        "turn": -0.35,
+        "filament": "127 g",
+        "time": "12.4 h",
+        "versions": [
+          {
+            "name": "Gold crown",
+            "bands": [
+              [
+                0,
+                "#efe5d0"
+              ],
+              [
+                91.8,
+                "#c8973b"
+              ]
+            ]
+          },
+          {
+            "name": "Gilded",
+            "bands": [
+              [
+                0,
+                "#c8973b"
+              ],
+              [
+                9,
+                "#efe5d0"
+              ],
+              [
+                91.8,
+                "#c8973b"
+              ]
+            ]
+          },
+          {
+            "name": "Ivory",
+            "bands": [
+              [
+                0,
+                "#efe5d0"
+              ]
+            ]
+          }
+        ],
+        "mesh": "/models/studio/crown-collection/chalice-44fe83b4.bin",
+        "size": [
+          128.4,
+          120.4,
+          128.4
+        ],
+        "layers": 602,
+        "still": {
+          "src": "/images/studio/crown-collection/part-chalice-404d18e4",
+          "widths": [
+            483,
+            866,
+            1369
+          ],
+          "height": 1144,
+          "box": [
+            0.0574,
+            0.1044,
+            1.064,
+            0.9456
+          ]
+        },
+        "stands": {
+          "box": [
+            0.0619,
+            0.1093,
+            0.9314,
+            0.9408
+          ],
+          "foot": 0.8577,
+          "mm": 160.4
+        }
+      }
+    ],
+    "pieces": [
+      {
+        "name": "01 Seed",
+        "size": "70 × 90 mm",
+        "notes": "14 mm hole, 82 mm deep, 12 × 75 mm tube",
+        "takes": "73 g, 5.8 h"
+      },
+      {
+        "name": "02 Rise",
+        "size": "66 × 135 mm",
+        "notes": "14 mm hole, 98 mm deep, 12–13 × 100 mm tube",
+        "takes": "105 g, 8.1 h"
+      },
+      {
+        "name": "03 Spire",
+        "size": "65 × 170 mm",
+        "notes": "14 mm hole, 98 mm deep, 12–13 × 100 mm tube",
+        "takes": "131 g, 10.0 h"
+      },
+      {
+        "name": "04 Monument",
+        "size": "124 × 210 mm",
+        "notes": "hollow, 54 mm neck, 50 mm glass liner",
+        "takes": "310 g, 25.2 h"
+      },
+      {
+        "name": "05 Chalice",
+        "size": "128 × 120 mm",
+        "notes": "footed lotus bowl, 48 mm deep",
+        "takes": "127 g, 12.4 h"
+      }
+    ]
+  },
+  "crown-desk-system": {
+    "parts": [
+      {
+        "id": "phone-and-card-slot",
+        "name": "Phone and card slot",
+        "lies": "upright",
+        "turn": -0.42,
+        "filament": "154 g",
+        "time": "13.6 h",
+        "versions": [
+          {
+            "name": "Gold crown",
+            "bands": [
+              [
+                0,
+                "#efe5d0"
+              ],
+              [
+                76,
+                "#c8973b"
+              ]
+            ]
+          },
+          {
+            "name": "Ivory",
+            "bands": [
+              [
+                0,
+                "#efe5d0"
+              ]
+            ]
+          }
+        ],
+        "mesh": "/models/studio/crown-desk-system/phone-and-card-slot-e4cc304c.bin",
+        "size": [
+          104,
+          90,
+          70
+        ],
+        "layers": 450,
+        "still": {
+          "src": "/images/studio/crown-desk-system/part-phone-and-card-slot-bdd228be",
+          "widths": [
+            505,
+            904,
+            1430
+          ],
+          "height": 1122,
+          "box": [
+            0.0324,
+            0.1412,
+            1.0838,
+            0.9662
+          ]
+        },
+        "stands": {
+          "box": [
+            0.037,
+            0.146,
+            0.9194,
+            0.9607
+          ],
+          "foot": 0.8204,
+          "mm": 134.3
+        }
+      },
+      {
+        "id": "pen-cup",
+        "name": "Pen cup",
+        "lies": "upright",
+        "turn": -0.42,
+        "filament": "131 g",
+        "time": "12.3 h",
+        "versions": [
+          {
+            "name": "Gold crown",
+            "bands": [
+              [
+                0,
+                "#efe5d0"
+              ],
+              [
+                106,
+                "#c8973b"
+              ]
+            ]
+          },
+          {
+            "name": "Ivory",
+            "bands": [
+              [
+                0,
+                "#efe5d0"
+              ]
+            ]
+          }
+        ],
+        "mesh": "/models/studio/crown-desk-system/pen-cup-904f1bce.bin",
+        "size": [
+          74,
+          120,
+          70
+        ],
+        "layers": 600,
+        "still": {
+          "src": "/images/studio/crown-desk-system/part-pen-cup-84052769",
+          "widths": [
+            409,
+            732,
+            1158
+          ],
+          "height": 1221,
+          "box": [
+            0.1669,
+            0.0912,
+            1.0184,
+            0.989
+          ]
+        },
+        "stands": {
+          "box": [
+            0.1719,
+            0.0959,
+            0.7782,
+            0.9845
+          ],
+          "foot": 0.8737,
+          "mm": 152.8
+        }
+      },
+      {
+        "id": "bud-vase",
+        "name": "Bud vase",
+        "lies": "upright",
+        "turn": -0.42,
+        "filament": "125 g",
+        "time": "9.5 h",
+        "versions": [
+          {
+            "name": "Gold crown",
+            "bands": [
+              [
+                0,
+                "#efe5d0"
+              ],
+              [
+                136,
+                "#c8973b"
+              ]
+            ]
+          },
+          {
+            "name": "Ivory",
+            "bands": [
+              [
+                0,
+                "#efe5d0"
+              ]
+            ]
+          }
+        ],
+        "mesh": "/models/studio/crown-desk-system/bud-vase-6d060498.bin",
+        "size": [
+          44,
+          150,
+          70
+        ],
+        "layers": 750,
+        "still": {
+          "src": "/images/studio/crown-desk-system/part-bud-vase-0e9ce0d3",
+          "widths": [
+            310,
+            555,
+            877
+          ],
+          "height": 1227,
+          "box": [
+            0.2971,
+            0.0735,
+            0.9419,
+            0.9757
+          ]
+        },
+        "stands": {
+          "box": [
+            0.3021,
+            0.0783,
+            0.6592,
+            0.9711
+          ],
+          "foot": 0.892,
+          "mm": 181.8
+        }
+      },
+      {
+        "id": "tray",
+        "name": "Tray",
+        "lies": "upright",
+        "turn": -0.42,
+        "filament": "67 g",
+        "time": "6.4 h",
+        "versions": [
+          {
+            "name": "Gold crown",
+            "bands": [
+              [
+                0,
+                "#efe5d0"
+              ],
+              [
+                31,
+                "#c8973b"
+              ]
+            ]
+          },
+          {
+            "name": "Ivory",
+            "bands": [
+              [
+                0,
+                "#efe5d0"
+              ]
+            ]
+          }
+        ],
+        "mesh": "/models/studio/crown-desk-system/tray-76ad7469.bin",
+        "size": [
+          104,
+          40,
+          70
+        ],
+        "layers": 200,
+        "still": {
+          "src": "/images/studio/crown-desk-system/part-tray-bfbd0bb2",
+          "widths": [
+            487,
+            872,
+            1379
+          ],
+          "height": 617,
+          "box": [
+            0.0265,
+            0.3059,
+            1.0404,
+            0.7596
+          ]
+        },
+        "stands": {
+          "box": [
+            0.0314,
+            0.3104,
+            0.9148,
+            0.7548
+          ],
+          "foot": 0.6445,
+          "mm": 134.3
+        }
+      }
+    ],
+    "pieces": [
+      {
+        "name": "PenCup",
+        "size": "74 × 70 × 120 mm",
+        "notes": "58 × 52 mm interior, 100 mm deep; holds 12–15 pens",
+        "takes": "131 g, 12.3 h"
+      },
+      {
+        "name": "ClipCup",
+        "size": "64 × 70 × 70 mm",
+        "notes": "48 × 52 mm interior, 50 mm deep; clips and erasers",
+        "takes": "73 g, 6.4 h"
+      },
+      {
+        "name": "PhoneCardSlot",
+        "size": "104 × 70 × 90 mm",
+        "notes": "70° phone slot (≤ 86 × 13 mm cased) + 90 × 55 mm card pocket; V medallion",
+        "takes": "154 g, 13.6 h"
+      },
+      {
+        "name": "Tray",
+        "size": "104 × 70 × 40 mm",
+        "notes": "88 × 52 mm catch-all well, 25 mm deep",
+        "takes": "67 g, 6.4 h"
+      },
+      {
+        "name": "BudVase",
+        "size": "44 × 70 × 150 mm",
+        "notes": "Ø14.6 × 98 mm bore for 12–14 mm glass test tube (not included)",
+        "takes": "125 g, 9.5 h"
+      },
+      {
+        "name": "ToleranceTest",
+        "size": "58 × 20 × 14 mm",
+        "notes": "print 2 copies first: 15/25/35 grooves (0.15/0.25/0.35 mm) + Ø6.2 magnet hole",
+        "takes": "8 g, 0.7 h"
+      }
+    ]
+  },
+  "crown-reliquary": {
+    "parts": [
+      {
+        "id": "charging-stand",
+        "name": "Charging stand",
+        "lies": "upright",
+        "turn": -0.42,
+        "filament": "172 g",
+        "time": "14.5 h",
+        "versions": [
+          {
+            "name": "Gold crown",
+            "bands": [
+              [
+                0,
+                "#efe5d0"
+              ],
+              [
+                102,
+                "#c8973b"
+              ]
+            ]
+          },
+          {
+            "name": "Gilded",
+            "bands": [
+              [
+                0,
+                "#c8973b"
+              ],
+              [
+                6,
+                "#efe5d0"
+              ],
+              [
+                102,
+                "#c8973b"
+              ]
+            ]
+          },
+          {
+            "name": "Ivory",
+            "bands": [
+              [
+                0,
+                "#efe5d0"
+              ]
+            ]
+          }
+        ],
+        "mesh": "/models/studio/crown-reliquary/charging-stand-c964e147.bin",
+        "size": [
+          114,
+          130,
+          96
+        ],
+        "layers": 650,
+        "still": {
+          "src": "/images/studio/crown-reliquary/part-charging-stand-11e953de",
+          "widths": [
+            440,
+            788,
+            1246
+          ],
+          "height": 1199,
+          "box": [
+            0.0956,
+            0.1059,
+            1.0118,
+            0.9875
+          ]
+        },
+        "stands": {
+          "box": [
+            0.1004,
+            0.1105,
+            0.8746,
+            0.9813
+          ],
+          "foot": 0.8607,
+          "mm": 171.8
+        }
+      }
+    ],
+    "pieces": [
+      {
+        "name": "Charging stand",
+        "size": "114 × 96 × 130 mm",
+        "notes": "65° phone rest (≤ 12 mm case), USB-C rear tunnel, Ø14.6 × 97 mm test tube bore",
+        "takes": "172 g, 14.5 h"
+      }
+    ]
+  },
+  "crown-atelier": {
+    "parts": [
+      {
+        "id": "cathedral-stand",
+        "name": "Cathedral stand",
+        "lies": "upright",
+        "turn": -0.42,
+        "filament": "294 g",
+        "time": "27.5 h",
+        "versions": [
+          {
+            "name": "Gold crown",
+            "bands": [
+              [
+                0,
+                "#efe5d0"
+              ],
+              [
+                178,
+                "#c8973b"
+              ]
+            ]
+          },
+          {
+            "name": "Ivory",
+            "bands": [
+              [
+                0,
+                "#efe5d0"
+              ]
+            ]
+          }
+        ],
+        "mesh": "/models/studio/crown-atelier/cathedral-stand-d24f4da9.bin",
+        "size": [
+          199,
+          204,
+          64
+        ],
+        "layers": 1020,
+        "still": {
+          "src": "/images/studio/crown-atelier/part-cathedral-stand-2b7470a5",
+          "widths": [
+            446,
+            799,
+            1264
+          ],
+          "height": 1148,
+          "box": [
+            0.1463,
+            0.1059,
+            1.0757,
+            0.95
+          ]
+        },
+        "stands": {
+          "box": [
+            0.1507,
+            0.1106,
+            0.8723,
+            0.9453
+          ],
+          "foot": 0.8651,
+          "mm": 266.1
+        }
+      },
+      {
+        "id": "veined-leaf-cutter",
+        "name": "Veined leaf cutter",
+        "lies": "flat",
+        "turn": -0.42,
+        "filament": "3.3–4.7 g",
+        "time": "20–41 min",
+        "versions": [
+          {
+            "name": "Ivory",
+            "bands": [
+              [
+                0,
+                "#efe5d0"
+              ]
+            ]
+          }
+        ],
+        "mesh": "/models/studio/crown-atelier/veined-leaf-cutter-c1f00f1a.bin",
+        "size": [
+          23.8,
+          15,
+          34.4
+        ],
+        "layers": 75,
+        "still": {
+          "src": "/images/studio/crown-atelier/part-veined-leaf-cutter-4c1ddea4",
+          "widths": [
+            408,
+            732,
+            1157
+          ],
+          "height": 1272,
+          "box": [
+            0.1787,
+            0.0412,
+            1.0294,
+            0.9765
+          ]
+        },
+        "stands": {
+          "box": [
+            0.1831,
+            0.0458,
+            0.8491,
+            0.9633
+          ],
+          "foot": 0.9227,
+          "mm": 38.6
+        }
+      }
+    ],
+    "pieces": [
+      {
+        "name": "Cathedral stand",
+        "size": "199 × 64 × 204 mm",
+        "notes": "12 tilted 6° niches (0.35 mm clearance); Ø14.6 × 96 mm glass tube bore",
+        "takes": "294 g, 27.5 h (A1: 284 g, 11.4 h)"
+      },
+      {
+        "name": "Upper cutters (01–06)",
+        "size": "22.5–24.0 × 24.2–34.6 × 15 mm",
+        "notes": "01 Drop, 02 Gothic Arch, 03 Round Arch, 04 Crescent, 05 Circle, 06 Oval",
+        "takes": "2.7–3.6 g, 17–21 m ea (A1: 9–10 m)"
+      },
+      {
+        "name": "Lower cutters (07–12)",
+        "size": "21.7–24.9 × 27.5–36.2 × 15 mm",
+        "notes": "07 Veined Leaf & 08 Fan (embossing ridges), 09 Huggie, 10 Diamond, 11 Wave Drop, 12 Doorway",
+        "takes": "3.3–4.7 g, 20–41 m ea (A1: 10–15 m)"
+      },
+      {
+        "name": "Full set (13 pieces)",
+        "size": "Fits 220 × 220 × 210 mm+",
+        "notes": "Cutters fit 180 × 180 mm beds; 0.72 mm cutting edge, 11.6 mm cut depth",
+        "takes": "337 g, 32.0 h (A1: 328 g, 13.6 h)"
+      }
+    ]
+  },
+  "crown-easter": {
+    "parts": [
+      {
+        "id": "egg-display",
+        "name": "Egg display",
+        "lies": "upright",
+        "turn": -0.45,
+        "filament": "470 g",
+        "time": "37.1 h",
+        "versions": [
+          {
+            "name": "Gold crown",
+            "bands": [
+              [
+                0,
+                "#efe5d0"
+              ],
+              [
+                137,
+                "#c8973b"
+              ]
+            ]
+          },
+          {
+            "name": "Ivory",
+            "bands": [
+              [
+                0,
+                "#efe5d0"
+              ]
+            ]
+          }
+        ],
+        "mesh": "/models/studio/crown-easter/egg-display-0096ada7.bin",
+        "size": [
+          192,
+          152,
+          192
+        ],
+        "layers": 760,
+        "still": {
+          "src": "/images/studio/crown-easter/part-egg-display-8099fb1d",
+          "widths": [
+            511,
+            915,
+            1447
+          ],
+          "height": 1210,
+          "box": [
+            0.0404,
+            0.1324,
+            1.1044,
+            1.0221
+          ]
+        },
+        "stands": {
+          "box": [
+            0.0449,
+            0.1371,
+            0.9603,
+            1.0175
+          ],
+          "foot": 0.839,
+          "mm": 214.1
+        }
+      },
+      {
+        "id": "bunny-stamp",
+        "name": "Bunny stamp",
+        "lies": "flat",
+        "turn": -0.42,
+        "filament": "12.3 g",
+        "time": null,
+        "versions": [
+          {
+            "name": "Ivory",
+            "bands": [
+              [
+                0,
+                "#efe5d0"
+              ]
+            ]
+          }
+        ],
+        "mesh": "/models/studio/crown-easter/bunny-stamp-1e24e5eb.bin",
+        "size": [
+          59.6,
+          6.8,
+          77.4
+        ],
+        "layers": 34,
+        "still": {
+          "src": "/images/studio/crown-easter/part-bunny-stamp-59fa11e2",
+          "widths": [
+            409,
+            732,
+            1158
+          ],
+          "height": 1234,
+          "box": [
+            0.1926,
+            0.0412,
+            1.0441,
+            0.9485
+          ]
+        },
+        "stands": {
+          "box": [
+            0.1977,
+            0.0457,
+            0.8388,
+            0.9285
+          ],
+          "foot": 0.9227,
+          "mm": 86.7
+        }
+      }
+    ],
+    "pieces": [
+      {
+        "name": "Egg Display & Bud Vase",
+        "size": "192 × 192 × 152",
+        "notes": "12-arch gothic arcade, 6 cups (Ø40 mm, 17 mm seat), rear V medallion, Ø14.6 × 98 mm bore, open 12-tip crown",
+        "takes": "470 g, 37.1 h"
+      },
+      {
+        "name": "Universal Crown Handle",
+        "size": "23.6 × 23.6 × 37.5",
+        "notes": "8.0 mm octagonal peg fits all 6 stamps (print 1 or 6); 5 mm brim built in",
+        "takes": "5.6 g, 0.6 h"
+      },
+      {
+        "name": "Tolerance Test Bar",
+        "size": "56 × 18 × 6.1",
+        "notes": "Print first (~9 min on A1): 0.2 / 0.3 (nominal) / 0.4 mm labeled sockets",
+        "takes": "4.0 g, 0.5 h"
+      },
+      {
+        "name": "01 Rose Window (C + S)",
+        "size": "68×84×16 / 60×75×6.8",
+        "notes": "62 × 78 mm cut; 8-petal gothic rosette relief, 1.2 mm clearance",
+        "takes": "8.4 + 12.1 g, 1.9 h"
+      },
+      {
+        "name": "02 Three Lancets (C + S)",
+        "size": "62×88×16 / 54×79×6.8",
+        "notes": "56 × 82 mm cut; triple cathedral lancets, 1.2 mm clearance",
+        "takes": "8.4 + 11.7 g, 1.8 h"
+      },
+      {
+        "name": "03 Crowned Egg (C + S)",
+        "size": "68×86×16 / 60×77×6.8",
+        "notes": "62 × 80 mm cut; 5-point royal crown & star, 1.2 mm clearance",
+        "takes": "8.6 + 12.0 g, 1.9 h"
+      },
+      {
+        "name": "04 Easter Lily (C + S)",
+        "size": "64×88×16 / 56×79×6.8",
+        "notes": "58 × 82 mm cut; Easter lily in pointed arch, 1.2 mm clearance",
+        "takes": "8.5 + 11.6 g, 1.8 h"
+      },
+      {
+        "name": "05 Sitting Bunny (C + S)",
+        "size": "68×86×16 / 60×77×6.8",
+        "notes": "62 × 80 mm cut; sitting bunny & laurel sprigs, 1.2 mm clearance",
+        "takes": "8.6 + 12.3 g, 1.9 h"
+      },
+      {
+        "name": "06 Gothic Tulip (C + S)",
+        "size": "64×86×16 / 56×77×6.8",
+        "notes": "58 × 80 mm cut; stylized tulip in pointed arch, 1.2 mm clearance",
+        "takes": "8.4 + 11.5 g, 1.8 h"
+      }
+    ]
+  },
+  "fleur-reliquary": {
+    "parts": [
+      {
+        "id": "jewelry-stand",
+        "name": "Jewelry stand",
+        "lies": "upright",
+        "turn": -0.42,
+        "filament": "214 g",
+        "time": "19.5 h",
+        "versions": [
+          {
+            "name": "Gold crown",
+            "bands": [
+              [
+                0,
+                "#efe5d0"
+              ],
+              [
+                128,
+                "#c8973b"
+              ]
+            ]
+          },
+          {
+            "name": "Ivory",
+            "bands": [
+              [
+                0,
+                "#efe5d0"
+              ]
+            ]
+          }
+        ],
+        "mesh": "/models/studio/fleur-reliquary/jewelry-stand-c7a557be.bin",
+        "size": [
+          145,
+          172,
+          59.5
+        ],
+        "layers": 860,
+        "still": {
+          "src": "/images/studio/fleur-reliquary/part-jewelry-stand-2a6c5a76",
+          "widths": [
+            423,
+            758,
+            1199
+          ],
+          "height": 1162,
+          "box": [
+            0.1596,
+            0.0978,
+            1.0412,
+            0.9522
+          ]
+        },
+        "stands": {
+          "box": [
+            0.164,
+            0.1028,
+            0.8308,
+            0.9463
+          ],
+          "foot": 0.8708,
+          "mm": 220.9
+        }
+      },
+      {
+        "id": "vanity-tray",
+        "name": "Vanity tray",
+        "lies": "upright",
+        "turn": -0.42,
+        "filament": "106 g",
+        "time": "10.2 h",
+        "versions": [
+          {
+            "name": "Gold rim",
+            "bands": [
+              [
+                0,
+                "#efe5d0"
+              ],
+              [
+                20,
+                "#c8973b"
+              ]
+            ]
+          },
+          {
+            "name": "Ivory",
+            "bands": [
+              [
+                0,
+                "#efe5d0"
+              ]
+            ]
+          },
+          {
+            "name": "Gold",
+            "bands": [
+              [
+                0,
+                "#c8973b"
+              ]
+            ]
+          }
+        ],
+        "mesh": "/models/studio/fleur-reliquary/vanity-tray-cda021a7.bin",
+        "size": [
+          200,
+          27.8,
+          123.2
+        ],
+        "layers": 139,
+        "still": {
+          "src": "/images/studio/fleur-reliquary/part-vanity-tray-7ea40e31",
+          "widths": [
+            466,
+            835,
+            1320
+          ],
+          "height": 339,
+          "box": [
+            0.0596,
+            0.4044,
+            1.0301,
+            0.6537
+          ]
+        },
+        "stands": {
+          "box": [
+            0.0643,
+            0.4088,
+            0.9712,
+            0.6488
+          ],
+          "foot": 0.563,
+          "mm": 215.4
+        }
+      }
+    ],
+    "pieces": [
+      {
+        "name": "Stand",
+        "size": "145 × 60 × 172 mm",
+        "notes": "16 pairs of earrings, 3 necklaces, 6 rings; bud vase: 14.6 mm hole, 100 mm deep, for a 14 × 120 mm test tube",
+        "takes": "214 g, 19.5 h"
+      },
+      {
+        "name": "Tray",
+        "size": "200 × 123 × 28 mm",
+        "notes": "everyday pieces; the stand drops into its recess (0.35 mm clearance)",
+        "takes": "106 g, 10.2 h"
+      }
+    ]
+  },
+  "cathedral-pair": {
+    "parts": [
+      {
+        "id": "bookend-with-bud-vase",
+        "name": "Bookend with bud vase",
+        "lies": "upright",
+        "turn": -0.42,
+        "filament": "355 g",
+        "time": "25.2 h",
+        "versions": [
+          {
+            "name": "Gold crown",
+            "bands": [
+              [
+                0,
+                "#efe5d0"
+              ],
+              [
+                125,
+                "#c8973b"
+              ]
+            ]
+          },
+          {
+            "name": "Gilded",
+            "bands": [
+              [
+                0,
+                "#c8973b"
+              ],
+              [
+                23.6,
+                "#efe5d0"
+              ],
+              [
+                125,
+                "#c8973b"
+              ]
+            ]
+          },
+          {
+            "name": "Ivory",
+            "bands": [
+              [
+                0,
+                "#efe5d0"
+              ]
+            ]
+          }
+        ],
+        "mesh": "/models/studio/cathedral-pair/bookend-with-bud-vase-244f4380.bin",
+        "size": [
+          108,
+          180,
+          130
+        ],
+        "layers": 900,
+        "still": {
+          "src": "/images/studio/cathedral-pair/part-bookend-with-bud-vase-7bbf8e1f",
+          "widths": [
+            388,
+            696,
+            1100
+          ],
+          "height": 1236,
+          "box": [
+            0.1566,
+            0.0985,
+            0.9654,
+            1.0074
+          ]
+        },
+        "stands": {
+          "box": [
+            0.1614,
+            0.103,
+            0.7972,
+            1.0011
+          ],
+          "foot": 0.8681,
+          "mm": 232.9
+        }
+      },
+      {
+        "id": "page-holder",
+        "name": "Page holder",
+        "lies": "upright",
+        "turn": -0.42,
+        "filament": "6 g",
+        "time": "0.7 h",
+        "versions": [
+          {
+            "name": "Gold top",
+            "bands": [
+              [
+                0,
+                "#efe5d0"
+              ],
+              [
+                8,
+                "#c8973b"
+              ]
+            ]
+          },
+          {
+            "name": "Ivory",
+            "bands": [
+              [
+                0,
+                "#efe5d0"
+              ]
+            ]
+          }
+        ],
+        "mesh": "/models/studio/cathedral-pair/page-holder-397905e1.bin",
+        "size": [
+          66,
+          9.8,
+          37.8
+        ],
+        "layers": 49,
+        "still": {
+          "src": "/images/studio/cathedral-pair/part-page-holder-a7e6b4ec",
+          "widths": [
+            442,
+            792,
+            1252
+          ],
+          "height": 334,
+          "box": [
+            0.0353,
+            0.4029,
+            0.9559,
+            0.6485
+          ]
+        },
+        "stands": {
+          "box": [
+            0.0399,
+            0.4078,
+            0.901,
+            0.6418
+          ],
+          "foot": 0.5638,
+          "mm": 75
+        }
+      }
+    ],
+    "pieces": [
+      {
+        "name": "Bookend, left",
+        "size": "108 × 130 × 180 mm",
+        "notes": "hidden ballast pocket in the base (about 290 cm³)",
+        "takes": "329 g, 23.2 h"
+      },
+      {
+        "name": "Bookend, right (vase)",
+        "size": "108 × 130 × 180 mm",
+        "notes": "bud vase: 14.6 mm hole, 100 mm deep, for a 14 mm test tube; ballast pocket",
+        "takes": "355 g, 25.2 h"
+      },
+      {
+        "name": "Page holder",
+        "size": "66 × 38 × 10 mm",
+        "notes": "thumb ring for one-handed reading",
+        "takes": "6 g, 0.7 h"
+      },
+      {
+        "name": "Ballast cover ×2",
+        "size": "60 × 86 × 3 mm",
+        "notes": "press-fit lid for the ballast pocket (0.18 mm clearance)",
+        "takes": "13 g, 1.5 h each"
+      }
+    ]
+  },
+  "spire-crest": {
+    "parts": [
+      {
+        "id": "succulent-planter",
+        "name": "Succulent planter",
+        "lies": "upright",
+        "turn": -0.35,
+        "filament": "246 g",
+        "time": "27.4 h",
+        "versions": [
+          {
+            "name": "Gold crown",
+            "bands": [
+              [
+                0,
+                "#efe5d0"
+              ],
+              [
+                82,
+                "#c8973b"
+              ]
+            ]
+          },
+          {
+            "name": "Gilded",
+            "bands": [
+              [
+                0,
+                "#c8973b"
+              ],
+              [
+                6,
+                "#efe5d0"
+              ],
+              [
+                82,
+                "#c8973b"
+              ]
+            ]
+          },
+          {
+            "name": "Ivory",
+            "bands": [
+              [
+                0,
+                "#efe5d0"
+              ]
+            ]
+          }
+        ],
+        "mesh": "/models/studio/spire-crest/succulent-planter-a6a6c0a5.bin",
+        "size": [
+          145.3,
+          114,
+          145.3
+        ],
+        "layers": 570,
+        "still": {
+          "src": "/images/studio/spire-crest/part-succulent-planter-0b5ed8fd",
+          "widths": [
+            527,
+            943,
+            1492
+          ],
+          "height": 1210,
+          "box": [
+            0.0191,
+            0.1132,
+            1.1162,
+            1.0029
+          ]
+        },
+        "stands": {
+          "box": [
+            0.024,
+            0.1182,
+            0.9833,
+            0.9958
+          ],
+          "foot": 0.8475,
+          "mm": 156.5
+        }
+      },
+      {
+        "id": "self-watering-planter",
+        "name": "Self-watering planter",
+        "lies": "upright",
+        "turn": -0.42,
+        "filament": "230 g",
+        "time": "20.3 h",
+        "versions": [
+          {
+            "name": "Gold crown",
+            "bands": [
+              [
+                0,
+                "#efe5d0"
+              ],
+              [
+                96,
+                "#c8973b"
+              ]
+            ]
+          },
+          {
+            "name": "Ivory",
+            "bands": [
+              [
+                0,
+                "#efe5d0"
+              ]
+            ]
+          }
+        ],
+        "mesh": "/models/studio/spire-crest/self-watering-planter-4b455935.bin",
+        "size": [
+          110.8,
+          138,
+          104.1
+        ],
+        "layers": 690,
+        "still": {
+          "src": "/images/studio/spire-crest/part-self-watering-planter-a168450d",
+          "widths": [
+            406,
+            727,
+            1150
+          ],
+          "height": 1184,
+          "box": [
+            0.1691,
+            0.0993,
+            1.0147,
+            0.9699
+          ]
+        },
+        "stands": {
+          "box": [
+            0.1736,
+            0.1039,
+            0.856,
+            0.9641
+          ],
+          "foot": 0.8695,
+          "mm": 177.9
+        }
+      }
+    ],
+    "pieces": [
+      {
+        "name": "Succulent planter",
+        "size": "Ø145 × 114 mm",
+        "notes": "about 780 ml of soil; drainage holes and channels in the base",
+        "takes": "246 g, 27.4 h"
+      },
+      {
+        "name": "Saucer",
+        "size": "Ø151 × 18 mm",
+        "notes": "catches drainage water; the planter sits on its centering ring",
+        "takes": "86 g, 8.2 h"
+      },
+      {
+        "name": "Self-watering outer",
+        "size": "111 × 104 × 138 mm",
+        "notes": "about 190 ml water reservoir, fill spout with level window",
+        "takes": "230 g, 20.3 h"
+      },
+      {
+        "name": "Self-watering inner pot",
+        "size": "Ø85 × 50 mm",
+        "notes": "about 200 ml of soil; 12 × 6 mm wick slot",
+        "takes": "46 g, 3.8 h"
+      },
+      {
+        "name": "Float indicator",
+        "size": "Ø17 × 114 mm",
+        "notes": "sealed hollow float; its tip shows the water level",
+        "takes": "4 g, 0.6 h"
+      }
+    ]
+  },
+  "crown-pet-atelier": {
+    "parts": [
+      {
+        "id": "bowl-stand-medium",
+        "name": "Bowl stand, medium",
+        "lies": "upright",
+        "turn": -0.35,
+        "filament": "258 g",
+        "time": "21.2 h",
+        "versions": [
+          {
+            "name": "Gold crown",
+            "bands": [
+              [
+                0,
+                "#efe5d0"
+              ],
+              [
+                83.2,
+                "#c8973b"
+              ]
+            ]
+          },
+          {
+            "name": "Gilded",
+            "bands": [
+              [
+                0,
+                "#c8973b"
+              ],
+              [
+                8.6,
+                "#efe5d0"
+              ],
+              [
+                83.2,
+                "#c8973b"
+              ]
+            ]
+          },
+          {
+            "name": "Ivory",
+            "bands": [
+              [
+                0,
+                "#efe5d0"
+              ]
+            ]
+          }
+        ],
+        "mesh": "/models/studio/crown-pet-atelier/bowl-stand-medium-0105362a.bin",
+        "size": [
+          166.6,
+          97,
+          166.6
+        ],
+        "layers": 485,
+        "still": {
+          "src": "/images/studio/crown-pet-atelier/part-bowl-stand-medium-1f127fb3",
+          "widths": [
+            518,
+            929,
+            1469
+          ],
+          "height": 941,
+          "box": [
+            0.0353,
+            0.214,
+            1.1154,
+            0.9059
+          ]
+        },
+        "stands": {
+          "box": [
+            0.0403,
+            0.2189,
+            0.9523,
+            0.9013
+          ],
+          "foot": 0.7404,
+          "mm": 194.2
+        }
+      },
+      {
+        "id": "wall-valet",
+        "name": "Wall valet",
+        "lies": "flat",
+        "turn": -0.42,
+        "filament": "152 g",
+        "time": "14.3 h",
+        "versions": [
+          {
+            "name": "Ivory",
+            "bands": [
+              [
+                0,
+                "#efe5d0"
+              ]
+            ]
+          }
+        ],
+        "mesh": "/models/studio/crown-pet-atelier/wall-valet-25ce08ce.bin",
+        "size": [
+          136.7,
+          48.5,
+          209
+        ],
+        "layers": 243,
+        "still": {
+          "src": "/images/studio/crown-pet-atelier/part-wall-valet-778b2146",
+          "widths": [
+            375,
+            672,
+            1063
+          ],
+          "height": 1194,
+          "box": [
+            0.2412,
+            0.0412,
+            1.0228,
+            0.9191
+          ]
+        },
+        "stands": {
+          "box": [
+            0.246,
+            0.0457,
+            0.8156,
+            0.9006
+          ],
+          "foot": 0.9227,
+          "mm": 234.3
+        }
+      }
+    ],
+    "pieces": [
+      {
+        "name": "Wall Valet",
+        "size": "137 × 209 × 49 mm",
+        "notes": "3 hooks (45°), 92 mm shelf, Ø14.6 × 98 mm glass tube bore, 66 mm keyholes",
+        "takes": "152 g, 14.3 h"
+      },
+      {
+        "name": "Bowl Stand M",
+        "size": "167 × 167 × 97 mm",
+        "notes": "Ø134 opening for rimmed stainless bowl (body ~Ø130, rim 140–155, depth ≤ ~75 mm)",
+        "takes": "258 g, 21.2 h"
+      },
+      {
+        "name": "Bowl Stand S",
+        "size": "149 × 149 × 89 mm",
+        "notes": "Ø119 opening for rimmed stainless bowl (body ~Ø115, rim 125–139, depth ≤ ~68 mm)",
+        "takes": "206 g, 17.0 h"
+      }
+    ]
+  },
+  "tidal-arch": {
+    "parts": [
+      {
+        "id": "tidal-arch",
+        "name": "Tidal Arch",
+        "lies": "upright",
+        "turn": -0.42,
+        "filament": "184 g",
+        "time": "20 h",
+        "versions": [
+          {
+            "name": "Ivory",
+            "bands": [
+              [
+                0,
+                "#efe5d0"
+              ]
+            ]
+          }
+        ],
+        "mesh": "/models/studio/tidal-arch/tidal-arch-249a7332.bin",
+        "size": [
+          155.4,
+          108,
+          126.7
+        ],
+        "layers": 540,
+        "still": {
+          "src": "/images/studio/tidal-arch/part-tidal-arch-5ef563d6",
+          "widths": [
+            466,
+            834,
+            1319
+          ],
+          "height": 1038,
+          "box": [
+            0.1081,
+            0.1669,
+            1.0779,
+            0.9301
+          ]
+        },
+        "stands": {
+          "box": [
+            0.1131,
+            0.1719,
+            0.9567,
+            0.9234
+          ],
+          "foot": 0.7936,
+          "mm": 176.3
+        }
+      }
+    ],
+    "pieces": []
+  },
+  "ridge-line": {
+    "parts": [
+      {
+        "id": "ridge-line",
+        "name": "Ridge Line",
+        "lies": "upright",
+        "turn": -0.42,
+        "filament": "191 g",
+        "time": "20 h",
+        "versions": [
+          {
+            "name": "Ivory",
+            "bands": [
+              [
+                0,
+                "#efe5d0"
+              ]
+            ]
+          }
+        ],
+        "mesh": "/models/studio/ridge-line/ridge-line-b4d3988b.bin",
+        "size": [
+          160.6,
+          108,
+          134.7
+        ],
+        "layers": 540,
+        "still": {
+          "src": "/images/studio/ridge-line/part-ridge-line-86a00f7e",
+          "widths": [
+            446,
+            799,
+            1264
+          ],
+          "height": 1013,
+          "box": [
+            0.1243,
+            0.1743,
+            1.0537,
+            0.9191
+          ]
+        },
+        "stands": {
+          "box": [
+            0.1293,
+            0.1791,
+            0.9516,
+            0.913
+          ],
+          "foot": 0.7851,
+          "mm": 181.7
+        }
+      }
+    ],
+    "pieces": []
+  },
+  "fluted-desk-organizer": {
+    "parts": [
+      {
+        "id": "fluted-desk-organizer",
+        "name": "Fluted Desk Organizer",
+        "lies": "upright",
+        "turn": -0.42,
+        "filament": "175 g",
+        "time": "20 h",
+        "versions": [
+          {
+            "name": "Ivory",
+            "bands": [
+              [
+                0,
+                "#efe5d0"
+              ]
+            ]
+          }
+        ],
+        "mesh": "/models/studio/fluted-desk-organizer/fluted-desk-organizer-c7031a26.bin",
+        "size": [
+          136,
+          108,
+          112.7
+        ],
+        "layers": 540,
+        "still": {
+          "src": "/images/studio/fluted-desk-organizer/part-fluted-desk-organizer-be4e47fb",
+          "widths": [
+            455,
+            815,
+            1289
+          ],
+          "height": 1130,
+          "box": [
+            0.1426,
+            0.1331,
+            1.0904,
+            0.964
+          ]
+        },
+        "stands": {
+          "box": [
+            0.1477,
+            0.138,
+            0.9665,
+            0.9557
+          ],
+          "foot": 0.8272,
+          "mm": 157.7
+        }
+      }
+    ],
+    "pieces": []
+  }
+}

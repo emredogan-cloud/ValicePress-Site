@@ -1,8 +1,9 @@
 // @vitest-environment node
+import { unstable_doesMiddlewareMatch } from "next/experimental/testing/server";
 import { NextRequest, type NextFetchEvent } from "next/server";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-import proxy from "./proxy";
+import proxy, { config } from "./proxy";
 
 /**
  * The proxy's rate-limit step, wired: a link prefetch or a page load never
@@ -49,5 +50,18 @@ describe("proxy — the perimeter rate limit", () => {
     const apiGet = await proxy(request("/api/cart"), event);
     expect([action?.status, api?.status, apiGet?.status]).toEqual([429, 429, 429]);
     expect(limiter.checkRateLimit).toHaveBeenCalledTimes(3);
+  });
+});
+
+describe("proxy — what it is not asked about", () => {
+  const asked = (path: string) => unstable_doesMiddlewareMatch({ config, nextConfig: {}, url: `https://valicepress.com${path}` });
+
+  it("leaves pictures, films and meshes alone: they have no session, and a page asks for dozens", () => {
+    const files = ["avif", "webp", "jpg", "png", "svg", "mp4", "bin"].map((kind) => `/images/studio/crown-collection/set-c847fe64-985.${kind}`);
+    expect(files.filter(asked)).toEqual([]);
+  });
+
+  it("is asked about pages and the API", () => {
+    expect(["/", "/studio", "/studio/crown-collection", "/api/cart"].filter((path) => !asked(path))).toEqual([]);
   });
 });

@@ -3,12 +3,23 @@
 import { useState, type FormEvent } from "react";
 
 import { trackEvent } from "@/lib/analytics";
-import { newsletterErrorMessage, subscribeToNewsletter, type NewsletterErrorCode } from "@/lib/newsletter-client";
+import { newsletterErrorMessage, subscribeToNewsletter, type NewsletterErrorCode, type NewsletterSource } from "@/lib/newsletter-client";
 
 type Status = { state: "idle" | "sending" | "done" } | { state: "error"; code: NewsletterErrorCode };
 
-/** The home page's one e-mail field. Posts to `/api/newsletter` like every other form of the site. */
-export function Letter() {
+/**
+ * A page's one e-mail field, on the home page and on /shirts. Posts to `/api/newsletter`
+ * like every other form of the site; `source` says where the address came from.
+ */
+export function Letter({
+  source = "home",
+  heading = "A letter when something is finished",
+  text = "A new book, a new object, a new shirt. One short e-mail each time, and one click to stop them.",
+}: {
+  source?: Extract<NewsletterSource, "home" | "shirts">;
+  heading?: string;
+  text?: string;
+}) {
   const [email, setEmail] = useState("");
   const [status, setStatus] = useState<Status>({ state: "idle" });
 
@@ -17,7 +28,7 @@ export function Letter() {
     const address = email.trim();
     if (!address) return;
     setStatus({ state: "sending" });
-    const result = await subscribeToNewsletter(address, "home");
+    const result = await subscribeToNewsletter(address, source);
     if (result.ok) {
       trackEvent("newsletter_signup");
       setStatus({ state: "done" });
@@ -31,11 +42,9 @@ export function Letter() {
     >
       <div>
         <h2 id="letter-heading" className="font-serif text-[clamp(1.8rem,3vw,3rem)] font-[560] leading-[1.1] tracking-[-0.018em] text-balance">
-          A letter when something is finished
+          {heading}
         </h2>
-        <p className="mt-3 max-w-[34rem] text-[1.1875rem] leading-normal text-fg-mid">
-          A new book, a new object, a new shirt. One short e-mail each time, and one click to stop them.
-        </p>
+        <p className="mt-3 max-w-[34rem] text-[1.1875rem] leading-normal text-fg-mid">{text}</p>
       </div>
 
       {status.state === "done" ? (

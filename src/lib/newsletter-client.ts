@@ -30,6 +30,9 @@ export type NewsletterSource =
   // dialog asked for are different signals about the same list.
   | "popup"
   | "home"
+  // The form on /shirts (2026-12-23): it was opened by somebody who waits for the
+  // t-shirts to be on sale, so the launch letter can go to them first.
+  | "shirts"
   | "article"
   | "category"
   | "codex-verify"

@@ -1,0 +1,518 @@
+{
+  "mesh": "/models/shirt-3df7f5b1.bin",
+  "picture": {
+    "left": -3.9,
+    "top": 2.1,
+    "width": 9.3,
+    "height": 11.8
+  },
+  "cloths": {
+    "Black": "#25272d",
+    "Navy": "#223150",
+    "Dark Heather": "#4a4c52"
+  },
+  "shirts": {
+    "the-crowned-rose-capsule": {
+      "cloth": "Black",
+      "widths": [
+        440,
+        760,
+        960,
+        1180
+      ],
+      "inks": [
+        {
+          "name": "Cream",
+          "colour": "#efe6d0"
+        },
+        {
+          "name": "Rose red",
+          "colour": "#c94055"
+        },
+        {
+          "name": "Ochre",
+          "colour": "#c9a45c"
+        },
+        {
+          "name": "Light rose",
+          "colour": "#de6e7d"
+        }
+      ],
+      "sides": {
+        "back": {
+          "still": {
+            "Black": "/images/studio/shirts/the-crowned-rose-capsule/back-black-d02cae62",
+            "Navy": "/images/studio/shirts/the-crowned-rose-capsule/back-navy-c465f5ab"
+          },
+          "art": "/images/studio/shirts/the-crowned-rose-capsule/back-art-0503a0f6.webp"
+        },
+        "front": {
+          "still": {
+            "Black": "/images/studio/shirts/the-crowned-rose-capsule/front-black-dd341855",
+            "Navy": "/images/studio/shirts/the-crowned-rose-capsule/front-navy-b0ccec66"
+          },
+          "art": "/images/studio/shirts/the-crowned-rose-capsule/front-art-ea79ff8d.webp"
+        }
+      }
+    },
+    "the-cat-at-vespers-capsule": {
+      "cloth": "Navy",
+      "widths": [
+        440,
+        760,
+        960,
+        1180
+      ],
+      "inks": [
+        {
+          "name": "Cream",
+          "colour": "#efe6d0"
+        },
+        {
+          "name": "Ochre",
+          "colour": "#c9a45c"
+        },
+        {
+          "name": "Light ochre",
+          "colour": "#ddbb78"
+        },
+        {
+          "name": "Green",
+          "colour": "#6fa58a"
+        }
+      ],
+      "sides": {
+        "back": {
+          "still": {
+            "Navy": "/images/studio/shirts/the-cat-at-vespers-capsule/back-navy-a4870722",
+            "Black": "/images/studio/shirts/the-cat-at-vespers-capsule/back-black-f55b831e"
+          },
+          "art": "/images/studio/shirts/the-cat-at-vespers-capsule/back-art-43b58004.webp"
+        },
+        "front": {
+          "still": {
+            "Navy": "/images/studio/shirts/the-cat-at-vespers-capsule/front-navy-65287dee",
+            "Black": "/images/studio/shirts/the-cat-at-vespers-capsule/front-black-c864fa63"
+          },
+          "art": "/images/studio/shirts/the-cat-at-vespers-capsule/front-art-7ff56323.webp"
+        }
+      }
+    },
+    "littera-prima-capsule": {
+      "cloth": "Black",
+      "widths": [
+        440,
+        760,
+        960,
+        1180
+      ],
+      "inks": [
+        {
+          "name": "Cream",
+          "colour": "#efe6d0"
+        },
+        {
+          "name": "Ochre",
+          "colour": "#c9a45c"
+        },
+        {
+          "name": "Apple red",
+          "colour": "#d0404f"
+        }
+      ],
+      "sides": {
+        "back": {
+          "still": {
+            "Black": "/images/studio/shirts/littera-prima-capsule/back-black-fbd0ae93",
+            "Navy": "/images/studio/shirts/littera-prima-capsule/back-navy-5af9cacc"
+          },
+          "art": "/images/studio/shirts/littera-prima-capsule/back-art-37a94e0a.webp"
+        },
+        "front": {
+          "still": {
+            "Black": "/images/studio/shirts/littera-prima-capsule/front-black-2a28acff",
+            "Navy": "/images/studio/shirts/littera-prima-capsule/front-navy-241d6cc3"
+          },
+          "art": "/images/studio/shirts/littera-prima-capsule/front-art-03a1d570.webp"
+        }
+      }
+    },
+    "the-cathedral-moth-capsule": {
+      "cloth": "Black",
+      "widths": [
+        440,
+        760,
+        960,
+        1180
+      ],
+      "inks": [
+        {
+          "name": "Cream",
+          "colour": "#efe6d0"
+        },
+        {
+          "name": "Deep teal",
+          "colour": "#2d7076"
+        },
+        {
+          "name": "Teal",
+          "colour": "#468d8f"
+        },
+        {
+          "name": "Ochre",
+          "colour": "#c9a45c"
+        },
+        {
+          "name": "Plum",
+          "colour": "#97507c"
+        },
+        {
+          "name": "Light ochre",
+          "colour": "#ddbb78"
+        }
+      ],
+      "sides": {
+        "back": {
+          "still": {
+            "Black": "/images/studio/shirts/the-cathedral-moth-capsule/back-black-413fcb3c",
+            "Navy": "/images/studio/shirts/the-cathedral-moth-capsule/back-navy-5216de50"
+          },
+          "art": "/images/studio/shirts/the-cathedral-moth-capsule/back-art-bc7bf092.webp"
+        },
+        "front": {
+          "still": {
+            "Black": "/images/studio/shirts/the-cathedral-moth-capsule/front-black-0acdcfd0",
+            "Navy": "/images/studio/shirts/the-cathedral-moth-capsule/front-navy-e33ddd53"
+          },
+          "art": "/images/studio/shirts/the-cathedral-moth-capsule/front-art-fdcc4f92.webp"
+        }
+      }
+    },
+    "the-readers-nave-capsule": {
+      "cloth": "Navy",
+      "widths": [
+        440,
+        760,
+        960,
+        1180
+      ],
+      "inks": [
+        {
+          "name": "Cream",
+          "colour": "#efe6d0"
+        },
+        {
+          "name": "Ochre",
+          "colour": "#c9a45c"
+        },
+        {
+          "name": "Ribbon red",
+          "colour": "#c03a4a"
+        },
+        {
+          "name": "Light ochre",
+          "colour": "#ddbb78"
+        }
+      ],
+      "sides": {
+        "back": {
+          "still": {
+            "Navy": "/images/studio/shirts/the-readers-nave-capsule/back-navy-9c262677",
+            "Black": "/images/studio/shirts/the-readers-nave-capsule/back-black-0c7d62fa"
+          },
+          "art": "/images/studio/shirts/the-readers-nave-capsule/back-art-5e72ee02.webp"
+        },
+        "front": {
+          "still": {
+            "Navy": "/images/studio/shirts/the-readers-nave-capsule/front-navy-35213b04",
+            "Black": "/images/studio/shirts/the-readers-nave-capsule/front-black-81775e44"
+          },
+          "art": "/images/studio/shirts/the-readers-nave-capsule/front-art-86ccfcea.webp"
+        }
+      }
+    },
+    "the-vaulted-mushroom-capsule": {
+      "cloth": "Black",
+      "widths": [
+        440,
+        760,
+        960,
+        1180
+      ],
+      "inks": [
+        {
+          "name": "Cream",
+          "colour": "#efe6d0"
+        },
+        {
+          "name": "Moss green",
+          "colour": "#688a5c"
+        },
+        {
+          "name": "Ribbon red",
+          "colour": "#c03a4a"
+        },
+        {
+          "name": "Ochre",
+          "colour": "#c9a45c"
+        }
+      ],
+      "sides": {
+        "back": {
+          "still": {
+            "Black": "/images/studio/shirts/the-vaulted-mushroom-capsule/back-black-f4d8859c",
+            "Navy": "/images/studio/shirts/the-vaulted-mushroom-capsule/back-navy-8e0fc9dd"
+          },
+          "art": "/images/studio/shirts/the-vaulted-mushroom-capsule/back-art-9ab36038.webp"
+        },
+        "front": {
+          "still": {
+            "Black": "/images/studio/shirts/the-vaulted-mushroom-capsule/front-black-beecfac7",
+            "Navy": "/images/studio/shirts/the-vaulted-mushroom-capsule/front-navy-cffa9293"
+          },
+          "art": "/images/studio/shirts/the-vaulted-mushroom-capsule/front-art-95f2f3b7.webp"
+        }
+      }
+    },
+    "rose-window-no-01": {
+      "cloth": "Navy",
+      "widths": [
+        300,
+        520,
+        860
+      ],
+      "sides": {
+        "front": {
+          "still": {
+            "Navy": "/images/studio/shirts/rose-window-no-01/front-navy-29e835db"
+          }
+        }
+      }
+    },
+    "the-garden-in-stone": {
+      "cloth": "Black",
+      "widths": [
+        300,
+        520,
+        860
+      ],
+      "sides": {
+        "front": {
+          "still": {
+            "Black": "/images/studio/shirts/the-garden-in-stone/front-black-bd62013a"
+          }
+        }
+      }
+    },
+    "the-gothic-herbarium": {
+      "cloth": "Dark Heather",
+      "widths": [
+        300,
+        520,
+        860
+      ],
+      "sides": {
+        "front": {
+          "still": {
+            "Dark Heather": "/images/studio/shirts/the-gothic-herbarium/front-dark-heather-8a1e5a6f"
+          }
+        }
+      }
+    },
+    "fleur-de-lis-reliquary": {
+      "cloth": "Black",
+      "widths": [
+        300,
+        520,
+        860
+      ],
+      "sides": {
+        "front": {
+          "still": {
+            "Black": "/images/studio/shirts/fleur-de-lis-reliquary/front-black-f09ac8ca"
+          }
+        }
+      }
+    },
+    "the-quiet-cathedral": {
+      "cloth": "Navy",
+      "widths": [
+        300,
+        520,
+        860
+      ],
+      "sides": {
+        "front": {
+          "still": {
+            "Navy": "/images/studio/shirts/the-quiet-cathedral/front-navy-ca5fbdf5"
+          }
+        }
+      }
+    },
+    "the-crowned-rose": {
+      "cloth": "Black",
+      "widths": [
+        300,
+        520,
+        860
+      ],
+      "sides": {
+        "front": {
+          "still": {
+            "Black": "/images/studio/shirts/the-crowned-rose/front-black-9d012989"
+          }
+        }
+      }
+    },
+    "celestial-lancet": {
+      "cloth": "Navy",
+      "widths": [
+        300,
+        520,
+        860
+      ],
+      "sides": {
+        "front": {
+          "still": {
+            "Navy": "/images/studio/shirts/celestial-lancet/front-navy-479849f1"
+          }
+        }
+      }
+    },
+    "a-heart-in-glass": {
+      "cloth": "Black",
+      "widths": [
+        300,
+        520,
+        860
+      ],
+      "sides": {
+        "front": {
+          "still": {
+            "Black": "/images/studio/shirts/a-heart-in-glass/front-black-1d6ee9c0"
+          }
+        }
+      }
+    },
+    "the-rainbow-rose-window": {
+      "cloth": "Black",
+      "widths": [
+        300,
+        520,
+        860
+      ],
+      "sides": {
+        "front": {
+          "still": {
+            "Black": "/images/studio/shirts/the-rainbow-rose-window/front-black-6c71ff62"
+          }
+        }
+      }
+    },
+    "the-last-light-of-october": {
+      "cloth": "Black",
+      "widths": [
+        300,
+        520,
+        860
+      ],
+      "sides": {
+        "front": {
+          "still": {
+            "Black": "/images/studio/shirts/the-last-light-of-october/front-black-c4dfc4d6"
+          }
+        }
+      }
+    },
+    "the-cat-at-vespers": {
+      "cloth": "Black",
+      "widths": [
+        300,
+        520,
+        860
+      ],
+      "sides": {
+        "front": {
+          "still": {
+            "Black": "/images/studio/shirts/the-cat-at-vespers/front-black-ad9b33c9"
+          }
+        }
+      }
+    },
+    "keeper-of-the-parapet": {
+      "cloth": "Dark Heather",
+      "widths": [
+        300,
+        520,
+        860
+      ],
+      "sides": {
+        "front": {
+          "still": {
+            "Dark Heather": "/images/studio/shirts/keeper-of-the-parapet/front-dark-heather-33502569"
+          }
+        }
+      }
+    },
+    "the-watchful-rose": {
+      "cloth": "Black",
+      "widths": [
+        300,
+        520,
+        860
+      ],
+      "sides": {
+        "front": {
+          "still": {
+            "Black": "/images/studio/shirts/the-watchful-rose/front-black-9fea8669"
+          }
+        }
+      }
+    },
+    "littera-prima": {
+      "cloth": "Black",
+      "widths": [
+        300,
+        520,
+        860
+      ],
+      "sides": {
+        "front": {
+          "still": {
+            "Black": "/images/studio/shirts/littera-prima/front-black-96ee6dc3"
+          }
+        }
+      }
+    },
+    "the-scriptorium": {
+      "cloth": "Navy",
+      "widths": [
+        300,
+        520,
+        860
+      ],
+      "sides": {
+        "front": {
+          "still": {
+            "Navy": "/images/studio/shirts/the-scriptorium/front-navy-da6a9938"
+          }
+        }
+      }
+    },
+    "rosa-scholarum": {
+      "cloth": "Black",
+      "widths": [
+        300,
+        520,
+        860
+      ],
+      "sides": {
+        "front": {
+          "still": {
+            "Black": "/images/studio/shirts/rosa-scholarum/front-black-285f721b"
+          }
+        }
+      }
+    }
+  }
+}

@@ -16,6 +16,8 @@ describe("rateLimitApplies — a reader turning pages is not counted", () => {
       "/blog/royal-game-of-ur-rules",
       "/about",
       "/studio",
+      "/studio/crown-collection",
+      "/shirts",
       "/contact",
       "/unsubscribe",
       "/companion/world-games",
