@@ -103,14 +103,14 @@ export function OrderStatusTimeline({
     >
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-emerald-bright/40 to-transparent"
+        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-glow/40 to-transparent"
       />
 
       <header className="flex items-baseline justify-between gap-4">
         <p className="text-[12px] lg:text-[11px] font-semibold uppercase tracking-[0.2em] text-fg-soft">
           Order status
         </p>
-        <p className="text-[12px] lg:text-[11px] font-medium uppercase tracking-[0.12em] text-emerald-bright">
+        <p className="text-[12px] lg:text-[11px] font-medium uppercase tracking-[0.12em] text-glow">
           {states.completed === "done" ? "Completed" : "In progress"}
         </p>
       </header>
@@ -121,12 +121,12 @@ export function OrderStatusTimeline({
             the icons in the grid's vertical center) */}
         <div
           aria-hidden
-          className="pointer-events-none absolute left-[10%] right-[10%] top-[22px] hidden h-px bg-white/[0.08] lg:block"
+          className="pointer-events-none absolute left-[10%] right-[10%] top-[22px] hidden h-px bg-ink/[0.08] lg:block"
         />
         {/* Emerald progress segment — grows with active step */}
         <div
           aria-hidden
-          className="pointer-events-none absolute left-[10%] top-[22px] hidden h-px bg-gradient-to-r from-emerald-bright/60 to-emerald-bright/0 lg:block"
+          className="pointer-events-none absolute left-[10%] top-[22px] hidden h-px bg-gradient-to-r from-glow/60 to-glow/0 lg:block"
           style={{ width: `${progressWidth(states)}%` }}
         />
 
@@ -158,17 +158,17 @@ function Step({ step, state }: { step: StepDef; state: StepState }) {
       <span
         className={`flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-full border transition-all ${
           isDone
-            ? "border-emerald-bright/40 bg-emerald-bright/12 text-emerald-bright shadow-[0_0_14px_-2px_rgba(51,240,170,0.5)]"
+            ? "border-glow/40 bg-glow/12 text-glow shadow-[0_0_14px_-2px_rgb(var(--vp-glow)/0.5)]"
             : isActive
-              ? "border-emerald-bright/50 bg-emerald-bright/16 text-emerald-bright shadow-[0_0_18px_-2px_rgba(51,240,170,0.7)]"
-              : "border-white/[0.08] bg-white/[0.02] text-fg-fade"
+              ? "border-glow/50 bg-glow/16 text-glow shadow-[0_0_18px_-2px_rgb(var(--vp-glow)/0.7)]"
+              : "border-ink/[0.08] bg-ink/[0.02] text-fg-fade"
         }`}
       >
         {isActive ? (
           <span className="relative flex h-3.5 w-3.5 items-center justify-center">
             <span
               aria-hidden
-              className="absolute inset-0 animate-ping rounded-full bg-emerald-bright/30"
+              className="absolute inset-0 animate-ping rounded-full bg-glow/30"
             />
             <Icon aria-hidden className="relative h-4 w-4" strokeWidth={1.8} />
           </span>

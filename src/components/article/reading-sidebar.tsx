@@ -124,7 +124,7 @@ export function ReadingSidebar({ toc }: { toc: BlogPostHeading[] }) {
         {/* Top emerald edge line */}
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#33f0aa]/35 to-transparent"
+          className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-glow/35 to-transparent"
         />
 
         {/*
@@ -141,7 +141,7 @@ export function ReadingSidebar({ toc }: { toc: BlogPostHeading[] }) {
           onClick={() => setTocOpen((v) => !v)}
           aria-expanded={tocOpen}
           aria-controls="reading-toc"
-          className="flex min-h-11 w-full items-center justify-between gap-3 text-left text-[12px] font-semibold uppercase tracking-[0.2em] text-fg-soft transition-colors hover:text-fg-hi focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-bright/50 lg:hidden"
+          className="flex min-h-11 w-full items-center justify-between gap-3 text-left text-[12px] font-semibold uppercase tracking-[0.2em] text-fg-soft transition-colors hover:text-fg-hi focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-glow/50 lg:hidden"
         >
           On this page
           <ChevronDown
@@ -175,7 +175,7 @@ export function ReadingSidebar({ toc }: { toc: BlogPostHeading[] }) {
                     href={`#${h.id}`}
                     className={`block text-[13px] leading-snug transition-colors ${
                       isActive
-                        ? "text-emerald-bright"
+                        ? "text-glow"
                         : "text-fg-soft hover:text-fg-hi"
                     }`}
                   >
@@ -192,18 +192,18 @@ export function ReadingSidebar({ toc }: { toc: BlogPostHeading[] }) {
             className="pointer-events-none absolute right-0 top-0 h-full w-px"
             style={{
               background:
-                "linear-gradient(180deg, transparent 0%, rgba(51, 240, 170, 0.15) 8%, rgba(51, 240, 170, 0.25) 50%, rgba(51, 240, 170, 0.15) 92%, transparent 100%)",
+                "linear-gradient(180deg, transparent 0%, rgb(var(--vp-glow) / 0.15) 8%, rgb(var(--vp-glow) / 0.25) 50%, rgb(var(--vp-glow) / 0.15) 92%, transparent 100%)",
             }}
           />
 
           {/* Glowing node — slides to the active item's vertical center */}
           <span
             aria-hidden
-            className="pointer-events-none absolute right-[-3px] h-[7px] w-[7px] rounded-full bg-[#33f0aa] transition-[top] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]"
+            className="pointer-events-none absolute right-[-3px] h-[7px] w-[7px] rounded-full bg-glow transition-[top] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]"
             style={{
               top: `${nodeOffset - 3.5}px`,
               boxShadow:
-                "0 0 12px rgba(51, 240, 170, 0.9), 0 0 4px rgba(51, 240, 170, 1)",
+                "0 0 12px rgb(var(--vp-glow) / 0.9), 0 0 4px rgb(var(--vp-glow) / 1)",
             }}
           />
         </div>

@@ -116,7 +116,7 @@ export function CinematicRecommendationCarousel({
   // Not drawn when there is nothing to scroll to; never drawn below 640px (swipe).
   const arrowShown = edge.scrollable ? "hidden sm:flex" : "hidden";
   const arrowBase =
-    "absolute top-1/2 z-20 -translate-y-1/2 items-center justify-center rounded-full border border-white/[0.1] bg-[#0a1410]/85 text-fg-mid backdrop-blur-md transition-all hover:border-emerald-bright/40 hover:text-emerald-bright hover:shadow-[0_0_18px_rgba(51,240,170,0.3)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-bright/60 aria-disabled:cursor-default aria-disabled:opacity-35 aria-disabled:hover:border-white/[0.1] aria-disabled:hover:text-fg-mid aria-disabled:hover:shadow-none";
+    "absolute top-1/2 z-20 -translate-y-1/2 items-center justify-center rounded-full border border-ink/[0.1] bg-surface/85 text-fg-mid backdrop-blur-md transition-all hover:border-glow/40 hover:text-glow hover:shadow-[0_0_18px_rgb(var(--vp-glow)/0.3)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-glow/60 aria-disabled:cursor-default aria-disabled:opacity-35 aria-disabled:hover:border-ink/[0.1] aria-disabled:hover:text-fg-mid aria-disabled:hover:shadow-none";
 
   const trackStyle = {
     scrollPaddingInline: PAD_PX[padX],

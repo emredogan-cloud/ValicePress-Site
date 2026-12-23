@@ -54,7 +54,7 @@ export function OrderTrustStrip() {
     >
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-emerald-bright/40 to-transparent"
+        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-glow/40 to-transparent"
       />
 
       <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
@@ -62,11 +62,11 @@ export function OrderTrustStrip() {
           const Icon = item.icon;
           return (
             <li key={item.title} className="group flex items-start gap-3.5">
-              <span className="home-icon-tile transition-all group-hover:bg-emerald-deep/15 group-hover:shadow-[0_0_14px_-2px_rgba(51,240,170,0.55)]">
+              <span className="home-icon-tile transition-all group-hover:bg-glow-deep/15 group-hover:shadow-[0_0_14px_-2px_rgb(var(--vp-glow)/0.55)]">
                 <Icon aria-hidden className="h-4 w-4" strokeWidth={1.7} />
               </span>
               <div className="min-w-0 flex-1">
-                <p className="font-serif text-[15px] font-medium leading-tight text-fg-hi transition-colors group-hover:text-emerald-bright">
+                <p className="font-serif text-[15px] font-medium leading-tight text-fg-hi transition-colors group-hover:text-glow">
                   {item.title}
                 </p>
                 <p className="mt-1 text-xs leading-relaxed text-fg-mid">

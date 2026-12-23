@@ -85,7 +85,7 @@ export function AuthorsShell({ authors, credits }: { authors: AuthorCardData[]; 
             onChange={(e) => setQuery(e.currentTarget.value)}
             placeholder="Search by name, a book, a place…"
             autoComplete="off"
-            className="h-11 w-full rounded-full border border-white/[0.08] bg-white/[0.03] pl-10 pr-4 text-sm text-fg-hi transition-colors placeholder:text-fg-fade focus:border-emerald-bright/40 focus:bg-white/[0.05] focus:outline-none focus:ring-2 focus:ring-emerald-bright/20"
+            className="h-11 w-full rounded-full border border-ink/[0.08] bg-ink/[0.03] pl-10 pr-4 text-sm text-fg-hi transition-colors placeholder:text-fg-fade focus:border-glow/40 focus:bg-ink/[0.05] focus:outline-none focus:ring-2 focus:ring-glow/20"
           />
         </div>
       </div>
@@ -99,14 +99,14 @@ export function AuthorsShell({ authors, credits }: { authors: AuthorCardData[]; 
               type="button"
               aria-pressed={on}
               onClick={() => setFacet(f.id)}
-              className={`inline-flex min-h-11 items-center gap-2 rounded-full border px-4 text-[13px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-bright/50 ${
+              className={`inline-flex min-h-11 items-center gap-2 rounded-full border px-4 text-[13px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-glow/50 ${
                 on
-                  ? "border-emerald-bright/60 bg-emerald-bright/15 text-emerald-bright"
-                  : "border-white/[0.1] bg-white/[0.03] text-fg-mid hover:border-white/[0.2] hover:text-fg-hi"
+                  ? "border-glow/60 bg-glow/15 text-glow"
+                  : "border-ink/[0.1] bg-ink/[0.03] text-fg-mid hover:border-ink/[0.2] hover:text-fg-hi"
               }`}
             >
               {f.label}
-              <span className={`text-[11px] ${on ? "text-emerald-bright/80" : "text-fg-fade"}`}>{f.n}</span>
+              <span className={`text-[11px] ${on ? "text-glow/80" : "text-fg-fade"}`}>{f.n}</span>
             </button>
           );
         })}
@@ -124,10 +124,10 @@ export function AuthorsShell({ authors, credits }: { authors: AuthorCardData[]; 
             value={sortBy}
             onChange={(e) => setSortBy(e.currentTarget.value as AuthorSort)}
             aria-label="Sort authors"
-            className="h-11 cursor-pointer appearance-none rounded-full border border-white/[0.08] bg-white/[0.03] pl-[68px] pr-9 text-sm text-fg-hi transition-colors hover:border-white/[0.14] focus:border-emerald-bright/40 focus:outline-none focus:ring-2 focus:ring-emerald-bright/20"
+            className="h-11 cursor-pointer appearance-none rounded-full border border-ink/[0.08] bg-ink/[0.03] pl-[68px] pr-9 text-sm text-fg-hi transition-colors hover:border-ink/[0.14] focus:border-glow/40 focus:outline-none focus:ring-2 focus:ring-glow/20"
           >
             {AUTHOR_SORTS.map((s) => (
-              <option key={s} value={s} className="bg-[#0a1410]">
+              <option key={s} value={s} className="bg-surface">
                 {s}
               </option>
             ))}
@@ -155,7 +155,7 @@ export function AuthorsShell({ authors, credits }: { authors: AuthorCardData[]; 
 
       <div className="mx-auto mt-16 max-w-3xl px-6">
         <details className="home-glass group rounded-[18px] px-5 py-4">
-          <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 text-sm font-medium text-fg-hi focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-bright/50">
+          <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 text-sm font-medium text-fg-hi focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-glow/50">
             Photograph credits
             <ChevronDown aria-hidden className="h-4 w-4 text-fg-mid transition-transform group-open:rotate-180" />
           </summary>
@@ -166,7 +166,7 @@ export function AuthorsShell({ authors, credits }: { authors: AuthorCardData[]; 
           <ul className="mt-4 space-y-2.5 text-[13px] leading-snug text-fg-mid">
             {credits.map((c) => (
               <li key={c.slug}>
-                <Link href={`/authors/${c.slug}`} className="font-medium text-fg-hi hover:text-emerald-bright">
+                <Link href={`/authors/${c.slug}`} className="font-medium text-fg-hi hover:text-glow">
                   {c.name}
                 </Link>{" "}
                 — {c.credit}
@@ -174,7 +174,7 @@ export function AuthorsShell({ authors, credits }: { authors: AuthorCardData[]; 
                   <>
                     {" "}
                     (
-                    <a href={c.licenceUrl} target="_blank" rel="noopener noreferrer" className="text-emerald-bright underline-offset-2 hover:underline">
+                    <a href={c.licenceUrl} target="_blank" rel="noopener noreferrer" className="text-glow underline-offset-2 hover:underline">
                       licence
                     </a>
                     )

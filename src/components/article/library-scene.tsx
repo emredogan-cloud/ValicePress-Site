@@ -21,7 +21,7 @@ export function LibraryScene() {
         className="absolute inset-0"
         style={{
           background:
-            "radial-gradient(ellipse at 75% 30%, #0e1a16 0%, #07110b 55%, #04090a 100%)",
+            "radial-gradient(ellipse at 75% 30%, rgb(var(--vp-panel)) 0%, rgb(var(--vp-surface-low)) 55%, rgb(var(--vp-ground-deep)) 100%)",
         }}
       />
 

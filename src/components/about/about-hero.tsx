@@ -26,15 +26,15 @@ export function AboutHero() {
           clipped on the right without the page ever scrolling. */}
       <div className="grid grid-cols-[minmax(0,_1fr)] items-center gap-12 lg:grid-cols-[minmax(0,_1fr)_minmax(0,_420px)] lg:gap-20">
         <div className="relative z-10 pt-2 text-center sm:pt-6 lg:text-left">
-          <p className="text-[12px] font-semibold uppercase tracking-[0.3em] text-emerald-bright lg:text-[11px]">About Valice Press</p>
+          <p className="text-[12px] font-semibold uppercase tracking-[0.3em] text-glow lg:text-[11px]">About Valice Press</p>
 
           <div className="relative mx-auto mt-4 flex h-6 w-6 items-center justify-center lg:mx-0">
             <div
               aria-hidden
               className="absolute h-6 w-6 rounded-full opacity-60"
-              style={{ background: "radial-gradient(circle, rgba(51, 240, 170, 0.7) 0%, transparent 70%)" }}
+              style={{ background: "radial-gradient(circle, rgb(var(--vp-glow) / 0.7) 0%, transparent 70%)" }}
             />
-            <span aria-hidden className="catalog-diamond block h-2 w-2 rounded-[1px] bg-emerald-bright" style={{ transform: "rotate(45deg)" }} />
+            <span aria-hidden className="catalog-diamond block h-2 w-2 rounded-[1px] bg-glow" style={{ transform: "rotate(45deg)" }} />
           </div>
 
           <h1 id="about-heading" className="mt-6 font-serif text-[40px] font-medium leading-[1.04] tracking-[-0.025em] text-fg-hi sm:text-[54px] lg:text-[64px] xl:text-[72px]">
@@ -62,7 +62,7 @@ export function AboutHero() {
           <div
             aria-hidden
             className="pointer-events-none absolute -inset-10 -z-10 rounded-full"
-            style={{ background: "radial-gradient(circle, rgba(51, 240, 170, 0.16) 0%, transparent 65%)" }}
+            style={{ background: "radial-gradient(circle, rgb(var(--vp-glow) / 0.16) 0%, transparent 65%)" }}
           />
           <BrandLockup size={420} priority className="shadow-[0_40px_90px_-30px_rgba(0,0,0,0.9)]" />
         </div>

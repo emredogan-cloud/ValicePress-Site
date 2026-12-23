@@ -37,7 +37,7 @@ export function OrderHero({
         {/* LEFT — copy + info row */}
         <div className="relative z-10 pt-2 text-center sm:pt-6 lg:text-left">
           {/* Eyebrow */}
-          <p className="text-[12px] lg:text-[11px] font-semibold uppercase tracking-[0.3em] text-emerald-bright">
+          <p className="text-[12px] lg:text-[11px] font-semibold uppercase tracking-[0.3em] text-glow">
             Order confirmed
           </p>
 
@@ -48,12 +48,12 @@ export function OrderHero({
               className="absolute h-6 w-6 rounded-full opacity-60"
               style={{
                 background:
-                  "radial-gradient(circle, rgba(51, 240, 170, 0.7) 0%, transparent 70%)",
+                  "radial-gradient(circle, rgb(var(--vp-glow) / 0.7) 0%, transparent 70%)",
               }}
             />
             <span
               aria-hidden
-              className="catalog-diamond block h-2 w-2 rounded-[1px] bg-emerald-bright"
+              className="catalog-diamond block h-2 w-2 rounded-[1px] bg-glow"
               style={{ transform: "rotate(45deg)" }}
             />
           </div>
@@ -79,12 +79,12 @@ export function OrderHero({
             </p>
 
             <span
-              className="inline-flex items-center gap-2 rounded-full border border-emerald-bright/30 bg-emerald-bright/8 px-4 py-1.5 text-sm font-semibold tracking-tight text-emerald-bright shadow-[0_0_14px_-2px_rgba(51,240,170,0.4)]"
+              className="inline-flex items-center gap-2 rounded-full border border-glow/30 bg-glow/8 px-4 py-1.5 text-sm font-semibold tracking-tight text-glow shadow-[0_0_14px_-2px_rgb(var(--vp-glow)/0.4)]"
               aria-label={`Total paid ${totalLabel}`}
             >
               <span
                 aria-hidden
-                className="h-1.5 w-1.5 rounded-full bg-emerald-bright shadow-[0_0_6px_#33f0aa]"
+                className="h-1.5 w-1.5 rounded-full bg-glow shadow-[0_0_6px_rgb(var(--vp-glow))]"
               />
               Total paid{" "}
               <span className="tabular-nums text-fg-hi">{totalLabel}</span>
@@ -94,10 +94,10 @@ export function OrderHero({
 
         {/* RIGHT — atmospheric scene. Bleeds toward the right edge on
             desktop; collapses to a 5:3 strip above the text on mobile. */}
-        <div className="relative -mr-4 aspect-[5/3] w-full overflow-hidden rounded-l-[32px] border border-white/[0.06] sm:-mr-6 lg:mr-0 lg:aspect-[4/3] lg:rounded-[24px]">
+        <div className="relative -mr-4 aspect-[5/3] w-full overflow-hidden rounded-l-[32px] border border-ink/[0.06] sm:-mr-6 lg:mr-0 lg:aspect-[4/3] lg:rounded-[24px]">
           <div
             aria-hidden
-            className="pointer-events-none absolute inset-x-0 top-0 z-20 h-px bg-gradient-to-r from-transparent via-emerald-bright/40 to-transparent"
+            className="pointer-events-none absolute inset-x-0 top-0 z-20 h-px bg-gradient-to-r from-transparent via-glow/40 to-transparent"
           />
           <AssetImage
             src="/images/order/order_lantern_scene.webp"

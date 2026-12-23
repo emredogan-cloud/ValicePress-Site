@@ -14,6 +14,7 @@ import { ManifestoStrip } from "@/components/about/manifesto-strip";
 import { NextStepsGrid } from "@/components/about/next-steps-grid";
 import { CinematicHeader } from "@/components/home/cinematic-header";
 import { HomeFooter } from "@/components/home/home-footer";
+import { BrandFilmSection } from "@/components/home/brand-film-section";
 import { RevealOnScroll } from "@/components/home/reveal-on-scroll";
 import {
   getAuthorPageBySlug,
@@ -92,6 +93,14 @@ export default async function AboutPage() {
             <AboutStandard />
           </RevealOnScroll>
 
+        </div>
+
+        {/* Who makes the books, moving. Full-bleed, so it stands between two halves of the column. */}
+        <div className="mt-24 sm:mt-32">
+          <BrandFilmSection page="about" />
+        </div>
+
+        <div className="mx-auto max-w-[1320px] px-4 sm:px-6">
           <RevealOnScroll className="mt-24 sm:mt-32">
             <AboutFeatured books={featured} total={published.length} />
           </RevealOnScroll>

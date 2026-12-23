@@ -26,7 +26,7 @@ export function OrderSummaryCard({
     <article className="home-glass relative overflow-hidden rounded-[24px] p-6">
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-emerald-bright/40 to-transparent"
+        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-glow/40 to-transparent"
       />
 
       <header>
@@ -40,12 +40,12 @@ export function OrderSummaryCard({
         <Row label="Tax" value={formatPrice(taxCents, currency)} />
       </dl>
 
-      <div className="mt-5 border-t border-white/[0.06] pt-5">
+      <div className="mt-5 border-t border-ink/[0.06] pt-5">
         <dl className="flex items-baseline justify-between gap-3">
           <dt className="text-[12px] lg:text-[11px] font-semibold uppercase tracking-[0.18em] text-fg-mid">
             Total paid
           </dt>
-          <dd className="font-serif text-[22px] font-medium tabular-nums text-emerald-bright">
+          <dd className="font-serif text-[22px] font-medium tabular-nums text-glow">
             {formatPrice(totalCents, currency)}
           </dd>
         </dl>

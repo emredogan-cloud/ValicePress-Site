@@ -21,7 +21,7 @@ export function OrdersHero({ count }: { count: number }) {
       <div className="grid items-stretch gap-8 lg:grid-cols-[minmax(0,_1fr)_minmax(0,_40%)] lg:gap-12">
         {/* LEFT — editorial */}
         <div className="relative z-10">
-          <p className="text-[12px] lg:text-[11px] font-semibold uppercase tracking-[0.3em] text-emerald-bright">
+          <p className="text-[12px] lg:text-[11px] font-semibold uppercase tracking-[0.3em] text-glow">
             Account / Orders
           </p>
 
@@ -32,12 +32,12 @@ export function OrdersHero({ count }: { count: number }) {
               className="absolute h-6 w-6 rounded-full opacity-60"
               style={{
                 background:
-                  "radial-gradient(circle, rgba(51, 240, 170, 0.7) 0%, transparent 70%)",
+                  "radial-gradient(circle, rgb(var(--vp-glow) / 0.7) 0%, transparent 70%)",
               }}
             />
             <span
               aria-hidden
-              className="catalog-diamond block h-2 w-2 rounded-[1px] bg-emerald-bright"
+              className="catalog-diamond block h-2 w-2 rounded-[1px] bg-glow"
               style={{ transform: "rotate(45deg)" }}
             />
           </div>
@@ -52,8 +52,8 @@ export function OrdersHero({ count }: { count: number }) {
           </p>
 
           {/* Count chip */}
-          <span className="mt-6 inline-flex items-center gap-2 rounded-full border border-white/[0.1] bg-white/[0.03] px-3.5 py-1.5 text-xs tracking-tight text-fg-mid">
-            <Receipt aria-hidden className="h-3.5 w-3.5 text-emerald-bright" strokeWidth={1.8} />
+          <span className="mt-6 inline-flex items-center gap-2 rounded-full border border-ink/[0.1] bg-ink/[0.03] px-3.5 py-1.5 text-xs tracking-tight text-fg-mid">
+            <Receipt aria-hidden className="h-3.5 w-3.5 text-glow" strokeWidth={1.8} />
             {count === 0
               ? "No orders yet"
               : `${count} ${count === 1 ? "order" : "orders"} in your history`}
@@ -61,10 +61,10 @@ export function OrdersHero({ count }: { count: number }) {
         </div>
 
         {/* RIGHT — atmospheric scene */}
-        <div className="relative -mr-4 aspect-[5/3] w-full overflow-hidden rounded-l-[28px] border border-white/[0.06] sm:-mr-6 lg:mr-0 lg:aspect-auto lg:min-h-[260px] lg:rounded-[24px]">
+        <div className="relative -mr-4 aspect-[5/3] w-full overflow-hidden rounded-l-[28px] border border-ink/[0.06] sm:-mr-6 lg:mr-0 lg:aspect-auto lg:min-h-[260px] lg:rounded-[24px]">
           <div
             aria-hidden
-            className="pointer-events-none absolute inset-x-0 top-0 z-20 h-px bg-gradient-to-r from-transparent via-emerald-bright/40 to-transparent"
+            className="pointer-events-none absolute inset-x-0 top-0 z-20 h-px bg-gradient-to-r from-transparent via-glow/40 to-transparent"
           />
           <AssetImage
             src="/images/order/order_lantern_scene.webp"

@@ -25,7 +25,7 @@ export function CardFormatChips({ badges, className = "" }: { badges: ReadonlyAr
       {chips.map((b) => (
         <li
           key={b.label}
-          className="inline-flex h-6 items-center whitespace-nowrap rounded-full border border-emerald-bright/25 bg-emerald-bright/[0.08] px-2 text-[10.5px] font-medium leading-none tracking-[0.02em] text-emerald-bright/90"
+          className="inline-flex h-6 items-center whitespace-nowrap rounded-full border border-glow/25 bg-glow/[0.08] px-2 text-[10.5px] font-medium leading-none tracking-[0.02em] text-glow/90"
         >
           <span className="sr-only">{b.label}</span>
           {b.compact === b.label ? (

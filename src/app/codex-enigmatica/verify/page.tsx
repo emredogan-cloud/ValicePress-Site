@@ -51,16 +51,16 @@ export default function CodexVerifyPage() {
         aria-label="Breadcrumb"
         className="text-[12px] lg:text-[11px] uppercase tracking-[0.2em] text-fg-soft"
       >
-        <Link href="/" className="transition-colors hover:text-emerald-bright">
+        <Link href="/" className="transition-colors hover:text-glow">
           Home
         </Link>
-        <span aria-hidden className="mx-2 text-emerald-bright">
+        <span aria-hidden className="mx-2 text-glow">
           /
         </span>
         <span className="text-fg-hi">Codex Enigmatica</span>
       </nav>
 
-      <p className="mt-10 text-[12px] lg:text-[11px] font-semibold uppercase tracking-[0.3em] text-emerald-bright">
+      <p className="mt-10 text-[12px] lg:text-[11px] font-semibold uppercase tracking-[0.3em] text-glow">
         Verification
       </p>
 
@@ -71,12 +71,12 @@ export default function CodexVerifyPage() {
           className="absolute h-6 w-6 rounded-full opacity-60"
           style={{
             background:
-              "radial-gradient(circle, rgba(51, 240, 170, 0.7) 0%, transparent 70%)",
+              "radial-gradient(circle, rgb(var(--vp-glow) / 0.7) 0%, transparent 70%)",
           }}
         />
         <span
           aria-hidden
-          className="catalog-diamond block h-2 w-2 rounded-[1px] bg-[#33f0aa]"
+          className="catalog-diamond block h-2 w-2 rounded-[1px] bg-glow"
           style={{ transform: "rotate(45deg)" }}
         />
       </div>
@@ -106,7 +106,7 @@ export default function CodexVerifyPage() {
         with different answers will need its own route rather than
         silently breaking every printed first edition.
       */}
-      <div className="mt-10 sm:mt-16 border-t border-white/[0.06] pt-8">
+      <div className="mt-10 sm:mt-16 border-t border-ink/[0.06] pt-8">
         <p className="text-[12px] lg:text-[11px] font-medium uppercase tracking-[0.25em] text-fg-soft">
           Edition
         </p>
@@ -131,19 +131,19 @@ export default function CodexVerifyPage() {
       <div className="mt-12 flex flex-wrap gap-x-6 gap-y-3 text-sm">
         <Link
           href="/books"
-          className="text-fg-mid transition-colors hover:text-emerald-bright"
+          className="text-fg-mid transition-colors hover:text-glow"
         >
           Browse the catalogue →
         </Link>
         <Link
           href="/privacy"
-          className="text-fg-soft transition-colors hover:text-emerald-bright"
+          className="text-fg-soft transition-colors hover:text-glow"
         >
           Privacy
         </Link>
         <a
           href="mailto:emre30283@gmail.com?subject=Codex%20Enigmatica"
-          className="text-fg-soft transition-colors hover:text-emerald-bright"
+          className="text-fg-soft transition-colors hover:text-glow"
         >
           Contact the publisher
         </a>

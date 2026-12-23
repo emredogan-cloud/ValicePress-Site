@@ -38,9 +38,9 @@ export function SocialLinks({
                 href={l.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="home-glass home-card-hover flex items-center gap-4 rounded-[16px] p-4 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-bright"
+                className="home-glass home-card-hover flex items-center gap-4 rounded-[16px] p-4 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-glow"
               >
-                <span aria-hidden className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-white/[0.1] bg-white/[0.03] text-emerald-bright">
+                <span aria-hidden className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-ink/[0.1] bg-ink/[0.03] text-glow">
                   <Icon className="h-5 w-5" />
                 </span>
                 <span className="min-w-0">
@@ -67,7 +67,7 @@ export function SocialLinks({
               aria-label={`Valice Press on ${l.label} (opens in a new tab)`}
               target="_blank"
               rel="noopener noreferrer"
-              className={`flex ${itemClassName} items-center justify-center rounded-full text-fg-soft transition-colors hover:bg-white/[0.06] hover:text-emerald-bright focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-bright`}
+              className={`flex ${itemClassName} items-center justify-center rounded-full text-fg-soft transition-colors hover:bg-ink/[0.08] hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-glow`}
             >
               <Icon className={iconClassName} />
             </a>

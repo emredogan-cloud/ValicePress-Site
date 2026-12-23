@@ -39,11 +39,11 @@ export function ArticleImage({
   alt?: string;
 }) {
   return (
-    <div className="relative h-full w-full overflow-hidden rounded-[22px] border border-white/[0.08] shadow-[0_24px_56px_-20px_rgba(0,0,0,0.7),0_0_0_1px_rgba(255,255,255,0.04)_inset]">
+    <div className="relative h-full w-full overflow-hidden rounded-[22px] border border-ink/[0.08] shadow-[0_24px_56px_-20px_rgba(0,0,0,0.7),0_0_0_1px_rgba(255,255,255,0.04)_inset]">
       {/* Emerald edge glow — subtle top-light wash */}
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-x-0 top-0 z-20 h-px bg-gradient-to-r from-transparent via-[#33f0aa]/30 to-transparent"
+        className="pointer-events-none absolute inset-x-0 top-0 z-20 h-px bg-gradient-to-r from-transparent via-glow/30 to-transparent"
       />
 
       {/* The real image, or the procedural scene when the post has none —
@@ -223,7 +223,7 @@ function EmeraldPortalScene() {
         className="absolute left-1/2 top-[55%] h-[380px] w-[380px] -translate-x-1/2 -translate-y-1/2 rounded-full"
         style={{
           background:
-            "radial-gradient(circle, rgba(51, 240, 170, 0.55) 0%, rgba(22, 199, 132, 0.22) 30%, transparent 65%)",
+            "radial-gradient(circle, rgb(var(--vp-glow) / 0.55) 0%, rgb(var(--vp-glow-deep) / 0.22) 30%, transparent 65%)",
         }}
       />
 
@@ -232,10 +232,10 @@ function EmeraldPortalScene() {
         className="absolute left-1/2 top-1/2 h-[68%] w-[42%] -translate-x-1/2 -translate-y-1/2"
         style={{
           background:
-            "linear-gradient(180deg, rgba(51, 240, 170, 0.95) 0%, rgba(22, 199, 132, 0.85) 60%, rgba(8, 60, 38, 0.6) 100%)",
+            "linear-gradient(180deg, rgb(var(--vp-glow) / 0.95) 0%, rgb(var(--vp-glow-deep) / 0.85) 60%, rgba(8, 60, 38, 0.6) 100%)",
           borderRadius: "50% 50% 8px 8px / 28% 28% 8px 8px",
           boxShadow:
-            "0 0 60px 12px rgba(51, 240, 170, 0.5), inset 0 -20px 40px rgba(0,0,0,0.4)",
+            "0 0 60px 12px rgb(var(--vp-glow) / 0.5), inset 0 -20px 40px rgba(0,0,0,0.4)",
         }}
       />
 
@@ -245,7 +245,7 @@ function EmeraldPortalScene() {
         className="absolute bottom-[12%] left-1/2 h-[30px] w-[60%] -translate-x-1/2 rounded-full"
         style={{
           background:
-            "radial-gradient(ellipse, rgba(51,240,170,0.4) 0%, transparent 70%)",
+            "radial-gradient(ellipse, rgb(var(--vp-glow)/0.4) 0%, transparent 70%)",
           filter: "blur(8px)",
         }}
       />

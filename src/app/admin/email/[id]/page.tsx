@@ -39,7 +39,7 @@ export default async function AdminContactPage({ params }: { params: Promise<{ i
     return (
       <div>
         <BackLink />
-        <p role="alert" data-state={stat.state} className="mt-8 rounded-2xl border border-white/[0.08] p-6 text-sm text-fg-mid">
+        <p role="alert" data-state={stat.state} className="mt-8 rounded-2xl border border-ink/[0.08] p-6 text-sm text-fg-mid">
           {stat.state === "unavailable" ? stat.reason : stat.message}
         </p>
       </div>
@@ -62,7 +62,7 @@ export default async function AdminContactPage({ params }: { params: Promise<{ i
         </AdminPageHeader>
       </div>
 
-      <dl className="mt-8 grid gap-x-8 gap-y-4 rounded-2xl border border-white/[0.06] bg-white/[0.02] p-5 text-[13px] sm:grid-cols-2 lg:grid-cols-3">
+      <dl className="mt-8 grid gap-x-8 gap-y-4 rounded-2xl border border-ink/[0.06] bg-ink/[0.02] p-5 text-[13px] sm:grid-cols-2 lg:grid-cols-3">
         <Fact label="Consent" value={c.marketingConsent.replace(/_/g, " ")} />
         <Fact label="Evidence" value={c.consentSource ?? (c.marketingConsent === "opted_in" ? "no evidence recorded" : "—")} />
         <Fact label="Consent recorded" value={when(c.consentAt)} />
@@ -91,7 +91,7 @@ export default async function AdminContactPage({ params }: { params: Promise<{ i
         </div>
       </section>
 
-      <section aria-labelledby="delete-heading" className="mt-12 border-t border-white/[0.06] pt-8">
+      <section aria-labelledby="delete-heading" className="mt-12 border-t border-ink/[0.06] pt-8">
         <h2 id="delete-heading" className="font-serif text-[22px] text-fg-hi">
           Delete
         </h2>

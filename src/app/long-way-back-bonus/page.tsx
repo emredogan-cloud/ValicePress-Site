@@ -131,7 +131,7 @@ export default function LongWayBackBonusPage() {
                 takes Sam to see the ocean in January.
               </p>
 
-              <div className="mt-6 border-t border-white/[0.07] pt-5">
+              <div className="mt-6 border-t border-ink/[0.07] pt-5">
                 <p className="text-[0.66rem] font-semibold uppercase tracking-[0.22em] text-[var(--bonus-accent)]">
                   Free bonus
                 </p>
@@ -163,7 +163,7 @@ export default function LongWayBackBonusPage() {
                     books. Unsubscribe any time. See our{" "}
                     <Link
                       href="/privacy"
-                      className="underline decoration-white/25 underline-offset-2 transition-colors hover:text-fg-soft"
+                      className="underline decoration-ink/25 underline-offset-2 transition-colors hover:text-fg-soft"
                     >
                       privacy policy
                     </Link>
@@ -173,7 +173,7 @@ export default function LongWayBackBonusPage() {
               ) : (
                 <div
                   role="status"
-                  className="mt-7 rounded-lg border border-white/[0.08] bg-white/[0.03] px-5 py-4"
+                  className="mt-7 rounded-lg border border-ink/[0.08] bg-ink/[0.03] px-5 py-4"
                 >
                   <p className="text-[0.95rem] text-fg-hi">
                     The download for <em>The Ocean</em> opens soon.
@@ -183,7 +183,7 @@ export default function LongWayBackBonusPage() {
                     bonus,{" "}
                     <Link
                       href="/bonus"
-                      className="underline decoration-white/25 underline-offset-2 transition-colors hover:text-fg-soft"
+                      className="underline decoration-ink/25 underline-offset-2 transition-colors hover:text-fg-soft"
                     >
                       The First Frost
                     </Link>

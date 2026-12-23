@@ -83,7 +83,7 @@ export function AccountSidebar({ active }: { active: AccountNavKey }) {
       >
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-emerald-bright/40 to-transparent"
+          className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-glow/40 to-transparent"
         />
 
         <p className="mb-3 px-3 pt-2 text-[12px] lg:text-[10px] font-semibold uppercase tracking-[0.3em] text-fg-soft">
@@ -125,7 +125,7 @@ function SidebarItem({ item, active }: { item: NavItem; active: boolean }) {
         className="flex w-full cursor-not-allowed items-center gap-3 rounded-[14px] px-3 py-2.5 text-sm text-fg-fade"
       >
         {inner}
-        <span className="rounded-full border border-white/[0.08] bg-white/[0.03] px-2 py-0.5 text-[12px] lg:text-[9px] font-semibold uppercase tracking-[0.18em] text-fg-soft">
+        <span className="rounded-full border border-ink/[0.08] bg-ink/[0.03] px-2 py-0.5 text-[12px] lg:text-[9px] font-semibold uppercase tracking-[0.18em] text-fg-soft">
           Soon
         </span>
       </button>
@@ -134,8 +134,8 @@ function SidebarItem({ item, active }: { item: NavItem; active: boolean }) {
 
   const className = `group flex w-full items-center gap-3 rounded-[14px] px-3 py-2.5 text-sm transition-all duration-300 ${
     active
-      ? "bg-gradient-to-b from-[#0e3a28] to-[#0a2c1f] text-emerald-bright shadow-[inset_0_1px_0_rgba(51,240,170,0.15),0_0_14px_-2px_rgba(51,240,170,0.35)]"
-      : "text-fg-mid hover:translate-x-0.5 hover:bg-white/[0.03] hover:text-fg-hi"
+      ? "bg-gradient-to-b from-panel-hi to-panel-hi text-glow shadow-[inset_0_1px_0_rgb(var(--vp-glow)/0.15),0_0_14px_-2px_rgb(var(--vp-glow)/0.35)]"
+      : "text-fg-mid hover:translate-x-0.5 hover:bg-ink/[0.03] hover:text-fg-hi"
   }`;
 
   return (
@@ -148,7 +148,7 @@ function SidebarItem({ item, active }: { item: NavItem; active: boolean }) {
       {active && (
         <span
           aria-hidden
-          className="h-1.5 w-1.5 rounded-full bg-emerald-bright shadow-[0_0_8px_#33f0aa]"
+          className="h-1.5 w-1.5 rounded-full bg-glow shadow-[0_0_8px_rgb(var(--vp-glow))]"
         />
       )}
     </Link>

@@ -95,20 +95,20 @@ export function CategorySidebar({
       <div className="home-glass relative overflow-hidden rounded-[24px] p-6">
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#33f0aa]/35 to-transparent"
+          className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-glow/35 to-transparent"
         />
         <header className="flex items-center gap-2.5">
-          <span className="flex h-7 w-7 items-center justify-center rounded-lg border border-[#16c784]/30 bg-[#16c784]/10 text-[#33f0aa] shadow-[0_0_10px_-2px_rgba(51,240,170,0.4)]">
+          <span className="flex h-7 w-7 items-center justify-center rounded-lg border border-glow-deep/30 bg-glow-deep/10 text-glow shadow-[0_0_10px_-2px_rgb(var(--vp-glow)/0.4)]">
             <Info aria-hidden className="h-3.5 w-3.5" strokeWidth={2.2} />
           </span>
-          <h2 className="text-[12px] lg:text-[11px] font-semibold uppercase tracking-[0.18em] text-[#88918a]">
+          <h2 className="text-[12px] lg:text-[11px] font-semibold uppercase tracking-[0.18em] text-fg-soft">
             About this category
           </h2>
         </header>
 
-        <p className="mt-4 text-sm leading-relaxed text-[#a7a7a0]">{about}</p>
+        <p className="mt-4 text-sm leading-relaxed text-fg-mid">{about}</p>
 
-        <p className="mt-6 text-[12px] lg:text-[10px] font-semibold uppercase tracking-[0.18em] text-[#88918a]">
+        <p className="mt-6 text-[12px] lg:text-[10px] font-semibold uppercase tracking-[0.18em] text-fg-soft">
           Popular topics
         </p>
         <ul className="mt-3 flex flex-wrap gap-2">
@@ -116,7 +116,7 @@ export function CategorySidebar({
             <li key={topic}>
               <button
                 type="button"
-                className="rounded-full border border-white/[0.08] bg-white/[0.03] px-3 py-1 text-xs text-[#a7a7a0] transition-all hover:-translate-y-0.5 hover:border-[#33f0aa]/30 hover:bg-[#33f0aa]/8 hover:text-[#e6e6e0] hover:shadow-[0_8px_18px_-6px_rgba(51,240,170,0.3)]"
+                className="rounded-full border border-ink/[0.08] bg-ink/[0.03] px-3 py-1 text-xs text-fg-mid transition-all hover:-translate-y-0.5 hover:border-glow/30 hover:bg-glow/8 hover:text-fg-hi hover:shadow-[0_8px_18px_-6px_rgb(var(--vp-glow)/0.3)]"
               >
                 {topic}
               </button>
@@ -129,28 +129,28 @@ export function CategorySidebar({
       <div className="home-glass relative overflow-hidden rounded-[24px] p-6">
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#33f0aa]/35 to-transparent"
+          className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-glow/35 to-transparent"
         />
         <header className="flex items-center gap-2.5">
-          <span className="flex h-7 w-7 items-center justify-center rounded-lg border border-[#16c784]/30 bg-[#16c784]/10 text-[#33f0aa] shadow-[0_0_10px_-2px_rgba(51,240,170,0.4)]">
+          <span className="flex h-7 w-7 items-center justify-center rounded-lg border border-glow-deep/30 bg-glow-deep/10 text-glow shadow-[0_0_10px_-2px_rgb(var(--vp-glow)/0.4)]">
             <Mail aria-hidden className="h-3.5 w-3.5" strokeWidth={2} />
           </span>
-          <h2 className="text-[12px] lg:text-[11px] font-semibold uppercase tracking-[0.18em] text-[#88918a]">
+          <h2 className="text-[12px] lg:text-[11px] font-semibold uppercase tracking-[0.18em] text-fg-soft">
             Newsletter
           </h2>
         </header>
 
-        <p className="mt-4 font-serif text-[18px] font-medium leading-tight text-[#e6e6e0]">
+        <p className="mt-4 font-serif text-[18px] font-medium leading-tight text-fg-hi">
           Get new guides in your inbox
         </p>
-        <p className="mt-2 text-xs leading-relaxed text-[#88918a]">
+        <p className="mt-2 text-xs leading-relaxed text-fg-soft">
           Subscribe to follow our reading guides and book recommendations.
         </p>
 
         {status.state === "ok" ? (
           <p
             role="status"
-            className="mt-5 inline-block rounded-full border border-[#33f0aa]/30 bg-[#33f0aa]/10 px-4 py-2 text-xs text-[#33f0aa]"
+            className="mt-5 inline-block rounded-full border border-glow/30 bg-glow/10 px-4 py-2 text-xs text-glow"
           >
             Thanks — you&apos;ll hear from us soon.
           </p>
@@ -166,7 +166,7 @@ export function CategorySidebar({
               placeholder="you@example.com"
               value={email}
               onChange={(e) => setEmail(e.currentTarget.value)}
-              className="h-10 w-full rounded-full border border-white/[0.08] bg-white/[0.03] px-4 text-xs text-[#e6e6e0] placeholder:text-[#5d675f] focus:border-[#33f0aa]/40 focus:outline-none focus:ring-2 focus:ring-[#33f0aa]/20"
+              className="h-10 w-full rounded-full border border-ink/[0.08] bg-ink/[0.03] px-4 text-xs text-fg-hi placeholder:text-fg-fade focus:border-glow/40 focus:outline-none focus:ring-2 focus:ring-glow/20"
             />
             <button
               type="submit"

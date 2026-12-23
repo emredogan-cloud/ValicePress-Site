@@ -60,11 +60,11 @@ export function WhatHappensNextStrip() {
             >
               <div
                 aria-hidden
-                className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-emerald-bright/30 to-transparent"
+                className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-glow/30 to-transparent"
               />
 
               {/* Step number — small, calm */}
-              <p className="text-[12px] lg:text-[10px] font-semibold uppercase tracking-[0.2em] text-emerald-bright">
+              <p className="text-[12px] lg:text-[10px] font-semibold uppercase tracking-[0.2em] text-glow">
                 Step {i + 1}
               </p>
 

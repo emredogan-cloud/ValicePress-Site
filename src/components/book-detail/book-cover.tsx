@@ -73,22 +73,22 @@ export function BookCover({
         className="absolute -bottom-6 left-1/2 h-12 w-[80%] -translate-x-1/2 rounded-full opacity-60 blur-xl"
         style={{
           background:
-            "radial-gradient(ellipse, rgba(22,199,132,0.35) 0%, transparent 65%)",
+            "radial-gradient(ellipse, rgb(var(--vp-glow-deep)/0.35) 0%, transparent 65%)",
         }}
       />
 
       <div
         data-cover-key={coverKey || undefined}
-        className="relative aspect-[2/3] w-full overflow-hidden rounded-[20px] border border-white/[0.08]"
+        className="relative aspect-[2/3] w-full overflow-hidden rounded-[20px] border border-ink/[0.08]"
         style={{
           boxShadow:
-            "0 28px 60px -22px rgba(0,0,0,0.85), inset 0 0 0 1px rgba(51,240,170,0.06), 0 0 36px -14px rgba(22,199,132,0.4)",
+            "0 28px 60px -22px rgba(0,0,0,0.85), inset 0 0 0 1px rgb(var(--vp-glow)/0.06), 0 0 36px -14px rgb(var(--vp-glow-deep)/0.4)",
         }}
       >
         {/* Top emerald edge — same accent every cinematic frame uses */}
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-x-0 top-0 z-20 h-px bg-gradient-to-r from-transparent via-[#33f0aa]/40 to-transparent"
+          className="pointer-events-none absolute inset-x-0 top-0 z-20 h-px bg-gradient-to-r from-transparent via-glow/40 to-transparent"
         />
 
         {src ? (
@@ -102,7 +102,7 @@ export function BookCover({
                this route, fetched ~1.7x larger than required. */
             sizes={sizes}
             priority={priority}
-            className={coverFit(src) === "contain" ? "object-contain bg-[#0a1410]" : "object-cover"}
+            className={coverFit(src) === "contain" ? "object-contain bg-surface" : "object-cover"}
           />
         ) : (
           <CinematicCoverPlaceholder title={title} />
@@ -123,7 +123,7 @@ function CinematicCoverPlaceholder({ title }: { title: string }) {
       className="absolute inset-0"
       style={{
         background:
-          "linear-gradient(160deg, #14241a 0%, #07110b 60%, #050a08 100%)",
+          "linear-gradient(160deg, rgb(var(--vp-panel-hi)) 0%, rgb(var(--vp-surface-low)) 60%, rgb(var(--vp-ground-deep)) 100%)",
       }}
     >
       {/* Soft top-right emerald bloom */}
@@ -132,7 +132,7 @@ function CinematicCoverPlaceholder({ title }: { title: string }) {
         className="absolute -right-10 -top-10 h-40 w-40 rounded-full opacity-50"
         style={{
           background:
-            "radial-gradient(circle, rgba(51,240,170,0.4) 0%, transparent 70%)",
+            "radial-gradient(circle, rgb(var(--vp-glow)/0.4) 0%, transparent 70%)",
         }}
       />
       <div className="absolute inset-0 flex flex-col justify-between p-6">

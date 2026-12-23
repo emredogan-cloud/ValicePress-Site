@@ -41,7 +41,11 @@ const IMAGE_RE = /\.(webp|png|jpe?g|svg|avif)$/i;
 // public/images/studio/ is described by src/content/studio.json (written by scripts/studio/build-studio-data.mjs,
 // with each picture's measured size), and only /studio reads it. As manifest rows it would be ~150 more entries in
 // every client bundle that imports this manifest, for pages that never show them.
+//
+// public/images/home/ is the home page's own scene and cut-outs, named by src/components/home/ledge
+// (made by scripts/home/build-ledge-media.mjs); `ledge.test.tsx` checks that every one exists.
 const UNLISTED_DIRS = new Set([
+  join(IMAGES_DIR, "home"),
   join(IMAGES_DIR, "books", "w128"),
   join(IMAGES_DIR, "books", "w256"),
   join(IMAGES_DIR, "studio"),

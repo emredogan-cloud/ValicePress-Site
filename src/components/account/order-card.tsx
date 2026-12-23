@@ -46,10 +46,10 @@ const STATUS_CONFIG: Record<OrderStatus, StatusStyle> = {
   paid: {
     label: "Completed",
     line: "All items available in your library.",
-    border: "border-emerald-bright/30",
-    bg: "bg-emerald-bright/8",
-    text: "text-emerald-bright",
-    dot: "bg-[#33f0aa] shadow-[0_0_6px_#33f0aa]",
+    border: "border-glow/30",
+    bg: "bg-glow/8",
+    text: "text-glow",
+    dot: "bg-glow shadow-[0_0_6px_rgb(var(--vp-glow))]",
   },
   pending: {
     label: "Processing",
@@ -70,10 +70,10 @@ const STATUS_CONFIG: Record<OrderStatus, StatusStyle> = {
   refunded: {
     label: "Refunded",
     line: "This order was refunded.",
-    border: "border-white/[0.14]",
-    bg: "bg-white/[0.04]",
+    border: "border-ink/[0.14]",
+    bg: "bg-ink/[0.04]",
     text: "text-fg-mid",
-    dot: "bg-[#a7a7a0]",
+    dot: "bg-fg-mid",
   },
 };
 
@@ -84,13 +84,13 @@ export function OrderCard({ order }: { order: UserOrderSummary }) {
   return (
     <Link
       href={`/order/${order.id}`}
-      className="group block rounded-[24px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-bright/50"
+      className="group block rounded-[24px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-glow/50"
     >
       <article className="home-glass home-card-hover relative overflow-hidden rounded-[24px] p-5 sm:p-6">
         {/* Top emerald edge line */}
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-emerald-bright/30 to-transparent"
+          className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-glow/30 to-transparent"
         />
 
         <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:gap-6">
@@ -132,7 +132,7 @@ export function OrderCard({ order }: { order: UserOrderSummary }) {
               {formatPrice(order.totalCents, order.currency)}
             </p>
 
-            <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.12em] text-emerald-bright transition-colors group-hover:text-fg-hi">
+            <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.12em] text-glow transition-colors group-hover:text-fg-hi">
               View details
               <ArrowRight
                 aria-hidden

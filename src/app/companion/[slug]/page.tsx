@@ -240,7 +240,7 @@ export default async function CompanionPage({
 
           <section
             aria-labelledby="about-material"
-            className="border-t border-white/8 pt-8"
+            className="border-t border-ink/8 pt-8"
           >
             <h2
               id="about-material"
@@ -252,7 +252,7 @@ export default async function CompanionPage({
               {companion.rightsNote}
             </p>
             <p className="mt-5 text-[14.5px]">
-              <Link href="/books" className="text-emerald-bright hover:underline">
+              <Link href="/books" className="text-glow hover:underline">
                 Browse the Valice Press catalogue
               </Link>
             </p>

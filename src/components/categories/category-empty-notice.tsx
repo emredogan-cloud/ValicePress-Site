@@ -17,7 +17,7 @@ export function CategoryEmptyNotice() {
       {/* Top emerald edge line */}
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-emerald-bright/45 to-transparent"
+        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-glow/45 to-transparent"
       />
       {/* Corner glow */}
       <div
@@ -25,11 +25,11 @@ export function CategoryEmptyNotice() {
         className="pointer-events-none absolute -left-12 -top-12 h-32 w-32 rounded-full"
         style={{
           background:
-            "radial-gradient(circle, rgba(51, 240, 170, 0.14) 0%, transparent 70%)",
+            "radial-gradient(circle, rgb(var(--vp-glow) / 0.14) 0%, transparent 70%)",
         }}
       />
 
-      <span className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl border border-emerald-deep/30 bg-emerald-deep/10 text-emerald-bright shadow-[0_0_14px_-3px_rgba(51,240,170,0.5)]">
+      <span className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl border border-glow-deep/30 bg-glow-deep/10 text-glow shadow-[0_0_14px_-3px_rgb(var(--vp-glow)/0.5)]">
         <Sparkles aria-hidden className="h-[18px] w-[18px]" strokeWidth={1.8} />
       </span>
 
@@ -39,7 +39,7 @@ export function CategoryEmptyNotice() {
         <span className="text-fg-soft">Check back soon, or </span>
         <Link
           href="/books"
-          className="font-medium text-emerald-bright underline decoration-emerald-bright/30 underline-offset-4 transition-colors hover:decoration-emerald-bright"
+          className="font-medium text-glow underline decoration-glow/30 underline-offset-4 transition-colors hover:decoration-glow"
         >
           browse all books
         </Link>

@@ -133,7 +133,11 @@ test.describe("keyboard — the Tab key reaches things, and each shows it has fo
 });
 
 test.describe("images — the pictures that were delivered at three times their size stay fixed", () => {
-  /** Delivered width of each next/image in `selector`, over the width the device needs for it. */
+  /**
+   * Delivered width of each next/image in `selector`, over the width the device needs for it. The static loader
+   * (src/lib/static-image-loader.ts) names a cover's copy by its folder (w128, w256, and thumb, which is 432 px wide);
+   * any other picture carries the width it was asked for as `?w=`.
+   */
   async function oversize(page: Page, selector: string): Promise<{ n: number; worst: number; detail: string }> {
     return page.evaluate((sel) => {
       const dpr = window.devicePixelRatio;
@@ -142,13 +146,14 @@ test.describe("images — the pictures that were delivered at three times their 
       let n = 0;
       for (const img of document.querySelectorAll<HTMLImageElement>(sel)) {
         const r = img.getBoundingClientRect();
-        const m = img.currentSrc.match(/[?&]w=(\d+)/);
-        if (!r.width || !m) continue;
+        const copy = img.currentSrc.match(/\/books\/(?:w(\d+)|thumb)\//);
+        const width = copy ? Number(copy[1] ?? 432) : Number(img.currentSrc.match(/[?&]w=(\d+)/)?.[1] ?? 0);
+        if (!r.width || !width) continue;
         n++;
-        const ratio = Number(m[1]) / (r.width * dpr);
+        const ratio = width / (r.width * dpr);
         if (ratio > worst) {
           worst = ratio;
-          detail = `${img.currentSrc.slice(-60)} drawn ${Math.round(r.width)}px @${dpr}x, w=${m[1]}`;
+          detail = `${img.currentSrc.slice(-60)} drawn ${Math.round(r.width)}px @${dpr}x, w=${width}`;
         }
       }
       return { n, worst, detail };

@@ -23,7 +23,7 @@ export function LibraryEmptyPanel() {
         {/* Top emerald edge line */}
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-x-0 top-0 z-30 h-px bg-gradient-to-r from-transparent via-[#33f0aa]/40 to-transparent"
+          className="pointer-events-none absolute inset-x-0 top-0 z-30 h-px bg-gradient-to-r from-transparent via-glow/40 to-transparent"
         />
 
         <div className="relative grid min-h-[280px] gap-0 lg:grid-cols-[1.1fr_1fr]">
@@ -97,7 +97,7 @@ function StackedBooksAndPlantScene() {
         className="absolute inset-0"
         style={{
           background:
-            "radial-gradient(ellipse at 30% 70%, #14241a 0%, #07110b 60%, #050a08 100%)",
+            "radial-gradient(ellipse at 30% 70%, rgb(var(--vp-panel-hi)) 0%, rgb(var(--vp-surface-low)) 60%, rgb(var(--vp-ground-deep)) 100%)",
         }}
       />
 
@@ -115,7 +115,7 @@ function StackedBooksAndPlantScene() {
         className="absolute left-[55%] top-[42%] h-[200px] w-[200px] -translate-x-1/2 rounded-full"
         style={{
           background:
-            "radial-gradient(circle, rgba(51, 240, 170, 0.35) 0%, transparent 65%)",
+            "radial-gradient(circle, rgb(var(--vp-glow) / 0.35) 0%, transparent 65%)",
         }}
       />
 
@@ -162,26 +162,26 @@ function StackedBooksAndPlantScene() {
         <path
           d="M 20 50 L 20 28"
           fill="none"
-          stroke="#33f0aa"
+          stroke="rgb(var(--vp-glow))"
           strokeWidth="1.2"
           strokeLinecap="round"
-          style={{ filter: "drop-shadow(0 0 6px #33f0aa) drop-shadow(0 0 12px #33f0aa80)" }}
+          style={{ filter: "drop-shadow(0 0 6px rgb(var(--vp-glow))) drop-shadow(0 0 12px rgb(var(--vp-glow)/0.5))" }}
         />
         <path
           d="M 20 36 C 14 34 10 28 12 24 C 17 26 21 30 20 36 Z"
           fill="none"
-          stroke="#33f0aa"
+          stroke="rgb(var(--vp-glow))"
           strokeWidth="1.2"
           strokeLinejoin="round"
-          style={{ filter: "drop-shadow(0 0 6px #33f0aa) drop-shadow(0 0 12px #33f0aa80)" }}
+          style={{ filter: "drop-shadow(0 0 6px rgb(var(--vp-glow))) drop-shadow(0 0 12px rgb(var(--vp-glow)/0.5))" }}
         />
         <path
           d="M 20 30 C 26 28 30 22 28 18 C 23 20 19 25 20 30 Z"
           fill="none"
-          stroke="#33f0aa"
+          stroke="rgb(var(--vp-glow))"
           strokeWidth="1.2"
           strokeLinejoin="round"
-          style={{ filter: "drop-shadow(0 0 6px #33f0aa) drop-shadow(0 0 12px #33f0aa80)" }}
+          style={{ filter: "drop-shadow(0 0 6px rgb(var(--vp-glow))) drop-shadow(0 0 12px rgb(var(--vp-glow)/0.5))" }}
         />
       </svg>
 

@@ -76,7 +76,7 @@ export function CampaignCountdown() {
             : "rgba(214, 178, 102, 0.35)",
           background: expiring
             ? "linear-gradient(135deg, rgba(48,30,8,0.85) 0%, rgba(16,26,21,0.85) 60%)"
-            : "linear-gradient(135deg, rgba(24,34,27,0.85) 0%, rgba(12,24,19,0.85) 60%)",
+            : "linear-gradient(135deg, rgba(24,34,27,0.85) 0%, rgb(var(--vp-panel)/0.85) 60%)",
           boxShadow: "inset 0 1px 0 rgba(255,255,255,0.05), 0 24px 48px -28px rgba(0,0,0,0.7)",
         }}
       >

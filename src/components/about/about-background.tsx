@@ -22,7 +22,7 @@ export function AboutBackground() {
         className="absolute -top-[260px] left-1/2 h-[680px] w-[1100px] -translate-x-1/2 rounded-full"
         style={{
           background:
-            "radial-gradient(ellipse, rgba(22, 199, 132, 0.12) 0%, rgba(22, 199, 132, 0.04) 38%, transparent 70%)",
+            "radial-gradient(ellipse, rgb(var(--vp-glow-deep) / 0.12) 0%, rgb(var(--vp-glow-deep) / 0.04) 38%, transparent 70%)",
           filter: "blur(12px)",
         }}
       />
@@ -32,7 +32,7 @@ export function AboutBackground() {
         className="absolute -right-[200px] top-[120px] h-[520px] w-[520px] rounded-full"
         style={{
           background:
-            "radial-gradient(circle, rgba(51, 240, 170, 0.07) 0%, rgba(94, 156, 245, 0.035) 38%, transparent 70%)",
+            "radial-gradient(circle, rgb(var(--vp-glow) / 0.07) 0%, rgba(94, 156, 245, 0.035) 38%, transparent 70%)",
           filter: "blur(16px)",
         }}
       />
@@ -42,7 +42,7 @@ export function AboutBackground() {
         className="absolute left-[-220px] top-[46%] h-[560px] w-[560px] rounded-full"
         style={{
           background:
-            "radial-gradient(circle, rgba(22, 199, 132, 0.07) 0%, transparent 62%)",
+            "radial-gradient(circle, rgb(var(--vp-glow-deep) / 0.07) 0%, transparent 62%)",
           filter: "blur(18px)",
         }}
       />
@@ -52,7 +52,7 @@ export function AboutBackground() {
         className="absolute -bottom-[240px] left-1/2 h-[520px] w-[1100px] -translate-x-1/2 rounded-full"
         style={{
           background:
-            "radial-gradient(ellipse, rgba(22, 199, 132, 0.08) 0%, transparent 60%)",
+            "radial-gradient(ellipse, rgb(var(--vp-glow-deep) / 0.08) 0%, transparent 60%)",
           filter: "blur(20px)",
         }}
       />
@@ -62,13 +62,13 @@ export function AboutBackground() {
         {DUST.map((d, i) => (
           <span
             key={i}
-            className="catalog-dust absolute h-[3px] w-[3px] rounded-full bg-emerald-bright"
+            className="catalog-dust absolute h-[3px] w-[3px] rounded-full bg-glow"
             style={
               {
                 left: d.left,
                 top: d.top,
                 animationDelay: `${d.delay}s`,
-                boxShadow: "0 0 6px rgba(51, 240, 170, 0.7)",
+                boxShadow: "0 0 6px rgb(var(--vp-glow) / 0.7)",
                 ["--dust-x" as string]: d.dustX,
               } as React.CSSProperties
             }

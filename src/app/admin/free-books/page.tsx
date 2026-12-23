@@ -96,7 +96,7 @@ export default async function FreeBookRequestsPage({
               aria-current={active ? "true" : undefined}
               className={[
                 "inline-flex min-h-11 items-center rounded-full border px-4 text-[12px] font-medium capitalize transition-colors",
-                active ? "border-emerald-bright/60 bg-emerald-bright/10 text-emerald-bright" : "border-white/10 text-fg-mid hover:border-white/25 hover:text-fg-hi",
+                active ? "border-glow/60 bg-glow/10 text-glow" : "border-ink/10 text-fg-mid hover:border-ink/25 hover:text-fg-hi",
               ].join(" ")}
             >
               {s} {count !== null && <span className="ml-1.5 tabular-nums opacity-70">{count}</span>}
@@ -114,25 +114,25 @@ export default async function FreeBookRequestsPage({
             name="q"
             defaultValue={q}
             placeholder="Email, book title or slug"
-            className="h-11 rounded-lg border border-white/[0.08] bg-white/[0.02] px-3 text-sm text-fg-hi placeholder:text-fg-fade focus:border-emerald-bright/40 focus:outline-none"
+            className="h-11 rounded-lg border border-ink/[0.08] bg-ink/[0.02] px-3 text-sm text-fg-hi placeholder:text-fg-fade focus:border-glow/40 focus:outline-none"
           />
         </label>
-        <button type="submit" className="h-11 rounded-lg bg-emerald-bright px-5 text-[13px] font-semibold text-[#03281b]">
+        <button type="submit" className="h-11 rounded-lg bg-glow px-5 text-[13px] font-semibold text-on-glow">
           Search
         </button>
         {q && (
-          <Link href={href({}).replace(/&?q=[^&]*/, "")} prefetch={false} className="inline-flex h-11 items-center rounded-lg border border-white/[0.1] px-4 text-[13px] text-fg-mid">
+          <Link href={href({}).replace(/&?q=[^&]*/, "")} prefetch={false} className="inline-flex h-11 items-center rounded-lg border border-ink/[0.1] px-4 text-[13px] text-fg-mid">
             Clear
           </Link>
         )}
       </form>
 
       {list.state !== "ok" ? (
-        <p role="alert" data-state={list.state} className="mt-8 rounded-2xl border border-white/[0.08] bg-white/[0.02] px-5 py-6 text-sm text-fg-mid">
+        <p role="alert" data-state={list.state} className="mt-8 rounded-2xl border border-ink/[0.08] bg-ink/[0.02] px-5 py-6 text-sm text-fg-mid">
           {list.state === "unavailable" ? list.reason : list.message}
         </p>
       ) : list.value.rows.length === 0 ? (
-        <p className="mt-10 rounded-2xl border border-white/8 bg-white/[0.02] px-5 py-8 text-center text-sm text-fg-mid">
+        <p className="mt-10 rounded-2xl border border-ink/8 bg-ink/[0.02] px-5 py-8 text-center text-sm text-fg-mid">
           No {filter === "all" ? "" : filter} requests{q ? ` matching “${q}”` : ""}.
         </p>
       ) : (
@@ -141,10 +141,10 @@ export default async function FreeBookRequestsPage({
             {list.value.total.toLocaleString("en-US")} {list.value.total === 1 ? "request" : "requests"}
             {list.value.rows.length < list.value.total ? ` · showing ${list.value.rows.length}` : ""}
           </p>
-          <div className="mt-3 overflow-x-auto rounded-2xl border border-white/8">
+          <div className="mt-3 overflow-x-auto rounded-2xl border border-ink/8">
             <table className="w-full min-w-[900px] text-left text-[13px]">
               <caption className="sr-only">Free-ebook requests</caption>
-              <thead className="bg-white/[0.03] text-[11px] uppercase tracking-[0.16em] text-fg-soft">
+              <thead className="bg-ink/[0.03] text-[11px] uppercase tracking-[0.16em] text-fg-soft">
                 <tr>
                   <Th>Requested</Th>
                   <Th>Email</Th>
@@ -178,7 +178,7 @@ function Pager({ pageNum, total, href }: { pageNum: number; total: number; href:
   return (
     <nav aria-label="Pages" className="mt-6 flex items-center gap-3 text-[13px]">
       {pageNum > 1 && (
-        <Link href={href(pageNum - 1)} prefetch={false} className="inline-flex h-11 items-center rounded-full border border-white/[0.12] px-5 text-fg-hi">
+        <Link href={href(pageNum - 1)} prefetch={false} className="inline-flex h-11 items-center rounded-full border border-ink/[0.12] px-5 text-fg-hi">
           Previous
         </Link>
       )}
@@ -186,7 +186,7 @@ function Pager({ pageNum, total, href }: { pageNum: number; total: number; href:
         Page {pageNum} of {pages}
       </span>
       {pageNum < pages && (
-        <Link href={href(pageNum + 1)} prefetch={false} className="inline-flex h-11 items-center rounded-full border border-white/[0.12] px-5 text-fg-hi">
+        <Link href={href(pageNum + 1)} prefetch={false} className="inline-flex h-11 items-center rounded-full border border-ink/[0.12] px-5 text-fg-hi">
           Next
         </Link>
       )}
@@ -200,14 +200,14 @@ function Th({ children }: { children: React.ReactNode }) {
 
 function Row({ r }: { r: AdminFreeBookRequest }) {
   return (
-    <tr className="border-t border-white/6 align-top">
+    <tr className="border-t border-ink/6 align-top">
       <td className="whitespace-nowrap px-4 py-3 text-fg-soft tabular-nums">
         {r.createdAt.toISOString().slice(0, 16).replace("T", " ")}
       </td>
       <td className="px-4 py-3 text-fg-hi">
         {r.email}
         {r.marketingConsent && (
-          <span className="ml-2 rounded px-1.5 py-0.5 text-[10px] uppercase tracking-wider text-emerald-bright ring-1 ring-emerald-bright/30">
+          <span className="ml-2 rounded px-1.5 py-0.5 text-[10px] uppercase tracking-wider text-glow ring-1 ring-glow/30">
             list
           </span>
         )}
@@ -252,9 +252,9 @@ function StatusPill({ status }: { status: FreeBookRequestStatus }) {
     // SENDING minutes later is a send that died mid-flight, and it needs to be
     // as visible as a request that needs judgement.
     sending: "text-amber-200 ring-amber-200/40",
-    fulfilled: "text-emerald-bright ring-emerald-bright/30",
+    fulfilled: "text-glow ring-glow/30",
     failed: "text-red-300 ring-red-300/30",
-    duplicate: "text-fg-soft ring-white/15",
+    duplicate: "text-fg-soft ring-ink/15",
     flagged: "text-amber-300 ring-amber-300/30",
   };
   return (

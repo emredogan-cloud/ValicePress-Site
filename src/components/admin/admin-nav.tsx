@@ -30,7 +30,7 @@ export function isActiveTab(pathname: string, tab: { href: string; exact?: boole
 export function AdminNav() {
   const pathname = usePathname() ?? "";
   return (
-    <nav aria-label="Admin sections" className="border-b border-white/[0.06]">
+    <nav aria-label="Admin sections" className="border-b border-ink/[0.06]">
       <ul className="mx-auto flex max-w-[1320px] gap-1 overflow-x-auto px-4 py-2 sm:px-6">
         {ADMIN_TABS.map((tab) => {
           const active = isActiveTab(pathname, tab);
@@ -40,8 +40,8 @@ export function AdminNav() {
                 href={tab.href}
                 prefetch={false}
                 aria-current={active ? "page" : undefined}
-                className={`inline-flex h-11 items-center rounded-full px-4 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-bright/60 ${
-                  active ? "bg-emerald-bright/15 text-emerald-bright" : "text-fg-mid hover:bg-white/[0.04] hover:text-fg-hi"
+                className={`inline-flex h-11 items-center rounded-full px-4 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-glow/60 ${
+                  active ? "bg-glow/15 text-glow" : "text-fg-mid hover:bg-ink/[0.04] hover:text-fg-hi"
                 }`}
               >
                 {tab.label}

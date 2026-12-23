@@ -27,7 +27,7 @@ export function ExportDataCard() {
       {/* Top emerald edge */}
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-emerald-bright/40 to-transparent"
+        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-glow/40 to-transparent"
       />
 
       <div className="grid gap-0 lg:grid-cols-[1.4fr_1fr]">
@@ -51,7 +51,7 @@ export function ExportDataCard() {
                 key={item}
                 className="flex items-center gap-3 text-sm text-fg-mid"
               >
-                <span className="flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full border border-emerald-bright/30 bg-emerald-bright/10 text-emerald-bright shadow-[0_0_6px_-1px_rgba(51,240,170,0.4)]">
+                <span className="flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full border border-glow/30 bg-glow/10 text-glow shadow-[0_0_6px_-1px_rgb(var(--vp-glow)/0.4)]">
                   <Check aria-hidden className="h-3 w-3" strokeWidth={2.4} />
                 </span>
                 <span>{item}</span>
@@ -68,13 +68,13 @@ export function ExportDataCard() {
         {/* Vertical divider on lg+ */}
         <div
           aria-hidden
-          className="pointer-events-none hidden h-full w-px self-stretch bg-gradient-to-b from-transparent via-white/[0.08] to-transparent lg:block"
+          className="pointer-events-none hidden h-full w-px self-stretch bg-gradient-to-b from-transparent via-ink/[0.08] to-transparent lg:block"
         />
 
         {/* RIGHT — folder illustration. Bleeds toward the right edge with a
             soft emerald bloom; on mobile (stacked under the LEFT column) it
             shows as a short atmospheric strip. */}
-        <div className="relative h-[180px] overflow-hidden border-t border-white/[0.05] lg:h-auto lg:border-l lg:border-t-0">
+        <div className="relative h-[180px] overflow-hidden border-t border-ink/[0.05] lg:h-auto lg:border-l lg:border-t-0">
           <ExportIllustration />
         </div>
       </div>
@@ -96,7 +96,7 @@ function ExportIllustration() {
         className="absolute inset-0"
         style={{
           background:
-            "radial-gradient(ellipse at 60% 60%, #0e2419 0%, #07110b 70%, #050a08 100%)",
+            "radial-gradient(ellipse at 60% 60%, rgb(var(--vp-panel-hi)) 0%, rgb(var(--vp-surface-low)) 70%, rgb(var(--vp-ground-deep)) 100%)",
         }}
       />
 
@@ -106,7 +106,7 @@ function ExportIllustration() {
         className="absolute right-[15%] top-[40%] h-[260px] w-[260px] rounded-full"
         style={{
           background:
-            "radial-gradient(circle, rgba(51, 240, 170, 0.35) 0%, rgba(22, 199, 132, 0.12) 35%, transparent 70%)",
+            "radial-gradient(circle, rgb(var(--vp-glow) / 0.35) 0%, rgb(var(--vp-glow-deep) / 0.12) 35%, transparent 70%)",
           filter: "blur(8px)",
         }}
       />
@@ -120,12 +120,12 @@ function ExportIllustration() {
       >
         <defs>
           <linearGradient id="folderFace" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#0e2419" />
-            <stop offset="100%" stopColor="#050a08" />
+            <stop offset="0%" stopColor="rgb(var(--vp-panel-hi))" />
+            <stop offset="100%" stopColor="rgb(var(--vp-ground-deep))" />
           </linearGradient>
           <linearGradient id="folderRim" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stopColor="rgba(51,240,170,0.6)" />
-            <stop offset="100%" stopColor="rgba(22,199,132,0.3)" />
+            <stop offset="0%" stopColor="rgb(var(--vp-glow)/0.6)" />
+            <stop offset="100%" stopColor="rgb(var(--vp-glow-deep)/0.3)" />
           </linearGradient>
           <linearGradient id="docFace" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0%" stopColor="#1a2c1f" />
@@ -149,7 +149,7 @@ function ExportIllustration() {
           height="56"
           rx="3"
           fill="url(#docFace)"
-          stroke="rgba(51,240,170,0.25)"
+          stroke="rgb(var(--vp-glow)/0.25)"
           strokeWidth="0.6"
         />
         {/* Document lines */}
@@ -165,7 +165,7 @@ function ExportIllustration() {
           height="56"
           rx="3"
           fill="url(#docFace)"
-          stroke="rgba(51,240,170,0.3)"
+          stroke="rgb(var(--vp-glow)/0.3)"
           strokeWidth="0.6"
           opacity="0.95"
         />
@@ -189,14 +189,14 @@ function ExportIllustration() {
           y1="80"
           x2="150"
           y2="80"
-          stroke="rgba(51,240,170,0.45)"
+          stroke="rgb(var(--vp-glow)/0.45)"
           strokeWidth="0.6"
         />
 
         {/* Inner glow streak on front face */}
         <path
           d="M 60 110 L 140 110"
-          stroke="rgba(51,240,170,0.18)"
+          stroke="rgb(var(--vp-glow)/0.18)"
           strokeWidth="0.5"
         />
       </svg>
@@ -206,13 +206,13 @@ function ExportIllustration() {
         <span
           key={i}
           aria-hidden
-          className="catalog-dust absolute h-[2px] w-[2px] rounded-full bg-emerald-bright"
+          className="catalog-dust absolute h-[2px] w-[2px] rounded-full bg-glow"
           style={
             {
               left: s.left,
               top: s.top,
               animationDelay: `${s.delay}s`,
-              boxShadow: "0 0 5px rgba(51, 240, 170, 0.9)",
+              boxShadow: "0 0 5px rgb(var(--vp-glow) / 0.9)",
               ["--dust-x" as string]: s.dustX,
             } as React.CSSProperties
           }
@@ -225,7 +225,7 @@ function ExportIllustration() {
         className="pointer-events-none absolute inset-y-0 left-0 hidden w-12 lg:block"
         style={{
           background:
-            "linear-gradient(90deg, rgba(7, 17, 11, 0.7) 0%, transparent 100%)",
+            "linear-gradient(90deg, rgb(var(--vp-surface-low) / 0.7) 0%, transparent 100%)",
         }}
       />
     </div>

@@ -25,7 +25,7 @@ export interface CategoryLook {
 }
 
 const LOOKS: Record<string, CategoryLook> = {
-  "myth-and-folklore": { icon: Sparkles, tint: "rgba(51, 240, 170, 0.16)" },
+  "myth-and-folklore": { icon: Sparkles, tint: "rgb(var(--vp-glow) / 0.16)" },
   "puzzle-and-challenge": { icon: Puzzle, tint: "rgba(244, 196, 75, 0.14)" },
   "games-and-play": { icon: Dices, tint: "rgba(122, 182, 255, 0.16)" },
   "young-explorers": { icon: Compass, tint: "rgba(255, 154, 110, 0.14)" },
@@ -35,7 +35,7 @@ const LOOKS: Record<string, CategoryLook> = {
   "supernatural-horror": { icon: MountainSnow, tint: "rgba(150, 176, 214, 0.14)" },
 };
 
-const DEFAULT_LOOK: CategoryLook = { icon: BookOpen, tint: "rgba(51, 240, 170, 0.12)" };
+const DEFAULT_LOOK: CategoryLook = { icon: BookOpen, tint: "rgb(var(--vp-glow) / 0.12)" };
 
 export function categoryLook(slug: string): CategoryLook {
   return LOOKS[slug] ?? DEFAULT_LOOK;

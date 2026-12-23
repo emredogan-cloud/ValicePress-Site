@@ -21,24 +21,10 @@ const CLERK_CONFIGURED = Boolean(
   process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY,
 );
 
-// Dark cinematic theming for Clerk's hosted profile modal so it doesn't flash
-// a light card over the emerald void.
-const PROFILE_APPEARANCE = {
-  variables: {
-    colorPrimary: "#1ddf8f",
-    colorBackground: "#0c1813",
-    colorText: "#e6e6e0",
-    colorTextSecondary: "#a7a7a0",
-    colorInputBackground: "rgba(255, 255, 255, 0.03)",
-    colorInputText: "#e6e6e0",
-    borderRadius: "0.75rem",
-  },
-} as const;
-
 const AVATAR_BOX =
   "relative flex h-20 w-20 items-center justify-center rounded-full sm:h-24 sm:w-24";
 const AVATAR_SHADOW =
-  "inset 0 1px 0 rgba(255,255,255,0.08), 0 0 0 1px rgba(51,240,170,0.12), 0 12px 24px -8px rgba(0,0,0,0.6)";
+  "inset 0 1px 0 rgba(255,255,255,0.08), 0 0 0 1px rgb(var(--vp-glow)/0.12), 0 12px 24px -8px rgba(0,0,0,0.6)";
 
 export function ProfileAvatar({ initial }: { initial: string }) {
   if (!CLERK_CONFIGURED) return <AvatarFallback initial={initial} />;
@@ -48,7 +34,7 @@ export function ProfileAvatar({ initial }: { initial: string }) {
 function AvatarFallback({ initial }: { initial: string }) {
   return (
     <div
-      className={`home-avatar-gradient font-serif text-[28px] font-medium text-[#032015] ${AVATAR_BOX}`}
+      className={`home-avatar-gradient font-serif text-[28px] font-medium text-on-glow ${AVATAR_BOX}`}
       style={{ boxShadow: AVATAR_SHADOW }}
     >
       {initial}
@@ -64,7 +50,7 @@ function ClerkAvatar({ initial }: { initial: string }) {
   return (
     <button
       type="button"
-      onClick={() => openUserProfile({ appearance: PROFILE_APPEARANCE })}
+      onClick={() => openUserProfile()}
       aria-label="Change profile photo"
       className={`group overflow-hidden ${AVATAR_BOX} ${
         hasImage ? "" : "home-avatar-gradient"
@@ -81,7 +67,7 @@ function ClerkAvatar({ initial }: { initial: string }) {
           style={{ backgroundImage: `url("${user!.imageUrl}")` }}
         />
       ) : (
-        <span className="font-serif text-[28px] font-medium text-[#032015]">
+        <span className="font-serif text-[28px] font-medium text-on-glow">
           {initial}
         </span>
       )}
@@ -99,7 +85,7 @@ export function EditProfileButton() {
     return (
       <span
         aria-disabled="true"
-        className="inline-flex h-10 cursor-not-allowed items-center gap-2 rounded-full border border-white/[0.06] bg-white/[0.02] px-4 text-sm font-medium tracking-tight text-fg-fade"
+        className="inline-flex h-10 cursor-not-allowed items-center gap-2 rounded-full border border-ink/[0.06] bg-ink/[0.02] px-4 text-sm font-medium tracking-tight text-fg-fade"
         title="Profile editing requires the auth provider to be configured"
       >
         <Pencil aria-hidden className="h-3.5 w-3.5" />
@@ -115,8 +101,8 @@ function ClerkEditButton() {
   return (
     <button
       type="button"
-      onClick={() => openUserProfile({ appearance: PROFILE_APPEARANCE })}
-      className="inline-flex h-10 items-center gap-2 rounded-full border border-white/[0.1] bg-white/[0.03] px-4 text-sm font-medium tracking-tight text-fg-mid transition-all hover:-translate-y-0.5 hover:border-emerald-bright/40 hover:bg-emerald-bright/8 hover:text-fg-hi hover:shadow-[0_8px_18px_-6px_rgba(51,240,170,0.3)]"
+      onClick={() => openUserProfile()}
+      className="inline-flex h-10 items-center gap-2 rounded-full border border-ink/[0.1] bg-ink/[0.03] px-4 text-sm font-medium tracking-tight text-fg-mid transition-all hover:-translate-y-0.5 hover:border-glow/40 hover:bg-glow/8 hover:text-fg-hi hover:shadow-[0_8px_18px_-6px_rgb(var(--vp-glow)/0.3)]"
     >
       <Pencil aria-hidden className="h-3.5 w-3.5" />
       Edit profile

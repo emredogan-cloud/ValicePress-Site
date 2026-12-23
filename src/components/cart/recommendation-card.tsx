@@ -92,16 +92,16 @@ export function RecommendationCard({ book }: { book: CatalogItem }) {
       className="group relative flex w-[180px] flex-shrink-0 snap-start flex-col gap-3"
     >
       {/* Cover */}
-      <div className="home-card-hover relative aspect-[2/3] overflow-hidden rounded-[16px] border border-white/[0.08] bg-[#0a1410] shadow-[0_20px_40px_-16px_rgba(0,0,0,0.7)]">
+      <div className="home-card-hover relative aspect-[2/3] overflow-hidden rounded-[16px] border border-ink/[0.08] bg-surface shadow-[0_20px_40px_-16px_rgba(0,0,0,0.7)]">
         <CoverArt src={book.coverSrc} title={book.title} eyebrow={book.category} sizes="180px" />
       </div>
 
       {/* Meta — the title link is stretched over the whole card */}
       <div className="flex flex-col gap-1 px-0.5">
-        <h3 className="line-clamp-1 font-serif text-[14px] font-medium leading-snug text-fg-hi transition-colors group-hover:text-emerald-bright">
+        <h3 className="line-clamp-1 font-serif text-[14px] font-medium leading-snug text-fg-hi transition-colors group-hover:text-glow">
           <Link
             href={`/books/${book.slug}`}
-            className="after:absolute after:inset-0 after:rounded-lg focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-inset focus-visible:after:ring-emerald-bright/60"
+            className="after:absolute after:inset-0 after:rounded-lg focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-inset focus-visible:after:ring-glow/60"
           >
             {book.title}
           </Link>
@@ -130,18 +130,18 @@ export function RecommendationCard({ book }: { book: CatalogItem }) {
             aria-label={actionLabel}
             aria-disabled={pending || inCart}
             data-cart-state={state}
-            className={`flex h-11 w-11 items-center justify-center rounded-full border transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-bright/60 sm:h-8 sm:w-8 ${
+            className={`flex h-11 w-11 items-center justify-center rounded-full border transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-glow/60 sm:h-8 sm:w-8 ${
               inCart
-                ? "cursor-default border-emerald-bright/60 bg-emerald-bright/15 text-emerald-bright shadow-[0_0_14px_rgba(51,240,170,0.45)]"
+                ? "cursor-default border-glow/60 bg-glow/15 text-glow shadow-[0_0_14px_rgb(var(--vp-glow)/0.45)]"
                 : pending
-                  ? "cursor-progress border-emerald-bright/40 bg-emerald-bright/10 text-emerald-bright"
-                  : "border-white/[0.1] bg-white/[0.03] text-fg-mid hover:scale-105 hover:border-emerald-bright/50 hover:bg-emerald-bright/10 hover:text-emerald-bright hover:shadow-[0_0_14px_rgba(51,240,170,0.4)]"
+                  ? "cursor-progress border-glow/40 bg-glow/10 text-glow"
+                  : "border-ink/[0.1] bg-ink/[0.03] text-fg-mid hover:scale-105 hover:border-glow/50 hover:bg-glow/10 hover:text-glow hover:shadow-[0_0_14px_rgb(var(--vp-glow)/0.4)]"
             }`}
           >
             {inCart ? (
               <Check aria-hidden className="h-4 w-4" />
             ) : pending ? (
-              <span aria-hidden className="h-2 w-2 animate-pulse rounded-full bg-emerald-bright" />
+              <span aria-hidden className="h-2 w-2 animate-pulse rounded-full bg-glow" />
             ) : (
               <Plus aria-hidden className="h-4 w-4" />
             )}
@@ -150,7 +150,7 @@ export function RecommendationCard({ book }: { book: CatalogItem }) {
           <span
             aria-hidden
             title="Print editions on Amazon — see the book page"
-            className="flex h-11 w-11 items-center justify-center rounded-full border border-white/[0.08] bg-white/[0.02] text-fg-fade sm:h-8 sm:w-8"
+            className="flex h-11 w-11 items-center justify-center rounded-full border border-ink/[0.08] bg-ink/[0.02] text-fg-fade sm:h-8 sm:w-8"
           >
             <ExternalLink className="h-3.5 w-3.5" />
           </span>

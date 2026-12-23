@@ -38,7 +38,7 @@ export function UnprovisionedNotice({
       <main className="relative z-10 mx-auto max-w-2xl px-4 py-14 sm:py-24 sm:px-6">
         <div className="flex flex-col items-center text-center">
           {/* Eyebrow */}
-          <p className="text-[12px] lg:text-[11px] font-semibold uppercase tracking-[0.3em] text-emerald-bright">
+          <p className="text-[12px] lg:text-[11px] font-semibold uppercase tracking-[0.3em] text-glow">
             Configuration required
           </p>
 
@@ -49,12 +49,12 @@ export function UnprovisionedNotice({
               className="absolute h-6 w-6 rounded-full opacity-60"
               style={{
                 background:
-                  "radial-gradient(circle, rgba(51, 240, 170, 0.7) 0%, transparent 70%)",
+                  "radial-gradient(circle, rgb(var(--vp-glow) / 0.7) 0%, transparent 70%)",
               }}
             />
             <span
               aria-hidden
-              className="catalog-diamond block h-2 w-2 rounded-[1px] bg-[#33f0aa]"
+              className="catalog-diamond block h-2 w-2 rounded-[1px] bg-glow"
               style={{ transform: "rotate(45deg)" }}
             />
           </div>
@@ -75,7 +75,7 @@ export function UnprovisionedNotice({
           <div className="home-glass mx-auto mt-12 max-w-md overflow-hidden rounded-[24px] p-6">
             <div
               aria-hidden
-              className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#33f0aa]/35 to-transparent"
+              className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-glow/35 to-transparent"
             />
             <p className="text-[12px] lg:text-[11px] font-semibold uppercase tracking-[0.2em] text-fg-soft">
               Set these environment variables
@@ -85,7 +85,7 @@ export function UnprovisionedNotice({
                 <li key={name} className="flex items-center gap-2">
                   <span
                     aria-hidden
-                    className="h-1 w-1 rounded-full bg-[#33f0aa] shadow-[0_0_4px_#33f0aa]"
+                    className="h-1 w-1 rounded-full bg-glow shadow-[0_0_4px_rgb(var(--vp-glow))]"
                   />
                   {name}
                 </li>
@@ -93,11 +93,11 @@ export function UnprovisionedNotice({
             </ul>
             <p className="mt-5 text-xs leading-relaxed text-fg-soft">
               See{" "}
-              <code className="rounded border border-white/[0.08] bg-white/[0.04] px-1.5 py-0.5 text-emerald-bright">
+              <code className="rounded border border-ink/[0.08] bg-ink/[0.04] px-1.5 py-0.5 text-glow">
                 .env.example
               </code>{" "}
               for the full schema. Pull them from Vercel with{" "}
-              <code className="rounded border border-white/[0.08] bg-white/[0.04] px-1.5 py-0.5 text-emerald-bright">
+              <code className="rounded border border-ink/[0.08] bg-ink/[0.04] px-1.5 py-0.5 text-glow">
                 vercel env pull .env.local
               </code>
               .

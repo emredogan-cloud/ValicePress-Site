@@ -76,10 +76,10 @@ export function CatalogToolbar(props: CatalogToolbarProps) {
             onChange={(e) =>
               props.onSortChange(e.target.value as SortOption)
             }
-            className="h-11 cursor-pointer appearance-none rounded-full border border-white/[0.08] bg-white/[0.03] py-0 pl-[70px] pr-9 text-sm text-fg-hi transition-colors hover:border-white/[0.14] focus:border-emerald-bright/40 focus:outline-none focus:ring-2 focus:ring-emerald-bright/20 sm:h-9"
+            className="h-11 cursor-pointer appearance-none rounded-full border border-ink/[0.08] bg-ink/[0.03] py-0 pl-[70px] pr-9 text-sm text-fg-hi transition-colors hover:border-ink/[0.14] focus:border-glow/40 focus:outline-none focus:ring-2 focus:ring-glow/20 sm:h-9"
           >
             {props.sorts.map((key) => (
-              <option key={key} value={key} className="bg-[#0a1410]">
+              <option key={key} value={key} className="bg-surface">
                 {SORT_LABELS[key]}
               </option>
             ))}
@@ -97,7 +97,7 @@ export function CatalogToolbar(props: CatalogToolbarProps) {
         </div>
 
         {/* View toggle */}
-        <div className="flex h-11 items-center gap-0.5 rounded-full border border-white/[0.08] bg-white/[0.03] sm:h-9 sm:p-0.5">
+        <div className="flex h-11 items-center gap-0.5 rounded-full border border-ink/[0.08] bg-ink/[0.03] sm:h-9 sm:p-0.5">
           <button
             type="button"
             onClick={() => props.onViewChange("grid")}
@@ -105,7 +105,7 @@ export function CatalogToolbar(props: CatalogToolbarProps) {
             aria-label="Grid view"
             className={`flex h-11 w-11 items-center justify-center rounded-full transition-all sm:h-8 sm:w-8 ${
               props.viewMode === "grid"
-                ? "bg-emerald-bright/15 text-emerald-bright shadow-[0_0_12px_rgba(51,240,170,0.3)]"
+                ? "bg-glow/15 text-glow shadow-[0_0_12px_rgb(var(--vp-glow)/0.3)]"
                 : "text-fg-soft hover:text-fg-hi"
             }`}
           >
@@ -118,7 +118,7 @@ export function CatalogToolbar(props: CatalogToolbarProps) {
             aria-label="List view"
             className={`flex h-11 w-11 items-center justify-center rounded-full transition-all sm:h-8 sm:w-8 ${
               props.viewMode === "list"
-                ? "bg-emerald-bright/15 text-emerald-bright shadow-[0_0_12px_rgba(51,240,170,0.3)]"
+                ? "bg-glow/15 text-glow shadow-[0_0_12px_rgb(var(--vp-glow)/0.3)]"
                 : "text-fg-soft hover:text-fg-hi"
             }`}
           >

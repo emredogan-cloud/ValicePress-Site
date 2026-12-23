@@ -1,3 +1,4 @@
+import { EagerImage } from "@/components/media/eager-image";
 import { StudioOutboundLink } from "@/components/studio/studio-outbound-link";
 import { PLATFORM_NAME, STUDIO_CAD_LINE, type StudioCutout, type StudioData } from "@/lib/studio";
 
@@ -11,8 +12,7 @@ const SPOTS = [
 function Cutout({ cutout, spot, priority }: { cutout: StudioCutout; spot: (typeof SPOTS)[number]; priority: boolean }) {
   return (
     // All three stand in the first screen on a desktop, so none is lazy (35-125 KB each); the centre one goes first.
-    // eslint-disable-next-line @next/next/no-img-element -- a transparent WebP render at its own size; nothing for an optimiser to do.
-    <img
+    <EagerImage
       src={cutout.src}
       alt={cutout.alt}
       width={cutout.width}
@@ -86,7 +86,7 @@ export function StudioHero({ data }: { data: StudioData }) {
                   product="shop"
                   platform={shop.platform}
                   group="shop"
-                  className="inline-flex min-h-11 items-center gap-2 rounded-full border border-[rgba(201,162,92,0.45)] bg-[rgba(201,162,92,0.06)] px-5 text-[13.5px] font-semibold text-[#f1e3c0] transition-colors hover:border-[rgba(201,162,92,0.85)] hover:bg-[rgba(201,162,92,0.14)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c9a25c] focus-visible:ring-offset-2 focus-visible:ring-offset-[#050705]"
+                  className="inline-flex min-h-11 items-center gap-2 rounded-full border border-[rgba(201,162,92,0.45)] bg-[rgba(201,162,92,0.06)] px-5 text-[13.5px] font-semibold text-[#f1e3c0] transition-colors hover:border-[rgba(201,162,92,0.85)] hover:bg-[rgba(201,162,92,0.14)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c9a25c] focus-visible:ring-offset-2 focus-visible:ring-offset-ground"
                   label={`${PLATFORM_NAME[shop.platform]} shop`}
                   context="Valice Studio"
                 />

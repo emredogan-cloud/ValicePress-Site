@@ -54,22 +54,22 @@ export function TopicPills({
             aria-pressed={isActive}
             className={`group inline-flex items-center gap-2.5 rounded-full border px-4 py-2 text-sm transition-all ${
               isActive
-                ? "border-emerald-bright/40 bg-emerald-bright/10 text-emerald-bright shadow-[0_0_18px_rgba(51,240,170,0.25)]"
-                : "border-white/[0.08] bg-white/[0.03] text-fg-mid hover:-translate-y-0.5 hover:border-white/[0.16] hover:bg-white/[0.05] hover:text-fg-hi hover:shadow-[0_8px_24px_-8px_rgba(0,0,0,0.6)]"
+                ? "border-glow/40 bg-glow/10 text-glow shadow-[0_0_18px_rgb(var(--vp-glow)/0.25)]"
+                : "border-ink/[0.08] bg-ink/[0.03] text-fg-mid hover:-translate-y-0.5 hover:border-ink/[0.16] hover:bg-ink/[0.05] hover:text-fg-hi hover:shadow-[0_8px_24px_-8px_rgba(0,0,0,0.6)]"
             }`}
           >
             <Icon
               aria-hidden
               className={`h-3.5 w-3.5 transition-colors ${
-                isActive ? "text-emerald-bright" : "text-fg-soft group-hover:text-emerald-bright"
+                isActive ? "text-glow" : "text-fg-soft group-hover:text-glow"
               }`}
             />
             <span className="font-medium">{t.name}</span>
             <span
               className={`rounded-full px-1.5 text-[12px] lg:text-[10px] font-semibold tabular-nums ${
                 isActive
-                  ? "bg-emerald-bright/20 text-emerald-bright"
-                  : "bg-white/[0.05] text-fg-fade"
+                  ? "bg-glow/20 text-glow"
+                  : "bg-ink/[0.05] text-fg-fade"
               }`}
             >
               {t.postCount}

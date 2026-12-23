@@ -51,7 +51,7 @@ export function DetailTabs({ tabs }: { tabs: DetailTab[] }) {
   return (
     <nav
       aria-label="Sections of this page"
-      className="sticky top-16 z-40 mt-12 border-y border-white/[0.06] bg-[#07110b]/85 backdrop-blur-xl sm:mt-16"
+      className="sticky top-16 z-40 mt-12 border-y border-ink/[0.06] bg-surface-low/85 backdrop-blur-xl sm:mt-16"
     >
       <ul className="mx-auto flex max-w-[1180px] gap-1 overflow-x-auto px-3 [scrollbar-width:none] sm:gap-3 sm:px-6 [&::-webkit-scrollbar]:hidden">
         {tabs.map((t) => {
@@ -62,11 +62,11 @@ export function DetailTabs({ tabs }: { tabs: DetailTab[] }) {
                 href={`#${t.id}`}
                 aria-current={on ? "true" : undefined}
                 className={`relative flex h-[52px] items-center px-3 text-[12px] font-semibold uppercase tracking-[0.18em] transition-colors sm:px-5 sm:text-[11px] ${
-                  on ? "text-emerald-bright" : "text-fg-soft hover:text-fg-hi"
+                  on ? "text-glow" : "text-fg-soft hover:text-fg-hi"
                 }`}
               >
                 {t.label}
-                {on && <span aria-hidden className="absolute inset-x-2 bottom-0 h-[2px] rounded-full bg-[#33f0aa] shadow-[0_0_10px_#33f0aa] sm:inset-x-4" />}
+                {on && <span aria-hidden className="absolute inset-x-2 bottom-0 h-[2px] rounded-full bg-glow shadow-[0_0_10px_rgb(var(--vp-glow))] sm:inset-x-4" />}
               </a>
             </li>
           );

@@ -154,8 +154,11 @@ test.describe("/about — link audit", () => {
       if (p.startsWith("/books/")) expect(publishedSlugs.has(p.split("/")[2]), `${href}: not a published book`).toBe(true);
       if (p.startsWith("/categories/")) expect(categorySlugs.has(p.split("/")[2]), `${href}: not a category`).toBe(true);
       if (p.startsWith("/authors/")) expect(authorSlugs.has(p.split("/")[2]), `${href}: not an author`).toBe(true);
-      const res = await request.get(href, { maxRedirects: 0 });
-      if (protectedPrefix.test(p)) expect([200, 302, 303, 307, 308], `${href} (protected)`).toContain(res.status());
+      // A page behind sign-in is asked for as a browser opens it: to anything else Clerk answers 404. (Not the
+      // others: the site counts page loads, and this loop would run into its limit.)
+      const guarded = protectedPrefix.test(p);
+      const res = await request.get(href, { maxRedirects: 0, ...(guarded && { headers: { Accept: "text/html", "Sec-Fetch-Dest": "document", "Sec-Fetch-Mode": "navigate" } }) });
+      if (guarded) expect([200, 302, 303, 307, 308], `${href} (protected)`).toContain(res.status());
       else expect(res.status(), href).toBe(200);
     }
 
@@ -173,5 +176,21 @@ test.describe("/about — link audit", () => {
       expect(res.status(), p).toBe(200);
       expect(await res.text(), p).toContain(title);
     }
+  });
+});
+
+test.describe("about — the brand film", () => {
+  test("its poster is asked for when the film is about to be seen, not at load", async ({ page }) => {
+    const poster: string[] = [];
+    page.on("request", (r) => {
+      if (r.url().includes("/video/valice-brand-film-poster")) poster.push(r.url());
+    });
+    await page.goto("/about", { waitUntil: "load" });
+    await page.waitForTimeout(1500);
+    expect(poster, "the poster before the film is near").toEqual([]);
+    await page.locator("#brand-film-heading").scrollIntoViewIfNeeded();
+    await expect
+      .poll(() => page.evaluate(() => Array.from(document.querySelectorAll<HTMLImageElement>('section[aria-labelledby="brand-film-heading"] img')).some((i) => i.currentSrc.includes("valice-brand-film-poster") && i.naturalWidth > 100)), { timeout: 20_000 })
+      .toBe(true);
   });
 });

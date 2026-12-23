@@ -1,3 +1,5 @@
+import { EagerImage } from "@/components/media/eager-image";
+
 /**
  * The Valice Press mark — the V standing in the open book before the globe — on its own
  * cream tile, and the full lockup (mark, wordmark, tagline) for places with room to read it.
@@ -18,7 +20,7 @@ export function BrandMark({ size = 40, className = "", priority = false }: { siz
   return (
     <span
       aria-hidden
-      className={`inline-flex shrink-0 overflow-hidden rounded-[9px] border border-white/25 bg-[#fbf9f1] shadow-[0_6px_18px_-8px_rgba(0,0,0,0.8)] ${className}`}
+      className={`inline-flex shrink-0 overflow-hidden rounded-[3px_3px_10px_3px] bg-[#fbf9f1] shadow-[0_1px_3px_rgb(0_0_0/0.35)] ${className}`}
       style={{ width: size, height: size }}
     >
       {/* eslint-disable-next-line @next/next/no-img-element -- a few-KB WebP at the size it renders; the loader hop would cost more than the bytes */}
@@ -49,8 +51,7 @@ export function BrandLockup({ size = 280, className = "", priority = false }: { 
       // height would stretch the picture inside it. Square stays square.
       style={{ width: size, maxWidth: "100%", aspectRatio: "1 / 1" }}
     >
-      {/* eslint-disable-next-line @next/next/no-img-element -- see BrandMark */}
-      <img
+      <EagerImage
         src="/images/brand/valice-press-logo-640.webp"
         srcSet={srcSet}
         sizes={`${size}px`}

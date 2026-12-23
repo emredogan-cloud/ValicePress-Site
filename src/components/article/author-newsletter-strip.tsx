@@ -56,7 +56,7 @@ export function AuthorNewsletterStrip({
         {/* Top emerald edge line */}
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#33f0aa]/40 to-transparent"
+          className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-glow/40 to-transparent"
         />
 
         <div className="grid gap-10 lg:grid-cols-[1fr_1px_1fr] lg:gap-12">
@@ -65,10 +65,10 @@ export function AuthorNewsletterStrip({
             <div className="flex items-center gap-4">
               <span
                 aria-hidden
-                className="inline-block h-14 w-14 flex-shrink-0 rounded-full border border-white/[0.12] shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_0_14px_-4px_rgba(51,240,170,0.4)]"
+                className="inline-block h-14 w-14 flex-shrink-0 rounded-full border border-ink/[0.12] shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_0_14px_-4px_rgb(var(--vp-glow)/0.4)]"
                 style={{
                   background:
-                    "linear-gradient(135deg, #1ddf8f 0%, #0e7f54 100%)",
+                    "linear-gradient(135deg, rgb(var(--vp-glow-mid)) 0%, rgb(var(--vp-glow-dim)) 100%)",
                 }}
               />
               <div>
@@ -93,12 +93,12 @@ export function AuthorNewsletterStrip({
           {/* Vertical divider on lg+ */}
           <div
             aria-hidden
-            className="hidden h-full w-px self-stretch bg-gradient-to-b from-transparent via-white/[0.08] to-transparent lg:block"
+            className="hidden h-full w-px self-stretch bg-gradient-to-b from-transparent via-ink/[0.08] to-transparent lg:block"
           />
 
           {/* RIGHT — Newsletter CTA */}
           <div>
-            <p className="text-[12px] lg:text-[10px] font-semibold uppercase tracking-[0.2em] text-emerald-bright">
+            <p className="text-[12px] lg:text-[10px] font-semibold uppercase tracking-[0.2em] text-glow">
               Newsletter
             </p>
             <h2 className="mt-3 font-serif text-[24px] font-medium leading-tight text-fg-hi sm:text-[28px]">
@@ -112,7 +112,7 @@ export function AuthorNewsletterStrip({
             {status.state === "ok" ? (
               <p
                 role="status"
-                className="mt-6 inline-block rounded-full border border-emerald-bright/30 bg-emerald-bright/10 px-5 py-2.5 text-sm text-emerald-bright"
+                className="mt-6 inline-block rounded-full border border-glow/30 bg-glow/10 px-5 py-2.5 text-sm text-glow"
               >
                 Thanks — you&apos;re on the list. The next book lands in your inbox.
               </p>
@@ -132,7 +132,7 @@ export function AuthorNewsletterStrip({
                   value={email}
                   onChange={(e) => setEmail(e.currentTarget.value)}
                   disabled={status.state === "loading"}
-                  className="h-11 w-full sm:flex-1 rounded-full border border-white/[0.08] bg-white/[0.03] px-5 text-sm text-fg-hi placeholder:text-fg-fade focus:border-emerald-bright/40 focus:outline-none focus:ring-2 focus:ring-emerald-bright/20 disabled:cursor-not-allowed disabled:opacity-60"
+                  className="h-11 w-full sm:flex-1 rounded-full border border-ink/[0.08] bg-ink/[0.03] px-5 text-sm text-fg-hi placeholder:text-fg-fade focus:border-glow/40 focus:outline-none focus:ring-2 focus:ring-glow/20 disabled:cursor-not-allowed disabled:opacity-60"
                 />
                 <button
                   type="submit"

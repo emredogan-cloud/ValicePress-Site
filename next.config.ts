@@ -149,6 +149,13 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       {
+        // The social picture was a generated route until December 2026; links shared before
+        // then still name it.
+        source: "/opengraph-image",
+        destination: "/images/brand/valice-social.jpg",
+        permanent: true,
+      },
+      {
         // `/genres` was a discovery page built on eight hard-coded genres
         // with invented book counts (~44,000 titles against a catalog of
         // eight). It has been removed rather than rebuilt, because

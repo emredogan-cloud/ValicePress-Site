@@ -29,14 +29,14 @@ export function CompanionCallout({
     <div className="mx-auto mt-10 max-w-[900px] px-4 sm:px-6">
       <Link
         href={`/companion/${companionSlug}`}
-        className="group flex flex-wrap items-baseline gap-x-3 gap-y-1 rounded-2xl border border-emerald-bright/25 bg-emerald-bright/[0.04] px-5 py-4 transition hover:border-emerald-bright/50 hover:bg-emerald-bright/[0.07]"
+        className="group flex flex-wrap items-baseline gap-x-3 gap-y-1 rounded-2xl border border-glow/25 bg-glow/[0.04] px-5 py-4 transition hover:border-glow/50 hover:bg-glow/[0.07]"
       >
-        <span className="font-mono text-[12px] lg:text-[11px] uppercase tracking-[0.18em] text-emerald-bright">
+        <span className="font-mono text-[12px] lg:text-[11px] uppercase tracking-[0.18em] text-glow">
           Free companion
         </span>
         <span className="text-sm leading-relaxed text-fg-mid">
           {label}{" "}
-          <span className="whitespace-nowrap text-emerald-bright group-hover:underline">
+          <span className="whitespace-nowrap text-glow group-hover:underline">
             Open it <span aria-hidden>→</span>
           </span>
         </span>

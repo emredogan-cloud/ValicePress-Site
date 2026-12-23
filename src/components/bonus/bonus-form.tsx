@@ -137,7 +137,7 @@ export function BonusForm({
           disabled={disabled}
           aria-invalid={state.kind === "error"}
           aria-describedby="bonus-status"
-          className="h-12 w-full rounded-lg sm:flex-1 border border-white/[0.10] bg-white/[0.04] px-4 text-[0.95rem] text-fg-hi placeholder:text-fg-fade transition-colors focus:border-[#d6b266]/60 focus:outline-none focus:ring-2 focus:ring-[#d6b266]/25 disabled:cursor-not-allowed disabled:opacity-60"
+          className="h-12 w-full rounded-lg sm:flex-1 border border-ink/[0.10] bg-ink/[0.04] px-4 text-[0.95rem] text-fg-hi placeholder:text-fg-fade transition-colors focus:border-[#d6b266]/60 focus:outline-none focus:ring-2 focus:ring-[#d6b266]/25 disabled:cursor-not-allowed disabled:opacity-60"
         />
 
         {/*
@@ -218,7 +218,7 @@ export function BonusForm({
               keeps working &mdash; or write to{" "}
               <a
                 href="mailto:hello@valicepress.com"
-                className="underline decoration-white/25 underline-offset-2 hover:text-fg-soft"
+                className="underline decoration-ink/25 underline-offset-2 hover:text-fg-soft"
               >
                 hello@valicepress.com
               </a>

@@ -17,7 +17,7 @@ export function CinematicReviewsList({ reviews }: { reviews: ReviewItem[] }) {
       <div className="home-glass mt-8 rounded-[20px] p-8 text-center">
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#33f0aa]/30 to-transparent"
+          className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-glow/30 to-transparent"
         />
         <p className="text-sm text-fg-soft">
           No reviews yet. Be the first to share your thoughts.
@@ -35,7 +35,7 @@ export function CinematicReviewsList({ reviews }: { reviews: ReviewItem[] }) {
         >
           <div
             aria-hidden
-            className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#33f0aa]/25 to-transparent"
+            className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-glow/25 to-transparent"
           />
           <div className="flex items-center justify-between gap-4">
             <div className="flex items-center gap-3">
@@ -52,7 +52,7 @@ export function CinematicReviewsList({ reviews }: { reviews: ReviewItem[] }) {
             </time>
           </div>
           {r.body && (
-            <p className="mt-3 text-pretty text-[15px] leading-relaxed text-[#d4d4cc]">
+            <p className="mt-3 text-pretty text-[15px] leading-relaxed text-fg-hi/85">
               {r.body}
             </p>
           )}

@@ -33,7 +33,7 @@ const COVER_FRACTION = 0.38;
 export function CategoryCoverStack({
   coverSrcs,
   name,
-  tint = "rgba(51, 240, 170, 0.14)",
+  tint = "rgb(var(--vp-glow) / 0.14)",
   sizes = "(min-width: 1024px) 20vw, 50vw",
   coverFraction = COVER_FRACTION,
 }: {
@@ -76,7 +76,7 @@ export function CategoryCoverStack({
         aria-hidden
         className="absolute inset-0"
         style={{
-          background: `radial-gradient(ellipse at 50% 30%, ${tint} 0%, transparent 65%), linear-gradient(170deg, #0f1c16 0%, #07110b 100%)`,
+          background: `radial-gradient(ellipse at 50% 30%, ${tint} 0%, transparent 65%), linear-gradient(170deg, rgb(var(--vp-panel)) 0%, rgb(var(--vp-surface-low)) 100%)`,
         }}
       />
       {ordered.map((src, i) => {
@@ -84,7 +84,7 @@ export function CategoryCoverStack({
         return (
           <div
             key={src}
-            className="absolute top-[12%] aspect-[2/3] h-[min(68%,57cqw)] overflow-hidden rounded-[6px] border border-white/[0.14] shadow-[0_18px_36px_-12px_rgba(0,0,0,0.85)]"
+            className="absolute top-[12%] aspect-[2/3] h-[min(68%,57cqw)] overflow-hidden rounded-[6px] border border-ink/[0.14] shadow-[0_18px_36px_-12px_rgba(0,0,0,0.85)]"
             style={{
               left: pos.center,
               zIndex: pos.z,

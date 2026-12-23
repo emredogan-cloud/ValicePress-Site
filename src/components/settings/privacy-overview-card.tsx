@@ -42,7 +42,7 @@ export function PrivacyOverviewCard() {
       {/* Top emerald edge */}
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-emerald-bright/40 to-transparent"
+        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-glow/40 to-transparent"
       />
 
       {/* Header */}
@@ -66,7 +66,7 @@ export function PrivacyOverviewCard() {
           return (
             <li
               key={point.title}
-              className="rounded-[18px] border border-white/[0.06] bg-white/[0.02] p-5"
+              className="rounded-[18px] border border-ink/[0.06] bg-ink/[0.02] p-5"
             >
               <span className="home-icon-tile">
                 <Icon aria-hidden className="h-4 w-4" strokeWidth={1.6} />
@@ -83,13 +83,13 @@ export function PrivacyOverviewCard() {
       </ul>
 
       {/* Policy link */}
-      <div className="mt-7 flex items-center justify-between border-t border-white/[0.06] pt-5">
+      <div className="mt-7 flex items-center justify-between border-t border-ink/[0.06] pt-5">
         <p className="text-xs text-fg-soft">
           Full details in our privacy policy.
         </p>
         <Link
           href="/privacy"
-          className="group inline-flex items-center gap-1.5 text-sm font-semibold text-emerald-bright transition-colors hover:text-fg-hi"
+          className="group inline-flex items-center gap-1.5 text-sm font-semibold text-glow transition-colors hover:text-fg-hi"
         >
           Read privacy policy
           <ArrowUpRight

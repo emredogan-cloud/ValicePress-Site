@@ -45,11 +45,11 @@ export function DangerZoneCard() {
         {/* Vertical divider on lg+ */}
         <div
           aria-hidden
-          className="pointer-events-none hidden h-full w-px self-stretch bg-gradient-to-b from-transparent via-white/[0.08] to-transparent lg:block"
+          className="pointer-events-none hidden h-full w-px self-stretch bg-gradient-to-b from-transparent via-ink/[0.08] to-transparent lg:block"
         />
 
         {/* RIGHT — red burst illustration */}
-        <div className="relative h-[180px] overflow-hidden border-t border-white/[0.05] lg:h-auto lg:border-l lg:border-t-0">
+        <div className="relative h-[180px] overflow-hidden border-t border-ink/[0.05] lg:h-auto lg:border-l lg:border-t-0">
           <DangerBurst />
         </div>
       </div>

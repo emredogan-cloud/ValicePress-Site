@@ -42,8 +42,8 @@ export function OrderPagination({
             aria-current={active ? "page" : undefined}
             className={`h-10 w-10 rounded-full text-sm font-medium tabular-nums transition-all duration-300 ${
               active
-                ? "bg-gradient-to-b from-[#1ddf8f] to-[#16c784] text-[#032015] shadow-[0_0_18px_-4px_rgba(51,240,170,0.7)]"
-                : "border border-white/[0.08] bg-white/[0.03] text-fg-mid hover:-translate-y-0.5 hover:border-emerald-bright/40 hover:text-fg-hi"
+                ? "bg-gradient-to-b from-glow-mid to-glow-deep text-on-glow shadow-[0_0_18px_-4px_rgb(var(--vp-glow)/0.7)]"
+                : "border border-ink/[0.08] bg-ink/[0.03] text-fg-mid hover:-translate-y-0.5 hover:border-glow/40 hover:text-fg-hi"
             }`}
           >
             {p}
@@ -76,7 +76,7 @@ function Arrow({
       onClick={onClick}
       disabled={disabled}
       aria-label={direction === "prev" ? "Previous page" : "Next page"}
-      className="flex h-10 w-10 items-center justify-center rounded-full border border-white/[0.08] bg-white/[0.03] text-fg-mid transition-all duration-300 enabled:hover:-translate-y-0.5 enabled:hover:border-emerald-bright/40 enabled:hover:text-emerald-bright disabled:cursor-not-allowed disabled:opacity-30"
+      className="flex h-10 w-10 items-center justify-center rounded-full border border-ink/[0.08] bg-ink/[0.03] text-fg-mid transition-all duration-300 enabled:hover:-translate-y-0.5 enabled:hover:border-glow/40 enabled:hover:text-glow disabled:cursor-not-allowed disabled:opacity-30"
     >
       <Icon aria-hidden className="h-4 w-4" strokeWidth={2} />
     </button>

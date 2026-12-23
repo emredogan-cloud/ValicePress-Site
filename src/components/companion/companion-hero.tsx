@@ -45,15 +45,15 @@ export function CompanionHero({ view }: { view: CompanionView }) {
               of these covers would otherwise sit behind in pale gold. Both
               leave the middle alone so the atmosphere is actually visible —
               an earlier pass stacked two opaque gradients and erased it. */}
-          <div className="absolute inset-0 bg-gradient-to-b from-[#050705] via-transparent to-[#050705]" />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#050705] via-[#050705]/75 to-transparent lg:via-[#050705]/55" />
+          <div className="absolute inset-0 bg-gradient-to-b from-ground via-transparent to-ground" />
+          <div className="absolute inset-0 bg-gradient-to-r from-ground via-ground/75 to-transparent lg:via-ground/55" />
         </div>
       )}
 
       <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 pb-14 pt-12 sm:px-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.85fr)] lg:gap-14 lg:pb-20 lg:pt-16">
         {/* ---------------- copy ---------------- */}
         <div className="max-w-[36rem]">
-          <p className="text-[12px] font-semibold uppercase tracking-[0.3em] text-emerald-bright lg:text-[11px]">
+          <p className="text-[12px] font-semibold uppercase tracking-[0.3em] text-glow lg:text-[11px]">
             Free companion
           </p>
 
@@ -104,7 +104,7 @@ export function CompanionHero({ view }: { view: CompanionView }) {
           <div className="mt-8">
             <Link
               href={`/books/${companion.bookSlug}`}
-              className="group inline-flex min-h-11 items-center gap-2 text-[15px] font-medium text-emerald-bright transition-colors hover:text-emerald-bright/80"
+              className="group inline-flex min-h-11 items-center gap-2 text-[15px] font-medium text-glow transition-colors hover:text-glow/80"
             >
               See the book, its formats and where to buy it
               <span aria-hidden className="transition-transform group-hover:translate-x-0.5">
@@ -133,7 +133,7 @@ export function CompanionHero({ view }: { view: CompanionView }) {
               1.500–1.600, and a fixed box at either end of that range eats a
               title or an author line. */}
           <div
-            className="relative w-full overflow-hidden rounded-2xl border border-white/10 bg-[#0a1410] shadow-[0_40px_80px_-30px_rgba(0,0,0,0.9)]"
+            className="relative w-full overflow-hidden rounded-2xl border border-ink/10 bg-surface shadow-[0_40px_80px_-30px_rgba(0,0,0,0.9)]"
             style={{ aspectRatio: coverAspect }}
           >
             {/* The hero image is the LCP element on this route, so it is

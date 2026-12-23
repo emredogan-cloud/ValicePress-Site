@@ -13,7 +13,7 @@ export function OrdersEmptyState() {
     <div className="home-glass relative overflow-hidden rounded-[28px] p-10 text-center sm:p-14">
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-emerald-bright/40 to-transparent"
+        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-glow/40 to-transparent"
       />
       {/* Soft emerald bloom behind the icon */}
       <div
@@ -21,11 +21,11 @@ export function OrdersEmptyState() {
         className="pointer-events-none absolute left-1/2 top-6 h-40 w-40 -translate-x-1/2 rounded-full"
         style={{
           background:
-            "radial-gradient(circle, rgba(51, 240, 170, 0.14) 0%, transparent 70%)",
+            "radial-gradient(circle, rgb(var(--vp-glow) / 0.14) 0%, transparent 70%)",
         }}
       />
 
-      <span className="relative mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border border-emerald-deep/30 bg-emerald-deep/10 text-emerald-bright shadow-[0_0_20px_-4px_rgba(51,240,170,0.55)]">
+      <span className="relative mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border border-glow-deep/30 bg-glow-deep/10 text-glow shadow-[0_0_20px_-4px_rgb(var(--vp-glow)/0.55)]">
         <Receipt aria-hidden className="h-6 w-6" strokeWidth={1.6} />
       </span>
 

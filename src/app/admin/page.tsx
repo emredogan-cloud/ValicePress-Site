@@ -73,7 +73,7 @@ export default async function AdminOverviewPage() {
         note={
           <>
             Counts what the database holds. Books are edited in <code className="text-fg-hi">scripts/catalog/valice-catalog.mjs</code> and loaded with the catalogue loader — never here.{" "}
-            <Link prefetch={false} href="/admin/books" className="text-emerald-bright underline-offset-2 hover:underline">
+            <Link prefetch={false} href="/admin/books" className="text-glow underline-offset-2 hover:underline">
               See every title
             </Link>
             .
@@ -89,7 +89,7 @@ export default async function AdminOverviewPage() {
           <StatCard label="Large-print titles" stat={catalogue} value={(c) => n(c.editions.large_print)} />
         </div>
 
-        <div className="mt-6 rounded-2xl border border-white/[0.06] bg-white/[0.02] p-5" data-stat="Featured books" data-state={featured.state}>
+        <div className="mt-6 rounded-2xl border border-ink/[0.06] bg-ink/[0.02] p-5" data-stat="Featured books" data-state={featured.state}>
           <h3 className="text-[11px] font-semibold uppercase tracking-[0.2em] text-fg-soft">Featured on every shelf, in order</h3>
           {featured.state === "ok" ? (
             <ol className="mt-3 space-y-1.5 text-[14px]">
@@ -98,7 +98,7 @@ export default async function AdminOverviewPage() {
                   <span className="w-5 text-fg-fade tabular-nums">{i + 1}</span>
                   <span className={f.title ? "text-fg-hi" : "text-fg-soft"}>{f.title ?? f.slug}</span>
                   {f.status !== "published" && (
-                    <span className="rounded-full border border-white/[0.12] px-2 py-px text-[10.5px] uppercase tracking-[0.12em] text-fg-soft">
+                    <span className="rounded-full border border-ink/[0.12] px-2 py-px text-[10.5px] uppercase tracking-[0.12em] text-fg-soft">
                       {f.status === null ? "not in the database" : `${f.status} — not on any shelf`}
                     </span>
                   )}
@@ -121,7 +121,7 @@ export default async function AdminOverviewPage() {
         note={
           <>
             The contact book: the newsletter, free-book requests and customers.{" "}
-            <Link prefetch={false} href="/admin/email" className="text-emerald-bright underline-offset-2 hover:underline">
+            <Link prefetch={false} href="/admin/email" className="text-glow underline-offset-2 hover:underline">
               Manage it
             </Link>
             .
@@ -141,16 +141,16 @@ export default async function AdminOverviewPage() {
           <StatCard label="Accounts" stat={accounts} value={n} sub={() => "signed-in readers"} />
         </div>
 
-        <div className="mt-6 rounded-2xl border border-white/[0.06] bg-white/[0.02] p-5" data-stat="Latest signups" data-state={signups.state}>
+        <div className="mt-6 rounded-2xl border border-ink/[0.06] bg-ink/[0.02] p-5" data-stat="Latest signups" data-state={signups.state}>
           <h3 className="text-[11px] font-semibold uppercase tracking-[0.2em] text-fg-soft">Latest signups</h3>
           {signups.state === "ok" ? (
             signups.value.length === 0 ? (
               <p className="mt-3 text-[13px] text-fg-soft">No one has opted in yet.</p>
             ) : (
-              <ul className="mt-3 divide-y divide-white/[0.05] text-[13.5px]">
+              <ul className="mt-3 divide-y divide-ink/[0.05] text-[13.5px]">
                 {signups.value.map((s) => (
                   <li key={s.id} className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 py-2">
-                    <Link prefetch={false} href={`/admin/email/${s.id}`} className="break-all text-fg-hi underline-offset-2 hover:text-emerald-bright hover:underline">
+                    <Link prefetch={false} href={`/admin/email/${s.id}`} className="break-all text-fg-hi underline-offset-2 hover:text-glow hover:underline">
                       {s.email}
                     </Link>
                     <span className="text-[12px] text-fg-soft">
@@ -173,7 +173,7 @@ export default async function AdminOverviewPage() {
         note={
           <>
             Requests for the free ebook, by where they have got to.{" "}
-            <Link prefetch={false} href="/admin/free-books" className="text-emerald-bright underline-offset-2 hover:underline">
+            <Link prefetch={false} href="/admin/free-books" className="text-glow underline-offset-2 hover:underline">
               Open the queue
             </Link>
             .
@@ -220,7 +220,7 @@ export default async function AdminOverviewPage() {
       </AdminSection>
 
       {/* ------------------------------------------------------------- activity */}
-      <AdminSection id="activity-heading" title="Site activity" note={<>Only what the site itself records. More on <Link prefetch={false} href="/admin/data" className="text-emerald-bright underline-offset-2 hover:underline">Site data</Link>.</>}>
+      <AdminSection id="activity-heading" title="Site activity" note={<>Only what the site itself records. More on <Link prefetch={false} href="/admin/data" className="text-glow underline-offset-2 hover:underline">Site data</Link>.</>}>
         <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
           <StatCard label="Funnel events (7 days)" stat={events} value={(e) => n(e.total)} sub={(e) => (e.byEvent[0] ? `most: ${e.byEvent[0].event} (${n(e.byEvent[0].n)})` : "none recorded")} />
           <StatCard label="Paid downloads (30 days)" stat={downloads} value={(d) => n(d.downloads)} />
@@ -233,15 +233,15 @@ export default async function AdminOverviewPage() {
 }
 
 const STATUS_TONE: Record<OrderStatus, string> = {
-  paid: "border-emerald-bright/30 bg-emerald-bright/10 text-emerald-bright",
-  pending: "border-white/[0.12] bg-white/[0.04] text-fg-mid",
+  paid: "border-glow/30 bg-glow/10 text-glow",
+  pending: "border-ink/[0.12] bg-ink/[0.04] text-fg-mid",
   failed: "border-[#ff7a7a]/30 bg-[#ff7a7a]/10 text-[#ff9b9b]",
   refunded: "border-[#ffce63]/30 bg-[#ffce63]/10 text-[#ffce63]",
 };
 
 function RecentOrders({ stat }: { stat: Stat<RecentOrder[]> }) {
   return (
-    <div className="mt-6 rounded-2xl border border-white/[0.06] bg-white/[0.02]" data-stat="Recent orders" data-state={stat.state}>
+    <div className="mt-6 rounded-2xl border border-ink/[0.06] bg-ink/[0.02]" data-stat="Recent orders" data-state={stat.state}>
       <h3 className="px-5 pt-5 text-[11px] font-semibold uppercase tracking-[0.2em] text-fg-soft">Recent orders</h3>
       {stat.state !== "ok" ? (
         <p className="px-5 pb-5 pt-3 text-[13px] text-fg-soft">{stat.state === "unavailable" ? stat.reason : stat.message}</p>
@@ -250,7 +250,7 @@ function RecentOrders({ stat }: { stat: Stat<RecentOrder[]> }) {
       ) : (
         <div className="overflow-x-auto">
           <table className="mt-3 w-full min-w-[640px] text-left text-[13px]">
-            <thead className="border-y border-white/[0.06] text-[11px] uppercase tracking-[0.12em] text-fg-fade">
+            <thead className="border-y border-ink/[0.06] text-[11px] uppercase tracking-[0.12em] text-fg-fade">
               <tr>
                 <th scope="col" className="px-5 py-2.5 font-medium">Date</th>
                 <th scope="col" className="px-3 py-2.5 font-medium">Customer</th>
@@ -259,7 +259,7 @@ function RecentOrders({ stat }: { stat: Stat<RecentOrder[]> }) {
                 <th scope="col" className="px-5 py-2.5 font-medium">Status</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-white/[0.04]">
+            <tbody className="divide-y divide-ink/[0.04]">
               {stat.value.map((o) => (
                 <tr key={o.id} className="text-fg-hi">
                   <td className="whitespace-nowrap px-5 py-2.5 text-xs text-fg-soft">{o.createdAt.toISOString().slice(0, 16).replace("T", " ")}</td>

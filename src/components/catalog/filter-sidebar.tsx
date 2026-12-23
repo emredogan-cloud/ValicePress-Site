@@ -43,7 +43,7 @@ export function FilterSidebar(props: FilterSidebarProps) {
       {/* Edge glow — top emerald line */}
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#33f0aa]/40 to-transparent"
+        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-glow/40 to-transparent"
       />
 
       {/* Header */}
@@ -54,7 +54,7 @@ export function FilterSidebar(props: FilterSidebarProps) {
         <button
           type="button"
           onClick={props.onResetAll}
-          className="text-xs font-medium text-emerald-bright transition-colors hover:text-emerald"
+          className="text-xs font-medium text-glow transition-colors hover:text-glow-mid"
         >
           Reset all
         </button>
@@ -72,7 +72,7 @@ export function FilterSidebar(props: FilterSidebarProps) {
             value={props.searchQuery}
             onChange={(e) => props.onSearchChange(e.target.value)}
             placeholder="Search within books..."
-            className="block h-9 w-full rounded-lg border border-white/[0.06] bg-white/[0.02] pl-9 pr-3 text-sm text-fg-hi placeholder:text-fg-fade transition-colors focus:border-emerald-bright/40 focus:bg-white/[0.04] focus:outline-none focus:ring-2 focus:ring-emerald-bright/20"
+            className="block h-9 w-full rounded-lg border border-ink/[0.06] bg-ink/[0.02] pl-9 pr-3 text-sm text-fg-hi placeholder:text-fg-fade transition-colors focus:border-glow/40 focus:bg-ink/[0.04] focus:outline-none focus:ring-2 focus:ring-glow/20"
           />
         </div>
       </SectionWrap>
@@ -152,8 +152,8 @@ export function FilterSidebar(props: FilterSidebarProps) {
                   }
                   className={`flex w-full items-center justify-between rounded-md px-2 py-1.5 text-sm transition-colors ${
                     isActive
-                      ? "bg-emerald-bright/10 text-fg-hi"
-                      : "text-fg-mid hover:bg-white/[0.04] hover:text-fg-hi"
+                      ? "bg-glow/10 text-fg-hi"
+                      : "text-fg-mid hover:bg-ink/[0.04] hover:text-fg-hi"
                   }`}
                   aria-pressed={isActive}
                 >
@@ -198,7 +198,7 @@ function SectionWrap({
   children: React.ReactNode;
 }) {
   return (
-    <div className="mt-6 border-t border-white/[0.05] pt-5 first-of-type:mt-7">
+    <div className="mt-6 border-t border-ink/[0.05] pt-5 first-of-type:mt-7">
       <h3 className="mb-3 text-[12px] lg:text-[11px] font-semibold uppercase tracking-[0.2em] text-fg-soft">
         {title}
       </h3>
@@ -224,15 +224,15 @@ function FilterCheckbox({
         type="button"
         onClick={onToggle}
         aria-pressed={checked}
-        className="group flex w-full items-center justify-between gap-3 rounded-md px-2 py-1.5 text-sm text-fg-mid transition-colors hover:bg-white/[0.04] hover:text-fg-hi"
+        className="group flex w-full items-center justify-between gap-3 rounded-md px-2 py-1.5 text-sm text-fg-mid transition-colors hover:bg-ink/[0.04] hover:text-fg-hi"
       >
         <span className="flex items-center gap-2.5">
           <span
             aria-hidden
             className={`flex h-4 w-4 items-center justify-center rounded-[5px] border transition-all ${
               checked
-                ? "border-[#33f0aa] bg-[#33f0aa] shadow-[0_0_10px_rgba(51,240,170,0.5)]"
-                : "border-white/[0.15] bg-white/[0.02] group-hover:border-white/[0.3]"
+                ? "border-glow bg-glow shadow-[0_0_10px_rgb(var(--vp-glow)/0.5)]"
+                : "border-ink/[0.15] bg-ink/[0.02] group-hover:border-ink/[0.3]"
             }`}
           >
             {checked && (

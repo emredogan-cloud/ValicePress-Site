@@ -1,0 +1,123 @@
+/*
+  THE PALETTE — stone, ink and window glass, in two lights.
+
+  Every colour of the site's chrome and text lives here once, as an RGB triple,
+  so it can be used at any strength: `rgb(var(--vp-ink) / .12)`. The utilities
+  read the same tokens (`bg-ground`, `text-fg-mid`, `border-ink/10`, `text-glow`;
+  see the `@theme` block in globals.css).
+
+  DAY is the default. NIGHT applies when
+    - the visitor's clock (or their own choice) says so: <html data-light="night">,
+      set before the first paint by `LIGHT_SCRIPT` in `@/lib/light`; or
+    - the page is still a `.cinematic-root` page. Those were designed for the dark
+      and keep it until they are rebuilt; the `:has()` puts the whole document in
+      the same light, dialogs and the menu included; or
+    - the element is `.always-night`: a small thing with a dark dress of its own
+      (the campaign's ribbon and cards), wherever it is worn.
+
+  Contrast on `ground` (day / night): ink 10.6 / 14.3, ink-mid 8.1 / 10.2, ink-soft
+  6.5 / 7.6, ink-faint 5.9 / 5.9, glow 5.8 / 9.1. `light.test.ts` keeps them readable.
+*/
+:root {
+  color-scheme: light;
+
+  /* The page's side margin: the header, the footer and every rebuilt section. */
+  --gutter: clamp(1.25rem, 4.6vw, 5rem);
+
+  /* Daylight: pale limestone under a north sky. */
+  --vp-ground: 210 210 201;
+  --vp-ground-deep: 192 193 184;
+  --vp-surface-low: 215 215 207;
+  --vp-surface: 220 220 212;
+  --vp-panel: 227 227 219;
+  --vp-panel-hi: 237 237 230;
+  --vp-line-dim: 154 157 149;
+
+  --vp-ink: 27 35 32;
+  --vp-ink-mid: 46 55 51;
+  --vp-ink-soft: 60 69 64;
+  --vp-ink-faint: 66 75 70;
+  /* Text on a block of ink: the main button. */
+  --vp-on-ink: 238 240 234;
+
+  /* The window's blue-green glass: the accent. */
+  --vp-glow: 22 82 90;
+  --vp-glow-mid: 31 111 120;
+  --vp-glow-deep: 38 124 132;
+  --vp-glow-dim: 96 158 162;
+  --vp-on-glow: 243 242 234;
+
+  /* The other panes, for a room's own accent. */
+  --vp-ruby: 160 36 52;
+  --vp-mauve: 122 58 103;
+}
+
+:root[data-light="night"],
+:root:has(.cinematic-root),
+.cinematic-root,
+.always-night {
+  color-scheme: dark;
+
+  /* Night: the same wall, moon on it, a candle somewhere. */
+  --vp-ground: 20 28 42;
+  --vp-ground-deep: 15 22 34;
+  --vp-surface-low: 23 32 48;
+  --vp-surface: 26 36 54;
+  --vp-panel: 30 41 60;
+  --vp-panel-hi: 38 51 73;
+  --vp-line-dim: 62 74 94;
+
+  --vp-ink: 243 234 214;
+  --vp-ink-mid: 205 200 189;
+  --vp-ink-soft: 170 173 177;
+  --vp-ink-faint: 146 153 163;
+  --vp-on-ink: 23 32 42;
+
+  --vp-glow: 110 205 197;
+  --vp-glow-mid: 78 176 170;
+  --vp-glow-deep: 54 146 144;
+  --vp-glow-dim: 31 111 120;
+  --vp-on-glow: 11 22 33;
+
+  --vp-ruby: 240 174 58;
+  --vp-mauve: 215 155 211;
+}
+
+/*
+  A page that follows the light. Its counterpart is `.cinematic-root`; a page
+  carries one or the other.
+*/
+.light-page {
+  position: relative;
+  min-height: 100vh;
+  background-color: rgb(var(--vp-ground));
+  color: rgb(var(--vp-ink));
+  font-family: var(--font-text), ui-sans-serif, system-ui, sans-serif;
+  transition:
+    background-color 0.6s,
+    color 0.6s;
+}
+
+/* Where the wall ends: the footer's ground, always a shade under the page's own. */
+.plinth {
+  background-color: color-mix(in srgb, rgb(var(--vp-ground)), #000 var(--plinth, 9%));
+  transition: background-color 0.6s;
+}
+:root[data-light="night"] .plinth,
+:root:has(.cinematic-root) .plinth {
+  --plinth: 26%;
+}
+
+/* `.chrome`: the header, the menu, the footer and the site's own dialogs, on every page. */
+.light-page :focus-visible,
+.chrome :focus-visible {
+  outline: 3px solid rgb(var(--vp-glow));
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* The day and night control has nothing to change on a page that is always dark. */
+.cinematic-root [data-light-control],
+:root:has(.cinematic-root) [data-light-control] {
+  display: none;
+}

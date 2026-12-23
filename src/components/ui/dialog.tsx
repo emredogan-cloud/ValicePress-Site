@@ -152,7 +152,7 @@ export function DialogClose({
       type="button"
       onClick={ctx?.close}
       aria-label={ariaLabel}
-      className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-fg-soft transition-colors hover:bg-white/[0.07] hover:text-fg-hi focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-bright ${className}`}
+      className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-fg-soft transition-colors hover:bg-ink/[0.07] hover:text-fg-hi focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-glow ${className}`}
       {...rest}
     >
       <X aria-hidden className="h-[18px] w-[18px]" strokeWidth={1.6} />

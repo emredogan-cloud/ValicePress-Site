@@ -91,7 +91,7 @@ export function BookAddToCart({ bookId }: { bookId: string }) {
       >
         <span
           aria-hidden
-          className="h-2 w-2 rounded-full bg-[#032015] shadow-[0_0_6px_rgba(3,32,21,0.6)]"
+          className="h-2 w-2 rounded-full bg-on-glow shadow-[0_0_6px_rgba(3,32,21,0.6)]"
         />
         In your library
       </Link>
@@ -109,7 +109,7 @@ export function BookAddToCart({ bookId }: { bookId: string }) {
       >
         <span
           aria-hidden
-          className="h-2 w-2 rounded-full bg-emerald-bright shadow-[0_0_6px_rgba(51,240,170,0.7)]"
+          className="h-2 w-2 rounded-full bg-glow shadow-[0_0_6px_rgb(var(--vp-glow)/0.7)]"
         />
         In your cart — view cart
         <span aria-hidden>→</span>
@@ -131,7 +131,7 @@ export function BookAddToCart({ bookId }: { bookId: string }) {
           <>
             <span
               aria-hidden
-              className="h-2 w-2 animate-pulse rounded-full bg-[#032015]"
+              className="h-2 w-2 animate-pulse rounded-full bg-on-glow"
             />
             Adding…
           </>

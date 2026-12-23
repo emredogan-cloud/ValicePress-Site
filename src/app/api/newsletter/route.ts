@@ -9,7 +9,7 @@ import type { NewsletterSource } from "@/lib/newsletter-client";
  * POST /api/newsletter — subscribe an email to the Valice Press audience.
  *
  * Phase 0.C — one shared endpoint for all 3 cinematic newsletter forms:
- *   - `home/newsletter-section.tsx` (homepage)
+ *   - `home/letter.tsx` (homepage)
  *   - `article/author-newsletter-strip.tsx` (blog detail)
  *   - `category/category-sidebar.tsx` (blog category sidebar)
  *

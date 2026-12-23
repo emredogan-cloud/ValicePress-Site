@@ -27,9 +27,9 @@ export function AuthorCard({ author, priority = false }: { author: AuthorCardDat
   return (
     <Link
       href={`/authors/${author.slug}`}
-      className="group block h-full rounded-[22px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-bright/60"
+      className="group block h-full rounded-[22px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-glow/60"
     >
-      <article className="home-card-hover home-glass relative flex h-full flex-col overflow-hidden rounded-[22px] border-white/[0.08]">
+      <article className="home-card-hover home-glass relative flex h-full flex-col overflow-hidden rounded-[22px] border-ink/[0.08]">
         <div className="relative aspect-[3/4] w-full shrink-0">
           <AuthorPortrait
             theme={author.portrait}
@@ -39,17 +39,17 @@ export function AuthorCard({ author, priority = false }: { author: AuthorCardDat
             priority={priority}
           />
           {published && (
-            <span className="absolute left-3 top-3 z-10 rounded-full bg-emerald-bright/90 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#032015]">
+            <span className="absolute left-3 top-3 z-10 rounded-full bg-glow/90 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-on-glow">
               On the Valice list
             </span>
           )}
         </div>
 
         <div className="flex flex-1 flex-col p-4 sm:p-5">
-          <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-emerald-bright/80">
+          <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-glow/80">
             {CATEGORY_INFO[author.category].label}
           </p>
-          <h2 className="mt-1.5 font-serif text-[16px] font-medium leading-tight text-fg-hi transition-colors group-hover:text-emerald-bright sm:text-[17px]">
+          <h2 className="mt-1.5 font-serif text-[16px] font-medium leading-tight text-fg-hi transition-colors group-hover:text-glow sm:text-[17px]">
             {author.name}
           </h2>
           {author.years && <p className="mt-0.5 text-[12px] text-fg-soft">{author.years}</p>}
@@ -62,7 +62,7 @@ export function AuthorCard({ author, priority = false }: { author: AuthorCardDat
             </span>
             <span
               aria-hidden
-              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/[0.1] bg-white/[0.03] text-fg-mid transition-all group-hover:border-emerald-bright/50 group-hover:bg-emerald-bright/10 group-hover:text-emerald-bright group-hover:shadow-[0_0_14px_rgba(51,240,170,0.4)]"
+              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-ink/[0.1] bg-ink/[0.03] text-fg-mid transition-all group-hover:border-glow/50 group-hover:bg-glow/10 group-hover:text-glow group-hover:shadow-[0_0_14px_rgb(var(--vp-glow)/0.4)]"
             >
               <ArrowUpRight className="h-4 w-4" strokeWidth={2} />
             </span>

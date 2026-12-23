@@ -40,16 +40,16 @@ export function ArticleHero({
   return (
     <section className="mx-auto mt-6 max-w-[1320px] px-4 sm:mt-8 sm:px-6">
       <div
-        className="relative overflow-hidden rounded-[32px] border border-white/[0.08]"
+        className="relative overflow-hidden rounded-[32px] border border-ink/[0.08]"
         style={{
           boxShadow:
-            "0 32px 80px -24px rgba(0,0,0,0.8), 0 0 0 1px rgba(51, 240, 170, 0.06) inset, 0 0 36px -10px rgba(22, 199, 132, 0.32)",
+            "0 32px 80px -24px rgba(0,0,0,0.8), 0 0 0 1px rgb(var(--vp-glow) / 0.06) inset, 0 0 36px -10px rgb(var(--vp-glow-deep) / 0.32)",
         }}
       >
         {/* Top emerald edge line */}
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-x-0 top-0 z-30 h-px bg-gradient-to-r from-transparent via-[#33f0aa]/40 to-transparent"
+          className="pointer-events-none absolute inset-x-0 top-0 z-30 h-px bg-gradient-to-r from-transparent via-glow/40 to-transparent"
         />
 
         {/* Aspect ratio container holds the scene */}
@@ -71,11 +71,11 @@ export function ArticleHero({
             {/* Top: category eyebrow */}
             <Link
               href={`/blog/category/${post.categorySlug}`}
-              className="inline-flex w-fit items-center gap-2 text-[12px] lg:text-[11px] font-semibold uppercase tracking-[0.2em] text-emerald-bright transition-colors hover:text-white"
+              className="inline-flex w-fit items-center gap-2 text-[12px] lg:text-[11px] font-semibold uppercase tracking-[0.2em] text-glow transition-colors hover:text-white"
             >
               <span
                 aria-hidden
-                className="h-1.5 w-1.5 rounded-full bg-[#33f0aa] shadow-[0_0_8px_#33f0aa]"
+                className="h-1.5 w-1.5 rounded-full bg-glow shadow-[0_0_8px_rgb(var(--vp-glow))]"
               />
               {post.category.toUpperCase()}
             </Link>
@@ -87,7 +87,7 @@ export function ArticleHero({
                 <span
                   style={{
                     background:
-                      "linear-gradient(135deg, #33f0aa 0%, #1ddf8f 60%, #16c784 100%)",
+                      "linear-gradient(135deg, rgb(var(--vp-glow)) 0%, rgb(var(--vp-glow-mid)) 60%, rgb(var(--vp-glow-deep)) 100%)",
                     WebkitBackgroundClip: "text",
                     WebkitTextFillColor: "transparent",
                     backgroundClip: "text",
@@ -107,10 +107,10 @@ export function ArticleHero({
                 <div className="flex items-center gap-2.5">
                   <span
                     aria-hidden
-                    className="inline-block h-9 w-9 rounded-full border border-white/[0.12] shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]"
+                    className="inline-block h-9 w-9 rounded-full border border-ink/[0.12] shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]"
                     style={{
                       background:
-                        "linear-gradient(135deg, #1ddf8f 0%, #0e7f54 100%)",
+                        "linear-gradient(135deg, rgb(var(--vp-glow-mid)) 0%, rgb(var(--vp-glow-dim)) 100%)",
                     }}
                   />
                   <span className="text-sm text-fg-hi">
@@ -119,7 +119,7 @@ export function ArticleHero({
                 </div>
 
                 {/* Dot separator */}
-                <span aria-hidden className="hidden text-emerald-bright sm:inline">
+                <span aria-hidden className="hidden text-glow sm:inline">
                   •
                 </span>
 
@@ -129,7 +129,7 @@ export function ArticleHero({
                 </time>
 
                 {/* Dot separator */}
-                <span aria-hidden className="hidden text-emerald-bright sm:inline">
+                <span aria-hidden className="hidden text-glow sm:inline">
                   •
                 </span>
 

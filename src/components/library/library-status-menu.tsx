@@ -84,10 +84,10 @@ export function LibraryStatusMenu({
         onClick={() => setOpen((v) => !v)}
         className={`inline-flex h-7 items-center gap-1.5 rounded-full border px-2.5 text-[12px] lg:text-[10px] font-medium uppercase tracking-[0.12em] transition-all ${
           current === "reading"
-            ? "border-emerald-bright/40 bg-emerald-bright/10 text-emerald-bright"
+            ? "border-glow/40 bg-glow/10 text-glow"
             : current === "finished"
-              ? "border-white/[0.12] bg-white/[0.04] text-fg-mid"
-              : "border-white/[0.08] bg-white/[0.02] text-fg-soft hover:text-fg-mid"
+              ? "border-ink/[0.12] bg-ink/[0.04] text-fg-mid"
+              : "border-ink/[0.08] bg-ink/[0.02] text-fg-soft hover:text-fg-mid"
         } disabled:cursor-not-allowed disabled:opacity-60`}
       >
         <span>{currentLabel}</span>
@@ -97,7 +97,7 @@ export function LibraryStatusMenu({
       {open && (
         <ul
           role="listbox"
-          className="absolute right-0 top-9 z-30 w-40 overflow-hidden rounded-[14px] border border-white/[0.1] bg-[#0a1410]/95 p-1 shadow-[0_18px_40px_-14px_rgba(0,0,0,0.8)] backdrop-blur-md"
+          className="absolute right-0 top-9 z-30 w-40 overflow-hidden rounded-[14px] border border-ink/[0.1] bg-surface/95 p-1 shadow-[0_18px_40px_-14px_rgba(0,0,0,0.8)] backdrop-blur-md"
         >
           {OPTIONS.map((opt) => {
             const isActive = opt.value === current;
@@ -110,8 +110,8 @@ export function LibraryStatusMenu({
                   onClick={() => pick(opt.value)}
                   className={`flex w-full items-center justify-between rounded-lg px-3 py-2 text-left text-xs transition-colors ${
                     isActive
-                      ? "bg-emerald-bright/10 text-emerald-bright"
-                      : "text-fg-mid hover:bg-white/[0.04] hover:text-fg-hi"
+                      ? "bg-glow/10 text-glow"
+                      : "text-fg-mid hover:bg-ink/[0.04] hover:text-fg-hi"
                   }`}
                 >
                   <span>{opt.label}</span>

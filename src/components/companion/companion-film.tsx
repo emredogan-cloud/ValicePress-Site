@@ -61,13 +61,13 @@ export function CompanionFilm({
           className="absolute inset-0"
           style={{
             background:
-              "linear-gradient(to top, rgba(5,7,5,0.94) 0%, rgba(5,7,5,0.58) 30%, rgba(5,7,5,0.08) 62%, rgba(5,7,5,0) 100%)",
+              "linear-gradient(to top, rgb(var(--vp-ground)/0.94) 0%, rgb(var(--vp-ground)/0.58) 30%, rgb(var(--vp-ground)/0.08) 62%, rgb(var(--vp-ground)/0) 100%)",
           }}
         />
 
         <div className="absolute inset-x-0 bottom-0 px-4 pb-8 sm:px-6 sm:pb-12">
           <div className="mx-auto w-full max-w-7xl">
-            <p className="text-[11px] font-medium uppercase tracking-[0.3em] text-emerald-bright/80">
+            <p className="text-[11px] font-medium uppercase tracking-[0.3em] text-glow/80">
               {eyebrow}
             </p>
             <h2

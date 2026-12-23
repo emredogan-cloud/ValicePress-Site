@@ -31,12 +31,12 @@ export function PopularSearchesPanel({ picks }: { picks: CatalogItem[] }) {
       {/* Top emerald edge line */}
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#33f0aa]/40 to-transparent"
+        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-glow/40 to-transparent"
       />
 
       {/* Header */}
       <header className="flex items-center gap-2.5">
-        <span className="flex h-7 w-7 items-center justify-center rounded-lg border border-emerald-deep/30 bg-emerald-deep/10 text-emerald-bright shadow-[0_0_12px_-2px_rgba(51,240,170,0.4)]">
+        <span className="flex h-7 w-7 items-center justify-center rounded-lg border border-glow-deep/30 bg-glow-deep/10 text-glow shadow-[0_0_12px_-2px_rgb(var(--vp-glow)/0.4)]">
           <TrendingUp aria-hidden className="h-3.5 w-3.5" strokeWidth={2.2} />
         </span>
         <h2 className="font-serif text-[18px] font-medium text-fg-hi">
@@ -52,7 +52,7 @@ export function PopularSearchesPanel({ picks }: { picks: CatalogItem[] }) {
             <li key={p.slug}>
               <Link
                 href={`/search?q=${encodeURIComponent(p.title)}`}
-                className="group flex items-center gap-4 rounded-xl px-2 py-3 transition-colors hover:bg-white/[0.025]"
+                className="group flex items-center gap-4 rounded-xl px-2 py-3 transition-colors hover:bg-ink/[0.025]"
               >
                 {/* Mini cover */}
                 <div
@@ -80,7 +80,7 @@ export function PopularSearchesPanel({ picks }: { picks: CatalogItem[] }) {
 
                 {/* Title + author */}
                 <div className="min-w-0 flex-1">
-                  <p className="truncate font-serif text-[15px] font-medium leading-tight text-fg-hi transition-colors group-hover:text-emerald-bright">
+                  <p className="truncate font-serif text-[15px] font-medium leading-tight text-fg-hi transition-colors group-hover:text-glow">
                     {p.title}
                   </p>
                   <p className="mt-0.5 truncate text-[12px] lg:text-[11px] text-fg-soft">
@@ -94,7 +94,7 @@ export function PopularSearchesPanel({ picks }: { picks: CatalogItem[] }) {
                 {/* Arrow */}
                 <span
                   aria-hidden
-                  className="flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-full border border-white/[0.06] bg-white/[0.02] text-fg-soft transition-all group-hover:border-emerald-bright/40 group-hover:bg-emerald-bright/10 group-hover:text-emerald-bright"
+                  className="flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-full border border-ink/[0.06] bg-ink/[0.02] text-fg-soft transition-all group-hover:border-glow/40 group-hover:bg-glow/10 group-hover:text-glow"
                 >
                   <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={2} />
                 </span>
@@ -104,7 +104,7 @@ export function PopularSearchesPanel({ picks }: { picks: CatalogItem[] }) {
               {i < popular.length - 1 && (
                 <div
                   aria-hidden
-                  className="pointer-events-none mx-auto h-px w-[92%] bg-gradient-to-r from-transparent via-white/[0.05] to-transparent"
+                  className="pointer-events-none mx-auto h-px w-[92%] bg-gradient-to-r from-transparent via-ink/[0.05] to-transparent"
                 />
               )}
             </li>

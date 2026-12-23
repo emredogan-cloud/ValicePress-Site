@@ -71,7 +71,7 @@ export default async function LibraryPage() {
         <section
           id="library-end"
           aria-label="The full catalogue"
-          className="scroll-mt-16 border-t border-white/[0.06] px-6 py-12 text-center sm:py-14"
+          className="scroll-mt-16 border-t border-ink/[0.06] px-6 py-12 text-center sm:py-14"
         >
           <p className="text-[12.5px] uppercase tracking-[0.18em]" style={{ color: LIBRARY_PALETTE.brass }}>
             Every book in one place

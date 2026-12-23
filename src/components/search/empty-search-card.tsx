@@ -17,7 +17,7 @@ export function EmptySearchCard() {
         {/* Top emerald edge line */}
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#33f0aa]/40 to-transparent"
+          className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-glow/40 to-transparent"
         />
 
         {/* Card-internal bloom backdrop (subtle) */}
@@ -26,27 +26,27 @@ export function EmptySearchCard() {
           className="pointer-events-none absolute left-[18%] top-1/2 -z-10 h-[280px] w-[280px] -translate-y-1/2 rounded-full"
           style={{
             background:
-              "radial-gradient(circle, rgba(22, 199, 132, 0.14) 0%, transparent 65%)",
+              "radial-gradient(circle, rgb(var(--vp-glow-deep) / 0.14) 0%, transparent 65%)",
           }}
         />
 
         <div className="flex flex-col items-center gap-8 text-center sm:flex-row sm:gap-10 sm:text-left">
           {/* LEFT — circular icon ring */}
           <div className="relative h-[96px] w-[96px] flex-shrink-0">
-            {/* Outer pulsing aura — uses the existing home-hero-aura keyframe */}
+            {/* Outer pulsing aura */}
             <div
               aria-hidden
-              className="home-hero-aura absolute left-1/2 top-1/2 h-[150px] w-[150px] rounded-full"
+              className="breathing-aura absolute left-1/2 top-1/2 h-[150px] w-[150px] rounded-full"
               style={{
                 background:
-                  "radial-gradient(circle, rgba(51, 240, 170, 0.42) 0%, transparent 65%)",
+                  "radial-gradient(circle, rgb(var(--vp-glow) / 0.42) 0%, transparent 65%)",
               }}
             />
             {/* Thin glass ring */}
-            <div className="relative flex h-[96px] w-[96px] items-center justify-center rounded-full border border-emerald-bright/30 bg-white/[0.025] backdrop-blur-sm shadow-[inset_0_1px_0_rgba(255,255,255,0.05),0_0_24px_-6px_rgba(51,240,170,0.4)]">
+            <div className="relative flex h-[96px] w-[96px] items-center justify-center rounded-full border border-glow/30 bg-ink/[0.025] backdrop-blur-sm shadow-[inset_0_1px_0_rgba(255,255,255,0.05),0_0_24px_-6px_rgb(var(--vp-glow)/0.4)]">
               <Search
                 aria-hidden
-                className="h-9 w-9 text-emerald-bright"
+                className="h-9 w-9 text-glow"
                 strokeWidth={1.4}
               />
             </div>

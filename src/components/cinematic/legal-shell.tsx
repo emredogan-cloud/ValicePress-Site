@@ -60,16 +60,16 @@ export function LegalShell({
       >
         <Link
           href="/"
-          className="transition-colors hover:text-emerald-bright"
+          className="transition-colors hover:text-glow"
         >
           Home
         </Link>
-        <span aria-hidden className="mx-2 text-emerald-bright">/</span>
+        <span aria-hidden className="mx-2 text-glow">/</span>
         <span className="text-fg-hi">{eyebrow}</span>
       </nav>
 
       {/* Eyebrow */}
-      <p className="mt-10 text-[12px] lg:text-[11px] font-semibold uppercase tracking-[0.3em] text-emerald-bright">
+      <p className="mt-10 text-[12px] lg:text-[11px] font-semibold uppercase tracking-[0.3em] text-glow">
         {eyebrow}
       </p>
 
@@ -80,12 +80,12 @@ export function LegalShell({
           className="absolute h-6 w-6 rounded-full opacity-60"
           style={{
             background:
-              "radial-gradient(circle, rgba(51, 240, 170, 0.7) 0%, transparent 70%)",
+              "radial-gradient(circle, rgb(var(--vp-glow) / 0.7) 0%, transparent 70%)",
           }}
         />
         <span
           aria-hidden
-          className="catalog-diamond block h-2 w-2 rounded-[1px] bg-[#33f0aa]"
+          className="catalog-diamond block h-2 w-2 rounded-[1px] bg-glow"
           style={{ transform: "rotate(45deg)" }}
         />
       </div>
@@ -97,10 +97,10 @@ export function LegalShell({
 
       {/* Last-updated chip — small but legally important */}
       {lastUpdated && (
-        <p className="mt-5 inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-white/[0.03] px-3 py-1 text-[12px] lg:text-[11px] uppercase tracking-[0.2em] text-fg-soft">
+        <p className="mt-5 inline-flex items-center gap-2 rounded-full border border-ink/[0.08] bg-ink/[0.03] px-3 py-1 text-[12px] lg:text-[11px] uppercase tracking-[0.2em] text-fg-soft">
           <span
             aria-hidden
-            className="h-1.5 w-1.5 rounded-full bg-[#33f0aa] shadow-[0_0_6px_#33f0aa]"
+            className="h-1.5 w-1.5 rounded-full bg-glow shadow-[0_0_6px_rgb(var(--vp-glow))]"
           />
           Last updated{" "}
           <time dateTime={lastUpdated} className="text-fg-mid">

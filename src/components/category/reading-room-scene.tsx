@@ -17,7 +17,7 @@ export function ReadingRoomScene() {
         className="absolute inset-0"
         style={{
           background:
-            "radial-gradient(ellipse at 30% 60%, #14241a 0%, #07110b 60%, #050a08 100%)",
+            "radial-gradient(ellipse at 30% 60%, rgb(var(--vp-panel-hi)) 0%, rgb(var(--vp-surface-low)) 60%, rgb(var(--vp-ground-deep)) 100%)",
         }}
       />
 

@@ -31,16 +31,16 @@ export function CategoryHero({
       <div className="grid items-stretch gap-8 lg:grid-cols-[minmax(0,_45%)_minmax(0,_1fr)] lg:gap-12">
         {/* LEFT — atmospheric reading-room panel */}
         <div
-          className="relative aspect-[5/4] w-full overflow-hidden rounded-[32px] border border-white/[0.08] lg:aspect-auto"
+          className="relative aspect-[5/4] w-full overflow-hidden rounded-[32px] border border-ink/[0.08] lg:aspect-auto"
           style={{
             boxShadow:
-              "0 28px 60px -22px rgba(0,0,0,0.8), 0 0 0 1px rgba(51, 240, 170, 0.05) inset, 0 0 36px -12px rgba(22,199,132,0.35)",
+              "0 28px 60px -22px rgba(0,0,0,0.8), 0 0 0 1px rgb(var(--vp-glow) / 0.05) inset, 0 0 36px -12px rgb(var(--vp-glow-deep)/0.35)",
           }}
         >
           {/* Top emerald edge line */}
           <div
             aria-hidden
-            className="pointer-events-none absolute inset-x-0 top-0 z-20 h-px bg-gradient-to-r from-transparent via-[#33f0aa]/40 to-transparent"
+            className="pointer-events-none absolute inset-x-0 top-0 z-20 h-px bg-gradient-to-r from-transparent via-glow/40 to-transparent"
           />
           <ReadingRoomScene />
         </div>
@@ -48,7 +48,7 @@ export function CategoryHero({
         {/* RIGHT — editorial content */}
         <div className="flex flex-col">
           {/* Eyebrow */}
-          <p className="text-[12px] lg:text-[11px] font-semibold uppercase tracking-[0.3em] text-[#33f0aa]">
+          <p className="text-[12px] lg:text-[11px] font-semibold uppercase tracking-[0.3em] text-glow">
             Blog Category
           </p>
 
@@ -59,23 +59,23 @@ export function CategoryHero({
               className="absolute h-6 w-6 rounded-full opacity-60"
               style={{
                 background:
-                  "radial-gradient(circle, rgba(51, 240, 170, 0.7) 0%, transparent 70%)",
+                  "radial-gradient(circle, rgb(var(--vp-glow) / 0.7) 0%, transparent 70%)",
               }}
             />
             <span
               aria-hidden
-              className="catalog-diamond block h-2 w-2 rounded-[1px] bg-[#33f0aa]"
+              className="catalog-diamond block h-2 w-2 rounded-[1px] bg-glow"
               style={{ transform: "rotate(45deg)" }}
             />
           </div>
 
           {/* Headline — last word emerald */}
-          <h1 className="mt-6 font-serif text-[44px] font-medium leading-[1.05] tracking-[-0.025em] text-[#e6e6e0] sm:text-[56px] lg:text-[62px] xl:text-[68px]">
+          <h1 className="mt-6 font-serif text-[44px] font-medium leading-[1.05] tracking-[-0.025em] text-fg-hi sm:text-[56px] lg:text-[62px] xl:text-[68px]">
             {head && <>{head} </>}
             <span
               style={{
                 background:
-                  "linear-gradient(135deg, #33f0aa 0%, #1ddf8f 60%, #16c784 100%)",
+                  "linear-gradient(135deg, rgb(var(--vp-glow)) 0%, rgb(var(--vp-glow-mid)) 60%, rgb(var(--vp-glow-deep)) 100%)",
                 WebkitBackgroundClip: "text",
                 WebkitTextFillColor: "transparent",
                 backgroundClip: "text",
@@ -87,7 +87,7 @@ export function CategoryHero({
 
           {/* Subtitle — pulled from a per-category map; falls back to a
               generic line when an unknown category gets routed here */}
-          <p className="mt-5 max-w-md text-base leading-relaxed text-[#a7a7a0] sm:text-[17px]">
+          <p className="mt-5 max-w-md text-base leading-relaxed text-fg-mid sm:text-[17px]">
             {SUBTITLES[category.slug] ?? DEFAULT_SUBTITLE}
           </p>
 

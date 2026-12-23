@@ -45,10 +45,10 @@ export function OrderItemsPanel({
       <article className="home-glass relative overflow-hidden rounded-[28px] p-3 sm:p-4">
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-emerald-bright/40 to-transparent"
+          className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-glow/40 to-transparent"
         />
 
-        <ul className="divide-y divide-white/[0.05]">
+        <ul className="divide-y divide-ink/[0.05]">
           {entitlements.map((ent) => (
             <li key={ent.bookId}>
               <OrderItemRow item={ent} currency={currency} />
@@ -73,7 +73,7 @@ function OrderItemRow({
       : null;
 
   return (
-    <div className="flex items-center gap-5 p-3 transition-colors hover:bg-white/[0.02] sm:p-4">
+    <div className="flex items-center gap-5 p-3 transition-colors hover:bg-ink/[0.02] sm:p-4">
       {/* Cover — w-16 keeps the row compact */}
       <div className="w-16 flex-shrink-0 sm:w-20">
         <BookCover title={item.book.title} coverKey={item.book.coverKey} coverSrc={item.book.coverSrc} />
@@ -134,10 +134,10 @@ function OrderItemRow({
 function ItemStatusPill({ status }: { status: OrderEntitlement["status"] }) {
   if (status === "ready") {
     return (
-      <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-bright/30 bg-emerald-bright/10 px-2.5 py-0.5 text-[12px] lg:text-[10px] font-semibold uppercase tracking-[0.15em] text-emerald-bright">
+      <span className="inline-flex items-center gap-1.5 rounded-full border border-glow/30 bg-glow/10 px-2.5 py-0.5 text-[12px] lg:text-[10px] font-semibold uppercase tracking-[0.15em] text-glow">
         <span
           aria-hidden
-          className="h-1.5 w-1.5 rounded-full bg-emerald-bright shadow-[0_0_6px_#33f0aa]"
+          className="h-1.5 w-1.5 rounded-full bg-glow shadow-[0_0_6px_rgb(var(--vp-glow))]"
         />
         Ready
       </span>
@@ -146,10 +146,10 @@ function ItemStatusPill({ status }: { status: OrderEntitlement["status"] }) {
 
   if (status === "pending") {
     return (
-      <span className="inline-flex items-center gap-1.5 rounded-full border border-white/[0.12] bg-white/[0.04] px-2.5 py-0.5 text-[12px] lg:text-[10px] font-semibold uppercase tracking-[0.15em] text-fg-mid">
+      <span className="inline-flex items-center gap-1.5 rounded-full border border-ink/[0.12] bg-ink/[0.04] px-2.5 py-0.5 text-[12px] lg:text-[10px] font-semibold uppercase tracking-[0.15em] text-fg-mid">
         <span
           aria-hidden
-          className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-bright shadow-[0_0_6px_#33f0aa]"
+          className="h-1.5 w-1.5 animate-pulse rounded-full bg-glow shadow-[0_0_6px_rgb(var(--vp-glow))]"
         />
         Preparing
       </span>

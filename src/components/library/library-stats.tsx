@@ -71,12 +71,12 @@ export function LibraryStats({
               {/* Top emerald edge line */}
               <div
                 aria-hidden
-                className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#33f0aa]/30 to-transparent"
+                className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-glow/30 to-transparent"
               />
 
               {/* Horizontal flex per brief — icon LEFT, vertical text stack RIGHT */}
               <div className="flex items-center gap-4">
-                <span className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-xl border border-emerald-deep/30 bg-emerald-deep/10 text-emerald-bright shadow-[0_0_14px_-2px_rgba(51,240,170,0.4)]">
+                <span className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-xl border border-glow-deep/30 bg-glow-deep/10 text-glow shadow-[0_0_14px_-2px_rgb(var(--vp-glow)/0.4)]">
                   <Icon aria-hidden className="h-5 w-5" strokeWidth={1.6} />
                 </span>
 

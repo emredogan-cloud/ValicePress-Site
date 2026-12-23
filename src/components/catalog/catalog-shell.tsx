@@ -384,12 +384,12 @@ export function CatalogShell({
         aria-expanded={filtersOpen}
         aria-controls="catalog-filters"
         aria-haspopup="dialog"
-        className="home-glass inline-flex h-11 w-full items-center justify-center gap-2 rounded-full border border-white/[0.08] text-sm font-medium text-fg-hi transition-colors hover:border-emerald-bright/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-bright/50 lg:hidden"
+        className="home-glass inline-flex h-11 w-full items-center justify-center gap-2 rounded-full border border-ink/[0.08] text-sm font-medium text-fg-hi transition-colors hover:border-glow/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-glow/50 lg:hidden"
       >
         <SlidersHorizontal aria-hidden className="h-4 w-4" />
         Filters
         {activeFilterCount > 0 && (
-          <span className="ml-1 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-emerald-bright px-1.5 text-[12px] font-semibold text-[#032015]">
+          <span className="ml-1 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-glow px-1.5 text-[12px] font-semibold text-on-glow">
             {activeFilterCount}
           </span>
         )}
@@ -414,7 +414,7 @@ export function CatalogShell({
         tabIndex={filtersOpen ? -1 : undefined}
         className={`${
           filtersOpen
-            ? "fixed inset-x-0 bottom-0 top-16 z-[70] overflow-y-auto overscroll-contain rounded-t-[24px] border-t border-white/[0.08] bg-[#0a1410] p-4 pb-[calc(1rem+env(safe-area-inset-bottom))]"
+            ? "fixed inset-x-0 bottom-0 top-16 z-[70] overflow-y-auto overscroll-contain rounded-t-[24px] border-t border-ink/[0.08] bg-surface p-4 pb-[calc(1rem+env(safe-area-inset-bottom))]"
             : "hidden"
         } lg:contents`}
       >
@@ -427,7 +427,7 @@ export function CatalogShell({
               type="button"
               onClick={() => setFiltersOpen(false)}
               aria-label="Close filters"
-              className="flex h-11 w-11 items-center justify-center rounded-full border border-white/[0.08] bg-white/[0.03] text-fg-mid transition-colors hover:text-fg-hi focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-bright/50"
+              className="flex h-11 w-11 items-center justify-center rounded-full border border-ink/[0.08] bg-ink/[0.03] text-fg-mid transition-colors hover:text-fg-hi focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-glow/50"
             >
               <X aria-hidden className="h-5 w-5" />
             </button>

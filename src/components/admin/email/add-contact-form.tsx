@@ -33,8 +33,8 @@ export function AddContactForm() {
     // Deliberately NOT `open={…}`: a React-controlled `open` closes the form again the moment a
     // submission succeeds (the prop goes back to undefined) and takes the confirmation with it.
     // The administrator opened it; it stays as they left it.
-    <details className="group rounded-2xl border border-white/[0.08] bg-white/[0.02]">
-      <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 px-5 py-3 text-sm font-medium text-fg-hi focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-bright/60">
+    <details className="group rounded-2xl border border-ink/[0.08] bg-ink/[0.02]">
+      <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 px-5 py-3 text-sm font-medium text-fg-hi focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-glow/60">
         <span>Add a contact</span>
         <span aria-hidden className="text-fg-soft transition-transform group-open:rotate-45">
           +
@@ -45,7 +45,7 @@ export function AddContactForm() {
         ref={formRef}
         onSubmit={onSubmit}
         onReset={() => setConsent("unknown")}
-        className="grid gap-5 border-t border-white/[0.06] px-5 pb-5 pt-5 sm:grid-cols-2"
+        className="grid gap-5 border-t border-ink/[0.06] px-5 pb-5 pt-5 sm:grid-cols-2"
         noValidate
       >
         <Field id="add-email" label="Email address" error={errors.email}>
@@ -69,8 +69,8 @@ export function AddContactForm() {
               ["not_marketing_contact", "Not a marketing contact", "A professional or one-off contact — never to be added to a list."],
               ["opted_in", "They agreed to marketing email", "Needs the evidence below. This is the only way to add someone as mailable."],
             ].map(([value, label, help]) => (
-              <label key={value} className="flex cursor-pointer items-start gap-3 rounded-lg border border-white/[0.06] p-3 has-[:checked]:border-emerald-bright/40 has-[:checked]:bg-emerald-bright/[0.04]">
-                <input type="radio" name="consent" value={value} checked={consent === value} onChange={() => setConsent(value)} className="mt-1 h-4 w-4 accent-[#33f0aa]" />
+              <label key={value} className="flex cursor-pointer items-start gap-3 rounded-lg border border-ink/[0.06] p-3 has-[:checked]:border-glow/40 has-[:checked]:bg-glow/[0.04]">
+                <input type="radio" name="consent" value={value} checked={consent === value} onChange={() => setConsent(value)} className="mt-1 h-4 w-4 accent-glow" />
                 <span>
                   <span className="block text-[13.5px] text-fg-hi">{label}</span>
                   <span className="block text-[12px] text-fg-soft">{help}</span>
@@ -99,12 +99,12 @@ export function AddContactForm() {
             </button>
           )}
           {state.status === "error" && state.existingId && (
-            <Link prefetch={false} href={`/admin/email/${state.existingId}`} className="text-[13px] text-emerald-bright underline-offset-2 hover:underline">
+            <Link prefetch={false} href={`/admin/email/${state.existingId}`} className="text-[13px] text-glow underline-offset-2 hover:underline">
               Open the existing contact
             </Link>
           )}
           {state.status === "ok" && state.id && (
-            <Link prefetch={false} href={`/admin/email/${state.id}`} className="text-[13px] text-emerald-bright underline-offset-2 hover:underline">
+            <Link prefetch={false} href={`/admin/email/${state.id}`} className="text-[13px] text-glow underline-offset-2 hover:underline">
               Open it
             </Link>
           )}

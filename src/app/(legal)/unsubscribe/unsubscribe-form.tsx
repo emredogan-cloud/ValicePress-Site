@@ -41,7 +41,7 @@ export function UnsubscribeForm({
 
   if (state === "done" || state === "already") {
     return (
-      <p role="status" className="text-emerald-bright">
+      <p role="status" className="text-glow">
         {state === "done"
           ? `Done — ${email} has been removed from the list.`
           : `${email} was not on the list. Nothing to remove.`}
@@ -55,7 +55,7 @@ export function UnsubscribeForm({
         type="button"
         onClick={submit}
         disabled={state === "working"}
-        className="inline-flex w-fit items-center rounded-md border border-emerald-bright/40 px-5 py-2.5 text-sm font-medium text-emerald-bright transition-colors hover:bg-emerald-bright/10 disabled:opacity-60"
+        className="inline-flex w-fit items-center rounded-md border border-glow/40 px-5 py-2.5 text-sm font-medium text-glow transition-colors hover:bg-glow/10 disabled:opacity-60"
       >
         {state === "working" ? "Removing…" : `Unsubscribe ${email}`}
       </button>

@@ -33,7 +33,7 @@ function Item({ head, children }: { head: string; children: React.ReactNode }) {
     <li className="flex gap-3">
       <span
         aria-hidden
-        className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-bright"
+        className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-glow"
       />
       <span className="text-[14px] leading-relaxed text-fg-mid">
         <strong className="font-medium text-fg-hi">{head}</strong>
@@ -54,8 +54,8 @@ export function DirectEditionPanel({
       aria-labelledby="direct-edition-heading"
       className="mx-auto mt-10 sm:mt-16 max-w-[900px] px-6"
     >
-      <div className="rounded-2xl border border-white/10 bg-white/[0.02] p-6 sm:p-8">
-        <p className="text-[12px] lg:text-[11px] font-semibold uppercase tracking-[0.3em] text-emerald-bright">
+      <div className="rounded-2xl border border-ink/10 bg-ink/[0.02] p-6 sm:p-8">
+        <p className="text-[12px] lg:text-[11px] font-semibold uppercase tracking-[0.3em] text-glow">
           Buying it here
         </p>
         <h2
@@ -90,7 +90,7 @@ export function DirectEditionPanel({
             <Item head="The free companion">
               <Link
                 href={`/companion/${companionSlug}`}
-                className="text-emerald-bright underline-offset-4 hover:underline"
+                className="text-glow underline-offset-4 hover:underline"
               >
                 printable sheets for {title}
               </Link>

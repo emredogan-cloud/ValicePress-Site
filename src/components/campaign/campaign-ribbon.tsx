@@ -120,12 +120,12 @@ export function CampaignRibbon() {
     t.days > 0 ? `${t.days}d ${t.hours}h` : t.hours > 0 ? `${t.hours}h ${t.minutes}m` : `${t.minutes}m ${t.seconds}s`;
 
   return (
-    <div className="pointer-events-none fixed bottom-4 left-4 z-40 print:hidden">
+    <div className="always-night pointer-events-none fixed bottom-4 left-4 z-40 print:hidden">
       <div
         className="pointer-events-auto flex items-center gap-2 rounded-full border py-2 pl-3 pr-2 backdrop-blur"
         style={{
           borderColor: "rgba(214,178,102,0.35)",
-          background: "rgba(12, 24, 19, 0.88)",
+          background: "rgb(var(--vp-panel) / 0.88)",
           boxShadow: "0 12px 30px -14px rgba(0,0,0,0.8)",
         }}
       >

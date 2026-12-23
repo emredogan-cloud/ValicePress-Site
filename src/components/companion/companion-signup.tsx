@@ -59,7 +59,7 @@ export function CompanionSignup({
 
   if (status.state === "ok") {
     return (
-      <div className="rounded-2xl border border-emerald-bright/30 bg-emerald-bright/5 p-6">
+      <div className="rounded-2xl border border-glow/30 bg-glow/5 p-6">
         <p className="font-serif text-lg text-fg-hi">You&apos;re on the list.</p>
         <p className="mt-2 text-sm leading-relaxed text-fg-mid">
           We&apos;ll write when there&apos;s a new practice set or the next book
@@ -126,7 +126,7 @@ export function CompanionSignup({
               onChange={(e) => setEmail(e.target.value)}
               placeholder="you@example.com"
               disabled={status.state === "loading"}
-              className="min-h-11 w-full min-w-0 rounded-xl border border-white/12 bg-black/25 px-4 py-3 text-[15px] text-fg-hi outline-none transition placeholder:text-fg-low focus:border-emerald-bright/50 disabled:opacity-60 sm:flex-1"
+              className="min-h-11 w-full min-w-0 rounded-xl border border-ink/12 bg-black/25 px-4 py-3 text-[15px] text-fg-hi outline-none transition placeholder:text-fg-low focus:border-glow/50 disabled:opacity-60 sm:flex-1"
             />
             <button
               type="submit"

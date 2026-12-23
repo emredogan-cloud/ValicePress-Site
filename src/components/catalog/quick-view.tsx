@@ -218,10 +218,10 @@ function QuickViewContent({
       {/* ------------------------------ header -------------------------------
           Never scrolls. The Close button lives here, not in the offer column,
           so it cannot be clipped, scrolled away or hidden behind the content. */}
-      <div className="flex flex-none items-start gap-3 border-b border-white/[0.06] py-3 pl-4 pr-2 sm:py-4 sm:pl-6 sm:pr-4">
+      <div className="flex flex-none items-start gap-3 border-b border-ink/[0.06] py-3 pl-4 pr-2 sm:py-4 sm:pl-6 sm:pr-4">
         <div className="min-w-0 flex-1">
           {book.category && (
-            <p className="text-[10px] font-medium uppercase tracking-[0.28em] text-emerald-bright/80">
+            <p className="text-[10px] font-medium uppercase tracking-[0.28em] text-glow/80">
               {book.category}
             </p>
           )}
@@ -251,7 +251,7 @@ function QuickViewContent({
               {/* The panel is shown whole: covers are 2:3 and so are the passage
                   cards, so `object-contain` inside a bounded height never crops a
                   title or an author line. */}
-              <div className="relative flex justify-center overflow-hidden rounded-[10px] border border-white/[0.07]">
+              <div className="relative flex justify-center overflow-hidden rounded-[10px] border border-ink/[0.07]">
                 {/* eslint-disable-next-line @next/next/no-img-element -- a
                     WebP served straight from /public at the size it renders;
                     next/image would add a loader hop for bytes that are
@@ -269,7 +269,7 @@ function QuickViewContent({
                       onClick={() => step(-1)}
                       disabled={safeIndex === 0}
                       aria-label="Previous view"
-                      className="absolute left-1.5 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-black/55 text-fg-hi backdrop-blur transition-opacity hover:bg-black/70 focus-visible:outline-2 focus-visible:outline-emerald-bright disabled:pointer-events-none disabled:opacity-0"
+                      className="absolute left-1.5 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-black/55 text-fg-hi backdrop-blur transition-opacity hover:bg-black/70 focus-visible:outline-2 focus-visible:outline-glow disabled:pointer-events-none disabled:opacity-0"
                     >
                       <ChevronLeft aria-hidden className="h-5 w-5" />
                     </button>
@@ -278,7 +278,7 @@ function QuickViewContent({
                       onClick={() => step(1)}
                       disabled={safeIndex === panels.length - 1}
                       aria-label="Next view"
-                      className="absolute right-1.5 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-black/55 text-fg-hi backdrop-blur transition-opacity hover:bg-black/70 focus-visible:outline-2 focus-visible:outline-emerald-bright disabled:pointer-events-none disabled:opacity-0"
+                      className="absolute right-1.5 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-black/55 text-fg-hi backdrop-blur transition-opacity hover:bg-black/70 focus-visible:outline-2 focus-visible:outline-glow disabled:pointer-events-none disabled:opacity-0"
                     >
                       <ChevronRight aria-hidden className="h-5 w-5" />
                     </button>
@@ -296,8 +296,8 @@ function QuickViewContent({
                       aria-current={i === safeIndex || undefined}
                       className={`relative h-14 w-10 overflow-hidden rounded-[5px] border transition-colors ${
                         i === safeIndex
-                          ? "border-emerald-bright/70"
-                          : "border-white/[0.08] hover:border-white/[0.25]"
+                          ? "border-glow/70"
+                          : "border-ink/[0.08] hover:border-ink/[0.25]"
                       }`}
                     >
                       {/* eslint-disable-next-line @next/next/no-img-element -- as above */}
@@ -335,7 +335,7 @@ function QuickViewContent({
           )}
 
           {/* The facts. Only ones the database actually holds. */}
-          <dl className="mt-4 flex flex-wrap gap-x-7 gap-y-3 border-y border-white/[0.06] py-4">
+          <dl className="mt-4 flex flex-wrap gap-x-7 gap-y-3 border-y border-ink/[0.06] py-4">
             {book.pageCount ? <Fact label="Pages" value={String(book.pageCount)} /> : null}
             <Fact label="Editions" value={String(editions.length || "—")} />
             {book.hasEpub ? <Fact label="Digital" value="PDF + EPUB" /> : null}
@@ -357,8 +357,8 @@ function QuickViewContent({
                       aria-pressed={active}
                       className={`min-h-11 rounded-lg border px-3.5 py-2 text-left transition-colors ${
                         active
-                          ? "border-emerald-bright/60 bg-emerald-bright/[0.09]"
-                          : "border-white/[0.09] bg-white/[0.02] hover:border-white/[0.22]"
+                          ? "border-glow/60 bg-glow/[0.09]"
+                          : "border-ink/[0.09] bg-ink/[0.02] hover:border-ink/[0.22]"
                       }`}
                     >
                       <span className="block text-[12.5px] font-medium text-fg-hi">
@@ -401,7 +401,7 @@ function QuickViewContent({
 
       {/* ------------------------------ footer --------------------------------
           Pinned: the price and the way to buy are never scrolled out of reach. */}
-      <DialogFooter className="border-t border-white/[0.07] bg-[#0a0f0c]">
+      <DialogFooter className="border-t border-ink/[0.07] bg-[#0a0f0c]">
         <div className="flex flex-col gap-3 px-4 pb-4 pt-3 sm:flex-row sm:items-center sm:justify-between sm:px-7">
           {current ? (
             <p className="text-[13px] text-fg-mid">
@@ -437,7 +437,7 @@ function QuickViewContent({
                     ...tag,
                   })
                 }
-                className={`${CTA_BASE} w-full bg-[#c9a24a] text-[#0b1d16] hover:bg-[#d7b05b] focus-visible:outline-[#c9a24a] sm:w-auto`}
+                className={`${CTA_BASE} w-full bg-[#c9a24a] text-panel hover:bg-[#d7b05b] focus-visible:outline-[#c9a24a] sm:w-auto`}
               >
                 Buy on Amazon
                 <span className="sr-only">
@@ -456,7 +456,7 @@ function QuickViewContent({
               <Link
                 href={`/books/${book.slug}`}
                 onClick={() => trackEvent("direct_checkout_click", { slug: book.slug, ...tag })}
-                className={`${CTA_BASE} w-full bg-emerald-bright text-[#03281b] hover:brightness-110 focus-visible:outline-emerald-bright sm:w-auto`}
+                className={`${CTA_BASE} w-full bg-glow text-on-glow hover:brightness-110 focus-visible:outline-glow sm:w-auto`}
               >
                 Buy the digital edition
               </Link>
@@ -464,7 +464,7 @@ function QuickViewContent({
 
             <Link
               href={`/books/${book.slug}`}
-              className={`${CTA_BASE} w-full border border-white/[0.14] font-medium text-fg-hi hover:border-white/[0.3] focus-visible:outline-emerald-bright sm:w-auto`}
+              className={`${CTA_BASE} w-full border border-ink/[0.14] font-medium text-fg-hi hover:border-ink/[0.3] focus-visible:outline-glow sm:w-auto`}
             >
               Full details
             </Link>

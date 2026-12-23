@@ -58,7 +58,7 @@ export default function ContactPage() {
 
       <main id="main-content" className="relative z-10">
         <div className="mx-auto max-w-[920px] px-4 pb-28 pt-12 sm:px-6 sm:pt-20">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.32em] text-emerald-bright">Contact</p>
+          <p className="text-[11px] font-semibold uppercase tracking-[0.32em] text-glow">Contact</p>
           <h1 className="mt-4 font-serif text-[40px] font-medium leading-[1.05] tracking-[-0.02em] text-fg-hi sm:text-[54px]">
             Write to us
           </h1>
@@ -67,11 +67,11 @@ export default function ContactPage() {
             in, or write to the address directly.
           </p>
 
-          <p className="mt-8 inline-flex flex-wrap items-center gap-3 rounded-[18px] border border-white/[0.08] bg-white/[0.03] px-5 py-4">
-            <Mail aria-hidden className="h-5 w-5 text-emerald-bright" />
+          <p className="mt-8 inline-flex flex-wrap items-center gap-3 rounded-[18px] border border-ink/[0.08] bg-ink/[0.03] px-5 py-4">
+            <Mail aria-hidden className="h-5 w-5 text-glow" />
             <a
               href={publicMailto()}
-              className="font-serif text-[22px] text-fg-hi underline decoration-white/20 underline-offset-[6px] transition-colors hover:decoration-emerald-bright sm:text-[26px]"
+              className="font-serif text-[22px] text-fg-hi underline decoration-ink/20 underline-offset-[6px] transition-colors hover:decoration-glow sm:text-[26px]"
             >
               {PUBLIC_EMAIL}
             </a>
@@ -82,14 +82,14 @@ export default function ContactPage() {
               <li
                 key={id}
                 id={id}
-                className="flex flex-col rounded-[22px] border border-white/[0.07] bg-[linear-gradient(180deg,rgba(12,24,19,0.7)_0%,rgba(8,14,11,0.7)_100%)] p-6"
+                className="flex flex-col rounded-[22px] border border-ink/[0.07] bg-[linear-gradient(180deg,rgb(var(--vp-panel)/0.7)_0%,rgba(8,14,11,0.7)_100%)] p-6"
               >
-                <Icon aria-hidden className="h-5 w-5 text-emerald-bright" strokeWidth={1.8} />
+                <Icon aria-hidden className="h-5 w-5 text-glow" strokeWidth={1.8} />
                 <h2 className="mt-4 font-serif text-[21px] font-medium leading-tight text-fg-hi">{title}</h2>
                 <p className="mt-2 flex-1 text-[14.5px] leading-relaxed text-fg-mid">{body}</p>
                 <a
                   href={publicMailto(subject)}
-                  className="mt-6 inline-flex min-h-11 items-center justify-center rounded-full border border-white/[0.12] px-4 text-center text-[13px] font-semibold text-fg-hi transition-colors hover:border-emerald-bright hover:bg-white/[0.04]"
+                  className="mt-6 inline-flex min-h-11 items-center justify-center rounded-full border border-ink/[0.12] px-4 text-center text-[13px] font-semibold text-fg-hi transition-colors hover:border-glow hover:bg-ink/[0.04]"
                 >
                   {action}
                 </a>

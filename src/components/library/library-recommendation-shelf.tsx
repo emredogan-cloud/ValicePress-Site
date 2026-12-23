@@ -29,13 +29,13 @@ export function LibraryRecommendationShelf({
         {/* Top emerald edge line */}
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-x-0 top-0 z-30 h-px bg-gradient-to-r from-transparent via-emerald-bright/40 to-transparent"
+          className="pointer-events-none absolute inset-x-0 top-0 z-30 h-px bg-gradient-to-r from-transparent via-glow/40 to-transparent"
         />
 
         <div className="grid gap-0 lg:grid-cols-[1fr_1.6fr]">
           {/* LEFT — editorial CTA */}
           <div className="relative flex flex-col justify-center p-7 sm:p-10">
-            <p className="text-[12px] lg:text-[11px] font-semibold uppercase tracking-[0.2em] text-emerald-bright">
+            <p className="text-[12px] lg:text-[11px] font-semibold uppercase tracking-[0.2em] text-glow">
               Looking for your next read?
             </p>
             <h2 className="mt-4 font-serif text-[26px] font-medium leading-tight tracking-tight text-fg-hi sm:text-[32px]">
@@ -62,11 +62,11 @@ export function LibraryRecommendationShelf({
           {/* Vertical divider on lg+ */}
           <div
             aria-hidden
-            className="pointer-events-none hidden h-full w-px self-stretch bg-gradient-to-b from-transparent via-white/[0.08] to-transparent lg:block"
+            className="pointer-events-none hidden h-full w-px self-stretch bg-gradient-to-b from-transparent via-ink/[0.08] to-transparent lg:block"
           />
 
           {/* RIGHT — carousel */}
-          <div className="relative border-t border-white/[0.05] py-7 lg:border-l lg:border-t-0 lg:py-9">
+          <div className="relative border-t border-ink/[0.05] py-7 lg:border-l lg:border-t-0 lg:py-9">
             <CinematicRecommendationCarousel arrowVariant="overlay" padX={7} label="Books to read next">
               {picks.map((book) => (
                 <RecommendationCard key={book.id} book={book} />

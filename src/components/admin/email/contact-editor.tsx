@@ -83,7 +83,7 @@ export function ConsentPanel({ id, consent, unsubscribed }: { id: string; consen
           <form onSubmit={suppress.onSubmit} className="space-y-3">
             <input type="hidden" name="id" value={id} />
             {asking ? (
-              <div className="rounded-lg border border-white/[0.1] bg-white/[0.03] p-4">
+              <div className="rounded-lg border border-ink/[0.1] bg-ink/[0.03] p-4">
                 <p className="text-[13.5px] text-fg-hi">Stop emailing this person? They are marked as unsubscribed, and only they can undo it.</p>
                 <div className="mt-3 flex flex-wrap gap-3">
                   <button type="submit" disabled={suppress.pending} className={dangerButton}>
@@ -103,7 +103,7 @@ export function ConsentPanel({ id, consent, unsubscribed }: { id: string; consen
           </form>
 
           {consent !== "opted_in" && (
-            <form onSubmit={optIn.onSubmit} className="space-y-3 rounded-lg border border-white/[0.08] p-4" noValidate>
+            <form onSubmit={optIn.onSubmit} className="space-y-3 rounded-lg border border-ink/[0.08] p-4" noValidate>
               <input type="hidden" name="id" value={id} />
               <Field id="optin-evidence" label="Record that they agreed to marketing email" error={errors.evidence} hint="Say how and when — e.g. “Replied yes to the 12 October email”. Without evidence this will not be recorded.">
                 {(p) => <textarea {...p} name="evidence" rows={2} required className={`${p.className} py-2`} />}

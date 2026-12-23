@@ -67,8 +67,8 @@ export function AboutBook({
             </header>
             <ul className="mt-5 flex flex-wrap gap-2.5">
               {highlights.map((h) => (
-                <li key={h.label} className="inline-flex items-center gap-2 rounded-full border border-white/[0.1] bg-white/[0.03] px-3.5 py-1.5 text-[13px] text-fg-hi">
-                  <span aria-hidden className="h-1.5 w-1.5 rotate-45 rounded-[1px] bg-[#33f0aa]" />
+                <li key={h.label} className="inline-flex items-center gap-2 rounded-full border border-ink/[0.1] bg-ink/[0.03] px-3.5 py-1.5 text-[13px] text-fg-hi">
+                  <span aria-hidden className="h-1.5 w-1.5 rotate-45 rounded-[1px] bg-glow" />
                   {h.label}
                 </li>
               ))}
@@ -90,7 +90,7 @@ export function AboutBook({
                   <Portrait name={a.name} src={a.portraitSrc} />
                   <div className="min-w-0">
                     <p className="font-serif text-[19px] text-fg-hi">
-                      <Link href={`/authors/${a.slug}`} className="hover:text-emerald-bright">
+                      <Link href={`/authors/${a.slug}`} className="hover:text-glow">
                         {a.name}
                       </Link>
                     </p>
@@ -99,7 +99,7 @@ export function AboutBook({
                     ) : a.line ? (
                       <p className="mt-1.5 text-[14px] leading-relaxed text-fg-mid">{a.line}</p>
                     ) : null}
-                    <Link href={`/authors/${a.slug}`} className="mt-2 inline-block text-[13px] font-medium text-emerald-bright underline-offset-4 hover:underline">
+                    <Link href={`/authors/${a.slug}`} className="mt-2 inline-block text-[13px] font-medium text-glow underline-offset-4 hover:underline">
                       More about {a.name}
                     </Link>
                   </div>
@@ -115,7 +115,7 @@ export function AboutBook({
 
 function Glyph({ d }: { d: string }) {
   return (
-    <span aria-hidden className="flex h-10 w-10 shrink-0 items-center justify-center text-emerald-bright">
+    <span aria-hidden className="flex h-10 w-10 shrink-0 items-center justify-center text-glow">
       <svg viewBox="0 0 24 24" className="h-[26px] w-[26px]" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
         <path d={d} />
       </svg>
@@ -126,7 +126,7 @@ function Glyph({ d }: { d: string }) {
 function Portrait({ name, src }: { name: string; src: string | null }) {
   if (src) {
     return (
-      <span className="relative h-16 w-16 shrink-0 overflow-hidden rounded-full border border-white/[0.12]">
+      <span className="relative h-16 w-16 shrink-0 overflow-hidden rounded-full border border-ink/[0.12]">
         <Image src={src} alt={`Portrait of ${name}`} fill sizes="64px" className="object-cover object-top" />
       </span>
     );
@@ -135,7 +135,7 @@ function Portrait({ name, src }: { name: string; src: string | null }) {
   return (
     <span
       aria-hidden
-      className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full border border-white/[0.12] bg-gradient-to-br from-[#14241a] to-[#07110b] font-serif text-[26px] text-fg-hi"
+      className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full border border-ink/[0.12] bg-gradient-to-br from-panel-hi to-surface-low font-serif text-[26px] text-fg-hi"
     >
       {name.trim().charAt(0).toUpperCase()}
     </span>

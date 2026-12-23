@@ -25,7 +25,7 @@ export function RecommendationShelf({ picks }: { picks: CatalogItem[] }) {
         <h2 id="cart-picks-heading" className="font-serif text-[28px] font-medium leading-tight tracking-tight text-fg-hi sm:text-[34px]">
           You might like
         </h2>
-        <div className="mx-auto mt-4 h-px w-16 bg-gradient-to-r from-transparent via-emerald-bright/50 to-transparent" />
+        <div className="mx-auto mt-4 h-px w-16 bg-gradient-to-r from-transparent via-glow/50 to-transparent" />
       </header>
 
       <div className="mt-10 lg:mx-12">

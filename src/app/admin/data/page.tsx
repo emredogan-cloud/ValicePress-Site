@@ -49,7 +49,7 @@ export default async function AdminDataPage({ searchParams }: { searchParams: Pr
             href={`/admin/data?days=${w}`}
             aria-current={w === days ? "true" : undefined}
             className={`inline-flex h-11 items-center rounded-full border px-4 text-[13px] font-medium ${
-              w === days ? "border-emerald-bright/50 bg-emerald-bright/10 text-emerald-bright" : "border-white/[0.12] text-fg-mid hover:text-fg-hi"
+              w === days ? "border-glow/50 bg-glow/10 text-glow" : "border-ink/[0.12] text-fg-mid hover:text-fg-hi"
             }`}
           >
             Last {w} days
@@ -65,7 +65,7 @@ export default async function AdminDataPage({ searchParams }: { searchParams: Pr
           <StatCard label="Amazon / KDP sales" stat={unavailable("Sales data unavailable — no connected sales source")} value={() => null} />
         </div>
 
-        <div className="mt-6 overflow-x-auto rounded-2xl border border-white/[0.06]" data-stat="Events by name" data-state={events.state}>
+        <div className="mt-6 overflow-x-auto rounded-2xl border border-ink/[0.06]" data-stat="Events by name" data-state={events.state}>
           {events.state !== "ok" ? (
             <p className="p-5 text-[13px] text-fg-soft">{events.state === "unavailable" ? events.reason : events.message}</p>
           ) : events.value.byEvent.length === 0 ? (
@@ -73,13 +73,13 @@ export default async function AdminDataPage({ searchParams }: { searchParams: Pr
           ) : (
             <table className="w-full min-w-[420px] text-left text-[13px]">
               <caption className="sr-only">Events by name</caption>
-              <thead className="border-b border-white/[0.07] text-[11px] uppercase tracking-[0.14em] text-fg-fade">
+              <thead className="border-b border-ink/[0.07] text-[11px] uppercase tracking-[0.14em] text-fg-fade">
                 <tr>
                   <th scope="col" className="px-4 py-3 font-medium">Event</th>
                   <th scope="col" className="px-4 py-3 text-right font-medium">Count</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-white/[0.04]">
+              <tbody className="divide-y divide-ink/[0.04]">
                 {events.value.byEvent.map((e) => (
                   <tr key={e.event}>
                     <td className="px-4 py-2.5 font-mono text-[12.5px] text-fg-hi">{e.event}</td>

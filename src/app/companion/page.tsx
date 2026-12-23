@@ -74,12 +74,12 @@ export default function CompanionIndexPage() {
         />
 
         <section className="mx-auto mt-12 max-w-[1320px] px-4 sm:mt-14 sm:px-6">
-          <ul className="grid gap-px overflow-hidden rounded-2xl border border-white/[0.05] bg-white/[0.05] sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="grid gap-px overflow-hidden rounded-2xl border border-ink/[0.05] bg-ink/[0.05] sm:grid-cols-2 lg:grid-cols-3">
             {companions.map((c) => (
               <li key={c.slug} className="bg-[#0b0c0b]">
                 <Link
                   href={`/companion/${c.slug}`}
-                  className="flex h-full flex-col gap-2 p-6 transition-colors hover:bg-white/[0.03] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/30"
+                  className="flex h-full flex-col gap-2 p-6 transition-colors hover:bg-ink/[0.03] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink/30"
                 >
                   <span className="text-[15px] font-medium leading-snug text-white/90">
                     {c.bookTitle}

@@ -24,7 +24,7 @@ export function FounderCard({ founderBio = [] }: { founderBio?: string[] }) {
       <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,_1fr)_minmax(0,_400px)] lg:gap-14">
         {/* LEFT — editorial copy */}
         <div>
-          <p className="text-[12px] lg:text-[11px] font-semibold uppercase tracking-[0.3em] text-emerald-bright">
+          <p className="text-[12px] lg:text-[11px] font-semibold uppercase tracking-[0.3em] text-glow">
             Transparency
           </p>
           <h2
@@ -41,14 +41,14 @@ export function FounderCard({ founderBio = [] }: { founderBio?: string[] }) {
               architectural decision is documented in the{" "}
               <Link
                 href="/blog/category/behind-the-scenes"
-                className="font-medium text-emerald-bright underline decoration-emerald-bright/30 underline-offset-4 transition-colors hover:decoration-emerald-bright"
+                className="font-medium text-glow underline decoration-glow/30 underline-offset-4 transition-colors hover:decoration-glow"
               >
                 behind-the-scenes
               </Link>{" "}
               posts, and every editorial direction in the{" "}
               <Link
                 href="/blog/category/reading-guides"
-                className="font-medium text-emerald-bright underline decoration-emerald-bright/30 underline-offset-4 transition-colors hover:decoration-emerald-bright"
+                className="font-medium text-glow underline decoration-glow/30 underline-offset-4 transition-colors hover:decoration-glow"
               >
                 reading guides
               </Link>
@@ -84,11 +84,11 @@ export function FounderCard({ founderBio = [] }: { founderBio?: string[] }) {
               return (
                 <li
                   key={item.label}
-                  className="inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-white/[0.03] px-3.5 py-1.5 text-xs text-fg-soft"
+                  className="inline-flex items-center gap-2 rounded-full border border-ink/[0.08] bg-ink/[0.03] px-3.5 py-1.5 text-xs text-fg-soft"
                 >
                   <Icon
                     aria-hidden
-                    className="h-3.5 w-3.5 text-emerald-bright"
+                    className="h-3.5 w-3.5 text-glow"
                     strokeWidth={1.8}
                   />
                   {item.label}
@@ -99,11 +99,11 @@ export function FounderCard({ founderBio = [] }: { founderBio?: string[] }) {
         </div>
 
         {/* RIGHT — founder / contact card */}
-        <article className="home-glass relative overflow-hidden rounded-[28px] p-7 shadow-[0_0_44px_-18px_rgba(51,240,170,0.4)] sm:p-8">
+        <article className="home-glass relative overflow-hidden rounded-[28px] p-7 shadow-[0_0_44px_-18px_rgb(var(--vp-glow)/0.4)] sm:p-8">
           {/* Top emerald edge */}
           <div
             aria-hidden
-            className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-emerald-bright/45 to-transparent"
+            className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-glow/45 to-transparent"
           />
           {/* Soft inner emerald glow, top-right */}
           <div
@@ -111,7 +111,7 @@ export function FounderCard({ founderBio = [] }: { founderBio?: string[] }) {
             className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full"
             style={{
               background:
-                "radial-gradient(circle, rgba(51, 240, 170, 0.14) 0%, transparent 70%)",
+                "radial-gradient(circle, rgb(var(--vp-glow) / 0.14) 0%, transparent 70%)",
             }}
           />
 
@@ -125,17 +125,17 @@ export function FounderCard({ founderBio = [] }: { founderBio?: string[] }) {
                     photograph is ever supplied, it belongs at
                     /images/authors/emre-dogan.webp, where the author pages
                     resolve it too; until then this card shows a mark. */}
-                <span className="font-serif text-xl font-medium text-[#032015]">
+                <span className="font-serif text-xl font-medium text-on-glow">
                   ED
                 </span>
               </span>
               <span
                 aria-hidden
-                className="absolute -bottom-1 -right-1 flex h-6 w-6 items-center justify-center rounded-full border border-white/10 bg-[#0c1813]"
+                className="absolute -bottom-1 -right-1 flex h-6 w-6 items-center justify-center rounded-full border border-ink/10 bg-panel"
               >
                 <ShieldCheck
                   aria-hidden
-                  className="h-3.5 w-3.5 text-emerald-bright"
+                  className="h-3.5 w-3.5 text-glow"
                   strokeWidth={2}
                 />
               </span>
@@ -166,7 +166,7 @@ export function FounderCard({ founderBio = [] }: { founderBio?: string[] }) {
           </a>
 
           {/* Social row — the press's four networks, from the one list in @/lib/social */}
-          <div className="mt-5 flex items-center gap-3 border-t border-white/[0.06] pt-5">
+          <div className="mt-5 flex items-center gap-3 border-t border-ink/[0.06] pt-5">
             <span className="text-xs uppercase tracking-[0.18em] text-fg-soft">Find us</span>
             <SocialLinks className="ml-auto" iconClassName="h-4 w-4" />
           </div>

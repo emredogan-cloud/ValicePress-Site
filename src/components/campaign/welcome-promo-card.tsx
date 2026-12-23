@@ -146,7 +146,7 @@ export function WelcomePromoCard() {
 
   return (
     <div
-      className="pointer-events-none fixed bottom-4 right-4 z-40 max-w-[calc(100vw-2rem)] print:hidden sm:bottom-6 sm:right-6"
+      className="always-night pointer-events-none fixed bottom-4 right-4 z-40 max-w-[calc(100vw-2rem)] print:hidden sm:bottom-6 sm:right-6"
       // Bottom-right, and deliberately clear of the AI assistant launcher,
       // which sits in the same corner: the launcher reserves the lowest
       // ~64px, so this rides above it rather than on top of it.
@@ -162,7 +162,7 @@ export function WelcomePromoCard() {
         style={{
           borderColor: "rgba(214,178,102,0.34)",
           background:
-            "linear-gradient(150deg, rgba(24,34,27,0.94) 0%, rgba(12,24,19,0.96) 70%)",
+            "linear-gradient(150deg, rgba(24,34,27,0.94) 0%, rgb(var(--vp-panel)/0.96) 70%)",
         }}
       >
         <span
@@ -202,7 +202,7 @@ export function WelcomePromoCard() {
           type="button"
           onClick={() => setLeaving(true)}
           aria-label="Dismiss the welcome offer"
-          className="-mr-1 -mt-1 shrink-0 rounded-full p-1.5 text-fg-soft transition-colors hover:bg-white/5 hover:text-fg-hi focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d6b266]/60"
+          className="-mr-1 -mt-1 shrink-0 rounded-full p-1.5 text-fg-soft transition-colors hover:bg-ink/5 hover:text-fg-hi focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d6b266]/60"
         >
           <X aria-hidden className="h-3.5 w-3.5" />
         </button>

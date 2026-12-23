@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "tw-animate-css";
+@import "./light.css";
 @config "../../tailwind.config.ts";
 
 /*
@@ -19,6 +20,8 @@
 */
 
 @custom-variant dark (&:is(.dark *));
+/* `night:hidden` and the like: the page is in its night light. See light.css. */
+@custom-variant night (:root:is([data-light="night"], :has(.cinematic-root)) &);
 
 @theme inline {
   --color-background: var(--background);
@@ -58,28 +61,29 @@
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
 
-  /* ---------------------------------------------------------------------------
-     Cinematic palette — bleeds *into* the global @theme so utility classes
-     (`text-fg-hi`, `bg-emerald-deep`, etc.) are available everywhere.
-     They only render correctly inside `.cinematic-root` (the dark scope) —
-     using them on warm pages emits the cinematic color, which is a deliberate
-     brand-level decision (Phase 0.A — Roadmap §6.2).
-
-     Naming reads top→down by emphasis: fg-hi (heading) > fg-mid (body) >
-     fg-soft (caption) > fg-fade (decorative). Emerald: bright (accent) >
-     mid (default) > deep (icon-tile background).
-     ------------------------------------------------------------------------- */
-  --color-fg-hi: #e6e6e0;
-  --color-fg-mid: #a7a7a0;
-  --color-fg-soft: #88918a;
-  /* Phase 8 — raised from #5d675f for WCAG 2.2 SC 1.4.3 (AA). Measured on the
-     cinematic ground (#050705) the old value gave 3.44:1 at 13px and 3.25:1 at
-     12px, against a required 4.5:1 for body text. #737e75 measures 4.78:1 and
-     keeps the faint, recessive quality the token exists for. */
-  --color-fg-fade: #737e75;
-  --color-emerald: #1ddf8f;
-  --color-emerald-bright: #33f0aa;
-  --color-emerald-deep: #16c784;
+  /* The site's own palette. The values are the role tokens of `light.css`, so a
+     utility follows the light of the page it is on.
+     Text, by emphasis: fg-hi (heading) > fg-mid (body) > fg-soft (caption) >
+     fg-fade (footnote; still 4.5:1 on the ground). `ink` is the text colour used
+     at a few per cent, for hairlines and faint fills. */
+  --color-ground: rgb(var(--vp-ground));
+  --color-ground-deep: rgb(var(--vp-ground-deep));
+  --color-surface-low: rgb(var(--vp-surface-low));
+  --color-surface: rgb(var(--vp-surface));
+  --color-panel: rgb(var(--vp-panel));
+  --color-panel-hi: rgb(var(--vp-panel-hi));
+  --color-line-dim: rgb(var(--vp-line-dim));
+  --color-ink: rgb(var(--vp-ink));
+  --color-on-ink: rgb(var(--vp-on-ink));
+  --color-fg-hi: rgb(var(--vp-ink));
+  --color-fg-mid: rgb(var(--vp-ink-mid));
+  --color-fg-soft: rgb(var(--vp-ink-soft));
+  --color-fg-fade: rgb(var(--vp-ink-faint));
+  --color-glow: rgb(var(--vp-glow));
+  --color-glow-mid: rgb(var(--vp-glow-mid));
+  --color-glow-deep: rgb(var(--vp-glow-deep));
+  --color-glow-dim: rgb(var(--vp-glow-dim));
+  --color-on-glow: rgb(var(--vp-on-glow));
 }
 
 :root {
@@ -181,30 +185,15 @@
     text-rendering: optimizeLegibility;
 
     /*
-     * Phase 2 — the dark theme is a document theme, not just a scoped div.
-     *
-     * `background-color`: `html` was transparent, so Chrome propagated BODY's
-     * near-white `--background` to the canvas and the overscroll/rubber-band
-     * at either end of every dark page flashed white. Painting the canvas with
-     * the cinematic ground fixes that. Body keeps its own token; the body box
-     * is covered by `.cinematic-root` on every route, so nothing else moves.
-     *
-     * `color-scheme`: was `normal`, so native controls rendered light — the
-     * sort <select> on /books, the filter selects on /authors and
-     * /account/orders all opened as light popups over a near-black page, and
-     * scrollbars were light too. There is no theme toggle in this codebase and
-     * `.dark` is never applied: every one of the 26 route files renders inside
-     * `.cinematic-root`. Declaring the document dark states what is true.
-     *
-     * This is the one deliberately document-level change in the mobile
-     * roadmap; it is visible on desktop as well and is signed off as such in
-     * PHASE_2_REPORT.md.
+     * The document wears the ground of the page it shows, day or night
+     * (`light.css`, which sets `color-scheme` too). Without a colour here the
+     * canvas is white, and the overscroll at either end of a dark page flashes.
      */
-    background-color: #050705;
-    color-scheme: dark;
+    background-color: rgb(var(--vp-ground));
   }
   body {
-    @apply bg-background text-foreground;
+    background-color: rgb(var(--vp-ground));
+    color: rgb(var(--vp-ink));
     font-feature-settings: "kern", "liga";
   }
   /* typography-forward: serif display for headings */
@@ -233,8 +222,9 @@
 
 /*
  * Phase 3.M — global keyboard-focus outline for cinematic surfaces.
+ * (`.light-page` has its own, in light.css.)
  *
- * Keyboard users (Tab navigation) get a visible 2px emerald ring on
+ * Keyboard users (Tab navigation) get a visible 2px ring on
  * EVERY interactive element inside .cinematic-root, with a small
  * outline-offset so the ring sits clear of the element's edge. Pointer
  * users see no ring (`:focus-visible` only fires on keyboard focus).
@@ -244,90 +234,81 @@
  * wins because their utility class lands later in the cascade.
  */
 .cinematic-root *:focus-visible {
-  outline: 2px solid #33f0aa;
+  outline: 2px solid rgb(var(--vp-glow));
   outline-offset: 2px;
   border-radius: 4px;
 }
 
 /* =============================================================================
-   HOMEPAGE — Cinematic Dark Theme (scoped)
+   `.cinematic-root` — the pages that are always dark
    =============================================================================
-   The homepage uses a completely separate visual language from the rest of
-   the storefront — dark cinematic / luxury SaaS. Tokens, animations, and
-   are scoped beneath `.cinematic-root`.
+   Tokens and animations of the pages designed for the dark. Since 2026-12-23 the
+   colours come from `light.css` (its night), not from here, and a page that
+   follows the light carries `.light-page` instead. Each page leaves this scope
+   when it is rebuilt.
 
-   Every route now mounts `.cinematic-root` and renders its own header
-   (`<CinematicHeader>`). The root layout used to mount a second, warm-theme
-   `<SiteHeader>` as well and a `body:has(.cinematic-root) > header { display: none }`
-   rule hid it on every route — a whole header, its search form and a cart
-   client component, sent with every page and displayed on none. Both are gone.
+   Every route renders its own `<CinematicHeader>`; the root layout mounts none.
    ========================================================================== */
 
 /* Custom scrollbar — scoped to cinematic pages so the warm-theme routes
-   keep the browser default. Thin, dark, with an emerald thumb. */
+   keep the browser default. Thin and dark. */
 .cinematic-root ::-webkit-scrollbar {
   width: 10px;
   height: 10px;
 }
 .cinematic-root ::-webkit-scrollbar-track {
-  background: #050a08;
+  background: rgb(var(--vp-ground-deep));
 }
 .cinematic-root ::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, rgba(22, 199, 132, 0.4) 0%, rgba(22, 199, 132, 0.2) 100%);
+  background: linear-gradient(180deg, rgb(var(--vp-glow-deep) / 0.4) 0%, rgb(var(--vp-glow-deep) / 0.2) 100%);
   border-radius: 999px;
-  border: 2px solid #050a08;
+  border: 2px solid rgb(var(--vp-ground-deep));
 }
 .cinematic-root ::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(180deg, rgba(51, 240, 170, 0.6) 0%, rgba(22, 199, 132, 0.4) 100%);
+  background: linear-gradient(180deg, rgb(var(--vp-glow) / 0.6) 0%, rgb(var(--vp-glow-deep) / 0.4) 100%);
 }
 /* Firefox */
 .cinematic-root {
-  scrollbar-color: rgba(22, 199, 132, 0.35) #050a08;
+  scrollbar-color: rgb(var(--vp-glow-deep) / 0.35) rgb(var(--vp-ground-deep));
   scrollbar-width: thin;
 }
 
 .cinematic-root {
-  /* Local color tokens — do not pollute the global :root */
-  /* Phase 3 correction (Issue 2): base dropped from #07110b → #050705 so the
-     surface reads as an "emerald void" (deep near-black) rather than a flat
-     green wall. Cards (--home-bg-card) now sit a clear step above the void. */
-  --home-bg: #050705;
-  --home-bg-elev: #0a1410;
-  --home-bg-card: #0c1813;
-  --home-surface-glass: rgba(12, 24, 19, 0.6);
-  --home-emerald: #16c784;
-  --home-emerald-mid: #1ddf8f;
-  --home-emerald-bright: #33f0aa;
-  --home-emerald-glow: rgba(22, 199, 132, 0.35);
-  --home-text-hi: #e6e6e0;
-  --home-text-mid: #a7a7a0;
-  --home-text-soft: #88918a;
-  /* See --color-fg-fade above: raised for SC 1.4.3. 3.44:1 -> 4.78:1. */
-  --home-text-muted: #737e75;
+  /* Older names for the role tokens, still read by the rules below. */
+  --home-bg: rgb(var(--vp-ground));
+  --home-bg-elev: rgb(var(--vp-surface));
+  --home-bg-card: rgb(var(--vp-panel));
+  --home-surface-glass: rgb(var(--vp-panel) / 0.6);
+  --home-emerald: rgb(var(--vp-glow-deep));
+  --home-emerald-mid: rgb(var(--vp-glow-mid));
+  --home-emerald-bright: rgb(var(--vp-glow));
+  --home-emerald-glow: rgb(var(--vp-glow-deep) / 0.35);
+  --home-text-hi: rgb(var(--vp-ink));
+  --home-text-mid: rgb(var(--vp-ink-mid));
+  --home-text-soft: rgb(var(--vp-ink-soft));
+  --home-text-muted: rgb(var(--vp-ink-faint));
   --home-border: rgba(255, 255, 255, 0.06);
   --home-border-strong: rgba(255, 255, 255, 0.12);
 
   background-color: var(--home-bg);
   color: var(--home-text-hi);
-  /* Multi-layer atmospheric background — emerald glow suspended in a black-
-     green vacuum (Issue 2). Blooms are soft + offset so the surface reads as
-     "depth + atmosphere," never a painted green panel. Per-page fixed
-     overlays (SettingsBackground, AboutBackground, …) layer on top of this. */
+  /* Three soft, off-centre blooms, so the ground reads as depth and not as a
+     painted panel. Per-page fixed overlays (SettingsBackground, …) lie on top. */
   background-image:
     radial-gradient(
       ellipse 95% 55% at 50% -6%,
-      rgba(22, 199, 132, 0.1) 0%,
-      rgba(22, 199, 132, 0.03) 40%,
+      rgb(var(--vp-glow-deep) / 0.1) 0%,
+      rgb(var(--vp-glow-deep) / 0.03) 40%,
       transparent 62%
     ),
     radial-gradient(
       ellipse 55% 42% at 84% 16%,
-      rgba(51, 240, 170, 0.06) 0%,
+      rgb(var(--vp-glow) / 0.06) 0%,
       transparent 55%
     ),
     radial-gradient(
       ellipse 65% 50% at 14% 76%,
-      rgba(22, 199, 132, 0.045) 0%,
+      rgb(var(--vp-glow-deep) / 0.045) 0%,
       transparent 60%
     );
   min-height: 100vh;
@@ -350,15 +331,6 @@
 
 /* ----- Keyframes — ambient cinematic motion ----- */
 
-@keyframes home-float {
-  0%, 100% {
-    transform: translateY(0) rotate(-3deg);
-  }
-  50% {
-    transform: translateY(-14px) rotate(-3deg);
-  }
-}
-
 @keyframes home-breathe {
   0%, 100% {
     opacity: 0.55;
@@ -367,45 +339,6 @@
   50% {
     opacity: 1;
     transform: translate(-50%, -50%) scale(1.05);
-  }
-}
-
-@keyframes home-pedestal-pulse {
-  0%, 100% {
-    opacity: 0.6;
-    filter: blur(40px);
-  }
-  50% {
-    opacity: 0.9;
-    filter: blur(36px);
-  }
-}
-
-@keyframes home-particle-drift {
-  0% {
-    transform: translateY(20px);
-    opacity: 0;
-  }
-  10% {
-    opacity: 1;
-  }
-  90% {
-    opacity: 1;
-  }
-  100% {
-    transform: translateY(-160px);
-    opacity: 0;
-  }
-}
-
-@keyframes home-scroll-pulse {
-  0%, 100% {
-    transform: translateY(0);
-    opacity: 0.5;
-  }
-  50% {
-    transform: translateY(6px);
-    opacity: 1;
   }
 }
 
@@ -418,12 +351,12 @@
   0%, 100% {
     opacity: 0.65;
     transform: rotate(45deg) scale(1);
-    filter: drop-shadow(0 0 8px rgba(51, 240, 170, 0.6));
+    filter: drop-shadow(0 0 8px rgb(var(--vp-glow) / 0.6));
   }
   50% {
     opacity: 1;
     transform: rotate(45deg) scale(1.15);
-    filter: drop-shadow(0 0 18px rgba(51, 240, 170, 0.9));
+    filter: drop-shadow(0 0 18px rgb(var(--vp-glow) / 0.9));
   }
 }
 
@@ -474,74 +407,13 @@
   transform: translateY(0);
 }
 
-/* Hero book — slow float; pedestal — breathing pulse beneath */
-.cinematic-root .home-hero-book {
-  animation: home-float 7s ease-in-out infinite;
-  will-change: transform;
-}
-.cinematic-root .home-hero-pedestal {
-  animation: home-pedestal-pulse 5s ease-in-out infinite;
-  will-change: opacity, filter;
-}
-.cinematic-root .home-hero-aura {
+/* The glow behind the icon of an empty cart and an empty search. The transform is
+   here as well as in the keyframes: with reduced motion the animation ends at once,
+   and the glow must stay behind its icon. */
+.cinematic-root .breathing-aura {
+  transform: translate(-50%, -50%);
   animation: home-breathe 6s ease-in-out infinite;
   will-change: opacity, transform;
-}
-
-/* The homepage hero's picture melts into the page instead of ending in an edge. The
-   fractions are measured, not eyeballed: each stops short of the tallest cover's top edge
-   (phones 10.4% down the banner, tablets 7.3%, the wide scene 13.2%) so no cover is ever
-   dimmed, and the foot fades below the covers' own feet (phones 94.9%, tablets 83.8%,
-   scene 84.8% — the 90% mark leaves only the table and the reflections to melt). */
-.cinematic-root .hero-scene-mask {
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 8%, #000 86%, transparent 100%);
-  mask-image: linear-gradient(to bottom, transparent 0, #000 8%, #000 86%, transparent 100%);
-}
-@media (min-width: 640px) {
-  .cinematic-root .hero-scene-mask {
-    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 5%, #000 88%, transparent 100%);
-    mask-image: linear-gradient(to bottom, transparent 0, #000 5%, #000 88%, transparent 100%);
-  }
-}
-/* Where the scene stands, from 1280px. Its box is the wrapper's (the section's height or
-   the window's, whichever is shorter), so `100%` here is the first screen. The scene stands
-   56px above that foot — clear of the trust row — but is never allowed so high that the first
-   cover (13.18% of the way down it) rises above 88px, which is under the header: on a 1920x1080
-   screen the section is 1015px tall and the scene 1080px, and without the max() the first cover
-   started at y=20, behind the search pill. */
-@media (min-width: 1280px) {
-  .cinematic-root .hero-scene-box {
-    top: max(
-      calc(100% - 56px - var(--hero-scene-w) / 1.7767),
-      calc(88px - var(--hero-scene-w) / 1.7767 * 0.1318)
-    );
-  }
-}
-
-@media (min-width: 1280px) {
-  /* Here the scene is narrower than the screen when the type needs the room, so its
-     left edge fades too (that part of the plate is empty wall and olive leaves). */
-  .cinematic-root .hero-scene-mask {
-    -webkit-mask-image:
-      linear-gradient(to bottom, transparent 0, #000 10%, #000 90%, transparent 100%),
-      linear-gradient(to right, transparent 0, #000 12%);
-    -webkit-mask-composite: source-in;
-    mask-image:
-      linear-gradient(to bottom, transparent 0, #000 10%, #000 90%, transparent 100%),
-      linear-gradient(to right, transparent 0, #000 12%);
-    mask-composite: intersect;
-  }
-}
-
-/* Scroll cue pulse */
-.cinematic-root .home-scroll-cue-glyph {
-  animation: home-scroll-pulse 2.5s ease-in-out infinite;
-}
-
-/* Floating particles in hero background — staggered via inline delay */
-.cinematic-root .home-particle {
-  animation: home-particle-drift 8s ease-out infinite;
-  will-change: transform, opacity;
 }
 
 /* Catalog hero ornament */
@@ -557,8 +429,7 @@
 }
 
 /* About hero — the emerald crystal hovering over the open book gives a
-   slow vertical bob; its aura reuses the homepage `home-breathe` glow so
-   page motion stays in the same family. Reduced-motion is handled globally. */
+   slow vertical bob; its aura breathes (`home-breathe`). Reduced-motion is handled globally. */
 @keyframes about-crystal-bob {
   0%, 100% {
     transform: translate(-50%, 0);
@@ -576,35 +447,6 @@
   will-change: opacity, transform;
 }
 
-/* Homepage hero — floating book cluster (Issue 1). Pure vertical bob so the
-   per-book static rotation can live on an outer wrapper; `--bob-dur` +
-   animation-delay are set inline per book for parallax (the three books drift
-   at different speeds → suspended-in-space feel). Reduced-motion handled
-   globally. */
-@keyframes hero-bob {
-  0%, 100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-16px);
-  }
-}
-.cinematic-root .hero-bob {
-  animation: hero-bob var(--bob-dur, 7s) ease-in-out infinite;
-  will-change: transform;
-}
-
-/* Slow orbital rotation for the faint ring behind the cluster. */
-@keyframes hero-orbit {
-  to {
-    transform: rotate(360deg);
-  }
-}
-.cinematic-root .hero-orbit {
-  animation: hero-orbit 60s linear infinite;
-  will-change: transform;
-}
-
 /* =============================================================================
    CINEMATIC PROSE — long-form editorial reading style.
    Used by `/blog/[slug]` for the rendered markdown body. Tuned for dark
@@ -612,7 +454,7 @@
    prominent drop cap on the first paragraph + glass blockquotes.
    ========================================================================== */
 .cinematic-root .cinematic-prose {
-  color: #d4d4cc;
+  color: rgb(var(--vp-ink) / 0.85);
   font-size: 18px;
   line-height: 1.75;
   font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
@@ -628,19 +470,19 @@
 }
 
 .cinematic-root .cinematic-prose strong {
-  color: #e6e6e0;
+  color: rgb(var(--vp-ink));
   font-weight: 600;
 }
 
 .cinematic-root .cinematic-prose em {
   font-style: italic;
-  color: #d4d4cc;
+  color: rgb(var(--vp-ink) / 0.85);
 }
 
 .cinematic-root .cinematic-prose a {
-  color: #33f0aa;
+  color: rgb(var(--vp-glow));
   text-decoration: underline;
-  text-decoration-color: rgba(51, 240, 170, 0.3);
+  text-decoration-color: rgb(var(--vp-glow) / 0.3);
   text-underline-offset: 3px;
   transition: text-decoration-color 0.2s ease;
 }
@@ -658,14 +500,14 @@
   overflow-wrap: anywhere;
 }
 .cinematic-root .cinematic-prose a:hover {
-  text-decoration-color: rgba(51, 240, 170, 0.9);
+  text-decoration-color: rgb(var(--vp-glow) / 0.9);
 }
 
 .cinematic-root .cinematic-prose h2,
 .cinematic-root .cinematic-prose h3 {
   font-family: var(--font-serif), ui-serif, Georgia, serif;
   font-weight: 500;
-  color: #e6e6e0;
+  color: rgb(var(--vp-ink));
   letter-spacing: -0.018em;
   line-height: 1.2;
   scroll-margin-top: 96px; /* clears sticky header on anchor jump */
@@ -702,8 +544,8 @@
   float: left;
   margin: 0.08em 0.12em -0.02em -0.02em;
   font-weight: 500;
-  color: #33f0aa;
-  text-shadow: 0 0 18px rgba(51, 240, 170, 0.45);
+  color: rgb(var(--vp-glow));
+  text-shadow: 0 0 18px rgb(var(--vp-glow) / 0.45);
   initial-letter: 3;
   -webkit-initial-letter: 3;
 }
@@ -726,14 +568,14 @@
   width: 6px;
   height: 6px;
   border-radius: 999px;
-  background: #33f0aa;
-  box-shadow: 0 0 6px rgba(51, 240, 170, 0.7);
+  background: rgb(var(--vp-glow));
+  box-shadow: 0 0 6px rgb(var(--vp-glow) / 0.7);
 }
 .cinematic-root .cinematic-prose ol > li {
   list-style: decimal;
 }
 .cinematic-root .cinematic-prose ol > li::marker {
-  color: #33f0aa;
+  color: rgb(var(--vp-glow));
   font-weight: 600;
 }
 .cinematic-root .cinematic-prose li + li {
@@ -745,19 +587,19 @@
   position: relative;
   margin: 2rem 0;
   padding: 1.8rem 1.8rem 1.8rem 4.2rem;
-  border: 1px solid rgba(51, 240, 170, 0.18);
+  border: 1px solid rgb(var(--vp-glow) / 0.18);
   border-radius: 22px;
   background:
-    linear-gradient(180deg, rgba(10, 31, 23, 0.55) 0%, rgba(7, 17, 11, 0.55) 100%);
+    linear-gradient(180deg, rgba(10, 31, 23, 0.55) 0%, rgb(var(--vp-surface-low) / 0.55) 100%);
   backdrop-filter: blur(8px);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.04),
     0 14px 32px -18px rgba(0, 0, 0, 0.7),
-    0 0 24px -8px rgba(51, 240, 170, 0.25);
+    0 0 24px -8px rgb(var(--vp-glow) / 0.25);
   font-family: var(--font-serif), ui-serif, Georgia, serif;
   font-size: 19px;
   font-style: italic;
-  color: #e6e6e0;
+  color: rgb(var(--vp-ink));
   line-height: 1.55;
 }
 .cinematic-root .cinematic-prose blockquote::before {
@@ -769,8 +611,8 @@
   font-size: 4.5rem;
   font-style: normal;
   line-height: 1;
-  color: #33f0aa;
-  text-shadow: 0 0 14px rgba(51, 240, 170, 0.45);
+  color: rgb(var(--vp-glow));
+  text-shadow: 0 0 14px rgb(var(--vp-glow) / 0.45);
 }
 .cinematic-root .cinematic-prose blockquote p {
   margin: 0;
@@ -785,9 +627,9 @@
   font-size: 0.88em;
   padding: 0.12em 0.4em;
   border-radius: 4px;
-  background: rgba(51, 240, 170, 0.08);
-  color: #33f0aa;
-  border: 1px solid rgba(51, 240, 170, 0.18);
+  background: rgb(var(--vp-glow) / 0.08);
+  color: rgb(var(--vp-glow));
+  border: 1px solid rgb(var(--vp-glow) / 0.18);
 }
 .cinematic-root .cinematic-prose pre {
   padding: 1rem 1.2rem;
@@ -800,7 +642,7 @@
   padding: 0;
   background: transparent;
   border: none;
-  color: #d4d4cc;
+  color: rgb(var(--vp-ink) / 0.85);
 }
 
 /* Horizontal rule → soft glowing emerald ornament */
@@ -810,7 +652,7 @@
   height: 8px;
   width: 60%;
   background-image:
-    radial-gradient(circle at 50% 50%, rgba(51, 240, 170, 0.55), transparent 50%),
+    radial-gradient(circle at 50% 50%, rgb(var(--vp-glow) / 0.55), transparent 50%),
     linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.08) 50%, transparent 100%);
   background-size: 8px 8px, 100% 1px;
   background-repeat: no-repeat, no-repeat;
@@ -847,8 +689,8 @@
   height: 4px;
   background: linear-gradient(
     to right,
-    #16c784 0%,
-    #16c784 var(--range-progress, 50%),
+    rgb(var(--vp-glow-deep)) 0%,
+    rgb(var(--vp-glow-deep)) var(--range-progress, 50%),
     rgba(255, 255, 255, 0.08) var(--range-progress, 50%),
     rgba(255, 255, 255, 0.08) 100%
   );
@@ -860,9 +702,9 @@
   width: 16px;
   height: 16px;
   border-radius: 999px;
-  background: #33f0aa;
-  border: 2px solid #07110b;
-  box-shadow: 0 0 12px rgba(51, 240, 170, 0.6);
+  background: rgb(var(--vp-glow));
+  border: 2px solid rgb(var(--vp-surface-low));
+  box-shadow: 0 0 12px rgb(var(--vp-glow) / 0.6);
   cursor: pointer;
   transition: transform 0.15s ease;
 }
@@ -873,9 +715,9 @@
   width: 16px;
   height: 16px;
   border-radius: 999px;
-  background: #33f0aa;
-  border: 2px solid #07110b;
-  box-shadow: 0 0 12px rgba(51, 240, 170, 0.6);
+  background: rgb(var(--vp-glow));
+  border: 2px solid rgb(var(--vp-surface-low));
+  box-shadow: 0 0 12px rgb(var(--vp-glow) / 0.6);
   cursor: pointer;
 }
 
@@ -908,8 +750,8 @@
     border-radius: 999px;
     background: linear-gradient(
       to right,
-      #16c784 0%,
-      #16c784 var(--range-progress, 50%),
+      rgb(var(--vp-glow-deep)) 0%,
+      rgb(var(--vp-glow-deep)) var(--range-progress, 50%),
       rgba(255, 255, 255, 0.08) var(--range-progress, 50%),
       rgba(255, 255, 255, 0.08) 100%
     );
@@ -925,7 +767,7 @@
   .cinematic-root .catalog-range::-moz-range-progress {
     height: 4px;
     border-radius: 999px;
-    background: #16c784;
+    background: rgb(var(--vp-glow-deep));
   }
 }
 
@@ -959,7 +801,7 @@
 /* Primary CTA — emerald with bloom; hover intensifies the glow */
 .cinematic-root .home-cta-primary {
   background: linear-gradient(180deg, var(--home-emerald-bright) 0%, var(--home-emerald) 100%);
-  color: #032015;
+  color: rgb(var(--vp-on-glow));
   box-shadow:
     0 0 0 1px rgba(255, 255, 255, 0.1) inset,
     0 12px 28px -10px var(--home-emerald-glow),
@@ -1010,7 +852,7 @@
    Apply to a <span> inside an <h1>: <h1>Reading <span class="home-headline-accent">Guides</span></h1>
    The element must have its own text content; the gradient clips to glyphs. */
 .cinematic-root .home-headline-accent {
-  background: linear-gradient(135deg, #33f0aa 0%, #1ddf8f 60%, #16c784 100%);
+  background: linear-gradient(135deg, rgb(var(--vp-glow)) 0%, rgb(var(--vp-glow-mid)) 60%, rgb(var(--vp-glow-deep)) 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -1026,8 +868,8 @@
   border: 1px solid rgba(255, 255, 255, 0.08);
   box-shadow:
     0 28px 60px -22px rgba(0, 0, 0, 0.8),
-    inset 0 0 0 1px rgba(51, 240, 170, 0.05),
-    0 0 36px -12px rgba(22, 199, 132, 0.35);
+    inset 0 0 0 1px rgb(var(--vp-glow) / 0.05),
+    0 0 36px -12px rgb(var(--vp-glow-deep) / 0.35);
   overflow: hidden;
 }
 
@@ -1043,10 +885,10 @@
   width: 2.25rem;  /* w-9 */
   flex-shrink: 0;
   border-radius: 0.5rem; /* rounded-lg */
-  border: 1px solid rgba(22, 199, 132, 0.3);
-  background: rgba(22, 199, 132, 0.1);
-  color: #33f0aa;
-  box-shadow: 0 0 10px -2px rgba(51, 240, 170, 0.4);
+  border: 1px solid rgb(var(--vp-glow-deep) / 0.3);
+  background: rgb(var(--vp-glow-deep) / 0.1);
+  color: rgb(var(--vp-glow));
+  box-shadow: 0 0 10px -2px rgb(var(--vp-glow) / 0.4);
 }
 
 /* Pill hover — the canonical micro-interaction for small inline interactive
@@ -1063,17 +905,17 @@
 }
 .cinematic-root .home-pill-hover:hover {
   transform: translateY(-2px);
-  border-color: rgba(51, 240, 170, 0.3);
-  background-color: rgba(51, 240, 170, 0.08);
+  border-color: rgb(var(--vp-glow) / 0.3);
+  background-color: rgb(var(--vp-glow) / 0.08);
   color: var(--home-text-hi);
-  box-shadow: 0 8px 18px -6px rgba(51, 240, 170, 0.3);
+  box-shadow: 0 8px 18px -6px rgb(var(--vp-glow) / 0.3);
 }
 
 /* Avatar gradient — the placeholder author/user circle used until real
    photography lands. Apply on a circular element (h-7 w-7 rounded-full,
    etc.). The inner highlight stripe + dark border come for free. */
 .cinematic-root .home-avatar-gradient {
-  background: linear-gradient(135deg, #1ddf8f 0%, #0e7f54 100%);
+  background: linear-gradient(135deg, rgb(var(--vp-glow-mid)) 0%, rgb(var(--vp-glow-dim)) 100%);
   border: 1px solid rgba(255, 255, 255, 0.1);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
 }
@@ -1276,7 +1118,7 @@
   width: 5px;
   height: 5px;
   border-radius: 999px;
-  background: rgba(226, 192, 116, 0.85);
+  background: rgb(var(--vp-ink-soft));
   animation: assistant-dot 1s ease-in-out infinite;
 }
 .assistant-dots i:nth-child(2) {
@@ -1385,7 +1227,7 @@
 
 /* ---- Secondary: gold outline on the dark ground ------------------------- */
 .valice-cta-gold-ghost {
-  background: linear-gradient(150deg, rgba(24, 34, 27, 0.9) 0%, rgba(12, 24, 19, 0.94) 100%);
+  background: linear-gradient(150deg, rgba(24, 34, 27, 0.9) 0%, rgb(var(--vp-panel) / 0.94) 100%);
   color: #f0dfae;
   border: 1px solid rgba(214, 178, 102, 0.5);
   box-shadow:
@@ -1406,7 +1248,7 @@
 
 .valice-cta-gold-ghost:active:not(:disabled) {
   transform: translateY(1px);
-  background: linear-gradient(150deg, rgba(16, 26, 21, 0.96) 0%, rgba(10, 20, 16, 0.98) 100%);
+  background: linear-gradient(150deg, rgba(16, 26, 21, 0.96) 0%, rgb(var(--vp-surface) / 0.98) 100%);
   box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.5);
 }
 
@@ -1446,7 +1288,7 @@
    `.cinematic-root`: the portaled modal and the root-level welcome card.
    Same values as `.cinematic-root .home-glass`, no ancestor requirement. */
 .valice-glass {
-  background: rgba(12, 24, 19, 0.6);
+  background: rgb(var(--vp-panel) / 0.6);
   backdrop-filter: blur(12px) saturate(140%);
   -webkit-backdrop-filter: blur(12px) saturate(140%);
   border: 1px solid rgba(255, 255, 255, 0.06);
@@ -1537,23 +1379,6 @@
   .marquee-track > [aria-hidden="true"] {
     display: none;
   }
-}
-
-/*
- * Horizontal card scrollers (the featured shelf).
- *
- * `.cinematic-root ::-webkit-scrollbar` paints an emerald thumb, which is
- * right for the page and wrong for a small inline shelf — there it reads as a
- * loading bar sitting under the cards. The scroller keeps working exactly as
- * before; only the chrome goes.
- */
-.rail-scroll {
-  scrollbar-width: none;
-}
-.rail-scroll::-webkit-scrollbar {
-  height: 0;
-  width: 0;
-  display: none;
 }
 
 /* =============================================================================
