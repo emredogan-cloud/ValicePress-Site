@@ -6,7 +6,9 @@ import { Suspense, useCallback, useEffect, useMemo, useRef, useState, type CSSPr
 
 import type { CatalogItem } from "@/components/catalog/catalog-item";
 import { QuickView } from "@/components/catalog/quick-view";
+import { BOOK_LOOKS, type BookLooks } from "@/lib/book-look";
 import type { BookKind, BookRoom, WallBook } from "@/lib/book-wall";
+import { wantsLessData, whenQuiet } from "@/lib/when-quiet";
 
 import { FORMAT_CHOICES, NO_FILTER, passes, readFilter, writeFilter, type BookFilter, type FormatChoice } from "./book-filter";
 import styles from "./book-wall.module.css";
@@ -62,6 +64,22 @@ export function BookWall({
   const [filter, setFilter] = useState<BookFilter>(NO_FILTER);
   const [opened, setOpened] = useState<CatalogItem | null>(null);
 
+  /** The pictures of the quick look: asked for once the page has settled, at the latest with the first book opened. */
+  const [looks, setLooks] = useState<BookLooks>();
+  const asked = useRef(false);
+  const fetchLooks = useCallback(() => {
+    if (asked.current) return;
+    asked.current = true;
+    fetch(BOOK_LOOKS)
+      .then((res) => (res.ok ? (res.json() as Promise<BookLooks>) : Promise.reject(new Error(`${res.status}`))))
+      .then(setLooks)
+      // Without them the look has the cover, the editions and the way to buy. The next book asks again.
+      .catch(() => {
+        asked.current = false;
+      });
+  }, []);
+  useEffect(() => whenQuiet(() => !wantsLessData() && fetchLooks()), [fetchLooks]);
+
   /** The query the address holds, as far as we know. */
   const written = useRef("");
   const adopt = useCallback((query: string) => {
@@ -97,6 +115,7 @@ export function BookWall({
   const open = (event: MouseEvent, book: CatalogItem) => {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
     event.preventDefault();
+    fetchLooks();
     setOpened(book);
   };
 
@@ -164,7 +183,7 @@ export function BookWall({
         </div>
       )}
 
-      <QuickView key={opened?.slug ?? "closed"} book={opened} onClose={() => setOpened(null)} />
+      <QuickView key={opened?.slug ?? "closed"} book={opened} look={opened ? looks?.[opened.slug] : undefined} onClose={() => setOpened(null)} />
     </div>
   );
 }
@@ -202,7 +221,7 @@ function Room({
           <span className={styles.ledge} aria-hidden />
           <ul className={styles.books}>
             {books.map((book, k) => (
-              <StandingBook key={book.item.slug} book={book} early={first && s === 0 && k < 2} open={opened === book.item.slug} onOpen={onOpen} />
+              <StandingBook key={book.item.slug} book={book} early={first && s === 0 && k === 0} open={opened === book.item.slug} onOpen={onOpen} />
             ))}
           </ul>
           {s === shelves.length - 1 && (

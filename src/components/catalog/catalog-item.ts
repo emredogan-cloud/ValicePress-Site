@@ -61,12 +61,11 @@ export interface CatalogItem {
    * The gallery Quick View shows, in order: front cover, back cover, up to two
    * typeset passages and — only when fewer than four of those exist — the book's
    * own interior pages. Assembled in `@/lib/book-media`; only files that exist.
+   * A page with many books leaves them out and fetches them (`@/lib/book-look`).
    */
-  panels: readonly PreviewPanel[];
+  panels?: readonly PreviewPanel[];
   /** One-line subtitle, for Quick View's summary. */
   subtitle: string | null;
-  /** The catalogue's own sentence about the book (`wordsOf`), where the page read it. */
-  promise?: string | null;
   /**
    * Format facets, DERIVED from `editions` — never assumed.
    *

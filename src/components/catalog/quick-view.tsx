@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from "react";
 
 import { Dialog, DialogBody, DialogClose, DialogFooter } from "@/components/ui/dialog";
 import { type EventProps, trackEvent } from "@/lib/analytics";
+import type { BookLook } from "@/lib/book-look";
 import { byline } from "@/lib/byline";
 import { editionLabel } from "@/lib/format-badges";
 import { formatCatalogPrice } from "@/lib/format";
@@ -34,6 +35,8 @@ import type { BookEdition } from "@/components/book-card";
 
 export interface QuickViewProps {
   book: CatalogItem | null;
+  /** Its pictures and its one line, where the page did not carry them. Until they are here the cover stands alone. */
+  look?: BookLook;
   onClose: () => void;
   /**
    * `"amazon"`: open on the book's first Amazon edition, so the first way to buy
@@ -75,7 +78,7 @@ const MAIN = `${BUTTON} bg-ink text-on-ink hover:bg-ink-mid`;
 const STEP =
   "absolute top-1/2 flex h-11 w-11 -translate-y-1/2 cursor-pointer items-center justify-center rounded-[3px_3px_12px_3px] bg-ground/85 text-ink transition-opacity hover:bg-ink hover:text-on-ink disabled:pointer-events-none disabled:opacity-0";
 
-export function QuickView({ book, onClose, prefer, source }: QuickViewProps) {
+export function QuickView({ book, look, onClose, prefer, source }: QuickViewProps) {
   return (
     <Dialog
       open={book !== null}
@@ -86,7 +89,7 @@ export function QuickView({ book, onClose, prefer, source }: QuickViewProps) {
       size="xl"
       panelClassName="chrome !rounded-[4px_4px_0_0] sm:!rounded-[4px_4px_26px_4px] !border-0 !bg-ground font-text text-[1.0625rem] leading-normal text-ink"
     >
-      {book ? <QuickViewContent book={book} prefer={prefer} source={source} /> : null}
+      {book ? <QuickViewContent book={book} look={look} prefer={prefer} source={source} /> : null}
     </Dialog>
   );
 }
@@ -98,10 +101,12 @@ function onAmazon(e: BookEdition): boolean {
 
 function QuickViewContent({
   book,
+  look,
   prefer,
   source,
 }: {
   book: CatalogItem;
+  look?: BookLook;
   prefer?: "amazon";
   source?: "library";
 }) {
@@ -148,7 +153,9 @@ function QuickViewContent({
     }
   }, [book, opening, source]);
 
-  const panels = book.panels ?? [];
+  const panels =
+    book.panels ?? look?.panels ?? (book.coverSrc ? [{ kind: "front" as const, src: book.coverSrc, alt: `Front cover of ${book.title}`, caption: "Front cover" }] : []);
+  const promise = look?.promise;
   const hasPanels = panels.length > 0;
   const safeIndex = Math.min(previewIndex, Math.max(panels.length - 1, 0));
   const heading = `quick-view-${book.slug}`;
@@ -266,8 +273,8 @@ function QuickViewContent({
         </section>
 
         <section aria-label="Editions" className="px-5 pb-6 pt-5 sm:px-8 sm:pt-7 md:min-h-0 md:overflow-y-auto">
-          {book.promise && <p className="text-[1.1875rem] leading-[1.45] text-pretty">{book.promise}</p>}
-          {book.subtitle && <p className={`text-ink-mid text-pretty ${book.promise ? "mt-3" : ""}`}>{book.subtitle}</p>}
+          {promise && <p className="text-[1.1875rem] leading-[1.45] text-pretty">{promise}</p>}
+          {book.subtitle && <p className={`text-ink-mid text-pretty ${promise ? "mt-3" : ""}`}>{book.subtitle}</p>}
           {book.pageCount ? <p className="mt-3 text-ink-mid">{book.pageCount} pages</p> : null}
 
           {editions.length > 0 ? (

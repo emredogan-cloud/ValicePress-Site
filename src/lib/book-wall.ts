@@ -19,6 +19,7 @@ import { PINNED_BOOK_SLUGS } from "@/lib/pinned-books";
 
 /** One book as it stands on the wall. Lengths are millimetres of the printed book. */
 export interface WallBook {
+  /** Without its pictures: the quick look fetches those by itself (`@/lib/book-look`). */
   item: CatalogItem;
   high: number;
   /** As wide as the cover is at that height. */
@@ -126,7 +127,7 @@ function standing(book: LibraryBook, room?: string): WallBook {
   const cover = cut?.cover ?? null;
   const ratio = cover ? cover.widths[cover.widths.length - 1]! / cover.height : 2 / 3;
   return {
-    item: book.item,
+    item: { ...book.item, panels: undefined },
     high,
     wide: Math.round(high * ratio),
     thick: Math.max(4, Math.round((book.item.pageCount ?? 200) * PAGE_MM * 10) / 10),
