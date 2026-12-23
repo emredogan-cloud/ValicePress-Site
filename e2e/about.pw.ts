@@ -154,9 +154,11 @@ test.describe("/about — link audit", () => {
       if (p.startsWith("/books/")) expect(publishedSlugs.has(p.split("/")[2]), `${href}: not a published book`).toBe(true);
       if (p.startsWith("/categories/")) expect(categorySlugs.has(p.split("/")[2]), `${href}: not a category`).toBe(true);
       if (p.startsWith("/authors/")) expect(authorSlugs.has(p.split("/")[2]), `${href}: not an author`).toBe(true);
-      // Asked for as a browser opens a page: to anything else Clerk answers 404 on a page behind sign-in.
-      const res = await request.get(href, { maxRedirects: 0, headers: { Accept: "text/html", "Sec-Fetch-Dest": "document", "Sec-Fetch-Mode": "navigate" } });
-      if (protectedPrefix.test(p)) expect([200, 302, 303, 307, 308], `${href} (protected)`).toContain(res.status());
+      // A page behind sign-in is asked for as a browser opens it: to anything else Clerk answers 404. (Not the
+      // others: the site counts page loads, and this loop would run into its limit.)
+      const guarded = protectedPrefix.test(p);
+      const res = await request.get(href, { maxRedirects: 0, ...(guarded && { headers: { Accept: "text/html", "Sec-Fetch-Dest": "document", "Sec-Fetch-Mode": "navigate" } }) });
+      if (guarded) expect([200, 302, 303, 307, 308], `${href} (protected)`).toContain(res.status());
       else expect(res.status(), href).toBe(200);
     }
 
