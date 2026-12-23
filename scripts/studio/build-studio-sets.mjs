@@ -116,7 +116,7 @@ server.close();
 
 if (sheet) {
   // As on the page: the ledge, the wall, the sets at one scale.
-  const [scale, W, H, n] = [1.05, 640, 460, 4];
+  const [scale, W, H, n] = [1.05, 640, 540, 4];
   const rows = Math.ceil(tiles.length / n);
   const strips = Array.from({ length: rows }, (_, k) => ({ input: { create: { width: W * n, height: Math.round(ledge * scale), channels: 3, background: "#c3c7ba" } }, left: 0, top: (k + 1) * H - 40 - Math.round(ledge * scale) }));
   const fronts = Array.from({ length: rows }, (_, k) => ({ input: { create: { width: W * n, height: 40, channels: 3, background: "#9ba193" } }, left: 0, top: (k + 1) * H - 40 }));

@@ -45,17 +45,17 @@ function pose({ key, things, name }) {
   css.textContent = `
     html, body { overflow: hidden !important; }
     #card { position: fixed; inset: 0; z-index: 2147483647; }
-    #card [class*=__shelf] { height: 630px; min-height: 0; padding: 0; background-size: 1500px auto; overflow: hidden; }
-    #card [class*=__ledge] { background-size: 1500px auto; }
+    #card [class*=_shelf] { height: 630px; min-height: 0; padding: 0; background-size: 1500px auto; overflow: hidden; }
+    #card [class*=_ledge] { background-size: 1500px auto; }
     #card ul { justify-content: center; grid-auto-columns: max-content; padding: 0; }
-    #card [class*=__front], #card [class*=__legend] { display: none; }
+    #card [class*=_front], #card [class*=_legend] { display: none; }
     #card .say { grid-area: 2 / 1; z-index: 5; display: flex; align-items: flex-end; justify-content: space-between; gap: 40px; padding: 20px 56px 30px; }
     #card .say b { display: block; font: 620 54px/1.06 var(--font-serif); letter-spacing: -0.018em; }
     #card .say span { display: block; margin-top: 7px; font: 400 27px/1.2 var(--font-text); }
     #card .say i { flex: none; font: normal 600 27px/1.2 var(--font-serif); }
     #card .over { position: absolute; z-index: 5; left: 56px; top: 44px; max-width: 14ch; font: 600 74px/1 var(--font-serif); letter-spacing: -0.025em; }
     #card #shirts { height: 100%; margin: 0; background-size: 1500px auto; }
-    #card #shirts [class*=__six] { --u: 47px; margin: 0; padding-top: 26px; }
+    #card #shirts [class*=_six] { --u: 47px; margin: 0; padding-top: 26px; }
     #card #shirts ul { grid-template-columns: repeat(3, 1fr); padding: 0; }
     #card #shirts h3 { display: none; }`;
   document.head.append(css);
@@ -76,10 +76,10 @@ function pose({ key, things, name }) {
     return;
   }
 
-  const wall = things ? document.querySelector("#" + things[0]).closest("[class*=__wall]") : document.querySelector("[aria-labelledby=shelf-heading]");
+  const wall = things ? document.querySelector("#" + things[0]).closest("[class*=_wall]") : document.querySelector("[aria-labelledby=shelf-heading]");
   const slugs = things ?? [key];
   const all = things ? slugs.map((s) => document.getElementById(s)) : [wall.querySelector("a[aria-current]").closest("li")];
-  const shelf = all[0].closest("[class*=__shelf]");
+  const shelf = all[0].closest("[class*=_shelf]");
   const kind = all[0].querySelector("h3 + span").textContent;
   if (things) {
     // The page's own words, on the wall as they are there; the ledge under them stays plain.
@@ -100,7 +100,7 @@ function pose({ key, things, name }) {
   const wide = all.reduce((sum, li) => sum + Number(li.style.getPropertyValue("--w")), 24 * (all.length - 1));
   const high = Math.max(...all.map((li) => Number(li.style.getPropertyValue("--high"))));
   // A second beam would be a second sun.
-  const beam = wall.querySelector("[class*=__beam]");
+  const beam = wall.querySelector("[class*=_beam]");
   if (beam && !shelf.contains(beam)) shelf.append(beam);
   for (const el of [...wall.children]) el.remove();
   wall.append(shelf);

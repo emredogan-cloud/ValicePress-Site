@@ -255,7 +255,8 @@ export function createLayerScene({ canvas, still = false, pixelRatio, keep = fal
   function setBands(bands: readonly Band[]) {
     const from = [1e3, 1e3, 1e3, 1e3];
     bands.slice(0, 4).forEach(([mm, colour], k) => {
-      from[k] = mm / 100;
+      // A face that lies exactly at a change is the top of the layer below it, and keeps that layer's color.
+      from[k] = mm / 100 + (k ? 2e-4 : 0);
       ink.set(colour);
       paintbox.uPaint.value[k].set(ink.r, ink.g, ink.b, colour === GOLD ? 1 : 0);
     });

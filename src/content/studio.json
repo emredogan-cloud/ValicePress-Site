@@ -1,6 +1,6 @@
 {
   "generatedBy": "scripts/studio/build-studio-data.mjs",
-  "recordsCheckedOn": "2026-12-22",
+  "recordsCheckedOn": "2026-12-23",
   "shops": [
     {
       "platform": "etsy",
@@ -16,6 +16,67 @@
     }
   ],
   "products": [
+    {
+      "slug": "cathedral-suncatchers",
+      "code": "VP028",
+      "group": "designs",
+      "name": "Cathedral Suncatchers",
+      "tagline": "Five gothic stained glass style suncatchers for your 3D printer: a rose window, a cathedral moth, a cat before a full moon, a crowned rose and a vaulted mushroom.",
+      "summary": "Cathedral Suncatchers is a set of five window panels, five small ornaments and a windowsill stand in the gothic style of Valice Studio. Black lead lines hold thin translucent panes, 55 to 78 in every panel. Hang a panel in the window or stand it on the sill: when light comes from behind, the panes glow softly.",
+      "includes": [
+        "33 STL files.",
+        "26 ready-to-print 3MF projects: 13 for PrusaSlicer and 13 for Bambu Studio (Bambu Lab A1 profile). Other slicers can import the STL files directly.",
+        "One-page Print Guide (PDF), README and license."
+      ],
+      "notes": [
+        "The panes glow softly when light comes from behind. Printed plastic scatters the light, so it does not throw a sharp colored picture on the wall the way real glass does.",
+        "Fresh stems go in a glass test tube (not included): printed PLA is not guaranteed to hold water. Dried stems can go straight in."
+      ],
+      "slicer": "Slicer-verified in PrusaSlicer 2.8 and Bambu Studio 2.9.",
+      "images": [
+        {
+          "kind": "render",
+          "alt": "Cathedral Suncatchers, 3D render",
+          "src": "/images/studio/cathedral-suncatchers/hero-1600.webp",
+          "small": "/images/studio/cathedral-suncatchers/hero-800.webp",
+          "width": 1600,
+          "height": 1200
+        },
+        {
+          "kind": "ai-mockup",
+          "alt": "Cathedral Suncatchers in a home setting, AI-generated mockup made from our render",
+          "src": "/images/studio/cathedral-suncatchers/scene-1600.webp",
+          "small": "/images/studio/cathedral-suncatchers/scene-800.webp",
+          "width": 1600,
+          "height": 1200
+        },
+        {
+          "kind": "render",
+          "alt": "Cathedral Suncatchers, close-up of the rose window, 3D render",
+          "src": "/images/studio/cathedral-suncatchers/detail-1600.webp",
+          "small": "/images/studio/cathedral-suncatchers/detail-800.webp",
+          "width": 1600,
+          "height": 1200
+        }
+      ],
+      "links": [
+        {
+          "platform": "etsy",
+          "url": "https://www.etsy.com/listing/4646828460",
+          "kind": "digital"
+        },
+        {
+          "platform": "cults3d",
+          "url": "https://cults3d.com/en/3d-model/home/cathedral-suncatchers-gothic-stained-glass-style-window-set-rose-window-moth",
+          "kind": "digital"
+        },
+        {
+          "platform": "gumroad",
+          "url": "https://valicestudio.gumroad.com/l/cathedral-suncatchers",
+          "kind": "digital"
+        }
+      ]
+    },
     {
       "slug": "love-notes-reliquary",
       "code": "VP018",

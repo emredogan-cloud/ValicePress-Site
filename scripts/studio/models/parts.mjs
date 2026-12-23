@@ -71,6 +71,12 @@ export const MODELS = [
     { file: "TaperHolder", name: "Taper holder", row: "Taper Holder (×2)", triangles: 8000 },
     { file: "Votive", name: "Votive cage", row: "Votive Cage (×3)", triangles: 9000 },
   ] },
+  // One swap: the panes and what lies under the lead in one translucent filament, black from there on.
+  { slug: "cathedral-suncatchers", code: "VP028", prefix: "Valice_Suncatchers_", parts: [
+    { file: "RoseWindow_OneSwap", name: "Rose window", lies: "flat", triangles: 15000, turn: -26, says: ["37 g", "1.3 h"], hold: ["ilan/README.txt", "Rose Window, OneSwap           37 g, 4.5 h                    37 g, 1.3 h"] },
+    { file: "CatAtVespers_OneSwap", name: "Cat at Vespers", lies: "flat", triangles: 14000, turn: -26, says: ["47 g", "1.5 h"], hold: ["ilan/README.txt", "Cat at Vespers, OneSwap        48 g, 5.2 h                    47 g, 1.5 h"] },
+    { file: "SillStand", name: "Windowsill stand", row: "Windowsill stand", triangles: 12000 },
+  ] },
   { slug: "crown-collection", code: "VP004", prefix: "Valice_Crown_", parts: [
     { file: "04_Monument", name: "Monument", row: "04 Monument", triangles: 12000, turn: -20 },
     { file: "03_Spire", name: "Spire", row: "03 Spire", triangles: 10000, turn: -20 },
@@ -123,7 +129,7 @@ export const MODELS = [
 ];
 
 /** The filament colours of the studio's own renders. */
-export const FILAMENT = { ivory: "#efe5d0", gold: "#c8973b", red: "#a51c26", sage: "#7f9474" };
+export const FILAMENT = { ivory: "#efe5d0", gold: "#c8973b", red: "#a51c26", sage: "#7f9474", black: "#26272c", amber: "#f5a30a", blue: "#1f56d2" };
 
 /** What the page calls the colour versions the files come in, the one it opens with first. */
 export const VERSION_NAME = {
@@ -137,4 +143,5 @@ export const VERSION_NAME = {
   Ivory: "Ivory",
   IvoryGoldTips: "Ivory, gold tips",
   Gold: "Gold",
+  OneSwap: "One swap",
 };

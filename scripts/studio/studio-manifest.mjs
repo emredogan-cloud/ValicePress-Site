@@ -73,6 +73,11 @@ const CLAY_PLATES = {
   text: "The plates and stamps are made for polymer clay and similar modeling compounds, not for food.",
   evidence: "Not for food use",
 };
+/** The suncatchers' panes: what a printed one does with light, in the listing's own words. */
+const PANES = {
+  text: "The panes glow softly when light comes from behind. Printed plastic scatters the light, so it does not throw a sharp colored picture on the wall the way real glass does.",
+  evidence: "it does not throw a sharp colored picture on the wall the way real glass does",
+};
 const DRY_FLOWERS = {
   text: "The printed flowers are dry decor, sized to fit every Valice bud vase.",
   evidence: "FITS ALL VALICE BUD VASES (DRY DECOR)",
@@ -110,6 +115,8 @@ function design(code, slug, name, { hero = "etsy_01_kahraman_2000x1500.jpg", her
 }
 
 export const PRODUCTS = [
+  // No turntable video yet: `loop` follows with it.
+  design("VP028", "cathedral-suncatchers", "Cathedral Suncatchers", { detail: "etsy_03_detay_2000x1500.jpg", detailAlt: "close-up of the rose window", notes: [PANES, STEMS_TUBE], loop: null }),
   design("VP018", "love-notes-reliquary", "Love Notes Reliquary", { detail: "etsy_04_parcalar_2000x1500.jpg", detailAlt: "the card stand, two note stands and six heart tags", notes: [STEMS_TUBE] }),
   design("VP016", "eternal-rose", "Eternal Rose", { detail: "etsy_04_parcalar_2000x1500.jpg", detailAlt: "the flower heads, stems and adapter", notes: [DRY_FLOWERS] }),
   design("VP017", "crown-ring-box", "Crown Ring Box", { detail: "etsy_04_parcalar_2000x1500.jpg", detailAlt: "the four pieces", notes: [STEMS_TUBE] }),

@@ -63,6 +63,7 @@ async function printed(root, slug, set, budget) {
     const mesh = read.get(file);
     const it = { name: piece, mesh: splitLong({ p: mesh.p, i: mesh.i }, 9, 60000), colour: INKS[what.renk?.toUpperCase()] ?? what.renk, glows: FLAME.test(piece) };
     it.silk = it.colour === GOLD ? 1 : (what.metal ?? 0) >= 0.5 ? 0.75 : 0;
+    it.flat = what.duz === true;
     if (what.doku) {
       // A picture lies flat on its piece as the scene file has it: x to the right, y up.
       it.picture = `data:image/jpeg;base64,${readFileSync(join(folder, what.doku)).toString("base64")}`;
@@ -122,7 +123,7 @@ export async function setPieces(root, slug, set, { budget = 22000, rays = 32 } =
   const sky = skySeen(whole, rays, 230);
   a = 0;
   for (const q of pieces) {
-    // A sheet on the wall is flat: what its points see less of the sky is only noise.
+    // A sheet on the wall or a pane is flat: what its points see less of the sky is only noise.
     q.sky = q.flat ? sky.slice(a / 3, (a + q.mesh.p.length) / 3).fill(1) : sky.slice(a / 3, (a + q.mesh.p.length) / 3);
     a += q.mesh.p.length;
   }

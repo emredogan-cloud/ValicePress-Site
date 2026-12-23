@@ -26,6 +26,7 @@ export const SETS = {
   // The five flowers, in the smallest vase of the Crown Collection.
   "eternal-rose": { code: "VP016", scene: "06_seffaf", without: [/^spire/], move: [[/./, 0, 0, -80]], add: [{ code: "VP004", scene: "10_gilded", only: /^01_Seed/, move: [216, 10, 0] }] },
   "cathedral-light": { code: "VP013", scene: "07_seffaf" },
+  "cathedral-suncatchers": { code: "VP028", scene: "site_01", hangs: true },
   "gothic-gallery-frames": { code: "VP021", scene: "01_kahraman", move: [[/^(vz|tup|sap|cicek)/, -4, 84], [/^(fr|tb|pr)5x7/, 0, -26]] },
   "crown-desk-system": { code: "VP012", scene: "01_kahraman" },
   "cathedral-pair": { code: "VP007", scene: "01_kahraman", move: [["tutucu_fildisi", 0, 26]], flip: ["zambak_cicek"] },

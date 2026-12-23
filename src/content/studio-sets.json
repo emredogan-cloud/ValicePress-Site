@@ -121,6 +121,21 @@
       "to": 410,
       "high": 312.8
     },
+    "cathedral-suncatchers": {
+      "src": "/images/studio/cathedral-suncatchers/set-678b08a0",
+      "widths": [
+        1007,
+        1362,
+        1718,
+        2606
+      ],
+      "width": 592.3,
+      "height": 446.8,
+      "above": 14.3,
+      "from": 1.5,
+      "to": 482.9,
+      "high": 459.6
+    },
     "gothic-gallery-frames": {
       "src": "/images/studio/gothic-gallery-frames/set-25804b07",
       "widths": [
