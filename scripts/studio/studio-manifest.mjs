@@ -125,9 +125,8 @@ export const PRODUCTS = [
   design("VP020", "spring-florals", "Spring Florals", { detail: "etsy_04_kesiciler_2000x1500.jpg", detailAlt: "the twelve flower cutters", notes: [CLAY_CUTTERS, STEMS_TUBE] }),
   design("VP019", "cathedral-clay-impressions", "Cathedral Clay Impressions", { detail: "etsy_02_12_desen_2000x1500.jpg", detailAlt: "the twelve texture plates", notes: [CLAY_PLATES, STEMS_TUBE] }),
   design("VP022", "gothic-wedding-collection", "Gothic Wedding Collection", { detail: "etsy_05_parcalar_2000x1500.jpg", detailAlt: "the card box, place card holders, table number arch and pen and ring stand" }),
-  // VP021's turntable video is not rendered yet; the loop follows with it. Its main picture is "front":
-  // Cloudflare had stored a 404 for hero-800.webp in the seconds the release went live, and keeps it a day.
-  design("VP021", "gothic-gallery-frames", "Gothic Gallery Frames", { heroName: "front", detail: "etsy_03_detay_2000x1500.jpg", detailAlt: "close-up of a gold-tipped crown", notes: [STEMS_TUBE], loop: null }),
+  // VP021's main picture is "front": Cloudflare had stored a 404 for hero-800.webp in the seconds the release went live, and keeps it a day.
+  design("VP021", "gothic-gallery-frames", "Gothic Gallery Frames", { heroName: "front", detail: "etsy_03_detay_2000x1500.jpg", detailAlt: "close-up of a gold-tipped crown", notes: [STEMS_TUBE] }),
   design("VP009", "crown-patisserie", "Crown Patisserie", { detail: "etsy_04_parcalar_2000x1500.jpg", detailAlt: "the tower, cutters and stamps", notes: [DOUGH, STEMS] }),
   design("VP013", "cathedral-light", "Cathedral Light", { detail: "etsy_03_detay_2000x1500.jpg", detailAlt: "close-up of the rose-window lantern", notes: [LED_ONLY, STEMS_TUBE], extra: { ledOnly: true } }),
   design("VP004", "crown-collection", "Crown Collection", { hero: "etsy_01_gilded_2000x1500.jpg", detail: "etsy_04_tac_detay_2000x1500.jpg", detailAlt: "close-up of a gold crown", notes: [VASE_SET_WATER] }),
