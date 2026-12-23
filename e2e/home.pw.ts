@@ -274,7 +274,7 @@ test.describe("home — the pictures below the fold are asked for when they are 
     const live = await page.locator('section[aria-labelledby="shelf-heading"] ul:not([aria-hidden]) img[src*="/images/books/thumb/"]').count();
     expect(live, "real cover <img>s are live when scripting is off").toBeGreaterThan(2);
     // ...and the first screen says everything: all three lines are open, and the slider, which could do nothing, is away.
-    for (const href of ["/books", "/studio#designs", "/studio#capsule"]) await expect(page.locator(`[data-stage] p a[href="${href}"]`)).toBeVisible();
+    for (const href of ["/books", "/studio", "/shirts"]) await expect(page.locator(`[data-stage] p a[href="${href}"]`)).toBeVisible();
     await expect(page.locator("#ledge-hour")).toBeHidden();
     await ctx.close();
   });

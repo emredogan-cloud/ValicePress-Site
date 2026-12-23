@@ -16,7 +16,7 @@ import { STUDIO, bundleMembers, studioLinkText, studioProducts } from "./studio"
 
 const PUBLIC = join(process.cwd(), "public");
 const MAX_LOOP_BYTES = 400 * 1024;
-const MAX_STUDIO_MEDIA_BYTES = 25 * 1024 * 1024;
+const MAX_STUDIO_MEDIA_BYTES = 40 * 1024 * 1024;
 
 function sizeOf(publicPath: string) {
   return webpSize(readFileSync(join(PUBLIC, publicPath)));
@@ -89,8 +89,6 @@ describe("src/content/studio.json", () => {
         expect(sizeOf(img.small)?.width, img.small).toBe(600);
       }
     }
-    for (const c of STUDIO.hero.cutouts) expect(sizeOf(c.src), c.src).toEqual({ width: c.width, height: c.height });
-    if (STUDIO.og) expect(statSync(join(PUBLIC, STUDIO.og.src)).size).toBeGreaterThan(0);
   });
 
   it("keeps every hover loop small, with its poster frame beside it", () => {
@@ -104,8 +102,8 @@ describe("src/content/studio.json", () => {
     }
   });
 
-  it("adds no more than 25 MB to public/", () => {
-    const total = bytesUnder(join(PUBLIC, "images", "studio")) + bytesUnder(join(PUBLIC, "video", "studio"));
+  it("adds no more than 40 MB to public/: pictures, films and the meshes of the 3D views", () => {
+    const total = bytesUnder(join(PUBLIC, "images", "studio")) + bytesUnder(join(PUBLIC, "video", "studio")) + bytesUnder(join(PUBLIC, "models"));
     expect(total).toBeLessThanOrEqual(MAX_STUDIO_MEDIA_BYTES);
   });
 

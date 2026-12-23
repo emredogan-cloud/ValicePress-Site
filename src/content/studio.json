@@ -15,37 +15,6 @@
       "url": "https://valicestudio.gumroad.com"
     }
   ],
-  "hero": {
-    "cutouts": [
-      {
-        "slug": "eternal-rose",
-        "alt": "Eternal Rose, 3D render",
-        "src": "/images/studio/eternal-rose/cutout-900.webp",
-        "width": 235,
-        "height": 900
-      },
-      {
-        "slug": "cathedral-light",
-        "alt": "Cathedral Light with LED candles, 3D render",
-        "src": "/images/studio/cathedral-light/cutout-900.webp",
-        "width": 900,
-        "height": 900
-      },
-      {
-        "slug": "crown-reliquary",
-        "alt": "Crown Reliquary, 3D render",
-        "src": "/images/studio/crown-reliquary/cutout-900.webp",
-        "width": 560,
-        "height": 900
-      }
-    ]
-  },
-  "og": {
-    "src": "/images/studio/og-studio.jpg",
-    "width": 1200,
-    "height": 630,
-    "alt": "Crown Collection vases by Valice Studio, 3D render"
-  },
   "products": [
     {
       "slug": "love-notes-reliquary",

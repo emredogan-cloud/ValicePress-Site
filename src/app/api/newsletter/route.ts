@@ -74,6 +74,7 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const SOURCES = new Set([
   "popup",
   "home",
+  "shirts",
   "article",
   "category",
   "codex-verify",

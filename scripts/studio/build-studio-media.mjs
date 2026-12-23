@@ -18,9 +18,6 @@
  *           seamless ~6 s sway. 640×480 H.264, no audio track, faststart,
  *           ≤ 400 KB (the quality steps down until it fits).
  * Poster    the loop's first frame, WebP.
- * Cut-outs  the transparent renders (site_seffaf_1600.png), WebP with alpha,
- *           within 900×900, for the page's opening composition.
- * Share     a 1200×630 JPEG crop of one render, for Open Graph.
  * Apparel   the Merch collection's flat art and shirt mockup (1200 × 1440,
  *           from its site-export package), WebP at 1200 and 600 px wide, 5:6.
  *
@@ -35,17 +32,15 @@ import { dirname, join } from "node:path";
 
 import sharp from "sharp";
 
-import { OG_PATH, OG_SIZE, apparelPaths, capsulePaths, cutoutPath, imagePaths, loopPaths } from "./studio-build.mjs";
-import { HERO_CUTOUTS, OG_SOURCE, PRODUCTS } from "./studio-manifest.mjs";
+import { apparelPaths, capsulePaths, imagePaths, loopPaths } from "./studio-build.mjs";
+import { PRODUCTS } from "./studio-manifest.mjs";
 import {
   PUBLIC_DIR,
   apparelSource,
   argValue,
   capsuleSource,
-  cutoutSource,
   imageSource,
   loopFramesDir,
-  productFolder,
   readCapsule,
   readMerch,
   recordsRoot,
@@ -82,10 +77,6 @@ for (const product of PRODUCTS) {
     if (need(paths.src) || need(paths.poster)) jobs.push({ type: "loop", frames, target: paths.src, poster: paths.poster });
   }
 }
-for (const c of HERO_CUTOUTS) {
-  if (only && !only.includes(c.slug)) continue;
-  if (need(cutoutPath(c.slug))) jobs.push({ type: "cutout", source: cutoutSource(root, c.code), target: cutoutPath(c.slug) });
-}
 for (const design of readMerch(root)) {
   if (only && !only.includes(design.slug)) continue;
   for (const name of ["mockup", "art"]) {
@@ -107,9 +98,6 @@ for (const design of readCapsule(root).designs) {
       }
     }
   }
-}
-if (!only && need(OG_PATH)) {
-  jobs.push({ type: "og", source: join(productFolder(root, OG_SOURCE.code), "ilan", OG_SOURCE.file), target: OG_PATH });
 }
 
 for (const job of jobs) {
@@ -138,19 +126,6 @@ async function makeApparel({ source, target, width }) {
   await sharp(source)
     .resize(width, Math.round((width * 6) / 5), { fit: "contain", background: "#0b0d0a" })
     .webp({ quality: 80, effort: 5 })
-    .toFile(out(target));
-}
-
-async function makeCutout({ source, target }) {
-  ensureDir(target);
-  await sharp(source).resize(900, 900, { fit: "inside" }).webp({ quality: 80, alphaQuality: 90, effort: 5 }).toFile(out(target));
-}
-
-async function makeOg({ source, target }) {
-  ensureDir(target);
-  await sharp(source)
-    .resize(OG_SIZE.width, OG_SIZE.height, { fit: "cover", position: "centre" })
-    .jpeg({ quality: 82, mozjpeg: true })
     .toFile(out(target));
 }
 
@@ -201,8 +176,6 @@ let made = 0;
 for (const job of jobs) {
   if (job.type === "image") await makeImage(job);
   else if (job.type === "apparel") await makeApparel(job);
-  else if (job.type === "cutout") await makeCutout(job);
-  else if (job.type === "og") await makeOg(job);
   else if (job.type === "loop") await makeLoop(job);
   made += 1;
   const kb = Math.round(statSync(out(job.target)).size / 1024);

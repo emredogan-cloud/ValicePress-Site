@@ -65,8 +65,8 @@ const NAV_ITEMS: readonly NavItem[] = [
       { key: "blog", label: "Blog", href: "/blog" },
     ],
   },
-  { key: "studio", label: "Objects", href: "/studio#designs" },
-  { key: "shirts", label: "Shirts", href: "/studio#capsule" },
+  { key: "studio", label: "Objects", href: "/studio" },
+  { key: "shirts", label: "Shirts", href: "/shirts" },
   // The public 3D library. A reader's own books are "My library" in the account menu.
   { key: "library", label: "Library", href: "/library" },
   { key: "about", label: "About", href: "/about" },

@@ -10,6 +10,7 @@ import {
 import { allAuthorSlugs } from "@/lib/reference-authors";
 import { getBaseUrl } from "@/lib/seo";
 import { STUDIO } from "@/lib/studio";
+import { studioPath } from "@/lib/studio-rooms";
 
 /**
  * Dynamic XML sitemap (Roadmap §13 — "dynamic XML sitemaps").
@@ -48,6 +49,12 @@ const BONUS_PAGES: ReadonlyArray<{ path: string; lastModified: Date }> = [
 
 /** /contact, added 2026-12-22. Bump when its copy changes. */
 const CONTACT_PAGE_REVISION = new Date("2026-12-22T00:00:00.000Z");
+
+/**
+ * The wall of /studio, a page for every product, and /shirts: all since 2026-12-23. Bump
+ * when their copy changes; a rebuild of the studio's data counts by itself.
+ */
+const STUDIO_PAGES_REVISION = "2026-12-23";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = getBaseUrl();
@@ -131,14 +138,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "monthly",
       priority: 0.4,
     },
-    // Valice Studio: the brand's 3D-printable designs and art. Its date is the day
-    // its data was last rebuilt from the shop records (src/content/studio.json).
-    {
-      url: `${baseUrl}/studio`,
-      lastModified: new Date(`${STUDIO.recordsCheckedOn}T00:00:00.000Z`),
-      changeFrequency: "weekly",
-      priority: 0.5,
-    },
+    // Valice Studio: the wall with everything on it, each product's own page, the shirts.
+    ...["/studio", ...STUDIO.products.map((p) => studioPath(p.slug)), "/shirts"].map((path) => ({
+      url: `${baseUrl}${path}`,
+      // Both are ISO dates, so the later one is the greater string.
+      lastModified: new Date(`${STUDIO.recordsCheckedOn > STUDIO_PAGES_REVISION ? STUDIO.recordsCheckedOn : STUDIO_PAGES_REVISION}T00:00:00.000Z`),
+      changeFrequency: "weekly" as const,
+      priority: path === "/studio" ? 0.7 : 0.6,
+    })),
     {
       url: `${baseUrl}/contact`,
       lastModified: CONTACT_PAGE_REVISION,

@@ -15,10 +15,14 @@
     - the element is `.always-night`: a small thing with a dark dress of its own
       (the campaign's ribbon and cards), wherever it is worn.
 
+  `.on-stone` is a piece of the stone wall on a page with another ground: inside it the
+  colours are the wall's again, by day and by night.
+
   Contrast on `ground` (day / night): ink 10.6 / 14.3, ink-mid 8.1 / 10.2, ink-soft
   6.5 / 7.6, ink-faint 5.9 / 5.9, glow 5.8 / 9.1. `light.test.ts` keeps them readable.
 */
-:root {
+:root,
+.on-stone {
   color-scheme: light;
 
   /* The page's side margin: the header, the footer and every rebuilt section. */
@@ -53,6 +57,7 @@
 }
 
 :root[data-light="night"],
+:root[data-light="night"] .on-stone,
 :root:has(.cinematic-root),
 .cinematic-root,
 .always-night {
@@ -84,9 +89,56 @@
 }
 
 /*
+  A product's own page (/studio/<slug>): the blue-green of the window's glass as the
+  ground, the number of layers on it in `ground-deep`, the thing itself in front. By
+  night the same glass with nothing behind it. The `:has()` puts the header, the menu
+  and the dialogs on the same ground. Contrast on `ground` (day / night): ink 6.1 /
+  12.0, ink-mid 5.4 / 10.6, glow 4.0 / 7.9 (large letters and marks only by day).
+*/
+:root:has(.layer-page),
+.layer-page {
+  color-scheme: dark;
+  --vp-ground: 23 98 107;
+  --vp-ground-deep: 14 76 84;
+  --vp-surface-low: 20 90 99;
+  --vp-surface: 18 86 94;
+  --vp-panel: 16 80 88;
+  --vp-panel-hi: 14 74 82;
+  --vp-line-dim: 88 146 152;
+
+  --vp-ink: 247 239 221;
+  --vp-ink-mid: 232 226 208;
+  --vp-ink-soft: 224 220 203;
+  --vp-ink-faint: 216 213 198;
+  --vp-on-ink: 12 60 67;
+
+  --vp-glow: 239 189 94;
+  --vp-glow-mid: 233 176 74;
+  --vp-glow-deep: 214 158 62;
+  --vp-glow-dim: 150 128 74;
+  --vp-on-glow: 11 40 45;
+
+  --vp-ruby: 255 205 190;
+  --vp-mauve: 240 212 236;
+}
+:root[data-light="night"]:has(.layer-page),
+:root[data-light="night"] .layer-page {
+  --vp-ground: 11 50 58;
+  --vp-ground-deep: 7 37 44;
+  --vp-surface-low: 14 57 65;
+  --vp-surface: 17 63 71;
+  --vp-panel: 20 69 78;
+  --vp-panel-hi: 26 80 89;
+  --vp-line-dim: 58 106 113;
+  --vp-ink-soft: 200 203 194;
+  --vp-ink-faint: 176 184 178;
+}
+
+/*
   A page that follows the light. Its counterpart is `.cinematic-root`; a page
   carries one or the other.
 */
+.layer-page,
 .light-page {
   position: relative;
   min-height: 100vh;
@@ -104,11 +156,13 @@
   transition: background-color 0.6s;
 }
 :root[data-light="night"] .plinth,
+:root:has(.layer-page) .plinth,
 :root:has(.cinematic-root) .plinth {
   --plinth: 26%;
 }
 
 /* `.chrome`: the header, the menu, the footer and the site's own dialogs, on every page. */
+.layer-page :focus-visible,
 .light-page :focus-visible,
 .chrome :focus-visible {
   outline: 3px solid rgb(var(--vp-glow));
@@ -120,4 +174,28 @@
 .cinematic-root [data-light-control],
 :root:has(.cinematic-root) [data-light-control] {
   display: none;
+}
+
+/*
+  From a shelf to a product's page and back by a link: the thing itself is carried
+  over (`StillPicture`), the rest of the page fades. The browser's back button does
+  not animate, and without support the pages simply change.
+*/
+::view-transition {
+  pointer-events: none;
+}
+::view-transition-group(.carried) {
+  animation-duration: 0.55s;
+  animation-timing-function: cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.35s;
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
 }

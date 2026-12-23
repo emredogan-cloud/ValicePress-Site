@@ -125,7 +125,7 @@ describe("POST /api/newsletter", { timeout: 30_000 }, () => {
     expect(props.signup_purpose).toBe("product-updates");
   });
 
-  it.each(["home", "article", "category", "codex-verify"])(
+  it.each(["home", "shirts", "article", "category", "codex-verify"])(
     "accepts the %s source",
     async (source) => {
       await post({ email: "a@b.co", source });

@@ -30,10 +30,6 @@ export function loopPaths(slug) {
   return { src: `/video/studio/${slug}.mp4`, poster: `/images/studio/${slug}/loop-poster.webp` };
 }
 
-export function cutoutPath(slug) {
-  return `/images/studio/${slug}/cutout-900.webp`;
-}
-
 /** Where each picture of an apparel design is served from ("art" or "mockup"), 600 and 1200 px wide. */
 export function apparelPaths(slug, name) {
   return {
@@ -46,9 +42,6 @@ export function apparelPaths(slug, name) {
 export function capsulePaths(slug, side, name) {
   return apparelPaths(slug, `${side}-${name}`);
 }
-
-export const OG_PATH = "/images/studio/og-studio.jpg";
-export const OG_SIZE = { width: 1200, height: 630 };
 
 /** The record text a product's own listing copy lives in (for evidence checks). */
 function productRecordText(product, records, seo) {
@@ -329,23 +322,10 @@ export function buildStudioData({ manifest, records, seo, media, checkedOn, merc
     if (printedLabels.has(f.label)) printedFormats.push({ label: f.label, text: f.text });
   }
 
-  const cutouts = [];
-  for (const c of manifest.HERO_CUTOUTS) {
-    const src = cutoutPath(c.slug);
-    const size = media.size(src);
-    if (!size) report.missingMedia.push(src);
-    else if (listedSlugs.has(c.slug)) cutouts.push({ slug: c.slug, alt: c.alt, src, width: size.width, height: size.height });
-  }
-
-  const og = media.exists(OG_PATH) ? { src: OG_PATH, ...OG_SIZE, alt: manifest.OG_SOURCE.alt } : null;
-  if (!og) report.missingMedia.push(OG_PATH);
-
   const data = {
     generatedBy: "scripts/studio/build-studio-data.mjs",
     recordsCheckedOn: checkedOn,
     shops: SHOP_LINKS,
-    hero: { cutouts },
-    ...(og ? { og } : {}),
     products,
     printedFormats,
     bundles,

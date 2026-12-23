@@ -392,16 +392,6 @@ export const BUNDLES = [
   },
 ];
 
-/** Transparent cut-outs for the page's opening composition (renders, labelled as such). */
-export const HERO_CUTOUTS = [
-  { code: "VP016", slug: "eternal-rose", alt: "Eternal Rose, 3D render" },
-  { code: "VP013", slug: "cathedral-light", alt: "Cathedral Light with LED candles, 3D render" },
-  { code: "VP003", slug: "crown-reliquary", alt: "Crown Reliquary, 3D render" },
-];
-
-/** The share image: a crop of one render. */
-export const OG_SOURCE = { code: "VP004", file: "gorseller/etsy_01_gilded_2000x1500.jpg", alt: "Crown Collection vases by Valice Studio, 3D render" };
-
 /**
  * Apparel: the t-shirt designs of the Amazon Merch collection (Gothic Forms,
  * Vol. 1). Their words and pictures come from the collection's own web package

@@ -21,7 +21,7 @@ describe("validateEventPayload", () => {
     const v = validateEventPayload({
       event: "studio_outbound",
       props: { product: "eternal-rose", platform: "etsy", group: "designs", kind: "digital" },
-      path: "/studio",
+      path: "/studio/eternal-rose",
     });
     expect(v.ok).toBe(true);
     if (v.ok) {

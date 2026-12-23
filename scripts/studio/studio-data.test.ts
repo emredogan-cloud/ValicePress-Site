@@ -166,8 +166,6 @@ interface FixtureManifest {
   PRODUCTS: FixtureProduct[];
   BUNDLES: { slug: string; name: string; summary: string; links: { platform: string; match: RegExp; members: string[] }[] }[];
   PRINTED_FORMATS: unknown[];
-  HERO_CUTOUTS: unknown[];
-  OG_SOURCE: { alt: string };
 }
 
 /** Three products: two whose links are in the log, one (still in production) whose links are not. */
@@ -224,8 +222,6 @@ const FIXTURE_MANIFEST: FixtureManifest = {
     },
   ],
   PRINTED_FORMATS: [],
-  HERO_CUTOUTS: [],
-  OG_SOURCE: { alt: "x" },
 };
 
 const everyFileExists = {
@@ -248,7 +244,7 @@ describe("buildStudioData (the dry run's output)", () => {
     const { data, problems } = build();
     expect(problems).toEqual([]);
     expect(Object.keys(data).sort()).toEqual(
-      ["apparel", "bundles", "capsule", "generatedBy", "hero", "og", "printedFormats", "products", "recordsCheckedOn", "shops"].sort(),
+      ["apparel", "bundles", "capsule", "generatedBy", "printedFormats", "products", "recordsCheckedOn", "shops"].sort(),
     );
     expect(data.apparel, "ready for apparel designs, empty until they exist").toEqual([]);
     expect(data.capsule.designs, "ready for a capsule, empty until it exists").toEqual([]);
