@@ -61,7 +61,7 @@ test.describe("/authors — the directory", () => {
     const hrefs = await items.locator("a").evaluateAll((as) => as.map((a) => a.getAttribute("href")));
     expect(new Set(hrefs).size, "a person appears twice").toBe(hrefs.length);
     expect(hrefs.map((h) => h!.split("/").pop()).sort()).toEqual(everyone);
-    await expect(page.getByRole("status")).toHaveText(`${n} authors`);
+    await expect(page.getByRole("status").filter({ hasText: /authors$/ })).toHaveText(`${n} authors`);
   });
 
   test("marks exactly the people the catalogue publishes as on the Valice list, and calls everyone else a reference author", async ({ page }) => {
