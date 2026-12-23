@@ -55,7 +55,7 @@ export interface StudioModel {
 
 export const STUDIO_MODELS = models as unknown as Record<string, StudioModel | undefined>;
 
-const COLOUR_NAME: Record<string, string> = { "#efe5d0": "ivory", "#c8973b": "gold", "#a51c26": "red", "#7f9474": "sage" };
+const COLOUR_NAME: Record<string, string> = { "#efe5d0": "ivory", "#c8973b": "gold", "#a51c26": "red", "#7f9474": "sage", "#26272c": "black", "#f5a30a": "translucent amber", "#1f56d2": "translucent blue" };
 
 /** "Start in ivory, change to gold at 144.4 mm." What a colour version asks of the printer. */
 export function bandsInWords(bands: readonly StudioBand[]): string {

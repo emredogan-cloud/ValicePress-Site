@@ -76,7 +76,7 @@ if (wants("maps")) {
 if (wants("cards")) {
   const CARDS = path.join(ROOT, "public/images/home/new");
   await mkdir(CARDS, { recursive: true });
-  for (const [name, file] of Object.entries({ "gallery-frames": "cerceve", kwaidan: "kwaidan", "crown-collection": "tac", "crowned-rose": "gul" })) {
+  for (const [name, file] of Object.entries({ suncatchers: "vitray", kwaidan: "kwaidan", "gallery-frames": "cerceve", "crowned-rose": "gul" })) {
     const cut = path.join(MASTERS, "../gorsel", `u_${file}.webp`);
     for (const width of [400, 720]) await save(path.join(CARDS, `${name}-${width}.webp`), sharp(cut).resize(width).webp({ quality: 82, alphaQuality: 90, effort: 6 }));
   }

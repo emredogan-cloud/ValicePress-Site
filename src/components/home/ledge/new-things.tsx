@@ -9,10 +9,10 @@ import styles from "./new-things.module.css";
  */
 export const NEW_THINGS = [
   {
-    name: "Gothic Gallery Frames",
-    text: "Three frames and a bud vase, as files for your printer.",
-    href: "/studio/gothic-gallery-frames",
-    picture: "gallery-frames",
+    name: "Cathedral Suncatchers",
+    text: "Five window panels and a stand, as files for your printer.",
+    href: "/studio/cathedral-suncatchers",
+    picture: "suncatchers",
     window: "objects",
   },
   {
@@ -23,10 +23,10 @@ export const NEW_THINGS = [
     window: "books",
   },
   {
-    name: "Crown Collection",
-    text: "Four vases and a footed bowl, as files for your printer.",
-    href: "/studio/crown-collection",
-    picture: "crown-collection",
+    name: "Gothic Gallery Frames",
+    text: "Three frames and a bud vase, as files for your printer.",
+    href: "/studio/gothic-gallery-frames",
+    picture: "gallery-frames",
     window: "objects",
   },
   {

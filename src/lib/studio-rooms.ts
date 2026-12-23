@@ -69,11 +69,11 @@ export const STUDIO_ROOMS: readonly StudioRoom[] = [
     key: "walls",
     formerly: ["art", "printed"],
     heading: "Light and prints",
-    text: "A lantern for LED candles, and four botanical prints: as files, or printed for you. The posters hang here at 11 × 14 inches, their smallest size.",
+    text: "Panels for a sunny window, a lantern for LED candles, and four botanical prints: as files, or printed for you. The posters hang here at 11 × 14 inches, their smallest size.",
     shelves: [
-      ["cathedral-light", "cathedral-botanicals"],
-      ["lily-arch", "rose-window"],
-      ["cathedral-library", "crown-vase"],
+      ["rose-window", "cathedral-botanicals"],
+      ["cathedral-suncatchers", "cathedral-light"],
+      ["lily-arch", "cathedral-library", "crown-vase"],
     ],
   },
 ];
@@ -128,6 +128,11 @@ const PAGES: Record<string, Announced> = {
     kind: "Lantern, taper and tea-light holders, LED only",
     title: "Cathedral Light: Gothic LED lantern STL",
     description: "A rose-window lantern on a base with a bud vase, taper holders and tea-light cages, for LED candles only: STL and color-ready 3MF files to print.",
+  },
+  "cathedral-suncatchers": {
+    kind: "Five window panels and a windowsill stand",
+    title: "Cathedral Suncatchers: stained glass style STL",
+    description: "A rose window, a moth, a cat, a rose and a mushroom in black lead lines and translucent panes, with a windowsill stand: STL and color-ready 3MF files.",
   },
   "gothic-gallery-frames": {
     kind: "Three photo frames and a bud vase",
