@@ -27,7 +27,7 @@ const designs = studioProducts("designs").length;
 
 export const metadata: Metadata = buildPageMetadata({
   title: "Valice Studio: 3D-printable Gothic designs",
-  description: `${designs} Gothic designs for your own 3D printer, on one wall at one scale: vases, lanterns, frames, bookends, clay cutters. Files on Etsy, Cults3D and Gumroad.`,
+  description: `${designs} Gothic designs for your own 3D printer, on one wall at one scale: vases, lanterns, frames, bookends, clay cutters. On Etsy, Cults3D, Gumroad and Thangs.`,
   path: "/studio",
   ogTitle: "Valice Studio: Gothic things for your 3D printer",
   ogDescription: "Vases, lanterns, frames, bookends and clay cutters, on one wall at one scale. Open one to pull it apart, layer by layer.",
@@ -46,8 +46,12 @@ export default function StudioPage() {
         <StudioWall>
           <h1>Gothic things for your 3D printer</h1>
           <p>
-            {designs} designs, all standing at one scale. Open one to turn it round and pull it apart, layer by layer. The files are on Etsy, Cults3D and
-            Gumroad.
+            {designs} designs, all standing at one scale. Open one to turn it round and pull it apart, layer by layer. The files are on Etsy, Cults3D,
+            Gumroad and Thangs;{" "}
+            <Link href="/where-to-buy" className={LINK}>
+              see which shop has what
+            </Link>
+            .
           </p>
           <nav aria-label="On this page">
             <ul>
@@ -82,7 +86,13 @@ export default function StudioPage() {
               Nothing on this wall is a photograph. The things are drawn from their own files, the flowers, candles, books and pens beside them are props, and
               the prints and the mug are digital mockups. The posters come without the rods they hang from.
             </p>
-            <p>Prices, checkout and delivery are with each shop. The files are for personal use; each listing states its license.</p>
+            <p>
+              Prices, checkout and delivery are with each shop, and{" "}
+              <Link href="/where-to-buy" className={`${LINK} font-bold text-ink`}>
+                one page shows them all
+              </Link>
+              . The files are for personal use; each listing states its license.
+            </p>
             <p>
               A custom piece, or a commercial license?{" "}
               <Link href="/contact" className={`${LINK} font-bold text-ink`}>

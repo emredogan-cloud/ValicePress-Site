@@ -23,10 +23,15 @@ import type { AiBookDetail } from "./catalog-context";
 const SITE_PATHS = [
   "/",
   "/books",
+  "/library",
   "/authors",
+  "/studio",
+  "/shirts",
+  "/where-to-buy",
   "/search",
   "/blog",
   "/about",
+  "/contact",
   "/cart",
 ] as const;
 

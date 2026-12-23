@@ -57,6 +57,7 @@ describe("src/content/studio.json", () => {
       "https://www.etsy.com/shop/ValiceStudio",
       "https://cults3d.com/en/users/Valice/3d-models",
       "https://valicestudio.gumroad.com",
+      "https://thangs.com/designer/ValiceStudio",
     ]);
   });
 

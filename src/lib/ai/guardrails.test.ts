@@ -1,3 +1,6 @@
+import { existsSync } from "node:fs";
+import path from "node:path";
+
 import { describe, expect, it } from "vitest";
 
 import {
@@ -168,9 +171,11 @@ describe("buildSystemPrompt", () => {
 
   it("lists the site's real index pages and warns off the invented ones", () => {
     const p = buildSystemPrompt({ path: "/" });
-    for (const real of ["/books", "/authors", "/search"]) {
+    for (const real of ["/books", "/authors", "/search", "/where-to-buy"]) {
       expect(p).toContain(real);
     }
+    const listed = p.match(/which are exactly: (.+)/)![1].split(", ");
+    for (const route of listed) expect(existsSync(path.join(__dirname, "../../app", route, "page.tsx")), `${route} is a page`).toBe(true);
     // The exact hallucination that prompted the rule.
     expect(p).toContain("/companion/<slug> exists but");
   });

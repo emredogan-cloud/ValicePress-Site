@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import type { BookFormat } from "@/lib/db/queries/catalog";
 import { formatPrice } from "@/lib/format";
 
+import { AmazonLink } from "./amazon-link";
 import { HEADING, LINK, SECOND_BUTTON, SECTION, SMALL_HEADING } from "./look";
 
 /**
@@ -44,12 +45,14 @@ function amazonHref(f: BookFormat): string | null {
 }
 
 export function Editions({
+  slug,
   title,
   formats,
   sellsDirectEbook,
   addToCart,
   children,
 }: {
+  slug: string;
   /** The book's title names each Amazon link for a screen reader. */
   title: string;
   formats: readonly BookFormat[];
@@ -93,11 +96,11 @@ export function Editions({
               <div className="max-sm:col-span-full">
                 {direct && buyable && sellsDirectEbook && addToCart}
                 {!direct && buyable && href && (
-                  <a href={href} target="_blank" rel="noopener noreferrer" className={`${SECOND_BUTTON} w-full`}>
+                  <AmazonLink href={href} slug={slug} format={f.format} className={`${SECOND_BUTTON} w-full`}>
                     Buy on Amazon
                     {/* Every row says "Buy on Amazon"; a list of links says which edition each one is. */}
                     <span className="sr-only">{`: ${title}, ${nameOf(f)} edition (opens amazon.com in a new tab)`}</span>
-                  </a>
+                  </AmazonLink>
                 )}
                 {!buyable && <p className="text-ink-mid sm:text-right">Not yet available</p>}
               </div>

@@ -34,6 +34,8 @@ const DATA = join(REPO_ROOT, "src/content/studio-sets.json");
 const SCENE = join(REPO_ROOT, "scripts/studio/models/set-scene.ts");
 /** Pixels to a millimetre in the cuts of a picture. The second is the phone's. */
 const SCALES = [1.7, 2.3, 2.9, 4.4];
+/** Pixels across the smallest cut, for a line in a list (/where-to-buy). */
+const SMALL = 280;
 
 const slugs = Object.keys(SETS).filter((s) => !only || only.includes(s));
 /** Read again just before writing: another run may have written its own sets meanwhile. */
@@ -106,7 +108,8 @@ for (const slug of slugs) {
   mkdirSync(dir, { recursive: true });
   const mark = createHash("sha256").update(cut).digest("hex").slice(0, 8);
   clearCuts(dir, "set");
-  const widths = SCALES.map((scale) => Math.min(x1 - x0, Math.round(it.width * scale)));
+  const onTheWall = SCALES.map((scale) => Math.min(x1 - x0, Math.round(it.width * scale)));
+  const widths = onTheWall[0] > SMALL + 20 ? [SMALL, ...onTheWall] : onTheWall;
   const kb = await writeCuts(cut, dir, `set-${mark}`, widths);
   made[slug] = { src: `/images/studio/${slug}/set-${mark}`, widths, ...it };
   console.log(`${line}, ${widths.join("/")} px, ${kb} KB`);

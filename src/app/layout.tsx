@@ -9,8 +9,8 @@ import { AnalyticsGate } from "@/components/analytics/analytics-gate";
 import { AssistantLauncher } from "@/components/assistant/assistant-launcher";
 import { CampaignRibbon } from "@/components/campaign/campaign-ribbon";
 import { WelcomePromoCard } from "@/components/campaign/welcome-promo-card";
-import { EARLY_STILL_SCRIPT } from "@/components/home/ledge/early-still";
 import { LightKeeper } from "@/components/light/light-keeper";
+import { EARLY_STILL_SCRIPT } from "@/components/media/early-still";
 import { NavigationPending } from "@/components/navigation/navigation-pending";
 import { NewsletterPopup } from "@/components/newsletter/newsletter-popup";
 import { CLERK_APPEARANCE } from "@/lib/clerk-appearance";
@@ -147,7 +147,7 @@ export default function RootLayout({
       className={`${texturina.variable} ${alegreyaSans.variable} ${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <head>
-        {/* The home page's first picture, asked for without waiting for the style sheets. It has to stand first. */}
+        {/* The first picture of the home page and of /about, asked for without waiting for the style sheets. It has to stand first. */}
         <script type="module" async dangerouslySetInnerHTML={{ __html: EARLY_STILL_SCRIPT }} />
         {/* Day or night, decided before the first paint. See `@/lib/light`. */}
         <script dangerouslySetInnerHTML={{ __html: LIGHT_SCRIPT }} />

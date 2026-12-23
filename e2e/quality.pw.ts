@@ -26,7 +26,7 @@ const run = promisify(execFile);
 const AXE = fs.readFileSync(path.join(process.cwd(), "node_modules/axe-core/axe.min.js"), "utf8");
 
 /** Pages a visitor lands on, one of each kind. Dynamic ones are read from the sitemap, not named here. */
-const STATIC_PAGES = ["/", "/books", "/authors", "/about", "/cart", "/search?q=moon", "/blog", "/terms", "/weather-permitting-bonus"];
+const STATIC_PAGES = ["/", "/books", "/authors", "/about", "/contact", "/where-to-buy", "/cart", "/search?q=moon", "/blog", "/terms", "/weather-permitting-bonus"];
 
 async function sitemapPaths(page: Page): Promise<string[]> {
   const res = await page.request.get("/sitemap.xml");
@@ -96,7 +96,7 @@ test.describe("accessibility — axe-core, WCAG 2.2 AA and best practice", () =>
 });
 
 test.describe("keyboard — the Tab key reaches things, and each shows it has focus", () => {
-  for (const route of ["/", "/books", "/books/weather-permitting", "/about"]) {
+  for (const route of ["/", "/books", "/books/weather-permitting", "/about", "/where-to-buy"]) {
     test(`${route}: the first thirty stops all show a focus indicator`, async ({ page }, testInfo) => {
       test.skip(isMobileProject(testInfo), "a hardware keyboard; the phone project has no Tab key");
       await page.goto(route);
@@ -147,7 +147,7 @@ test.describe("images — the pictures that were delivered at three times their 
       for (const img of document.querySelectorAll<HTMLImageElement>(sel)) {
         const r = img.getBoundingClientRect();
         const copy = img.currentSrc.match(/\/books\/(?:w(\d+)|thumb)\//);
-        const width = copy ? Number(copy[1] ?? 432) : Number(img.currentSrc.match(/[?&]w=(\d+)|\/cut\/.*-(\d+)\.(?:avif|webp)$/)?.slice(1).find(Boolean) ?? 0);
+        const width = copy ? Number(copy[1] ?? 432) : Number(img.currentSrc.match(/[?&]w=(\d+)|\/(?:cut|studio)\/.*-(\d+)\.(?:avif|webp)$/)?.slice(1).find(Boolean) ?? 0);
         if (!r.width || !width) continue;
         n++;
         const ratio = width / (r.width * dpr);
@@ -172,11 +172,11 @@ test.describe("images — the pictures that were delivered at three times their 
   // what is needed is as close as it gets: 2.3 is "one rung of slack", 2.6 was the bug.
   const LIMIT = 2.3;
 
-  test("the category stacks on /about ask for a cover's width, not the card's", async ({ page }) => {
-    await page.goto("/about");
+  test("the small pictures on /where-to-buy are small files", async ({ page }) => {
+    await page.goto("/where-to-buy");
     await scrollThrough(page);
-    const r = await oversize(page, "[data-category-stack] img");
-    expect(r.n, "covers in the stacks").toBeGreaterThan(0);
+    const r = await oversize(page, "main li[data-shops] img");
+    expect(r.n, "pictures in the lists").toBeGreaterThan(25);
     expect(r.worst, r.detail).toBeLessThanOrEqual(LIMIT);
   });
 

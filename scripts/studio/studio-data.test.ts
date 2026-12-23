@@ -248,7 +248,7 @@ describe("buildStudioData (the dry run's output)", () => {
     );
     expect(data.apparel, "ready for apparel designs, empty until they exist").toEqual([]);
     expect(data.capsule.designs, "ready for a capsule, empty until it exists").toEqual([]);
-    expect(data.shops.map((s: { platform: string }) => s.platform)).toEqual(["etsy", "cults3d", "gumroad"]);
+    expect(data.shops.map((s: { platform: string }) => s.platform)).toEqual(["etsy", "cults3d", "gumroad", "thangs"]);
     const [crown] = data.products;
     expect(crown).toMatchObject({
       slug: "crown-collection",

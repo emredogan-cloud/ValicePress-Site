@@ -1,0 +1,91 @@
+/*
+  The first screen of /about: the page's stone wall with a window in it. `--mm` is a
+  millimetre of `rose-window.module.css`; `ROSE_SIZES` in rose-window-files.ts repeats its
+  sizes for the browser's choice of file.
+*/
+.hero {
+  --mm: 0.33vw;
+  /* As wide as the stone on the bookshelf below, so the wall goes on. */
+  --course: calc(1160 * 0.27vw);
+  --stone: 178 182 171;
+  display: grid;
+  justify-items: center;
+  gap: clamp(1.4rem, 5vw, 2.4rem);
+  padding: clamp(1.6rem, 3.2vw, 3.4rem) var(--gutter) clamp(1.6rem, 3vw, 2.6rem);
+  background: rgb(var(--stone)) url("/images/studio/wall/stone.webp") 0 100% / var(--course) auto;
+  background-blend-mode: soft-light;
+  overflow-x: clip;
+}
+:root[data-light="night"] .hero {
+  --stone: 20 28 42;
+}
+@media (min-width: 520px) {
+  .hero {
+    --course: 1624px;
+  }
+}
+@media (min-width: 576px) {
+  .hero {
+    --mm: 1.9px;
+  }
+}
+@media (min-width: 960px) {
+  .hero {
+    --mm: min(0.168vw, (100svh - 8.5rem) / 302);
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    justify-items: start;
+    gap: clamp(2rem, 4vw, 4.6rem);
+    padding-top: 1.7rem;
+  }
+}
+@media (min-width: 1200px) {
+  .hero {
+    --course: calc(1160 * 0.085vw);
+  }
+}
+@media (min-width: 2100px) {
+  .hero {
+    --course: calc(1160 * 1.785px);
+  }
+}
+.words {
+  width: 100%;
+}
+.words h1 {
+  max-width: 12ch;
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: clamp(2.5rem, 5.1vw, 5.4rem);
+  font-weight: 580;
+  line-height: 1.02;
+  letter-spacing: -0.026em;
+  text-wrap: balance;
+}
+.words p {
+  max-width: 42ch;
+  margin-top: clamp(1rem, 2vw, 1.7rem);
+  font-size: 1.1875rem;
+  line-height: 1.46;
+  text-wrap: pretty;
+}
+@media (max-width: 959.98px) {
+  .words h1 {
+    max-width: 15ch;
+  }
+}
+.figure {
+  margin: 0;
+}
+.figure figcaption {
+  max-width: calc(210 * var(--mm));
+  margin: 0.8rem 0 0 calc(31 * var(--mm));
+  font-size: 1.0625rem;
+  line-height: 1.42;
+  color: rgb(var(--vp-ink-mid));
+}
+@media (max-width: 575.98px) {
+  .figure figcaption {
+    max-width: none;
+    margin-left: 0;
+  }
+}

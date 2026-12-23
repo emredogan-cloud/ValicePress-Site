@@ -27,6 +27,7 @@ const COLUMNS = [
     title: "Valice",
     links: [
       { label: "About", href: "/about" },
+      { label: "Where to buy", href: "/where-to-buy" },
       { label: "Contact", href: "/contact" },
       { label: "Blog", href: "/blog" },
       { label: "Reading guides", href: "/blog/category/reading-guides" },

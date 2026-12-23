@@ -13,6 +13,10 @@
     {
       "platform": "gumroad",
       "url": "https://valicestudio.gumroad.com"
+    },
+    {
+      "platform": "thangs",
+      "url": "https://thangs.com/designer/ValiceStudio"
     }
   ],
   "products": [
@@ -73,6 +77,11 @@
         {
           "platform": "gumroad",
           "url": "https://valicestudio.gumroad.com/l/cathedral-suncatchers",
+          "kind": "digital"
+        },
+        {
+          "platform": "thangs",
+          "url": "https://thangs.com/designer/ValiceStudio/3d-model/Cathedral%20Suncatchers%20-%20Gothic%20Window%20Set%20of%205-1686085",
           "kind": "digital"
         }
       ]
@@ -140,6 +149,11 @@
           "platform": "gumroad",
           "url": "https://valicestudio.gumroad.com/l/love-notes-reliquary",
           "kind": "digital"
+        },
+        {
+          "platform": "thangs",
+          "url": "https://thangs.com/designer/ValiceStudio/3d-model/Love%20Notes%20Reliquary%20-%20Gothic%20Card%20and%20Note%20Stands-1685908",
+          "kind": "digital"
         }
       ]
     },
@@ -205,6 +219,11 @@
         {
           "platform": "gumroad",
           "url": "https://valicestudio.gumroad.com/l/eternal-rose",
+          "kind": "digital"
+        },
+        {
+          "platform": "thangs",
+          "url": "https://thangs.com/designer/ValiceStudio/3d-model/Eternal%20Rose%20-%205%20Gothic%20Faceted%20Flowers%20and%20Stems-1685904",
           "kind": "digital"
         }
       ]
@@ -272,6 +291,11 @@
           "platform": "gumroad",
           "url": "https://valicestudio.gumroad.com/l/crown-ring-box",
           "kind": "digital"
+        },
+        {
+          "platform": "thangs",
+          "url": "https://thangs.com/designer/ValiceStudio/3d-model/Crown%20Ring%20Box%20-%20Gothic%20Ring%20Box%20and%20Trinket%20Tray-1685934",
+          "kind": "digital"
         }
       ]
     },
@@ -338,6 +362,11 @@
         {
           "platform": "gumroad",
           "url": "https://valicestudio.gumroad.com/l/rose-window-hearts",
+          "kind": "digital"
+        },
+        {
+          "platform": "thangs",
+          "url": "https://thangs.com/designer/ValiceStudio/3d-model/Rose%20Window%20Hearts%20-%2012%20Gothic%20Clay%20Cutters-1685924",
           "kind": "digital"
         }
       ]
@@ -669,6 +698,11 @@
         {
           "platform": "gumroad",
           "url": "https://valicestudio.gumroad.com/l/gothic-gallery-frames",
+          "kind": "digital"
+        },
+        {
+          "platform": "thangs",
+          "url": "https://thangs.com/designer/ValiceStudio/3d-model/Gothic%20Gallery%20Frames%20-%20Lancet%20Arch%20Photo%20Frames-1685898",
           "kind": "digital"
         }
       ]
@@ -1453,6 +1487,11 @@
           "url": "https://www.etsy.com/listing/4644075176",
           "kind": "printed",
           "note": "Printed piece, made to order by Slant 3D"
+        },
+        {
+          "platform": "thangs",
+          "url": "https://thangs.com/designer/ValiceStudio/3d-model/Tidal%20Arch%20Fluted%20Desk%20Organizer%20-%20Collection%20I-1683679",
+          "kind": "digital"
         }
       ]
     },
@@ -1517,6 +1556,11 @@
           "url": "https://www.etsy.com/listing/4644083443",
           "kind": "printed",
           "note": "Printed piece, made to order by Slant 3D"
+        },
+        {
+          "platform": "thangs",
+          "url": "https://thangs.com/designer/ValiceStudio/3d-model/Ridge%20Line%20Fluted%20Desk%20Organizer%20-%20Collection%20I-1683680",
+          "kind": "digital"
         }
       ]
     },
@@ -1575,6 +1619,11 @@
         {
           "platform": "gumroad",
           "url": "https://valicestudio.gumroad.com/l/fluted-desk-organizer",
+          "kind": "digital"
+        },
+        {
+          "platform": "thangs",
+          "url": "https://thangs.com/designer/ValiceStudio/3d-model/Fluted%20Desk%20Organizer%20-%203-Cup%20Pen%20Holder-1683678",
           "kind": "digital"
         }
       ]

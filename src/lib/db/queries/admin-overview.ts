@@ -306,6 +306,59 @@ export async function getEventOverview(days = 7): Promise<EventOverview> {
   return { days, total: rows.reduce((n, r) => n + r.n, 0), byEvent: rows };
 }
 
+export interface OutboundRow {
+  /** The book's or the product's slug, "shop" for one of our shop fronts, null when the click carried none. */
+  slug: string | null;
+  kind: "book" | "studio";
+  /** A book's title. The studio's names are in `studio.json`, not in this database. */
+  title: string | null;
+  /** Clicks by shop: `amazon` for a book, the marketplace for a product. */
+  byShop: Record<string, number>;
+  total: number;
+}
+
+export interface OutboundOverview {
+  days: number;
+  total: number;
+  /** The most clicked first. */
+  rows: OutboundRow[];
+}
+
+/**
+ * Which product sent how many people to which shop, over the last N days: the clicks on
+ * our own pages (`studio_outbound`, `amazon_click`), added up. What happened in the shop
+ * afterwards is not known here.
+ */
+export async function getOutboundOverview(days = 30): Promise<OutboundOverview> {
+  await requireAdmin();
+  const since = new Date(Date.now() - days * DAY_MS);
+  const slug = sql<string | null>`coalesce(${analyticsEvents.props} ->> 'product', ${analyticsEvents.bookSlug})`;
+  const shop = sql<string>`coalesce(${analyticsEvents.props} ->> 'platform', 'amazon')`;
+  const clicks = await db
+    .select({ event: analyticsEvents.event, slug, shop, n: count() })
+    .from(analyticsEvents)
+    .where(and(inArray(analyticsEvents.event, ["studio_outbound", "amazon_click"]), gte(analyticsEvents.createdAt, since)))
+    .groupBy(analyticsEvents.event, sql`2`, sql`3`);
+
+  const rows = new Map<string, OutboundRow>();
+  for (const click of clicks) {
+    const kind = click.event === "amazon_click" ? "book" : "studio";
+    const key = `${kind} ${click.slug}`;
+    const row = rows.get(key) ?? { slug: click.slug, kind, title: null, byShop: {}, total: 0 };
+    row.byShop[click.shop] = (row.byShop[click.shop] ?? 0) + click.n;
+    row.total += click.n;
+    rows.set(key, row);
+  }
+  const sorted = [...rows.values()].sort((a, b) => b.total - a.total || String(a.slug).localeCompare(String(b.slug)));
+
+  const clicked = sorted.flatMap((row) => (row.kind === "book" && row.slug ? [row.slug] : []));
+  if (clicked.length > 0) {
+    const titles = new Map((await db.select({ slug: books.slug, title: books.title }).from(books).where(inArray(books.slug, clicked))).map((b) => [b.slug, b.title]));
+    for (const row of sorted) if (row.kind === "book" && row.slug) row.title = titles.get(row.slug) ?? null;
+  }
+  return { days, total: sorted.reduce((n, r) => n + r.total, 0), rows: sorted };
+}
+
 /** Paid-download opens (`download_logs`) over the last N days. */
 export async function getDownloadCount(days = 30): Promise<{ days: number; downloads: number }> {
   await requireAdmin();

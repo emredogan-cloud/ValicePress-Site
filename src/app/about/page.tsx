@@ -1,132 +1,174 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 
-import { buildPageMetadata } from "@/lib/metadata";
-
-import { AboutBackground } from "@/components/about/about-background";
-import { AboutFeatured } from "@/components/about/about-featured";
-import { AboutHero } from "@/components/about/about-hero";
-import { AboutReaders } from "@/components/about/about-readers";
-import { AboutShelves } from "@/components/about/about-shelves";
-import { AboutStandard } from "@/components/about/about-standard";
-import { BeliefGrid } from "@/components/about/belief-grid";
-import { FounderCard } from "@/components/about/founder-card";
-import { ManifestoStrip } from "@/components/about/manifesto-strip";
-import { NextStepsGrid } from "@/components/about/next-steps-grid";
+import styles from "@/components/about/about.module.css";
+import { PressFilm } from "@/components/about/press-film";
+import { RoseWindow } from "@/components/about/rose-window";
+import { LINK } from "@/components/book-detail/look";
+import { BookShelf } from "@/components/books/wall/book-wall";
+import { Topics } from "@/components/contact/topics";
 import { CinematicHeader } from "@/components/home/cinematic-header";
 import { HomeFooter } from "@/components/home/home-footer";
-import { BrandFilmSection } from "@/components/home/brand-film-section";
-import { RevealOnScroll } from "@/components/home/reveal-on-scroll";
-import {
-  getAuthorPageBySlug,
-  getFeaturedBooks,
-  listAllCategories,
-  listPublishedBooks,
-} from "@/lib/db/queries/catalog";
+import { EarlyPicture } from "@/components/media/early-picture";
+import { IntentLink } from "@/components/navigation/intent-link";
+import { BOOK_RULES } from "@/lib/about-copy";
+import { bookRooms } from "@/lib/book-wall";
+import { readBookWall } from "@/lib/book-wall-data";
+import { getAuthorPageBySlug } from "@/lib/db/queries/catalog";
+import { buildPageMetadata } from "@/lib/metadata";
+import { STUDIO_CAD_LINE } from "@/lib/studio";
 
 /**
- * /about — what Valice Press is, written from what it actually publishes.
+ * /about: what we make, how, and how to write to us.
  *
- *   hero          the logo and the line under it, and one plain paragraph on the catalogue
- *   shelves       one card per real category: live count, the covers on it, a sentence from the books
- *   standard      three promises the books' own descriptions make, each tied to a book you can open
- *   featured      the catalogue's pinned books, as on the homepage
- *   readers       print, Kindle, direct download (only if on sale), free bonus scenes
- *   beliefs       four convictions
- *   founder       who runs it, in the founder's approved words; the contact card and the four networks
- *   manifesto     the brand line
- *   next steps    real routes, and the press's four networks
- *
- * It used to describe a digital-only bookshop ("A bookstore that doesn't lock you out") and had never
- * heard of the romance list, the folklore editions or the games books. Every number and cover here comes
- * from the database, every sentence about a shelf from `lib/about-copy.ts` (tested against the
- * catalogue), and nothing says downloads are on sale unless some are.
- *
- * Behind everything: `<AboutBackground>` — a `fixed` atmospheric overlay. Pure Server Component → ISR.
+ * The first screen shows it instead of telling: a piece of ours in a window of the wall,
+ * under the drawing it was made from, which the visitor rolls back by hand (`RoseWindow`).
+ * After it three books that show our three rules, how an object is made, who we are, and
+ * the address. The words about a book are its own (`BOOK_RULES`, tested against the
+ * catalogue), the founder's biography is printed as it is stored.
  */
 export const revalidate = 3600;
 
 export const metadata: Metadata = buildPageMetadata({
   title: "About",
-  // Its own words: the site-wide description belongs to the homepage, and a page that repeats it
-  // tells a crawler the two are the same page.
   description:
-    "About Valice Press — an independent press for romance, world folklore, games and puzzles. What it publishes, how its books are made, and who runs it.",
+    "Two small workshops under one name: Valice Press makes books, Valice Studio draws Gothic things for 3D printers. How both work, and who runs them.",
   path: "/about",
-  ogTitle: "About — Valice Press",
-  ogDescription: "Independent ideas. A longer tomorrow. What Valice Press publishes, how its books are made, and who runs it.",
-  type: "article",
+  ogTitle: "Books, and things for the rooms you read them in",
+  ogDescription: "Two small workshops under one name: a press for books, and a studio that draws Gothic things for 3D printers.",
+  image: { url: "/images/about/share.jpg", width: 1200, height: 630, alt: "A round stone window with a stained-glass style piece in it, half covered by its own drawing on tracing paper. 3D render.", type: "image/jpeg" },
 });
 
+const SECTION = "grid scroll-mt-20 gap-x-16 gap-y-5 px-[var(--gutter)] pt-[clamp(2.8rem,5vw,5rem)] lg:grid-cols-[1fr_1.6fr]";
+const HEADING = "font-serif text-[clamp(1.8rem,3vw,3rem)] font-[560] leading-[1.1] tracking-[-0.018em]";
+const WORDS = "grid max-w-[68ch] gap-4 text-[1.125rem] leading-[1.55] text-fg-mid";
+const STRONG = `${LINK} font-bold text-ink`;
+
 export default async function AboutPage() {
-  const [categories, published, featured, founder] = await Promise.all([
-    listAllCategories(),
-    listPublishedBooks(),
-    getFeaturedBooks(4),
-    getAuthorPageBySlug("emre-dogan"),
-  ]);
-  const directCount = published.filter((b) => b.buyableHere).length;
+  const [{ books, collections, count }, founder] = await Promise.all([readBookWall(), getAuthorPageBySlug("emre-dogan")]);
+  const onTheWall = new Map(bookRooms(books, collections).flatMap((room) => room.books.map((book) => [book.item.slug, book] as const)));
+  const shown = BOOK_RULES.flatMap(({ slug, line }) => {
+    const book = onTheWall.get(slug);
+    return book ? [{ ...book, name: book.item.title.split(":")[0]!, line, number: null }] : [];
+  });
+  const soldHere = books.filter((book) => book.item.buyableHere).length;
   // The first two paragraphs of the founder's approved biography, as stored.
-  const founderBio = (founder?.bio ?? "")
+  const biography = (founder?.bio ?? "")
     .split(/\n{2,}/)
-    .map((p) => p.trim())
+    .map((paragraph) => paragraph.trim())
     .filter(Boolean)
     .slice(0, 2);
 
   return (
-    <div className="cinematic-root">
+    <div className="light-page">
       <CinematicHeader active="about" />
 
-      {/* Atmospheric backdrop — fixed, behind every section */}
-      <AboutBackground />
+      <main id="main-content">
+        <EarlyPicture src="/images/studio/wall/stone.webp" type="image/webp" />
+        <section aria-labelledby="about-title" className={styles.hero}>
+          <div className={styles.words}>
+            <h1 id="about-title">Books, and things for the rooms you read them in</h1>
+            <p>
+              Valice is two small workshops under one name. Valice Press makes books. Valice Studio draws Gothic things for 3D printers, and shirts. One
+              person, Emre Doğan, runs both.
+            </p>
+          </div>
+          <figure className={styles.figure}>
+            <RoseWindow />
+            <figcaption>
+              The Rose Window from the{" "}
+              <IntentLink href="/studio/cathedral-suncatchers" className={LINK}>
+                Cathedral Suncatchers
+              </IntentLink>
+              , under its own drawing. Roll the paper back to see all of it. The window is a 3D render.
+            </figcaption>
+          </figure>
+        </section>
 
-      <main id="main-content" className="relative z-10">
-        <div className="mx-auto max-w-[1320px] px-4 pt-8 sm:px-6 sm:pt-12">
-          {/* Hero paints immediately (LCP) — its motion is ambient, not a
-              fade-in, so there's no reveal wrapper here. */}
-          <AboutHero />
+        {shown.length > 0 && (
+          <BookShelf
+            room={{
+              key: "how-a-book",
+              heading: "How we make a book",
+              text: "We name our sources, put the evidence on the page, and mark where an old author ends and we begin. Three books that show it.",
+              books: shown,
+            }}
+          >
+            <p>
+              <Link href="/books" className={`inline-flex min-h-11 items-center !underline ${LINK}`}>
+                {count > 0 ? `See all ${count} books` : "See all books"}
+              </Link>
+            </p>
+          </BookShelf>
+        )}
 
-          <RevealOnScroll className="mt-24 sm:mt-32">
-            <AboutShelves categories={categories} total={published.length} />
-          </RevealOnScroll>
+        <section aria-labelledby="object-heading" className={SECTION}>
+          <h2 id="object-heading" className={HEADING}>
+            How we make an object
+          </h2>
+          <div className={WORDS}>
+            <p>
+              It starts as geometry, like the drawing above: circles, axes and measures, written in code. {STUDIO_CAD_LINE} What you download is that geometry,
+              not a scan.
+            </p>
+            <p>
+              Before a file goes on sale it goes through a slicer, the program that tells a printer where to move. That shows a printer can follow it. It is not a
+              test print, and we do not call it one.
+            </p>
+            <p>
+              The pictures are drawn from the same files, or say that they are mockups. None of them is a photograph. On a design’s page you can turn it round and{" "}
+              <IntentLink href="/studio/cathedral-suncatchers" className={STRONG}>
+                pull it apart, layer by layer
+              </IntentLink>
+              .
+            </p>
+          </div>
+        </section>
 
-          <RevealOnScroll className="mt-24 sm:mt-32">
-            <AboutStandard />
-          </RevealOnScroll>
+        <section aria-labelledby="founder-heading" className={SECTION}>
+          <h2 id="founder-heading" className={HEADING}>
+            Emre Doğan
+          </h2>
+          <div className={WORDS}>
+            {biography.map((paragraph) => (
+              <p key={paragraph.slice(0, 40)}>{paragraph}</p>
+            ))}
+            <p>
+              Valice Press is run by Emre Doğan as a sole proprietor.{" "}
+              <Link href="/authors/emre-dogan" className={STRONG}>
+                Books by Emre Doğan
+              </Link>
+            </p>
+            <div className="mt-2">
+              <PressFilm />
+            </div>
+          </div>
+        </section>
 
-        </div>
+        <section aria-labelledby="buying-heading" className={SECTION}>
+          <h2 id="buying-heading" className={HEADING}>
+            How we sell
+          </h2>
+          <div className={WORDS}>
+            <p>
+              Paper and Kindle editions are sold by Amazon; every book’s page leads to them.
+              {soldHere > 0 && ` ${soldHere} titles are also sold here, as PDFs without a device lock.`} Print files are on Etsy, Cults3D, Gumroad and Thangs.
+              All of it is on one page:{" "}
+              <Link href="/where-to-buy" className={STRONG}>
+                where to buy
+              </Link>
+              .
+            </p>
+            <p>We don’t follow you across the web, and we never sell your data.</p>
+          </div>
+        </section>
 
-        {/* Who makes the books, moving. Full-bleed, so it stands between two halves of the column. */}
-        <div className="mt-24 sm:mt-32">
-          <BrandFilmSection page="about" />
-        </div>
-
-        <div className="mx-auto max-w-[1320px] px-4 sm:px-6">
-          <RevealOnScroll className="mt-24 sm:mt-32">
-            <AboutFeatured books={featured} total={published.length} />
-          </RevealOnScroll>
-
-          <RevealOnScroll className="mt-24 sm:mt-32">
-            <AboutReaders directCount={directCount} />
-          </RevealOnScroll>
-
-          <RevealOnScroll className="mt-24 sm:mt-32">
-            <BeliefGrid />
-          </RevealOnScroll>
-
-          <RevealOnScroll className="mt-24 sm:mt-32">
-            <FounderCard founderBio={founderBio} />
-          </RevealOnScroll>
-
-          <RevealOnScroll className="mt-24 sm:mt-32">
-            <ManifestoStrip />
-          </RevealOnScroll>
-
-          <RevealOnScroll className="mt-24 sm:mt-32">
-            <NextStepsGrid />
-          </RevealOnScroll>
-
-          <div className="h-24" />
-        </div>
+        <section aria-labelledby="write-heading" className="scroll-mt-20 px-[var(--gutter)] pb-[clamp(3rem,6vw,6rem)] pt-[clamp(3.2rem,6vw,6.4rem)]">
+          <h2 id="write-heading" className={`${HEADING} mb-[clamp(1rem,2vw,1.6rem)]`}>
+            Write to us
+          </h2>
+          <Topics level="h3" />
+        </section>
       </main>
 
       <HomeFooter />

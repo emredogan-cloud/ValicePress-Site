@@ -112,6 +112,20 @@ describe.skipIf(!RUN)("admin overview reads (sandbox database)", () => {
     if (result.state === "ok") expect(result.value.total).toBeGreaterThanOrEqual(0);
   });
 
+  it("adds the clicks out to a shop up by product and shop, the most clicked first", async () => {
+    const result = await stat.readStat("outbound", () => q.getOutboundOverview(30));
+    expect(["ok", "unavailable"]).toContain(result.state);
+    if (result.state !== "ok") return;
+    const { rows, total } = result.value;
+    expect(rows.reduce((n, r) => n + r.total, 0)).toBe(total);
+    for (const row of rows) {
+      expect(Object.values(row.byShop).reduce((a, b) => a + b, 0), String(row.slug)).toBe(row.total);
+      if (row.kind === "book") expect(Object.keys(row.byShop)).toEqual(["amazon"]);
+    }
+    expect(rows.map((r) => r.total)).toEqual(rows.map((r) => r.total).sort((a, b) => b - a));
+    expect(new Set(rows.map((r) => `${r.kind} ${r.slug}`)).size, "one row for a product").toBe(rows.length);
+  });
+
   it("a refused admin reads nothing", async () => {
     gate = "denied";
     try {
@@ -124,6 +138,7 @@ describe.skipIf(!RUN)("admin overview reads (sandbox database)", () => {
         () => q.getRecentOrders(),
         () => q.getAccountCount(),
         () => q.getEventOverview(),
+        () => q.getOutboundOverview(),
         () => q.getDownloadCount(),
         () => q.getPopupOverview(),
       ]) {

@@ -30,8 +30,9 @@ import { studioPath } from "@/lib/studio-rooms";
 export const revalidate = 3600;
 
 /**
- * Revision date of the hand-authored pages (/about, companions, legal). Bump
- * this when their copy changes; it is intentionally not the build time.
+ * Revision date of the companions, and the date a page without one of its own
+ * falls back to. Bump it when their copy changes; it is intentionally not the
+ * build time.
  */
 const STATIC_PAGES_REVISION = new Date("2026-09-02T00:00:00.000Z");
 
@@ -47,12 +48,12 @@ const BONUS_PAGES: ReadonlyArray<{ path: string; lastModified: Date }> = [
   { path: "/weather-permitting-bonus", lastModified: new Date("2026-10-01T00:00:00.000Z") },
 ];
 
-/** /contact, added 2026-12-22. Bump when its copy changes. */
-const CONTACT_PAGE_REVISION = new Date("2026-12-22T00:00:00.000Z");
+/** /about and /contact, written anew on 2026-12-23. Bump when their copy changes. */
+const ABOUT_PAGES_REVISION = new Date("2026-12-23T00:00:00.000Z");
 
 /**
- * The wall of /studio, a page for every product, and /shirts: all since 2026-12-23. Bump
- * when their copy changes; a rebuild of the studio's data counts by itself.
+ * The wall of /studio, a page for every product, /shirts and /where-to-buy: all since
+ * 2026-12-23. Bump when their copy changes; a rebuild of the studio's data counts by itself.
  */
 const STUDIO_PAGES_REVISION = "2026-12-23";
 
@@ -120,12 +121,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
     {
       url: `${baseUrl}/about`,
-      lastModified: STATIC_PAGES_REVISION,
+      lastModified: ABOUT_PAGES_REVISION,
       changeFrequency: "monthly",
       priority: 0.4,
     },
-    // Valice Studio: the wall with everything on it, each product's own page, the shirts.
-    ...["/studio", ...STUDIO.products.map((p) => studioPath(p.slug)), "/shirts"].map((path) => ({
+    // Valice Studio: the wall with everything on it, each product's own page, the shirts, and every shop.
+    ...["/studio", ...STUDIO.products.map((p) => studioPath(p.slug)), "/shirts", "/where-to-buy"].map((path) => ({
       url: `${baseUrl}${path}`,
       // Both are ISO dates, so the later one is the greater string.
       lastModified: new Date(`${STUDIO.recordsCheckedOn > STUDIO_PAGES_REVISION ? STUDIO.recordsCheckedOn : STUDIO_PAGES_REVISION}T00:00:00.000Z`),
@@ -134,7 +135,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     })),
     {
       url: `${baseUrl}/contact`,
-      lastModified: CONTACT_PAGE_REVISION,
+      lastModified: ABOUT_PAGES_REVISION,
       changeFrequency: "yearly",
       priority: 0.3,
     },

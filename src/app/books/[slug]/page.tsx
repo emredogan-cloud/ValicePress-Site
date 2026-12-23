@@ -250,6 +250,7 @@ export default async function BookDetailPage({
           }
         >
           <BookPrice
+            slug={slug}
             title={book.title}
             editions={book.formats.length}
             soldHere={sellsHere ? { priceCents: book.priceCents, currency: book.currency, hasEpub: book.hasEpub } : null}
@@ -279,7 +280,7 @@ export default async function BookDetailPage({
         {/* The free companion comes first: whoever followed a link or a printed code to it has not decided to buy anything yet. */}
         {companion && <CompanionLine slug={companion.slug} label={companion.calloutLabel ?? "Sheets to print for this book, free and without signing up."} />}
 
-        <Editions title={book.title} formats={book.formats} sellsDirectEbook={sellsHere} addToCart={addToCart}>
+        <Editions slug={slug} title={book.title} formats={book.formats} sellsDirectEbook={sellsHere} addToCart={addToCart}>
           {/* Only for a book we sell: a reader who can only go to Amazon need not hear what our library would have given them. */}
           {sellsHere && <BoughtHere title={book.title} pageCount={book.pageCount} hasEpub={book.hasEpub} companionSlug={companion?.slug ?? null} />}
         </Editions>

@@ -1,0 +1,196 @@
+/*
+  THE WINDOW AND ITS DRAWING. A round opening in the page's stone wall, one of our pieces
+  hanging in it, and over it an A4 sheet of tracing paper with the drawing the piece was
+  made from. Everything is measured in `--mm`, a millimetre: the picture of the opening is
+  272 mm across, the sheet 210 by 297, and the middle of the rose is at (136, 140) in the
+  one and (105, 137) in the other, so line lies on line.
+
+  `--c` is how much of the sheet still lies flat, from its taped edge to the roll. The
+  sheet itself never moves: only where it is cut off, and the roll.
+*/
+.stage {
+  --c: 192;
+  --r: calc(6.4 + (210 - var(--c)) / 120);
+  --paper: 236 238 228;
+  --tape: 226 214 172;
+  position: relative;
+  flex: none;
+  width: calc(272 * var(--mm));
+  height: calc(302 * var(--mm));
+  -webkit-user-select: none;
+  user-select: none;
+}
+:root[data-light="night"] .stage {
+  --paper: 166 167 160;
+  --tape: 158 144 112;
+}
+
+/* The shadow the ring throws on the wall, and the opening itself. */
+.stage::before {
+  content: "";
+  position: absolute;
+  top: calc(1.5 * var(--mm));
+  left: calc(1.5 * var(--mm));
+  width: calc(272 * var(--mm));
+  height: calc(272 * var(--mm));
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(14 22 20 / 0.5) 96%, rgb(14 22 20 / 0));
+}
+.window {
+  position: absolute;
+  inset: 0 auto auto 0;
+  display: block;
+  width: calc(272 * var(--mm));
+  max-width: none;
+  height: calc(272 * var(--mm));
+}
+/* Of the two windows only the one in this light is ever fetched. */
+.stage [data-for="night"],
+:root[data-light="night"] .stage [data-for="day"] {
+  display: none;
+}
+:root[data-light="night"] .stage [data-for="night"] {
+  display: contents;
+}
+
+/* ---- the sheet ---- */
+.lift,
+.sheet,
+.roll,
+.tape {
+  position: absolute;
+  top: calc(3 * var(--mm));
+  left: calc(31 * var(--mm));
+  height: calc(297 * var(--mm));
+}
+.lift {
+  width: calc(210 * var(--mm));
+  transform: scaleX(calc(var(--c) / 210));
+  transform-origin: 0 50%;
+  box-shadow: 0 calc(0.5 * var(--mm)) calc(1.8 * var(--mm)) rgb(10 18 18 / 0.34);
+}
+.sheet {
+  width: calc(210 * var(--mm));
+  overflow: hidden;
+  clip-path: inset(0 calc((210 - var(--c)) * var(--mm)) 0 0);
+  background:
+    linear-gradient(96deg, rgb(255 255 255 / 0.3), rgb(255 255 255 / 0) 22%, rgb(20 30 28 / 0.05) 47%, rgb(255 255 255 / 0.16) 71%, rgb(20 30 28 / 0.04)),
+    rgb(var(--paper) / 0.74);
+  -webkit-backdrop-filter: blur(calc(0.5 * var(--mm)));
+  backdrop-filter: blur(calc(0.5 * var(--mm)));
+}
+:root[data-light="night"] .sheet {
+  background:
+    radial-gradient(130% 92% at 0% 100%, rgb(255 188 104 / 0.44), rgb(255 188 104 / 0) 72%),
+    rgb(var(--paper) / 0.72);
+}
+.sheet img {
+  display: block;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+}
+/* It comes away from the wall just before the roll. */
+.sheet::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: calc(22 * var(--mm));
+  transform: translateX(calc((var(--c) - 22 - var(--r)) * var(--mm)));
+  background: linear-gradient(90deg, rgb(20 30 28 / 0), rgb(20 30 28 / 0.2));
+}
+
+/* ---- the roll ---- */
+.roll {
+  width: calc(var(--r) * 2 * var(--mm));
+  transform: translateX(calc((var(--c) - var(--r)) * var(--mm)));
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, rgb(var(--paper)), #0c1614 26%),
+    color-mix(in srgb, rgb(var(--paper)), #fff 42%) 24%,
+    rgb(var(--paper)) 52%,
+    color-mix(in srgb, rgb(var(--paper)), #0c1614 22%) 82%,
+    color-mix(in srgb, rgb(var(--paper)), #0c1614 38%)
+  );
+  opacity: 0.985;
+}
+/* Its shadow: the light comes from the left. */
+.roll::after {
+  content: "";
+  position: absolute;
+  inset: calc(2 * var(--mm)) auto calc(-1.6 * var(--mm)) 100%;
+  width: calc(17 * var(--mm));
+  background: linear-gradient(90deg, rgb(8 16 18 / 0.46), rgb(8 16 18 / 0.16) 45%, rgb(8 16 18 / 0));
+}
+.roll canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.5;
+}
+
+/* ---- two strips of tape hold it on the left ---- */
+.tape {
+  width: calc(25 * var(--mm));
+  height: calc(11 * var(--mm));
+  background:
+    linear-gradient(90deg, rgb(255 255 255 / 0.26), rgb(255 255 255 / 0) 30%, rgb(60 50 20 / 0.08)),
+    rgb(var(--tape) / 0.86);
+  clip-path: polygon(0 0, 100% 0, 98.4% 14%, 100% 28%, 98% 44%, 100% 58%, 98.6% 74%, 100% 88%, 99% 100%, 0 100%, 1.4% 86%, 0 70%, 1.8% 56%, 0 40%, 1.2% 24%, 0 12%);
+}
+.tape[data-at="top"] {
+  transform: translate(calc(-12 * var(--mm)), calc(-3 * var(--mm))) rotate(-43deg);
+}
+.tape[data-at="foot"] {
+  transform: translate(calc(-12 * var(--mm)), calc(289 * var(--mm))) rotate(41deg);
+}
+
+/*
+  The hand on the roll: a slider as wide as the sheet, drawn by the roll. Its thumb is
+  44 px, so it reaches 22 px past the sheet on either side and its middle is where the
+  roll is. Up and down stays with the page.
+*/
+.hand {
+  -webkit-appearance: none;
+  appearance: none;
+  position: absolute;
+  top: calc(3 * var(--mm));
+  left: calc(31 * var(--mm) - 22px);
+  width: calc(210 * var(--mm) + 44px);
+  height: calc(297 * var(--mm));
+  margin: 0;
+  background: none;
+  opacity: 0;
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+.hand::-webkit-slider-runnable-track {
+  height: 100%;
+}
+.hand::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 44px;
+  height: 100%;
+}
+.hand::-moz-range-track {
+  height: 100%;
+}
+.hand::-moz-range-thumb {
+  width: 44px;
+  height: 100%;
+  border: 0;
+  border-radius: 0;
+}
+.stage:has(.hand:focus-visible) .roll {
+  outline: 3px solid rgb(var(--vp-glow));
+  outline-offset: 3px;
+}
+
+/* Standing still: half drawing, half piece. */
+@media (prefers-reduced-motion: reduce) {
+  .stage {
+    --c: 100;
+  }
+}
