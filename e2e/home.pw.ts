@@ -150,6 +150,19 @@ test.describe("the first screen's downloads", () => {
     if (maps.length && isMobileProject(testInfo)) expect(maps.every((m) => !/-(colour|normal|window)\.webp$/.test(m.file)), `a phone gets the small maps: ${maps.map((m) => m.file)}`).toBe(true);
   });
 
+  test("the still is asked for while the style sheets are still on their way", async ({ page }) => {
+    let asked = () => {};
+    const still = new Promise<void>((resolve) => (asked = resolve));
+    page.on("request", (r) => /\/ledge\/(day|night)(-tall)?\.webp/.test(r.url()) && asked());
+    let waited = true;
+    await page.route("**/*.css", async (route) => {
+      await Promise.race([still.then(() => (waited = false)), new Promise((resolve) => setTimeout(resolve, 4_000))]);
+      await route.continue();
+    });
+    await page.goto("/", { waitUntil: "load" });
+    expect(waited, "the still waited for a style sheet").toBe(false);
+  });
+
   test("nothing moves while the page comes in (layout shift)", async ({ page }) => {
     await page.addInitScript(() => {
       const w = window as unknown as { __shift: number };

@@ -293,8 +293,8 @@ test.describe("the spiral library on /library", () => {
   });
 
   test("draws every cover from the catalogue's own file: one request each, every one an image", async ({ page }) => {
-    // A 256 px copy of the cover from the image optimiser, or — on a high-density desktop — the 432 px thumb.
-    const pattern = /(?:\/_next\/image\?url=%2Fimages%2Fbooks%2F([a-z0-9-]+)\.webp&w=256&q=75|\/images\/books\/thumb\/([a-z0-9-]+)\.webp)$/;
+    // The cover's 256 px copy or, on a high-density desktop, the 432 px thumb.
+    const pattern = /\/images\/books\/(?:w256\/([a-z0-9-]+)|thumb\/([a-z0-9-]+))\.webp$/;
     const covers = new Map<string, { status: number; type: string; count: number }>();
     page.on("response", (r) => {
       const m = r.url().match(pattern);
